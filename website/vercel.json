@@ -1,0 +1,42 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "trailingSlash": true,
+  "rewrites": [
+    {"source": "/search/", "destination": "/api/search"},
+    {"source": "/parts/", "destination": "/api/brand"},
+    {"source": "/parts/:b/", "destination": "/api/brand?b=:b"},
+    {"source": "/parts/:b/:n/", "destination": "/api/part?b=:b&n=:n"},
+    {"source": "/categories/", "destination": "/api/category"},
+    {"source": "/categories/:c/", "destination": "/api/category?c=:c"},
+    {"source": "/go/:s/:p/", "destination": "/api/go?s=:s&p=:p"},
+    {"source": "/api/lookup/", "destination": "/api/lookup"},
+    {"source": "/sitemap.xml", "destination": "/api/sitemap"},
+    {"source": "/sitemap-parts.xml", "destination": "/api/sitemap"},
+    {"source": "/sitemaps/site.xml", "destination": "/api/sitemap?b=site"},
+    {"source": "/sitemaps/:b/:p.xml", "destination": "/api/sitemap?b=:b&p=:p"},
+    {"source": "/sitemaps/:b.xml", "destination": "/api/sitemap?b=:b"}
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "X-Content-Type-Options", "value": "nosniff"},
+        {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+        {"key": "X-Frame-Options", "value": "SAMEORIGIN"},
+        {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"}
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{"type": "host", "value": "(?<sub>.*)\\.vercel\\.app"}],
+      "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]
+    },
+    {
+      "source": "/(style\\.css|icon\\.svg)",
+      "headers": [{"key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400"}]
+    }
+  ]
+}

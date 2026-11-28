@@ -1,0 +1,32 @@
+# CamperPartFinder robots policy (28 Nov 2026). Mirrors BoatPartMatch's owner-approved policy.
+# Search engines and AI search/answer assistants (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User,
+# PerplexityBot, Perplexity-User and others): welcome everywhere except click-outs and search result pages.
+# AI training crawlers: may read the site's own pages but not the part database pages. See /terms/.
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+Disallow: /parts/
+Disallow: /categories/
+Disallow: /sitemaps/
+Disallow: /sitemap-parts.xml
+Disallow: /api/
+Disallow: /go/
+Disallow: /search/
+Allow: /
+
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: *
+Disallow: /go/
+Disallow: /search/
+Allow: /api/lookup/
+Disallow: /api/
+Allow: /
+
+Sitemap: https://camperpartfinder.com/sitemap.xml

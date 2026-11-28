@@ -1,0 +1,184 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {fixture, fakeRequest, fakeResponse, stubRpc, withEnv, TOKEN} from './helpers.mjs';
+import part from '../api/part.mjs';
+import search from '../api/search.mjs';
+import lookup, {toLookup, relationshipOf} from '../api/lookup.mjs';
+import brand from '../api/brand.mjs';
+import category from '../api/category.mjs';
+import sitemap from '../api/sitemap.mjs';
+import go, {withAffiliate} from '../api/go.mjs';
+import middleware, {logArgs, ALIASES} from '../middleware.js';
+import {PUBLISHABLE_KEY} from '../api/_lib/db.mjs';
+
+const env = {CPF_PAGES_TOKEN: TOKEN};
+
+test('part page: 200 from the live RPC with the token, IP and bot flag passed through', () => withEnv(env, async () => {
+  const s = stubRpc({cpf_part_page_v1: fixture('page-air-lift-86001.json')});
+  try {
+    const res = fakeResponse();
+    await part(fakeRequest({b: 'air-lift', n: '86001'}, {'user-agent': 'Googlebot/2.1'}), res);
+    assert.equal(res.statusCode, 200);
+    assert.match(res.headers['cache-control'], /s-maxage=21600/);
+    assert.match(res.body, /Air Lift 86001/);
+    const c = s.calls[0];
+    assert.equal(c.name, 'cpf_part_page_v1');
+    assert.deepEqual(c.args, {p_token: TOKEN, p_client_ip: '203.0.113.9', p_search_bot: true, p_brand_slug: 'air-lift', p_number_slug: '86001'});
+    assert.equal(c.headers.apikey, PUBLISHABLE_KEY);
+  } finally { s.restore(); }
+}));
+
+test('part page: unknown, unpublished, rate-limited, refused and down', () => withEnv(env, async () => {
+  for (const [answer, status] of [[{error: 'not_found', known_part: true}, 404], [{error: 'rate_limited'}, 429], [{error: 'forbidden'}, 503], [new Error('down'), 503]]) {
+    const s = stubRpc({cpf_part_page_v1: answer});
+    try {
+      const res = fakeResponse();
+      await part(fakeRequest({b: 'wfco', n: '8935'}), res);
+      assert.equal(res.statusCode, status, JSON.stringify(String(answer)));
+      assert.match(res.body, /noindex,follow/);
+      if (status === 404) assert.match(res.body, /no documented replacement or cross-reference yet/);
+    } finally { s.restore(); }
+  }
+}));
+
+test('part page: upper-case URLs redirect to the canonical lower-case URL; junk is 404 without a DB call', () => withEnv(env, async () => {
+  const s = stubRpc({});
+  try {
+    let res = fakeResponse();
+    await part(fakeRequest({b: 'WFCO', n: 'WF-8935'}), res);
+    assert.equal(res.statusCode, 308);
+    assert.equal(res.headers.location, '/parts/wfco/wf-8935/');
+    res = fakeResponse();
+    await part(fakeRequest({b: 'wfco', n: '../../etc'}), res);
+    assert.equal(res.statusCode, 404);
+    assert.equal(s.calls.length, 0);
+  } finally { s.restore(); }
+}));
+
+test('no token configured: pages fail closed with 503 and never call the database', () => withEnv({CPF_PAGES_TOKEN: undefined}, async () => {
+  const s = stubRpc({});
+  try {
+    for (const [h, q] of [[part, {b: 'a', n: 'b'}], [search, {part: '8935'}], [lookup, {part: '8935'}], [brand, {}], [category, {}], [sitemap, {}]]) {
+      const res = fakeResponse();
+      await h(fakeRequest(q), res);
+      assert.equal(res.statusCode, 503);
+    }
+    assert.equal(s.calls.length, 0);
+  } finally { s.restore(); }
+}));
+
+test('search: logs visitor class and channel, renders results, never cached', () => withEnv(env, async () => {
+  const s = stubRpc({cpf_search_v1: fixture('search-86001.json')});
+  try {
+    const res = fakeResponse();
+    await search(fakeRequest({part: '  86001 '}, {'user-agent': 'Mozilla/5.0 (compatible; ChatGPT-User/1.0)'}), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.headers['cache-control'], 'private, no-store');
+    assert.equal(res.headers['x-robots-tag'], 'noindex, follow');
+    const a = s.calls[0].args;
+    assert.equal(a.p_query, '86001');
+    assert.equal(a.p_agent, 'chatgpt-user');
+    assert.equal(a.p_origin, 'external');
+    assert.equal(a.p_channel, 'web');
+    const empty = fakeResponse();
+    await search(fakeRequest({}), empty);
+    assert.equal(empty.statusCode, 302);
+  } finally { s.restore(); }
+}));
+
+test('lookup JSON: typed relationships with sources and restrictions; CORS; api channel', () => withEnv(env, async () => {
+  const s = stubRpc({cpf_search_v1: fixture('search-86001.json')});
+  try {
+    const res = fakeResponse();
+    await lookup(fakeRequest({part: '86001'}), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.headers['access-control-allow-origin'], '*');
+    assert.match(res.headers['content-type'], /application\/json/);
+    const body = JSON.parse(res.body);
+    assert.equal(body.schema_version, '1.0');
+    assert.equal(body.result, 'verified_alternatives');
+    const p = body.parts[0];
+    assert.equal(p.url, 'https://camperpartfinder.com/parts/air-lift/86001/');
+    assert.ok(p.relationships.length > 0);
+    for (const r of p.relationships) {
+      assert.ok(['replaces', 'replaced_by', 'superseded_by', 'supersedes', 'aftermarket_replacement', 'is_aftermarket_replacement_for',
+        'conversion_kit_replacement', 'is_conversion_kit_for', 'same_standard_designation'].includes(r.relationship));
+      assert.ok(r.source.publisher);
+      assert.ok(r.source.url === null || r.source.url.startsWith('https://'));
+      assert.ok(Array.isArray(r.restrictions));
+    }
+    assert.match(body.notice, /not verified fitment/);
+    assert.equal(s.calls[0].args.p_channel, 'api');
+    const bad = fakeResponse();
+    await lookup(fakeRequest({}), bad);
+    assert.equal(bad.statusCode, 400);
+  } finally { s.restore(); }
+}));
+
+test('lookup mapping of relationship directions', () => {
+  assert.equal(relationshipOf({kind: 'supersession', direction: 'replaced_by'}), 'superseded_by');
+  assert.equal(relationshipOf({kind: 'supersession', direction: 'replaces'}), 'supersedes');
+  assert.equal(relationshipOf({kind: 'aftermarket_replacement', direction: 'replaces'}), 'is_aftermarket_replacement_for');
+  assert.equal(relationshipOf({kind: 'standard_designation_equivalent', direction: 'equivalent'}), 'same_standard_designation');
+  const nf = toLookup(fixture('search-notfound.json'));
+  assert.equal(nf.result, 'not_found');
+  assert.ok(nf.suggestions.every((x) => /not a match/.test(x.note)));
+});
+
+test('brand, category and sitemap handlers', () => withEnv(env, async () => {
+  const s = stubRpc({cpf_sitemap_brands_v1: fixture('sitemap-brands.json'), cpf_brand_pages_v1: fixture('brand-grote.json'), cpf_category_pages_v1: fixture('category.json')});
+  try {
+    for (const [h, q, re] of [[brand, {}, /manufacturers/], [brand, {b: 'grote'}, /Grote parts/], [category, {}, /by category/], [category, {c: 'exterior-electrical-equipment'}, /Exterior/]]) {
+      const res = fakeResponse();
+      await h(fakeRequest(q), res);
+      assert.equal(res.statusCode, 200, JSON.stringify(q));
+      assert.match(res.body, re);
+    }
+    for (const [q, re] of [[{}, /<sitemapindex/], [{b: 'site'}, /<urlset/], [{b: 'grote'}, /<urlset/]]) {
+      const res = fakeResponse();
+      await sitemap(fakeRequest(q), res);
+      assert.equal(res.statusCode, 200);
+      assert.match(res.headers['content-type'], /xml/);
+      assert.match(res.body, re);
+    }
+    const res = fakeResponse();
+    await brand(fakeRequest({b: 'Grote'}), res);
+    assert.equal(res.statusCode, 308);
+  } finally { s.restore(); }
+}));
+
+test('click-out: destination comes from the database, is counted, and gets EPN parameters only when configured', () => withEnv(env, async () => {
+  const s = stubRpc({cpf_go_v1: {url: 'https://recpro.com/product/'}});
+  try {
+    const id = '0009efb3-ad6b-415b-8559-8124ee59d0ec';
+    const res = fakeResponse();
+    await go(fakeRequest({s: 'recpro-store', p: id}, {'x-vercel-ip-country': 'US'}), res);
+    assert.equal(res.statusCode, 302);
+    assert.equal(res.headers.location, 'https://recpro.com/product/');
+    assert.equal(s.calls[0].args.p_country, 'US');
+    const bad = fakeResponse();
+    await go(fakeRequest({s: 'recpro-store', p: 'https://evil.example'}), bad);
+    assert.equal(bad.statusCode, 404);
+  } finally { s.restore(); }
+  assert.equal(withAffiliate('https://recpro.com/x', {EPN_CAMPAIGN_ID: '1234567890'}), 'https://recpro.com/x');
+  assert.match(withAffiliate('https://www.ebay.com/itm/1', {EPN_CAMPAIGN_ID: '1234567890'}), /campid=1234567890/);
+  assert.equal(withAffiliate('https://www.ebay.com/itm/1', {}), 'https://www.ebay.com/itm/1');
+  assert.equal(withAffiliate('http://x.com', {}), null);
+}));
+
+test('middleware: aliases redirect to the canonical origin; logging is background-only and class-only', () => withEnv(env, async () => {
+  const r = middleware(new Request('https://www.camperpartfinder.com/parts/wfco/?x=1'));
+  assert.equal(r.status, 308);
+  assert.equal(r.headers.get('location'), 'https://camperpartfinder.com/parts/wfco/?x=1');
+  assert.ok(ALIASES.has('camperpartmatch.com'));
+  const s = stubRpc({cpf_log_request_v1: null});
+  try {
+    const waits = [];
+    const out = middleware(new Request('https://camperpartfinder.com/parts/wfco/8935/', {headers: {'user-agent': 'Mozilla/5.0 (compatible; Claude-User/1.0)', referer: 'https://claude.ai/', 'x-vercel-ip-country': 'gb'}}), {waitUntil: (p) => waits.push(p)});
+    assert.equal(out, undefined);
+    await Promise.all(waits);
+    assert.deepEqual(s.calls[0].args, {p_token: TOKEN, p_agent: 'claude-user', p_kind: 'part', p_referrer: 'claude', p_country: 'GB', p_origin: 'external'});
+    const args = logArgs(new Request('https://camperpartfinder.com/style.css'), TOKEN);
+    assert.equal(args.p_kind, 'other');
+  } finally { s.restore(); }
+}));
