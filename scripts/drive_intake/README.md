@@ -821,6 +821,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     ("LIP/M-8910, RP-785615" -> Lippert RP-785615, published 26 Nov); Michael's CSV leaves RP-785615 unbranded - flagged to Larry.
   - Done with nothing new: NBK 2023 copy (same SHA as `nbk-catalog-2023`), Thetford Curve Rev A (8 supersessions already published from the
     11/4/2025 copy), Maypole brake shoe guide x2 (same file; brake-size fitment, unattributed bracketed numbers), 4 fits_model-only CSVs.
-    Held: Leisure Spares fridge chart (retailer copy of Dometic's chart), SeaLand 2011 CSV (cited PDF not in Drive), Tecma Silence Plus 2G
-    Rev D (13 "SUPERSEDED BY" rows read; 4 targets contain "/"; passes disagree around 36504 / 98303 / 36251-36253 - needs image check).
+    Held: Leisure Spares fridge chart (retailer copy of Dometic's chart), SeaLand 2011 CSV (cited PDF not in Drive).
+  - Tecma Silence Plus 2G Rev D (Thetford, 11/11/2025): thetford_us_sheet.py passes disagree around the multi-line seat rows and the Not
+    Shown block, so all 17 SUPERSEDED BY rows were checked on the page image; 12 published via legacy-map v2 (2 new claims, 2 new parts,
+    22 existing parts evidenced), 5 not stored because the new number contains "/" (T-PF.P03/P, T-PF.P13/A-2G ...). Identity rows wait.
+  - The 23:00 Dometic Anywhere 2025 p40 load used pymupdf + pdfplumber lines + the page image (no reader file: one page, five tables).
   - Stale 27 Nov claim on the Dometic 991760360 heat pump list reset to `held` (its note still applies).
