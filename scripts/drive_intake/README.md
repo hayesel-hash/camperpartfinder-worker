@@ -800,3 +800,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     key `drops-2026-11-27-intake-lq4v`, encrypted server-side as in the 15:19 run). Test: `tests/test_thetford_cooker_lines.py`.
   - The drop ciphertext came back through a padded `select` (an extra `repeat('.', 20000)` column) so the result is saved to a file and
     the base64 is never retyped; the plain SHA-256 from the database is compared with the local JSON's before pushing.
+- 28 Nov ~22:19 run (session_017XuwiKMDtQ1zvWYUoGkvqY): **no intake run had processed Drive since 27 Nov ~16:40.** Michael's folder had
+  220 unregistered PDFs / CSVs (Lane A distributor and maker catalogues uploaded under laurencechayes@gmail.com 28 Nov 08:16-15:18, plus
+  Michael's uploads and 8 xref CSVs) and messages 17-71 unanswered. All 220 registered (5 aftermarket_xref p10, 8 CSVs lane `other` p15,
+  41 appliance parts lists p20, 166 others p50; none over 10 MB). `family` is a generated column (first " - " part of the title): CSV rows
+  get the maker's family (e.g. `dometic`), so claim CSVs with `p_lane => 'other'`. One consolidated reply (message 72) and 16 Results-tab
+  rows (A51:A66). **52 cross-maker links published:**
+  - `scripts/aftermarket_pdf/dometic_fridge_chart_eu2019.py` — Dometic "FRIDGE REPLACEMENT CHART ... 2019" (EU, A4 landscape): rows of one
+    section anchored on the "NEAREST REPLACEMENT" cell (wrapped model cells, vertically centred cells), pymupdf words vs pdfplumber words.
+    Page 8 THETFORD REFRIGERATORS: 19 Thetford model -> Dometic nearest-replacement claims (source `dometic-fridge-replacement-chart-eu-2019`,
+    relation `replaces`, qualifiers keep "nearest replacement", both capacities / cabinet sizes, ignition and comments). Dometic numbers stored
+    without the printed space (RMS8400, RMD10.5X; printed form in qualifiers); Thetford number = first token of the model cell (N80, N3112),
+    full cell in `oem_model`. Pages 2-7 (old Dometic -> Dometic, incl. "No direct replacement, closest is ...") not staged. No unit test.
+  - Dometic Anywhere RV Catalog 2025 p40 (dealer copy, lead CSV from Michael's Claude): 16 "Competitor Model Replacement - Replaces Suburban
+    ..." water heater claims (source `dometic-anywhere-rv-catalog-2025-water-heaters`, aftermarket number = Dometic item number 96000243xx,
+    model / legacy number / cut-out / door numbers in qualifiers). "Previous Model Replacement" rows held (old numbers print no brand).
+  - `nbk_blocks.py` fix: "DOMETIC 3851299036", "LIPPERT 383745", "COLEMAN 1468-306" (brand + space + number) glued into one NUM-shaped
+    token and were dropped; 17 more NBK pairs published on pp 15/17/18 after card-by-card image checks. Still not staged: "DOM 385310063",
+    KLAUBER, bare numbers after a brand on NBK-20535 (K01469-B300). Note: the v1 convention carries a brand to following bare numbers
+    ("LIP/M-8910, RP-785615" -> Lippert RP-785615, published 26 Nov); Michael's CSV leaves RP-785615 unbranded - flagged to Larry.
+  - Done with nothing new: NBK 2023 copy (same SHA as `nbk-catalog-2023`), Thetford Curve Rev A (8 supersessions already published from the
+    11/4/2025 copy), Maypole brake shoe guide x2 (same file; brake-size fitment, unattributed bracketed numbers), 4 fits_model-only CSVs.
+    Held: Leisure Spares fridge chart (retailer copy of Dometic's chart), SeaLand 2011 CSV (cited PDF not in Drive), Tecma Silence Plus 2G
+    Rev D (13 "SUPERSEDED BY" rows read; 4 targets contain "/"; passes disagree around 36504 / 98303 / 36251-36253 - needs image check).
+  - Stale 27 Nov claim on the Dometic 991760360 heat pump list reset to `held` (its note still applies).

@@ -12,7 +12,12 @@ def split_equiv(raw):
     for tok in [t.strip() for t in re.split(r",\s*", raw) if t.strip()]:
         tok = re.sub(r"^EQUIVALENT\s+", "", tok)
         m = re.match(r"^([A-Z][A-Z .\-]*?)\s*[/ ]\s*([A-Z0-9][A-Z0-9.\-]*)$", tok)
-        if m and not NUM.match(tok.replace(" ", "")):
+        # 28 Nov: "DOMETIC 3851299036" / "LIPPERT 383745" / "DOM 385310063" (brand, space, number) glue into
+        # one NUM-shaped token, so they used to be dropped; a leading word that is a known (or known other)
+        # brand followed by a space is a brand cell, not part of the number.
+        spaced = bool(m) and " " in tok and (any(re.fullmatch(p, m.group(1).strip()) for p, _ in BRANDS)
+                                            or OTHER.match(m.group(1).strip()) or m.group(1).strip() == "KLAUBER")
+        if m and (spaced or not NUM.match(tok.replace(" ", ""))):
             b, num = m.group(1).strip(), m.group(2)
             brand = next((name for pat, name in BRANDS if re.fullmatch(pat, b)), None)
             if brand is None and not OTHER.match(b):
