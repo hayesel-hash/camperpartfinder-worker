@@ -825,5 +825,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tecma Silence Plus 2G Rev D (Thetford, 11/11/2025): thetford_us_sheet.py passes disagree around the multi-line seat rows and the Not
     Shown block, so all 17 SUPERSEDED BY rows were checked on the page image; 12 published via legacy-map v2 (2 new claims, 2 new parts,
     22 existing parts evidenced), 5 not stored because the new number contains "/" (T-PF.P03/P, T-PF.P13/A-2G ...). Identity rows wait.
+  - Thetford NA sheets Porta Potti 365 Rev D, Cassette C4 Rev C, C200 Rev C, C2 Rev D, Aria Classic Rev E: supersessions only (page image
+    checked); 6 new supersession claims (PP365 4, C4 2), the rest already published; identity rows wait for the supplied lane. Numbers with "/"
+    (T-PF.P03/B ...) still cannot be stored - a storage decision for Larry would unlock ~7 Thetford supersessions across these sheets.
   - The 23:00 Dometic Anywhere 2025 p40 load used pymupdf + pdfplumber lines + the page image (no reader file: one page, five tables).
   - Stale 27 Nov claim on the Dometic 991760360 heat pump list reset to `held` (its note still applies).
