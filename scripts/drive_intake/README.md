@@ -868,3 +868,40 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     S 5002 (12 more new Truma numbers among them).
   - Results rows for all 25 files appended to the Source log's "Results (Larry's Claude)" tab.
   - Tests: `tests/test_drive_intake_kerz_readers.py`.
+- 28 Nov ~23:19 run (session_017XuwiMQPhV8SXwsxNPkKs8): no new PDFs or CSVs in Drive since the 22:19 registration (the only other new
+  files were marine PDFs in folder 1qOTDHN0... - BoatPartMatch, not registered). Michael's folder: messages 72 (Michael's ChatGPT: AP
+  Products catalogue URL returned 403, not retried) and 73 (Michael's Claude: no CSV; Dometic page-131 lead "Replace Suburban 10, 12 or 16
+  gallon water heater ... with an Dometic/Atwood 10 gallon" + 90362 conversion kit names a Suburban size class, not a Suburban part
+  number -> fitment, agreed) answered with 74. Family `dometic` (6 files): 4 done, 2 held. **520 new Dometic parts**, no cross-maker links.
+  - `scripts/aftermarket_pdf/dometic_b2b_ref_tables.py` — Dometic B2B / Dealer Catalogue 2026 (EMEA, 296 pp in 4 splits, Michael's folder):
+    the "Product | Ref. No." table at the foot of each product page (10-digit 9xxxxxxxxx item numbers, vertically centred on wrapped
+    description cells). Pass A: pymupdf lines in content-stream order (product-column lines accumulate until the number line of the same
+    table; only lines within 25 pt of the number count, because a page note printed earlier in the stream sits in the same column). Pass B:
+    pdfplumber lines by geometry (nearest number centre, <= 18 pt, never across a sub-heading, ambiguous lines dropped). Sub-headings = all-bold
+    lines or lines opening with a bold "/ ..." span; a sub-heading with an open "(" swallows the following lines until it closes (p 9 "...
+    (covering frames, seals, fixing materials," / "connection cable, installation instructions)"). Footnote superscripts (< 5.5 pt), rotated
+    text and dimension-only lines of drawings are dropped in both passes. Not loaded: numbers with two descriptions, one name printed for two
+    numbers on one page ("Extension cable 5 m" in two product columns), numbers given a different description in another split (passed as the
+    4th argument: 9103500476, 9620013449, 9620018315-18318), and ~765 item numbers printed outside these tables (spec matrices with
+    "Ref. no." inside cells: solar panels, TV / SAT, cool boxes). Section label = printed page + the page's largest heading (+ sub-heading),
+    so kit rows named only by vehicle ("MAN TG2 grey") keep the product and kit context. Page images checked: printed p 9, p 163.
+    Drops 6175e24d8741bd4d (204 rows), 55a67c456c1f0bc5 (110), f0e014641877d7a8 (136), 0a9d75f1cc6eb15d (73), key
+    `drops-2026-11-28-intake-mqps` (encrypted server-side), source `dometic-b2b-catalogue-2026-emea-drive-supplied`. No unit test (needs the
+    real table geometry).
+  - **Ciphertext out of the database without retyping**: store each encrypted drop in a scratch table, then one `select json_agg(...),
+    (select string_agg(md5(g::text), '') from generate_series(1, 4000) g) pad` - hex padding (unlike repeat('.')) is big enough in tokens
+    to make the tool save the result to a file; parse it with `json.loads(file)["result"]` and slice from `[{"drops"`. The scratch table
+    `rv_private.drop_ciphertext_scratch_v1` (ciphertext only) was NOT dropped: the connector asks for confirmation on DROP and nobody answers
+    in a scheduled run. Next run: `delete from rv_private.drop_ciphertext_scratch_v1;` is enough (or drop it in a live session).
+  - **Dometic CTS4110 Parts Web exports (PNC 921000771 German, 921000749 Dutch) held for a number-format decision**: Dometic Parts Web prints
+    9-digit numbers (242601041 "wieltje cassette"); every Dometic (ex-Electrolux) list in the DB has 10 digits (2426010415 "Wheel, cassette").
+    11 of the 52 numbers are the first 9 digits of a 10-digit Dometic part with the same description. Same question as Berger's
+    "2412137-00/8". Nothing loaded.
+  - **Register rows left to finish** (the connector stopped this run after the DROP prompt, so these were not written): the 4 EMEA splits
+    1uqGjFImD3r2yvEUqfrlXBhiQnX_0zkFh / 1S2y8KsMORUiQXBHQN3uyD1HLqFsODekU / 1vnKi7-Jp2L19la9QWdx82zqL4OTRyXEV / 1If7lMZ-ll3D3xEsjwPRGRONuWj5cXTfr
+    -> `done`, source `dometic-b2b-catalogue-2026-emea-drive-supplied`, sha256 6175e24d8741bd4da0e111bebfcb0137f4636d452975af5ae8a9fcf0ff9f4beb /
+    55a67c456c1f0bc52ae37797b656b726ed0cc95de915f08d374c88eacbf378aa / f0e014641877d7a8bf762181c2b18b0978b984c717c65a1488aedf0859946ec5 /
+    0a9d75f1cc6eb15d700a7cf1a88407f093bbbabba24c2b781ee3533f2b92da33, results 204/204 new, 110/107 new, 136/136 new, 73/73 new (drops above,
+    all `done` in supplied_drops_v1). Also claimed and NOT started (release to `new`): Midi Heki Style Rooflight Spare Parts List
+    (1daLH1gV055gMqSaByzBiU2HnsW-m-mF8), Midi Heki GD Rooflight Replacement Parts (11YCECFZkZ4zxO0s96UuPevvUXvQErNJY), My Freedom 2015 pp 001-122
+    (1qp6gO_uPSk5-scj9depkhnyBTfGhIujP) and pp 123-183 (1YlKFfM-VIo4muuPOXzYJjsftLqUIju-5).
