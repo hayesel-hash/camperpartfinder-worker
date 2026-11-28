@@ -87,12 +87,21 @@ def columns(page, W):
     if not spare:
         return None
     yh = spare[0][1]
-    hdr_bottom = max(w[3] for w in W if abs(w[1] - yh) < 30 and w[4] in ("number", "available"))
+    hb = [w[3] for w in W if abs(w[1] - yh) < 30 and w[4] in ("number", "available")]
+    if not hb:  # "Spare Part List" cover pages
+        return None
+    hdr_bottom = max(hb)
     ops = hairlines(page)
-    segs = sorted((x0, x1) for k, x0, x1, y0, y1 in ops if k == "black" and hdr_bottom < y0 < hdr_bottom + 12 and x1 - x0 > 3)
+    # The rule under the header is normally < 12 pt below it; a one-line "Spare part number" header sits in a taller
+    # cell (T2000-series fridges, iNDUS: ~15 pt), so take the first rule within 30 pt and keep the old window otherwise.
+    below = [y0 for k, x0, x1, y0, y1 in ops if k == "black" and hdr_bottom < y0 < hdr_bottom + 30 and x1 - x0 > 3]
+    if not below:
+        return None
+    lim = max(hdr_bottom + 12, min(below) + 1.5)
+    segs = sorted((x0, x1) for k, x0, x1, y0, y1 in ops if k == "black" and hdr_bottom < y0 < lim and x1 - x0 > 3)
     if not segs:
         return None
-    y_top = min(y0 for k, x0, x1, y0, y1 in ops if k == "black" and hdr_bottom < y0 < hdr_bottom + 12)
+    y_top = min(y0 for k, x0, x1, y0, y1 in ops if k == "black" and hdr_bottom < y0 < lim)
     cols = [list(segs[0])]
     for x0, x1 in segs[1:]:
         if x0 - cols[-1][1] < 0.8 and x1 - x0 < 1.5:  # joint between two cell borders

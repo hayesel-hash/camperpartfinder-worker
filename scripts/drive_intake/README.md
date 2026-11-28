@@ -830,3 +830,41 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (T-PF.P03/B ...) still cannot be stored - a storage decision for Larry would unlock ~7 Thetford supersessions across these sheets.
   - The 23:00 Dometic Anywhere 2025 p40 load used pymupdf + pdfplumber lines + the page image (no reader file: one page, five tables).
   - Stale 27 Nov claim on the Dometic 991760360 heat pump list reset to `held` (its note still applies).
+- 28 Nov ~22:49 run (session_017XuwiKeRzJVcPCk186GTFo): no new PDFs or CSVs in any watched folder (Michael's folder: 269 files in Drive =
+  269 register rows, checked by md5 of the sorted id lists; the only new folders are BoatPartMatch ones). 25 files processed from Michael's
+  folder (Maypole 1, Thetford 19, Truma 5): 15 new cross-maker replacement links, 178 new parts (Thetford 91, Truma 66, Maypole 9, and 12 Knott /
+  AL-KO / Ifor Williams coupling identities created by the aftermarket publisher), ~620 existing parts evidenced. 7 Truma sheets were claimed, read and released
+  back to `new` for time (reader ready, every row agrees).
+  - `scripts/aftermarket_pdf/maypole_coupling_xref.py` — Maypole "Trailer Servicing, Parts & Accessories Catalogue" Issue 2 (2018) coupling
+    blocks (pp 4-10): "<HEADING ... COUPLING>" / "Suitable for use as a replacement for: Knott KQ7K, AL-KO AK7D, Ifor Williams P00355, ..."
+    / "Code (Each) MP80". Pass A pymupdf lines (code and spec values on their own lines), pass B pdfplumber lines (spec table and code
+    before the statement); blocks split at the headings so order inside a block does not matter. 27/27 rows agree. Source
+    `maypole-trailer-catalogue-issue2-2018` (kind aftermarket_manufacturer_pdf, publisher Maypole; manufacturer `Maypole` added): 15
+    claims published (whole coupling heads; drawbar, bolts and load limit in qualifiers); the 12 OEM designations (Knott KQ7K, KQ7L,
+    KQ14BHN2L, KQ14AVN2L; AL-KO AK7D, AK7E, AK160A, AK160B, AK300, AK301; Ifor Williams P00355, P0528) created as "named in Maypole's
+    cross-reference" (manufacturer `Ifor Williams` created by the publisher). Held for Larry: 6 "alternative for" pairs (MP202, MP1995)
+    and 6 universal coupling-head kits "for models including" (MP1927, MP1993, MP2030). Maypole's own MP numbers elsewhere in the
+    catalogue and the p32 OE brake-shoe table (Knott 520066.004 ... sold under Maypole codes) are not loaded yet.
+  - `thetford_eu_spare_list.py`: a one-line "Spare part number" header sits in a taller cell (T2000-series compressor fridges, iNDUS), so
+    the rule under the header is now looked for within 30 pt (old 12 pt window kept when the rule is there); cover pages with "Spare Part
+    List" and no header row return None instead of crashing. Existing tests unchanged.
+  - `scripts/aftermarket_pdf/thetford_eu_cell_guard.py` — run on thetford_eu_spare_list.py output before building a drop. Holds (never
+    rewrites) rows that share a cell with another number and no rule between them (T2090C: struck 692751 above current 692904 in the
+    shaded hinge-set cell 6-9 was assigned to item 7 / items 8-9), serial / production-date sub-rows that lost the item name
+    ("ExxxxDWxxxxx ...", "Production date: >20-08-2026"), model names read as numbers (T1090 "Identification label"), description fragments
+    ("one switch (50569)"), bracket text moved in front of the item name by a wrapped cell ("(incl. 2x clamps) Hose discharge") and
+    "Coming soon" notes. Conservative: it also holds some correct rows (C250 "Control SN / SW / FF" variants).
+  - Thetford drops (key `drops-2026-11-28-intake-kerz`, encrypted server-side as in the 15:19 run; source
+    `thetford-eu-spare-parts-lists-drive-supplied`): Aqua Magic IV, C250, fridge vents, iNDUS, T1090, T2090C / E, T2095, T2120C, T2138,
+    T2152, T2156, T2160, T2175 and Caprice cookers SOH44 / SOH73 / SOH74 (thetford_cooker_lines.py; SOH73 row "SSPA0901 | Spare part number
+    SSPA0933" removed: header text read as a description). Aqua-Magic Residence Style II water valve kit 42049 sheet (US form 42109):
+    kit + 6 contents (42002, 42006, 42009, 42010, 42099, 02125) via a two-pass list read, source `thetford-us-parts-sheets-drive-supplied`.
+  - `scripts/aftermarket_pdf/truma_tcpdf_spare_list.py` — Truma "Spare parts <model> (<production period>)" sheets (TCPDF 2019 and
+    CATALOGcreator 2026 exports): Item no. | Article no. | Description | Quantity | Unit. Pass A pymupdf lines, pass B pdfplumber words by
+    header column. All 12 Michael-folder sheets agree on every row and every NNNNN-NNNNN token is a row. Drops collapse an article printed
+    with the same description and item on several period sheets into one row citing its first page ("same on N more of the M sheets"),
+    which keeps the S 3002 / S 5002 drops (6 sheets each) small. Source `truma-spare-parts-sheets-drive-supplied`. Loaded: Combi D 6 E,
+    D 4 E, D 6, D 4, Combi 6 (66 new Truma parts). Still `new` (reader ready): Combi 2 / 4 / 6 E UK, Combi 4 from 06/2018, S 3002, S 3002 P,
+    S 5002 (12 more new Truma numbers among them).
+  - Results rows for all 25 files appended to the Source log's "Results (Larry's Claude)" tab.
+  - Tests: `tests/test_drive_intake_kerz_readers.py`.
