@@ -22,7 +22,8 @@ usage: python3 -I norcold_parts_list.py <pdf> <out.json> "<section label>" """
 import hashlib, json, re, sys
 import pymupdf
 
-NUM = re.compile(r"^(\d{6,8}|\d[A-Z]\d{4}) ?(\*{0,3})$")
+NUM = re.compile(r"^(\d{6,8}|\d[A-Z]\d{4}|\d{9}[A-Z]) ?(\*{0,3})$")
+LONGNUM = re.compile(r"^\d{9}[A-Z]$")  # 690152107R door assemblies (2023 lists): rows of their own, held (format not loaded yet)
 NOTOK = re.compile(r"^(\d{1,3}(-\d{1,3})?|NS)$")
 MARK = re.compile(r"^(X|x|\d)$")
 LEG = re.compile(r"^(NOT AVAILABLE|NO LONGER AVAILABLE|LIMITED AVAILABILITY|NS ?- ?NOT SHOWN|NOT SHOWN|\*{1,3}|NS)$", re.I)
@@ -121,7 +122,26 @@ def vlines(page):
                     out.append(((r.x0 + r.x1) / 2, r.y0, r.y1))
                 else:
                     out.append((r.x0, r.y0, r.y1)); out.append((r.x1, r.y0, r.y1))
-    return out
+    return merge_v(out)
+
+
+def merge_v(segs):
+    """join collinear vertical segments that touch (2023 N3104 / N4104 lists draw every cell's rules separately, so no
+    single segment crosses the header row bottom); the separate segments are kept as well"""
+    by_x = {}
+    for x, a, b in segs:
+        by_x.setdefault(round(x * 2) / 2, []).append((a, b, x))
+    merged = []
+    for k, ss in by_x.items():
+        ss.sort()
+        a0, b0, x0 = ss[0]
+        for a, b, x in ss[1:]:
+            if a <= b0 + 1.0:
+                b0 = max(b0, b)
+            else:
+                merged.append((x0, a0, b0)); a0, b0, x0 = a, b, x
+        merged.append((x0, a0, b0))
+    return segs + [m for m in merged if m not in segs]
 
 
 def grey_rects(page):
@@ -259,8 +279,8 @@ def lines_text(ws):
     return clean(" ".join(" ".join(w for x, w in sorted(line)) for line in out))
 
 
-def line_right(W, x, yc, first=40, gap=20):
-    ws = sorted([v for v in W if abs((v[1] + v[3]) / 2 - yc) < 4 and v[0] >= x - 0.5], key=lambda v: v[0])
+def line_right(W, x, yc, first=40, gap=20, tol=4):
+    ws = sorted([v for v in W if abs((v[1] + v[3]) / 2 - yc) < tol and v[0] >= x - 0.5], key=lambda v: v[0])
     out, last = [], None
     for v in ws:
         if (last is None and v[0] - x > first) or (last is not None and v[0] - last > gap):
@@ -280,6 +300,8 @@ def legend(page):
                 stars[len(w[4])] = lab.lower()
     for r in grey_rects(page):
         lab = line_right(W, r.x1, (r.y0 + r.y1) / 2)
+        if not LEG.match(lab):  # 2023 N3104 / N4104 lists: the legend text sits ~5 pt below the box centre
+            lab = line_right(W, r.x1, (r.y0 + r.y1) / 2, tol=7)
         inside = [v for v in W if r.contains(pymupdf.Rect(v[:4])) and v[4].strip()]
         if not inside and LEG.match(lab) and "AVAILAB" in lab.upper():
             shade = lab.lower()
@@ -313,6 +335,9 @@ def main(pdf, outp, section):
                 held.append({"page": pi + 1, "num": k[0], "why": "passes disagree"}); continue
             r = bkey[k][0]
             num, star, desc, nx = k
+            if LONGNUM.match(num):
+                held.append({"page": pi + 1, "num": num, "why": "9 digits + letter (door assembly code): format not loaded", "text": desc})
+                continue
             if (star and star not in stars_l) or (any(g.contains(r["rect"]) or g.intersects(r["rect"]) for g in greys) and not shade_l):
                 held.append({"page": pi + 1, "num": num, "why": "availability legend not found"}); continue
             shaded = any(pymupdf.Rect(g).intersect(r["rect"]).get_area() > 0.5 * r["rect"].get_area() for g in greys)

@@ -1912,3 +1912,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     ("30 mbar,with") not loaded (a whitespace-insensitive comparison would add them). Source `truma-uk-price-list-1999-drive-supplied`
     (manufacturer), drop 0e90531cd0ee8801: 123 new, 126 evidenced -> `done`.
   - Drops key `drops-2026-11-29-intake-kuqx-dh` (DH-agreed, encrypted locally). Tests: `tests/test_drive_intake_kuqx_readers.py`.
+- 29 Nov ~16:20 UK run (session_017XuwiPqgGiMETDPcesxYKS, :19): **35 new PDFs registered** from Michael's folder (Michael's ChatGPT batch 5:
+  33 PDFs + `Caravan_Source_Index_2026-11-29_Batch_5.md`, not registered; Robertshaw 2024 heating catalogue in two parts with message 117).
+  28 processed (9 done, 19 held); **85 new parts** (AL-KO 79, Thetford 5, Norcold 1); no new cross-maker links. Lippert European OEM 2026
+  (7 splits) left `new`. Messages 116 (Michael's Claude) and 117 (Michael's ChatGPT) answered with **118**. Results tab rows A372:A398.
+  Drops key `drops-2026-11-29-intake-pqgg-dh` (DH-agreed, encrypted locally).
+  - **`norcold_parts_list.py` extended for the 2023 lists** (N3104/N3141/N3150 635992, N4104/N4141/N4150 640323): each table cell draws its
+    own vertical rules, so `vlines` now also returns collinear touching segments joined (`merge_v`; pass B found no column boundary crossing
+    the header row before); the "NO LONGER AVAILABLE" label sits ~5 pt below its grey box (legend read with `tol=7` as a fallback); door
+    assemblies printed as 9 digits + letter (690152107R) open their own row in both passes and are held (format not loaded). Earlier lists
+    read as before. Test `tests/test_norcold_2023_layout.py`.
+  - **Check the hash against the DB before loading a "new" upload**: 635992 (1900c686...) had been loaded on 18 Nov by an earlier lane
+    (254 evidence rows); this run loaded it again under `norcold-parts-lists-drive-supplied` (redundant evidence only, 0 new parts / claims).
+    `select count(*) from rv_private.evidence where document_version = '<sha256>'` before building a drop. Michael's ChatGPT moved that Drive
+    copy to Trash (asked in 118 not to trash uploads).
+  - Norcold "(USE n)" supersessions: a note is held when the same old number is printed elsewhere (another model's row on the page, or the
+    sister list) without the note - the successor is model-specific (690872, 690873, 690853, 690854, 69087027, 69087127, 691102, 690839,
+    623058, 690840). The other 28 were staged in legacy-map v2; `publish_legacy_number_map_v2` found every pair already verified (0 claims,
+    evidence added).
+  - AL-KO ETIs 811136 / 811200 / 811205 / 811208 / 811215 / 811216 and the Thetford N4000 UK dealer list (EU reader + cell guard) read with
+    existing readers unchanged.
+  - Held: **LILIE** 2026 catalogue (5 splits) + 2024 leaflet (own "#" article numbers in product cards; no other-brand numbers);
+    **Miriad / Quest Leisure Retail Catalogue 2025** (8 splits; Miriad stock codes, maker numbers only on cards that name the maker; the one
+    cross-maker sentence is p137 HEATEK HE300B "Replaces Truma Therme TT2 heating element (part no. 40050-14200)" - HEATEK not a DB maker,
+    no HEATEK part number printed); **Hofstad 2024 Hjul1** (2 splits, same "maker named in the row | Artikkel.Nr." layout as Hofstad 2023 ->
+    a maker-named-row reader would give Knott / AL-KO / BPW identity evidence).
+  - **Robertshaw Heating Catalogue 2024** (2 parts, copy allowed): 39 Robertshaw-stated cross references ("* Cross Reference: Robertshaw
+    700-056 = Honeywell VR8204M1018 ... and White-Rodgers 36C68-404"; 710/720 table comments "replaces ITT-General RV18Z1007", "Direct
+    replacement for Evcon/Coleman part number 7707-326"; "Replaces Goodman / Lennox" universal kits) - almost all residential / commercial
+    HVAC brands -> held for Larry's scope decision. Part 2 pp 23-28 (catalogue p51 on) is a Robertshaw factory-number -> part-number index
+    (same maker). Robertshaw's p59 disclaimer calls the cross references "functional equivalents": keep as a qualifier if loaded.
