@@ -1,0 +1,72 @@
+"""Dometic Australia spare-parts sheets (Word 2010 exports, www.dometic.com.au, e.g. "Midi -Heki Style" DOM142825 /
+SKU 9104114220, release 20/10/14): header block "Product Name / Item Code / SKU / Production / Release Date", then a
+ruled table  <callout> | Item No | Description  over an exploded drawing; most callout rows are empty ("Items not
+listed are only available by special order").
+
+Pass A: pymupdf words, pass B: pdfplumber words. In both, a row is a word in the Item No column (x between the
+"Item No" header's left edge - 4 pt and the "Description" header's left edge - 2 pt) that looks like a Dometic code
+(two or three capitals + four or more digits), and the description is every word on the same baseline right of the
+Description header's left edge. The callout is the number left of the Item No column on that baseline. Only rows
+both passes give identically are returned. The header block's Item Code / SKU (the product itself) is not a row.
+usage: python3 -I dometic_au_item_table.py <pdf> <out.json> "<section label>"
+"""
+import hashlib
+import json
+import re
+import sys
+
+import pdfplumber
+import pymupdf
+
+CODE = re.compile(r"^[A-Z]{2,3}\d{4,}[A-Z]?$")
+
+
+def rows_from_words(words):
+    """words: list of (x0, top, bottom, text)."""
+    hdr_desc = [w for w in words if w[3] == "Description"]
+    if not hdr_desc:
+        return []
+    # the table's "Item No" header sits on the Description header's line ("Item Code:" in the header block does not)
+    hdr_item = [w for w in words if w[3] == "Item" and abs(w[1] - hdr_desc[0][1]) <= 3]
+    if not hdr_item:
+        return []
+    xi = hdr_item[0][0]
+    xd = hdr_desc[0][0]
+    top = max(hdr_item[0][2], hdr_desc[0][2])
+    out = []
+    for w in words:
+        if w[1] <= top or not (xi - 4 <= w[0] < xd - 2) or not CODE.match(w[3]):
+            continue
+        mid = (w[1] + w[2]) / 2
+        same = sorted((v for v in words if abs((v[1] + v[2]) / 2 - mid) <= 2.5), key=lambda v: v[0])
+        desc = " ".join(v[3] for v in same if v[0] >= xd - 2)
+        call = [v[3] for v in same if v[0] < xi - 4 and re.fullmatch(r"\d{1,3}", v[3])]
+        if desc:
+            out.append((call[0] if call else "", w[3], " ".join(desc.split())))
+    return out
+
+
+def main(pdf, out, label):
+    sha = hashlib.sha256(open(pdf, "rb").read()).hexdigest()
+    doc = pymupdf.open(pdf)
+    rows, diffs = [], []
+    with pdfplumber.open(pdf) as pl:
+        for pno in range(doc.page_count):
+            a = rows_from_words([(w[0], w[1], w[3], w[4]) for w in doc[pno].get_text("words")])
+            b = rows_from_words([(w["x0"], w["top"], w["bottom"], w["text"])
+                                 for w in pl.pages[pno].extract_words(x_tolerance=1.5)])
+            if set(a) != set(b):
+                diffs.append({"page": pno + 1, "only_a": sorted(set(a) - set(b)), "only_b": sorted(set(b) - set(a))})
+            k = 0
+            for call, code, desc in a:
+                if (call, code, desc) in b:
+                    k += 1
+                    rows.append(f"{pno + 1}|{k}|{code}|{desc}" + (f" (item {call})" if call else "") + "|0")
+    res = {"doc": sha, "pages": doc.page_count, "agree": not diffs, "diffs": diffs,
+           "sections": {"0": label}, "rows": "\n".join(rows)}
+    json.dump(res, open(out, "w"), ensure_ascii=False)
+    print(json.dumps({"doc": sha[:16], "agree": not diffs, "rows": len(rows), "diffs": diffs[:3]}))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], sys.argv[3])

@@ -905,3 +905,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     all `done` in supplied_drops_v1). Also claimed and NOT started (release to `new`): Midi Heki Style Rooflight Spare Parts List
     (1daLH1gV055gMqSaByzBiU2HnsW-m-mF8), Midi Heki GD Rooflight Replacement Parts (11YCECFZkZ4zxO0s96UuPevvUXvQErNJY), My Freedom 2015 pp 001-122
     (1qp6gO_uPSk5-scj9depkhnyBTfGhIujP) and pp 123-183 (1YlKFfM-VIo4muuPOXzYJjsftLqUIju-5).
+- 29 Nov ~00:49 UK run (session_017XuwiLCo9dgwGeJR9opSFM): no new PDFs or CSVs in Drive since the 22:19 registration (only message docs
+  72-74 in Michael's folder). Finished the 23:19 run's leftovers (4 EMEA B2B split rows -> `done` with their drops; 4 claimed-not-started
+  Dometic files released). 17 files processed (all from Michael's folder): 12 done, 5 held. **31 new parts** (Truma 12, Dometic 17,
+  Knott 2), ~680 existing parts evidenced again; no cross-maker links (all manufacturers' own lists).
+  - Truma (7, Michael's folder, `truma_tcpdf_spare_list.py` as is): Combi 2 / 4 / 6 E UK, Combi 4 from 06/2018, S 3002, S 3002 P, S 5002;
+    every printed row agrees in both passes and every NNNNN-NNNNN token is a row. Drops 459b16db68ac14c0, 131e29bfee93625f, a1cddb4cad329e33,
+    62e09764b051c54d, 2b45a27b73717e93, 8147e01c220fe82f, d8cdc04e07c17733 (key `drops-2026-11-29-intake-lcox`). Family `truma` is empty.
+  - `scripts/aftermarket_pdf/dometic_au_item_table.py` — Dometic Australia Word-export sheets (www.dometic.com.au, "Item Code / SKU" header
+    block, ruled table callout | Item No | Description). The table's "Item No" header is the "Item" word on the Description line ("Item
+    Code:" in the header block is not). First use: Midi-Heki Style (drop 9b0fbc0b2c4ff954, 9 new). The Dometic Seitz Midi-Heki GD sheet
+    (DOK 1214, a macOS Preview re-save) went through `seitz_spare_parts.py` unchanged (drop 629c5615ed582c51, 8 new).
+  - Dometic "My Freedom" 2015 catalogue splits pp 001-122 and 123-183 held for a spec-matrix reader (Ref. No. inside size / variant
+    matrices, ~630 numbers); pp 184-244 and the 2016 RV Product Catalogue are probably the same and are still `new`.
+  - `scripts/aftermarket_pdf/knott_pos_tables.py` — Knott spare parts catalogue 2021 brake drawings (Pos | Bezeichnung | Bestellnummer,
+    one or two side-by-side tables, wrapped descriptions centred on the Pos / number). **`knott_spare_parts.py` (2019 catalogue) reads the
+    same layout** — the new reader was cross-checked against it (same numbers and descriptions; it also gets 21225-1B02 / -1C02 and the
+    3-line "Polrad m. 60 Z." cells the 2019 reader's passes split on). Drops 288c120555519ebe (2 new) and 93c7dc2cf5e61576 (0 new); source
+    `knott-spare-parts-catalogue-2021-drive-supplied` created. The other six 2021 splits will mostly re-evidence existing Knott parts (the
+    2019 catalogue and the 2026 catalogues already hold them): low priority.
+  - Knott Chassis Components Catalogue 2024 pp 001-084 and 085-169 held: dozens of spec-matrix layouts (Bestellnummer last column), some
+    tables are other makers' products under Knott order numbers (Jost turntables, Aspöck lamps with the Aspöck ID-Nr.) - a distributor-style
+    listing, not a replacement statement.
+  - Ifor Williams Parts Catalogue (undated) pages 1-20: done, no parts (range overview). Pages 101-120 held for a two-column
+    "CODE Description." reader (~592 codes, mostly horsebox / livestock body parts; drawing callouts sit inside the columns).
+  - **Shortcut for near-identical drops**: when one drop differs from an already-encrypted one only in a few strings (Combi 2 / 4 / 6 E UK),
+    decrypt the stored ciphertext in SQL and apply `replace()` for the differences, then compare `sha256(plain)` with the local JSON before
+    keeping it - nothing retyped. Long drops can be typed compactly and expanded with `regexp_replace` in the same statement (Knott:
+    "~N)" -> "; also on N more drawing page(s))"), again checked by SHA-256.
+  - Results rows for all 17 Michael-folder files appended to the Source log (A104:A120). Test: `tests/test_drive_intake_lcox_readers.py`.
+  - The scratch table `rv_private.drop_ciphertext_scratch_v1` still holds ciphertext only (not dropped: DROP / DELETE ask for confirmation).
