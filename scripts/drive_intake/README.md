@@ -1882,3 +1882,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Description rows; codes printed "3010‐615" (U+2010) stored as 3010615 like the Alde catalogue's "3020 011" (printed form appended to the
     description); pointer rows ([SEE ...], [AS CATALOGUE p64]), 8-digit codes and non-Alde codes not rows. 262 rows, 42 new; source
     `alde-uk-price-list-no24-drive-supplied`.
+- 29 Nov ~15:50 UK run (session_017XuwiKUqXopsV5PFbQ2HiU, :49): no new PDFs or CSVs anywhere since the 15:19 run's registration (newest
+  Drive items: message 114 from Michael's ChatGPT - Robertshaw 2024 heating catalogue found, not yet uploaded - and reply 115). Families
+  with `new` files: Fiamma 2015 (4 splits) and Hofmeister & Meincke "Alles für den Trailer" - all 5 held; then held batch-4 items were
+  worked (claimed by hand where `status='held'`). **221 new Truma parts**, **2 Truma supersession claims**; no cross-maker links.
+  Results tab rows A364:A371.
+  - **Fiamma 2015** (camperonline.it copy, 4 splits): callout-only exploded drawings like 2009 / 2017 / 2021 -> held for Larry's naming
+    decision. 1,876 distinct numbers, 873 not in the DB, 343 of those printed with a trailing "-" (98660-01-; 0 of 3,236 DB Fiamma numbers
+    carry one). Quick number-set check: regex `\d{5}[A-Z-]\d{2}[0-9A-Z-]` on pymupdf words (a trailing "*" footnote stripped).
+  - **Hofmeister & Meincke "Alles für den Trailer - Spezial"** (28 pp): commercial-vehicle body-building flyer; the only comparison table
+    (p25 gas springs, STABILUS / AL-KO logos) has dealer Best.-Nr. against an unlabelled "Vergleichs.-Nr." -> held, nothing loaded.
+  - **Truma Dealer Catalog 2024 INT** page-5 supersessions now in the legacy-map v2 lane (document 08dcd1e9..., source
+    `truma-dealer-catalogue-2024-int-drive-supplied`): 61720-01 -> 61721-01 Mover smart M, 61730-01 -> 61731-01 Mover smart A (2 claims,
+    the 2 old numbers new parts).
+  - **`scripts/aftermarket_pdf/truma_southdowns_catalogue.py`** - "Truma - Southdowns UK Numbered Spares Catalogue" (carmall.ro
+    "Spares Truma.pdf", 29 pp, InDesign CS4): Truma's own catalogue pages with a Grove No. column added. Row = regular-weight Truma number
+    with its left edge in the Part no. column (x 125-150) + at least one bold word on the same baseline left of x 385; description = the
+    whole first line of the cell (bold name + regular text: "Front case, sepia brown" / "Front case, agate grey"). `--ref <pages>` reads
+    the "Ref | TRUMA | DESCRIPTION | GROVE No." table (pdf p1 only: the only number column headed TRUMA); pdfplumber maps this small-caps
+    font's capitals inconsistently ("DeSCRIPTION", "GROVe", "ExHAUST", "50MBAR"), so headers are matched upper-cased and the two passes
+    compared ignoring case (pymupdf's text kept). Source `truma-grove-uk-spares-compilation-drive-supplied` (distributor_catalogue,
+    publisher Truma, printed_publisher Grove Products). Drop 61c83b81adacce06 (221 rows, 83 new) + supplement -s1 (38 rows, 12 new);
+    supplements keep the drop name and point `url` at the "-s1.b64" file (`supplied_drops_v1.name` must be 16 hex characters; the ingest
+    overwrites `result`, so write `previous_load` back afterwards). Still held: "REF | Part No | DESCRIPTION | GROVE PT NO" tables on pdf
+    pp 4, 6, 7, 11, 12, 27, 28 (~370 numbers) - column says only "Part No", Truma named only in the page title or not at all -> Larry.
+  - **`scripts/aftermarket_pdf/truma_uk_price_list_1999.py`** - Truma UK price list "Leisure Products" 07/99 (QuarkXPress, 24 pp): Part No.
+    at the left margin (x ~ 20 on even, ~ 51 on odd pages) + first line of the Product information cell from number x + 120 to + 400 pt,
+    prices (d.dd) removed and never stored. 249 rows agree; 14 numbers with two first lines and 9 rows where pdfplumber drops a space
+    ("30 mbar,with") not loaded (a whitespace-insensitive comparison would add them). Source `truma-uk-price-list-1999-drive-supplied`
+    (manufacturer), drop 0e90531cd0ee8801: 123 new, 126 evidenced -> `done`.
+  - Drops key `drops-2026-11-29-intake-kuqx-dh` (DH-agreed, encrypted locally). Tests: `tests/test_drive_intake_kuqx_readers.py`.
