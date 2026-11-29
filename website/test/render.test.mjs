@@ -101,7 +101,9 @@ test('source helpers', () => {
   assert.equal(sourceHref('javascript:alert(1)', 1), null);
   assert.equal(sourceLabel({publisher: 'Grote', printed_page: '248', pdf_page: 5, source_url: 'https://g/a.pdf'}), 'Grote catalogue p.248');
   assert.equal(sourceLabel({publisher: 'Dexter', printed_page: null, pdf_page: 98, source_url: 'https://d/a.pdf'}), 'Dexter document, PDF page 98');
-  assert.equal(sourceLabel({publisher: 'Coleman-Mach', source_url: 'https://library.coleman-mach.com/'}), 'Coleman-Mach source page');
+  assert.equal(sourceLabel({publisher: 'Coleman-Mach', source_url: 'https://library.coleman-mach.com/'}), 'Coleman-Mach website');
+  assert.equal(sourceLabel({publisher: 'Progressive Dynamics', printed_page: '11', source_url: 'https://www.progressivedyn.com/'}), 'Progressive Dynamics website (cited: catalogue p.11)');
+  assert.equal(sourceLabel({publisher: 'Air Lift', source_url: 'https://airlift.com/help'}), 'Air Lift source page');
 });
 
 test('search page: matches, identity-only and not-found with labelled suggestions; never indexed', () => {

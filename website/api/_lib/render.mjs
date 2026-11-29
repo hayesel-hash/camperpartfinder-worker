@@ -42,6 +42,8 @@ const isPdf = (u) => /\.pdf(\?|#|$)/i.test(String(u || ''));
 export function sourceLabel(x) {
   const pub = x.publisher || 'Source';
   const printed = /^[0-9]{1,4}[A-Za-z]?$/.test(String(x.printed_page || '')) ? x.printed_page : null;
+  // Some citations only record the publisher's home page: say so rather than imply the link opens the document.
+  if (/^https:\/\/[^/?#]+\/?$/.test(String(x.source_url || ''))) return pub + ' website' + (printed ? ' (cited: catalogue p.' + printed + ')' : '');
   if (printed) return pub + ' catalogue p.' + printed;
   if (isPdf(x.source_url) && Number(x.pdf_page) > 0) return pub + ' document, PDF page ' + x.pdf_page;
   if (isPdf(x.source_url)) return pub + ' document';
