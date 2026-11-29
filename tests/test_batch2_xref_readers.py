@@ -52,3 +52,15 @@ def test_wfco_split_and_holds():
     assert rows[0]["held_continuation"] == ["8345"]
     assert rows[1]["numbers"][0]["hold"].startswith("WFCO number is a model pair")
     assert rows[2]["numbers"][0]["hold"].startswith("number broken over a line")
+
+
+def test_fridge_chart_2016_layout_columns_and_skips():
+    # the 2016 Product Catalog prints the same chart on a 612-pt page with a "Models" header and a page footer
+    cuts = [(x0, x1) for _, x0, x1 in fr.COLS_612]
+    assert cuts[0][0] == 0 and cuts[-1][1] == 612
+    assert all(a[1] == b[0] for a, b in zip(cuts, cuts[1:]))
+    assert "Models Height Width Depth".startswith(fr.SKIP)
+    assert "DOMETIC PRODUCT CATALOG 2016 21".startswith(fr.SKIP)
+    assert not "N260/N260.3 21 19 3/8 24 RM2193".startswith(fr.SKIP)
+    # the 2016 footnotes (printed on the facing page) are used only when asked for
+    assert fr.FOOT_2_2016.startswith("**DM2652 = RM2652")

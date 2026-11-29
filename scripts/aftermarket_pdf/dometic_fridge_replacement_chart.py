@@ -38,6 +38,11 @@ BRANDS = {"NORCOLD": "Norcold", "INSTAMATIC": "Instamatic", "SIBIR": "Sibir", "G
 # pass B column cuts (PDF points, page width 603)
 COLS = [("model", 0, 110), ("h", 110, 155), ("w", 155, 200), ("d", 200, 262),
         ("opt", 262, 420), ("h2", 420, 462), ("w2", 462, 510), ("d2", 510, 603)]
+# the same chart as catalogue page 21 of the Dometic (US) Product Catalog 2016 (page width 612)
+COLS_612 = [("model", 0, 115), ("h", 115, 170), ("w", 170, 220), ("d", 220, 280),
+            ("opt", 280, 440), ("h2", 440, 490), ("w2", 490, 540), ("d2", 540, 612)]
+# header / footer lines that are not rows ("Models" is the 2016 header, "Model #" the 2014 one)
+SKIP = ("Model #", "Models ", "*", "RM3662", "DD ", "DOMETIC PRODUCT CATALOG")
 
 
 def _norm(s: str) -> str:
@@ -54,10 +59,12 @@ def pass_a(path: str) -> list[dict]:
         if m:
             brand = BRANDS[m.group(1)]
             continue
-        if brand is None or not s or s.startswith(("Model #", "*", "RM3662", "DD ")):
+        if brand is None or not s or s.startswith(SKIP):
             continue
         m = ROW_A.match(s)
-        if m and not line.startswith(" "):
+        # a row starts at the left margin (the 2016 layout indents rows by one space);
+        # continuation rows (another Dometic option, blank model cell) are indented far right
+        if m and len(line) - len(line.lstrip(" ")) < 4:
             rows.append({"brand": brand, **{k: _norm(v) for k, v in m.groupdict().items()}})
             continue
         m = CONT_A.match(line)
@@ -75,6 +82,7 @@ def pass_a(path: str) -> list[dict]:
 
 def pass_b(path: str) -> list[dict]:
     page = pymupdf.open(path)[0]
+    cols = COLS_612 if page.rect.width > 606 else COLS
     words = sorted(page.get_text("words"), key=lambda w: (round(w[3]), w[0]))
     lines: list[list] = []
     for w in words:
@@ -90,12 +98,12 @@ def pass_b(path: str) -> list[dict]:
         if m:
             brand = BRANDS[m.group(1)]
             continue
-        if brand is None or text.startswith(("Model #", "*", "RM3662", "DD ")):
+        if brand is None or text.startswith(SKIP):
             continue
-        cells = {k: [] for k, _, _ in COLS}
+        cells = {k: [] for k, _, _ in cols}
         for w in ln:
             cx = (w[0] + w[2]) / 2
-            for k, x0, x1 in COLS:
+            for k, x0, x1 in cols:
                 if x0 <= cx < x1:
                     cells[k].append(w[4])
                     break
@@ -154,7 +162,14 @@ FOOT_2 = ("**RM2652 = DM2652, RM2662 = DM2662, RM2663 = DM2663, RM2852 = DM2852,
           "RM3662 = DM3662, RM3663 = DISCONTINUED, RM3862 = DM3862, RM3863 = DISCONTINUED, NDR1062 = NDM1062")
 
 
-def read(path: str) -> dict:
+# 2016 catalogue: the marks refer to the footnotes printed on the facing page (catalogue p 20)
+FOOT_1_2016 = "* RM3962 approximately 3\u02dd higher than DM2862 RM2820 retrofit kit DM2662, 3762, 331470.072 kit"
+FOOT_2_2016 = ("**DM2652 = RM2652, DM2662 = RM2662, DM2663 = RM2663, DM2852 = RM2852, DM2862 = RM2862, "
+               "DM3662 = RM3662, DM3663 = DISCONTINUED, DM3862 = RM3862, DM3863 = DISCONTINUED, NDR1062 = NDM1062")
+
+
+def read(path: str, footnotes: tuple[str, str] | None = None) -> dict:
+    foot_1, foot_2 = footnotes or (FOOT_1, FOOT_2)
     a, b = pass_a(path), pass_b(path)
     printed_in_full = set(re.findall(r"\b[A-Z]{2,3}\d{3,4}\b", pymupdf.open(path)[0].get_text()))
     if a != b:
@@ -182,9 +197,9 @@ def read(path: str) -> dict:
             for mdl in models:
                 notes = []
                 if "**" in o["marks"]:
-                    notes.append(FOOT_2)
+                    notes.append(foot_2)
                 elif "*" in o["marks"]:
-                    notes.append(FOOT_1)
+                    notes.append(foot_1)
                 pairs.append({
                     "oem_brand": orig["brand"], "oem_model": mdl, "dometic_model": o["number"],
                     "printed_as": o["printed_as"], "original_dimensions_in": dims_o,
@@ -197,4 +212,5 @@ def read(path: str) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(read(sys.argv[1]), indent=1))
+    feet = (FOOT_1_2016, FOOT_2_2016) if "--2016" in sys.argv else None
+    print(json.dumps(read(sys.argv[1], feet), indent=1))

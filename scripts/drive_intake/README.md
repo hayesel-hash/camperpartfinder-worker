@@ -977,3 +977,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     16-character prefix had been printed); and type `where encode(sha256(plain),'hex') = '<local sha>'` into the insert so a mismatch
     stores nothing.
   - Results rows for all 22 files appended to the Source log (A121:A142). Test: `tests/test_thule_knott_readers.py`.
+- 29 Nov ~00:49 UK run (session_017XuwiLz9RJZ2zPvdnQ3mDk): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration (only
+  message docs 72-76 in Michael's folder; this run writes no messages). 36 files processed, all from Michael's folder: 3 done, 1 skipped,
+  32 held. **No new parts, no new cross-maker links** - every remaining `new` file is a priority-50 distributor or multi-layout maker
+  catalogue. First-look notes (layout, where maker numbers are printed, why nothing publishes) are on every register row and in the Source
+  log Results tab (A143:A178).
+  - `dometic_fridge_replacement_chart.py` extended for the same chart in the Dometic (US) Product Catalog 2016 (printed p21): 612-pt page
+    columns (`COLS_612`), the "Models" header and the page footer skipped (`SKIP`), rows indented by one space in `pdftotext -layout`
+    (continuation rows are indented far right), and `--2016` footnotes (printed on the facing page p20, "DM2652 = RM2652 ..."). Both passes
+    agree (59 rows, 138 pairs): all 138 pairs are already published from the 2014 chart (151 claims; 2016 holds 13 more bare "2662" cells
+    because DM2662 is not printed in full on that page). The rest of the 2016 catalogue (ORDER NUMBER product pages) is held. Test added to
+    `tests/test_batch2_xref_readers.py`.
+  - Framon (pp 1-24 done, no parts): a locksmith key-machine maker. pp 25-32: Blue Dog RV key blanks with the lock series they fit
+    (fitment) - held for a scope call (key blanks would be a new kind of part; maker not in the DB).
+  - Alde "Products and Spare Parts No 26": copy-protected (permissions -1052) -> skipped, not bypassed.
+  - **AL-KO Vehicle Technology Export Catalogue 2014 (5 splits) is the highest-value held family**: AL-KO has only 236 parts in the DB and a
+    200-number sample of this catalogue's ~3,300 number tokens found none of them. Every table is a spec matrix (Part No. | Type | weights |
+    dims | compatible AL-KO brake ...; axles with 4 variant columns per OHF/BC row), numbers printed with spaces ("200 583 01", "1 421 881").
+    A spec-matrix reader (description = table title + type + row/column values, checked on page images) would unlock it; AL-KO parts are also
+    what Maypole / Valeryd / distributor statements point to.
+  - Ifor Williams undated parts catalogue (pages 21-160): one "CODE Description." layout - callout x~40 / x~303, code x~47 / x~312,
+    description from x~83 / x~348 (baselines up to 1 pt apart on the same line), wrapped lines at the description indent; a code printed at
+    the description indent is a reference inside a description ("Requires P00939 packing shim."). Pages 41-60 (couplings: IW codes for
+    Knott / AL-KO / Bradley spares, the codes Maypole's claims point to) should be loaded first. Most other pages are trailer body parts.
+  - Knott Chassis Components Catalogue 2024 pp 170-678: lighting with unbranded "ID-Nr." beside Knott Bestellnummer (no brand can be
+    assigned), then spec matrices of accessories (tyres, jockey wheels, winches ...). Trailer Pool 2021 / POS, Grove 2020-2021, Trailblazer RV
+    Section K: distributor catalogues whose only maker numbers are a few titled tables (Aspöck ID-Nr., AL-KO ATC) - held; "-VP" article
+    numbers (2088800403-VP) are not read as AL-KO numbers.
+  - Context for Larry's goal: rv_private.camper_part_relationship_coverage_v1 shows ~79,800 published parts, ~1,500 with a relationship
+    (1.9%). Loading parts lists with no counterpart lowers that share; the families still `new` are mostly that kind.
