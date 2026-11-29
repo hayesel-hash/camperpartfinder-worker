@@ -1811,8 +1811,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tier. Trailblazer Major Appliances CSV (16 rows): all confirmed on the page; held - replacing maker never printed.
 - 29 Nov ~14:50 UK run (session_017XuwiLTwyV6ATt28PRSZNg, :49): no new PDFs or CSVs anywhere since the 14:19 run's registration (newest
   Drive items are message 111 and reply 112); no family had `new` files, so the run worked on held items (claimed by hand: `status='claimed'`,
-  `claimed_by` = session, only where `status='held'`). 7 held files looked at: 2 done, 5 still held; **22 new parts** (Dometic 20,
-  Thetford 2), 21 existing evidenced; no cross-maker links.
+  `claimed_by` = session, only where `status='held'`). 11 held files looked at: 3 done, 8 still held; **23 new parts** (Dometic 20,
+  Thetford 3), 77 existing evidenced; no cross-maker links.
   - **Stale register rows**: Dometic heat pump 630515.321 (991760360) had been finished on 27 Nov ~16:37 (supplement drop
     `f08c6af5d119fb6c-s1`, 34 rows) but the claim went stale before the register row was updated, and a later reset put it back to `held`
     with the old note. Before extending a reader for a held file, compare `supplied_document_rows_v1` for its `doc_sha256` with the numbers on
@@ -1836,8 +1836,10 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     value under the nearest "Description:" line (pass A pymupdf text, pass B pdfplumber text). The footer number (634522, 633925 ...) is the
     instruction's own document number, never read. Held: several numbers in one cell ("623615/623616"), dashed or 8-digit colour-suffix forms
     ("23722-74", "23790-57/58/80/84", "62304212" - same format question as the compendia), and numbers printed with two descriptions (631752
-    AC vs 12V heater). Source `thetford-repair-instructions-drive-supplied` (created this run). Deluxe fridge pp 1-24 / 25-49 and C200: 12 rows,
-    2 new (624030, 632972), 10 evidenced; files stay `held` for Larry (multi-number cells, suffix format). Not yet run on C260, C500, the
-    Sanitation compendium and the Hobby door kit (C260 / C500 / compendium print "Spare part number:" - check the label regex first).
-    Results tab rows A332:A334.
+    AC vs 12V heater), cells with other numbers after the part number ("93073 & 24073"), descriptions with an unclosed bracket. A description
+    wraps onto at most two lines before "Part number:" ("... (produced after 15 June 2000) Lip" / "seal"): they are joined (the image check
+    on the compendium caught the cut "Lip"). Source `thetford-repair-instructions-drive-supplied` (created this run). Deluxe fridge pp 1-24 /
+    25-49, C200, C500, C260 and the sanitation compendium: 69 rows, 3 new (624030, 632972, 90701 "Control knob C500" - a part, not a serial
+    break), 66 evidenced. C500 `done`; the others stay `held` for Larry (multi-number cells, colour-suffix format). The Hobby N3115 / N4115
+    door kit prints "Spare part number: 691618SR N3115 REPLACEMENT KIT" with no Description line - not read. Results tab rows A332:A337.
   - Tests: `tests/test_drive_intake_ltwy_readers.py`.

@@ -101,7 +101,11 @@ Look for Service Centres, Point of Sale addresses and other
                 (20, "SC200CW Pump retainer", "23845")]
         kept, held = tri.classify(rows)
         self.assertEqual(kept, {"23845": (20, "SC200CW Pump retainer")})
-        self.assertEqual(len(held), 4)
+        self.assertEqual(len(held), 5)  # the two 631752 cells carry other numbers ("12V 190W")
+        kept, held = tri.classify([(1, "C2 C3 C4 Float vent (produced before June", "21510"),
+                                   (2, "C250 CWE Additional Drain Tube", "93073 & 24073")])
+        self.assertEqual(kept, {})
+        self.assertEqual(len(held), 2)
 
 
 if __name__ == "__main__":
