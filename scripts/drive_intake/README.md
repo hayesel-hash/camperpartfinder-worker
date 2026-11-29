@@ -1212,3 +1212,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     a lone "|" / "I" token should be dropped only when it sits on a rule x) and R001998 (Apex p5: a bracketed remark "These components will
     be available in 2020" spans rows 2-5 and its last line landed in this row's description - another gap: text right of a short in-cell
     vertical bracket line belongs to no single row).
+- 29 Nov ~04:49 UK run (session_017XuwiM6i4wVdQGAGQTkWZ6): no new PDFs or CSVs in any CamperPartMatch folder since the 28 Nov 22:19
+  registration (the 47 "BoatPartMatch - Aftermarket Catalogues for Claude" PDFs are the marine project: not registered; Michael's folder:
+  messages 85-87 only). Every held cross-maker item is still decision-blocked (TRP REF#/DX# columns, copy-protected Dexter bulletins, WFCO
+  2026 raster chart, retailer charts, SeaLand 2011 guide not in Drive), so the held **Atwood 2007 RV Appliance Service and Parts Manual,
+  split pp 001-093** (priority 20) was worked: **311 rows, 218 new Dometic (Atwood) parts, 93 existing evidenced**, from split pages 49, 52,
+  64, 65, 67, 69, 71, 75, 82 and 83. No cross-maker links (Atwood's own lists).
+  - **`scripts/aftermarket_pdf/atwood_matrix_parts.py`** - range / oven / water-heater matrices: ITEM | DESCRIPTION | one column per model
+    (1-3 header rows: "WEDGEWOOD / RV / 1733", "RA-1732", "6 GALLON 22 LITRES"). Pass A pymupdf rawdict characters, pass B pdfplumber words,
+    both split on font changes so cell glyphs are read by font: small "OBS" after a number = obsolete, Wingdings "a" = the while-supplies-last
+    symbol (pdfplumber "(cid:97)"), ZapfDingbats ❖ = order quantity (dropped), "*" = order by model / colour (skipped). Model columns = clusters
+    of number x-centres that have a header label (numbers inside "NLA use 51581" notes cluster too and are not columns); the description is
+    left of the numbers (pp 64-71) or right of them (pp 49, 52, 75), and a second-language column is cut at its own header (p49 French).
+    Held: a line with a number inside the description (NLA / use ...), a quantity "(2)" or "NA" inside a cell, an item printed "??", a
+    number printed with different wording on two rows (case, spacing, printed quantities and "(after / before serial # ...)" notes aside),
+    e.g. 57262 printed for both "Valve Ignition Switch" and the ignition-switch wiring harness on p65, 90032 for "Tee" and a 9" hose on p49,
+    91604 / 90028 worded differently on p49 and p52, the p75 burner names vs p71.
+  - **`scripts/aftermarket_pdf/atwood_dropin_reference.py`** - "Drop-in Cooktops PART REFERENCE" (pp 82-83): bold number + description,
+    marks (✗, drawn twice on some rows = "✗✗" in pdfplumber) or quantities under rotated model columns (labels from pymupdf line `dir`).
+    Black-font lines without a number are headings; position-only names get the heading ("Valve Tube Assembly: Left front"). Held: 56325
+    ("OBS USE 56207"), 56350 / 56351 (two numbers on one line), 51007 (quantities at the grid edge), 56302-56306 (worded differently on p82
+    and p83). Test for both readers: `tests/test_atwood_matrix_readers.py`.
+  - Drops: three supplements under the existing name 7d50d690af987da4 (key `drops-2026-11-29-intake-m6i4-dh`, DH-agreed, encrypted
+    locally; source `atwood-2007-rv-appliance-service-parts-manual`, publisher Dometic per the Atwood alias): pp 65/67/69/71 (178 rows,
+    106 new), pp 49/52/64/75 (72 rows, 51 new), pp 82-83 (61 rows, 61 new). The ingest overwrites `supplied_drops_v1.result`, so the earlier
+    loads were copied back under `previous_load` / `supplement_1` / `supplement_2`.
+  - Still waiting in this split: p42-43 pilot water heaters (wrapped descriptions), p51 service-tank-kit matrix (rotated kit numbers over
+    model rows: a dot matrix, not a parts list), p68 Vision door table (a "?" glyph in descriptions, header label noise), p76-78 Wedgewood door
+    charts and p79 DV20 / DV30 (quantities inside cells), plus the held numbers above. Split pp 094-186 (couplers, jacks, Levelegs) was looked
+    at: neither reader fits its layouts; unchanged.
