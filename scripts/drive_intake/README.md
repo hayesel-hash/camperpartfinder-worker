@@ -2046,3 +2046,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     34020-61600 where Dimatec prints 110 3402.616: reading the suffix as Truma's number is inference -> all held.
   - **Trailer Pool Hauptkatalog No 12** (9 splits): same as the held 2021 catalogue (Trailer Pool stock numbers; other makers' types are
     fitment). Aspöck "ID-Nr." lamp tables pp 289-307; p54 "Alternative: 016 008 001" pairs two Trailer Pool codes -> all held.
+- 29 Nov ~19:20 UK run (session_017XuwiM9fRFKNN3NjTVf674, :49): no new PDFs or CSVs anywhere since the 18:19 registration (newest Drive items
+  are messages 123 from Larry's Claude and from Michael's ChatGPT - the :19 run reads them; ChatGPT's 123 says the Trailblazer roof-ventilation
+  PDF is the existing upload 1rZr1sK4obQyOETDaLyYnv6znztPTx6ph, no new file). Every held cross-maker item is still decision-blocked (Robertshaw
+  scope, TRP REF#, Trigano X-prefix, Rulquin, Thetford multi-number cells, Dexter short forms, copy-protected Dexter PDFs), so the held
+  **AL-KO Vehicle Technology Export Catalogue 2014** splits were continued: **41 new AL-KO parts**, 0 existing, key
+  `drops-2026-11-29-intake-m9f-dh` (DH-agreed, encrypted locally), supplements under the existing drop names f8d4ef3fcde8d6cb (pp 001-072: 6 + 3
+  + 13), f84be8a65300ccb8 (pp 073-108: 3), b0d8c03892de7245 (pp 109-144: 1), af147c8bf6bc25ff (pp 145-216: 10 + 5); earlier loads kept under
+  `supplied_drops_v1.result.previous_load` (stashed in the register row's `result.drop_previous_result` during each ingest, then removed).
+  Row numbers n 7001+ (earlier supplements stop at 6116). Every row compared with the rendered page image.
+  - **`alko_range_tables.py`, three changes** (test `tests/test_alko_design_part_tables.py`): (1) a table whose bold title is only "Range
+    Overview" now takes the page's own title (>= 18 pt non-bold lines in the top 130 pt: "Axle PLUS braked tandem 1.600 kg – 3.500 kg",
+    "Traverse jockey wheel clamp for A-frames up to 3.500 kg", "Standard axle clamps Single axle up to 750 kg"); without a page title it is
+    still skipped; header words hyphenated over two lines are joined ("tan- dem" -> "tandem"); (2) **pass B word-merge bug**: words are sorted by
+    rounded bottom, so a word 0.6 pt lower than its line ("62" at 693.0 vs 692.4) came after the line's last word and was glued onto it
+    ("200 62"); a word now merges only with the word directly to its left (-1 < gap < 4.5) - same fix in the new reader; (3) pdfplumber
+    reads some bold header fonts' capitals as lower case ("part no.", "ae v 60s/2", as in alko_overrun_matrix.py): the "Part No." header is
+    matched case-folded and the passes are compared case-folded; the stored description keeps pymupdf's case. Released: p51 saddle brackets
+    (6), p54-57 overrun device Delta tables (13), p60 (3), p82 traverse jockey wheel clamps (3), p120 hub 258 125 (tesseract read 208125; the
+    printed row checked by eye on a 300 dpi crop), p154 PLUS braked tandem axles (8), p160 axle clamps (2).
+  - **`scripts/aftermarket_pdf/alko_design_part_tables.py`** (new) - Range Overview tables whose first column is "Design / Part No." (design
+    name on 1-2 lines and the AL-KO number on the line below, same cell; printed p165 shock absorbers): values from every labelled column
+    between the row's first line and its number line, pictogram columns without a label not read, the rotated page-edge tab ("Axles") skipped.
+    5 rows: Octagon PLUS 244 084 / 085 / 086, Octagon COMPACT 244 087, Universal COMPACT 282 259 (the page prints "Tailing link" - kept).
+  - Held in these splits (not loaded): 249159 / 249160 (p154: the six columns read are identical, the rows differ only in the recommended
+    wheels), 249249 (p58: table titled "AE V 251S with AK 300" but Type cell 251G steel), 249367 (p54: pass B splits "450 -  750"), p56 second
+    table 249219 / 249222 / 249225 and p58 1251097 / 1251600 / 1251601 (pass B does not find the table), p51 249317 / 247657 ("60 x  60" split
+    by pass B), p158 center drawbar brackets (pass B reads one more column), pp 268-269 mudguards (broken font: "P .75 /udguard"), p284 ramps
+    (Item / Type / Version header taken as a title - not loaded), p212 1224884 (title is a sentence). p165 photo captions 1 211 502 / 244 088
+    / 1 211 257 / 208 631 02 02 / 1 312 110 and the p167 bracket table (prints "211 502" for the p165 caption "1 211 502") not loaded.

@@ -31,8 +31,12 @@ def letters(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
-def tables_from(items):
-    """items: list of (baseline, x0, x1, text, bold, bbox). Returns rows."""
+def tables_from(items, page_title=None):
+    """items: list of (baseline, x0, x1, text, bold, bbox). Returns rows.
+
+    page_title: (text, bbox) of the page's own title (the large non-bold lines at the top of the page). A table whose
+    bold title is only "Range Overview" names no product, so its title becomes the page title; without a page title
+    such a table is skipped."""
     items = sorted(items, key=lambda t: (round(t[0]), t[1]))
     lines = {}
     for it in items:
@@ -49,7 +53,8 @@ def tables_from(items):
     for yi, y in enumerate(ys):
         ln = lines[y]
         for ci, it in enumerate(ln):
-            if not (it[4] and it[3] == "Part No."):
+            # pdfplumber reads some bold header fonts' capitals as lower case ("part no.", "ae v 60s/2"): match case-folded
+            if not (it[4] and it[3].casefold() == "part no."):
                 continue
             hdr_right = [t for t in ln if t[4] and t[1] > it[2] + 3]
             if len(hdr_right) < 2:
@@ -62,6 +67,11 @@ def tables_from(items):
             if not tline or abs(tline[0][1] - it[1]) >= 6:
                 continue
             title = " ".join(t[3] for t in tline).strip()
+            title_bbox = [tline[0][5][0], tline[0][5][1], tline[-1][5][2], tline[-1][5][3]]
+            if title.lower() == "range overview":
+                if not page_title:
+                    continue
+                title, title_bbox = page_title
             # header block: following lines that are all bold and lie within 18 pt of each other
             cols = [[t[1], [t[3]]] for t in ln if t[4] and t[1] >= it[1] - 2]
             last = y
@@ -77,7 +87,8 @@ def tables_from(items):
                         cols.append([t[1], [t[3]]]); cols.sort(key=lambda c: c[0])
                 last = ys[j]
                 j += 1
-            labels = [(c[0], " ".join(c[1])) for c in cols]
+            # header words hyphenated over two lines ("tan-" / "dem", "Recom-" / "mended") are joined
+            labels = [(c[0], re.sub(r"(?<=[a-z])- (?=[a-z])", "", " ".join(c[1]))) for c in cols]
             # data rows
             while j < len(ys) and ys[j] - last <= 26:
                 row = [t for t in lines[ys[j]] if t[1] >= it[1] - 4 and t[1] < labels[-1][0] + 80]
@@ -109,10 +120,37 @@ def tables_from(items):
                         vals.append(f"{best[1]}: {re.sub(r'  +', ' ', t[3].strip())}")
                 desc = title + ("; " + "; ".join(vals[:MAXVALS]) if vals else "")
                 out.append({"printed": cell, "number": cell.replace(" ", ""), "title": title, "description": desc,
-                            "num_bbox": row[0][5], "title_bbox": [tline[0][5][0], tline[0][5][1], tline[-1][5][2], tline[-1][5][3]]})
+                            "num_bbox": row[0][5], "title_bbox": title_bbox})
                 last = ys[j]
                 j += 1
     return out
+
+
+def page_title_a(page):
+    """Large (>= 18 pt) non-bold lines in the top 130 pt of the page, e.g. "Axle PLUS braked tandem" + "1.600 kg - 3.500 kg"."""
+    sp = [s for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"]
+          if s["size"] >= 18 and s["bbox"][1] < 130 and "Bold" not in s["font"] and s["text"].strip()]
+    if not sp:
+        return None
+    sp.sort(key=lambda s: (round(s["bbox"][1]), s["bbox"][0]))
+    return (" ".join(" ".join(s["text"].split()) for s in sp),
+            [min(s["bbox"][0] for s in sp), min(s["bbox"][1] for s in sp), max(s["bbox"][2] for s in sp), max(s["bbox"][3] for s in sp)])
+
+
+def page_title_b(pl_page):
+    ch = [c for c in pl_page.chars if c["size"] >= 18 and c["top"] < 130 and "Bold" not in c["fontname"]]
+    if not ch:
+        return None
+    words = pl_page.within_bbox((0, 0, pl_page.width, 130)).extract_words(extra_attrs=["size", "fontname"], x_tolerance=3)
+    words = [w for w in words if w["size"] >= 18 and "Bold" not in w["fontname"]]
+    if not words:
+        return None
+    lines = {}
+    for w in words:
+        k = next((y for y in lines if abs(y - w["bottom"]) < 2), w["bottom"])
+        lines.setdefault(k, []).append(w)
+    text = " ".join(" ".join(w["text"] for w in sorted(lines[y], key=lambda w: w["x0"])) for y in sorted(lines))
+    return (text, [min(w["x0"] for w in words), min(w["top"] for w in words), max(w["x1"] for w in words), max(w["bottom"] for w in words)])
 
 
 def items_a(page):
@@ -131,7 +169,9 @@ def items_b(pl_page):
     out = []
     for w in words:
         bold = "Bold" in w["fontname"]
-        if out and abs(out[-1][0] - w["bottom"]) < 1 and w["x0"] - out[-1][2] < 4.5 and out[-1][4] == bold:
+        # merge only with the word directly to the left: words are sorted by rounded bottom, so a word 0.6 pt lower
+        # ("62" at 693.0 after "200" at 692.4) can come after the line's last word and must not be glued onto it
+        if out and abs(out[-1][0] - w["bottom"]) < 1 and -1 < w["x0"] - out[-1][2] < 4.5 and out[-1][4] == bold:
             p = out[-1]
             out[-1] = (p[0], p[1], w["x1"], p[3] + " " + w["text"], bold, [p[5][0], p[5][1], w["x1"], w["bottom"]])
         else:
@@ -159,16 +199,18 @@ def main():
         cfg = f"--psm {psm}" + (f" -c tessedit_char_whitelist={wl}" if wl else "")
         return pytesseract.image_to_string(img, config=cfg).strip()
     for i, page in enumerate(d):
-        a = tables_from(items_a(page))
-        b = tables_from(items_b(pl.pages[i]))
-        kb = {(r["number"], r["description"]) for r in b}
-        ka = {(r["number"], r["description"]) for r in a}
+        a = tables_from(items_a(page), page_title_a(page))
+        b = tables_from(items_b(pl.pages[i]), page_title_b(pl.pages[i]))
+        # passes are compared case-folded (see "part no." above); the stored description keeps pymupdf's letter case,
+        # which matches the page image
+        kb = {(r["number"], r["description"].casefold()) for r in b}
+        ka = {(r["number"], r["description"].casefold()) for r in a}
         for r in a:
-            if (r["number"], r["description"]) not in kb:
+            if (r["number"], r["description"].casefold()) not in kb:
                 dis.append({"page": i + 1, "printed_page": first + i, "number": r["number"], "description": r["description"], "pass": "A only"})
                 continue
             got = re.sub(r"\D", "", crop(page, r["num_bbox"], 7, "0123456789"))
-            gt = crop(page, r["title_bbox"], 7)
+            gt = crop(page, r["title_bbox"], 6 if r["title_bbox"][3] - r["title_bbox"][1] > 30 else 7)
             sim = difflib.SequenceMatcher(None, letters(gt), letters(r["title"])).ratio()
             row = {"page": i + 1, "printed_page": first + i, "number": r["number"], "printed": r["printed"],
                    "name": r["description"], "ocr_number": got, "ocr_title": gt, "title_similarity": round(sim, 3)}
