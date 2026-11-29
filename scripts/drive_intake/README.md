@@ -1388,3 +1388,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     9610005382 / 3312020.000, 9108698985 / 3314082.011) and the item = legacy identity rows (32).
   - Dexter V1-24 pp 194-258 re-checked: the GENUINE DEXTER left/right brake tables hold only K23-... kit numbers that are all in the DB and
     short-form 23-xxx numbers (short-form decision pending), so no extension was written.
+- 29 Nov ~07:50 UK run (session_017XuwiKwZ8EBjnhPjew9ajT, :49): no new PDFs or CSVs in any CamperPartMatch folder since the 07:19 run (only
+  new Drive files: Michael's ChatGPT message 94 and Larry's Claude message 95; the Source log's Lane A tab still has 22 rows). Every held
+  cross-maker item is still decision-blocked, so two small held maker lists were finished: **45 new Roadmaster parts** (manufacturer
+  `Roadmaster` added; source `roadmaster-tow-bar-instructions-drive-supplied`, key `drops-2026-11-29-intake-kwz8-dh`, DH-agreed, encrypted
+  locally): Falcon All Terrain 852481-31 p11 drop 3d46c772d97c377c (18 rows, 18 new), Sterling All Terrain 853326-35 p12 drop
+  c62c16439a6ac988 (32 rows, 27 new, 5 shared with the Falcon list). Both files `done`.
+  - **`scripts/aftermarket_pdf/roadmaster_components.py`** - "<MODEL> COMPONENTS" pages: two text columns under a "description | part
+    number" header (the header = a "description" word with "number" on its baseline; body text also says "part number"); entries open on
+    a callout in the callout column, or a callout at the description indent followed by a tab-sized gap (Sterling 3a-3c, 6a-6b, 7a-7g;
+    "6a and 6b sold separately)" with a normal space is a continuation), a bullet, or the first line under an all-capitals heading (NOT
+    SHOWN, AVAILABLE OPTIONAL EQUIPMENT); the number is the last word after a dotted leader (leader glued to the number and to the word
+    before it in pymupdf: "blue)......910029"); lines before an entry's first number line are its head, later number lines are sub-entries
+    "head - own text" (driver's / passenger side, safety cable pair / each); "Qty N......" prefixes and "Note:" lines dropped; a line that
+    starts in the callout column inside an entry is a clipped printed text frame (Falcon item 6 "ludes two lock") - the row keeps the head
+    above it. Lines after a number that carry other numbers are reported as notes, never loaded. Pass A pymupdf words, pass B pdfplumber
+    words (x_tolerance 1.5); both pages agree on every row; every row compared with the page image. Test: `tests/test_roadmaster_components.py`.
+  - Not loaded: Sterling 9 "Nylatron inner arm spacer ... A005406 (replaces obsolete three-part bushing kit 200680-00 (qty 1) and 654303
+    (qty 2))" (same-maker supersession of a two-number combination: held, never split); "(an upgrade for 910029)" under 910049.
+  - Marshall Excelsior 2023-2024 looked at and released (still held): many "Bulk#" entries are length templates ("MER425-\"X\"",
+    "Available in 12\", 15\" ... lengths"); concrete numbers sit under stacked variant labels whose text order differs from the page.
