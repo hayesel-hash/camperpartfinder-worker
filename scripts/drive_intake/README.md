@@ -2195,3 +2195,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     held with the industry-standard bearing-number question. AYD and Koyo are copy-protected -> skipped.
   - Fasco / Regal motor guide: 17 RV rows (8 "Duotherm", 9 "RV Products") held - no alias for "RV Products" (4 of its numbers are in the DB under
     Coleman-Mach / Dometic from NBK), "Duotherm" may be the old home-heater brand; rest is home HVAC.
+- 29 Nov ~20:50 UK run (session_017XuwiNFp2gzyavpR8z1t2L, :49): no new files in any watched folder since 20:17 (marine-folder uploads are
+  another project). Processed the last `new` file (Reich Water Solutions DE 2026) plus two held follow-ups: the Reich EN 2023 overview
+  (held for this tile reader) and the AL-KO / BPW supplement's multi-pair axle rows. **109 new cross-maker links** (BPW -> AL-KO legacy
+  renumbering), **332 new parts** (Reich 114, AL-KO 109, BPW 109). Results tab rows A501:A504. DH key `drops-2026-11-29-intake-nfkl-dh`.
+  - **`scripts/aftermarket_pdf/reich_product_tiles.py`** (new) - REICH "Produktübersicht" / "Product Overview" (InDesign, Torus fonts):
+    tile = Torus-SemiBold ~7 pt category + Torus-SemiBold ~10.5 pt coloured name lines + Torus-Light ~7 pt "<number> [finish]" lines in
+    one column (left edges within 3 pt, gaps <= 12 pt). Descriptor lines shared when all above the first number, per-number when every
+    number has its own line above it ("Ausgangsdruck 0,7 bar / 723100"), any other mix held (DE LUXE, KAMA). Held too: "XX" order
+    templates (533-0667KXX / LXX - DE and EN also give the two options the other way round), two numbers on one line (Power Flow),
+    "232-3301 K" (letter printed apart), a number with two wordings (myclean 533-2501 / 2511). Pass A pymupdf spans, pass B pdfplumber chars.
+    Drops 2f88b17817567242 (DE 2026, 95 rows, all new) and c905a889dc3980dd (EN 2023, 57 rows, 19 new); source
+    `reich-water-solutions-product-overview-drive-supplied`. EN rows whose wording contradicts the 2026 edition were left out (574-600000,
+    575-040900, 540-5500, 571-960000, 571-970000). 570-3000000 (7 digits) is printed so in both editions and kept. Test
+    `tests/test_reich_product_tiles.py`. Pump spare parts (DE p28 / EN p14), filter installation sets and Smart Supply pages are other layouts.
+  - **`scripts/aftermarket_pdf/alko_bpw_column_attributes.py`** (new) - resolves the multi-pair rows `alko_bpw_reference_pairs.py --json`
+    marks `multi`: the diagonal headers (pymupdf lines with a non-horizontal direction) start at "Bestell-Nr." / "Referenz-Nr." and take
+    the diagonal lines < 35 pt further right; a pair is used only when its Bestell and Referenz words each sit under one header start
+    (-3..+16 pt) and both headers read the same. The ERSTE / ZWEITE ACHSE bar above the table does NOT line up with the columns (p64:
+    the second-axle columns, whose own headers say so, stand under "ERSTE ACHSE"), so no column is given a group; the column position
+    ("Spalte 3 von 4") goes into the name instead. Rows already staged as `held` in `legacy_number_map_v1` were updated in place
+    (description + qualifiers column_attribute / column_position / legacy_name / current_name, status staged) and published with
+    `publish_legacy_number_map_v2(sha)`: split 1 94 claims (pp 54, 60, 64), split 2 15 (printed pp 82, 114). Page images checked for
+    every page used. Still held: p27 Verschraubungssätze ZEA (no diagonal header), 8 second-axle pairs on printed p82 (the Referenz header
+    wraps over more lines than the window), p48 (2 numbers paired differently elsewhere). Not yet read: ~700 Referenz-Nr. on pages whose
+    Bestell-Nr. is not on the same line.
