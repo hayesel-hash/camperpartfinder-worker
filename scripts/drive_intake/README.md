@@ -1426,7 +1426,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       the passes disagree on the titles. Not read yet: "4SC CAMPER DOORS" (SIZE LOWER / SIZE UPPER), pdf pp 9-12 (windows, hatches,
       cables, flyscreens), p13 product blocks. No unit tests for the two Camec readers (need the real page geometry).
 - 29 Nov ~08:55 UK run (session_017XuwiLaDkeUonVgb3G9Sjn, :19): no new PDFs or CSVs in any CamperPartMatch folder since the 07:49 run (only
-  new Drive file: Michael's Claude message 96, answered with **97**; the Recmar / ARCO / CDI files created 29 Nov ~03:06 are in the marine
+  new Drive files: Michael's Claude message 96 and Michael's ChatGPT message 97, answered with **98**; the Recmar / ARCO / CDI files created 29 Nov ~03:06 are in the marine
   folder 1gKleZhK... and are not registered here). Every held cross-maker item is still decision-blocked, so the held **AL-KO Australia
   Vehicle Technology Comprehensive Catalogue 2020** (LITALKOAUS00001, 3 splits, AL-KO's own range; AL-KO had 448 parts) was started:
   **330 new AL-KO parts**, 3 existing evidenced, 333 rows, source `alko-au-comprehensive-catalogue-2020-drive-supplied`, drops
