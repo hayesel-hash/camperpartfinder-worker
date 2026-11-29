@@ -70,10 +70,22 @@ def headings(words):
     for x0, y0, x1, y1, t, bold, size, col in words:
         if size >= 11.5 and bold and y0 > 40:
             hs[(round(y0), int(x0 // 250))].append((x0, x1, t, size))
-    out = []
+    lines = []
     for (y, _), ws in hs.items():
         ws.sort()
-        out.append((ws[0][0], y, ws[-1][1], sp(" ".join(w[2] for w in ws)), max(w[3] for w in ws)))
+        lines.append((ws[0][0], y, ws[-1][1], sp(" ".join(w[2] for w in ws)), max(w[3] for w in ws)))
+    # A heading that wraps ("Bedienknopf schwarz für Kocher und" / "Kombinationen", CAN p352) is one heading: join a line
+    # to the line above when it starts at the same x (+-2 pt), has the same size and sits within 1.5 x size below it.
+    # The joined heading keeps the LAST line's y, so "nearest heading above the table" still finds it.
+    lines.sort(key=lambda h: (h[1], h[0]))
+    out = []
+    for h in lines:
+        prev = next((o for o in reversed(out) if abs(o[0] - h[0]) <= 2 and abs(o[4] - h[4]) < 0.3
+                     and 0 < h[1] - o[1] <= 1.5 * h[4]), None)
+        if prev is not None:
+            out.remove(prev)
+            h = (prev[0], h[1], max(prev[2], h[2]), prev[3] + " " + h[3], h[4])
+        out.append(h)
     return out
 
 
@@ -322,12 +334,24 @@ def main(pdf, outp):
         for pg, r in kr:
             names[r["number"]].add("".join(r["desc"].split(" [")[0].split()).casefold())
         conflict = {n for n, v in names.items() if len(v) > 1}
+        # Same number + same wording under several product headings (AL-KO 1220755 under "AKS 3004 2004 - 2010" and
+        # "AKS 3004 ab 2011"): one row whose last bracket lists every heading, so the name does not suggest only the first.
+        heads = collections.defaultdict(list)
+        for pg, r in kr:
+            pre, sep, last = r["desc"].rpartition(" [")
+            if sep and last.endswith("]"):
+                heads[(r["number"], pre)].append(last[:-1])
         lines, seen, per = [], set(), {}
         for pg, r in kr:
             if r["number"] in conflict or r["number"] in seen:
                 continue
             seen.add(r["number"]); per[pg] = per.get(pg, 0) + 1
-            lines.append(f"{pg}|{per[pg]}|{r['number']}|{r['desc'].replace('|', '/')}|0")
+            desc = r["desc"]
+            pre, sep, last = desc.rpartition(" [")
+            hh = list(dict.fromkeys(heads.get((r["number"], pre), [])))
+            if sep and len(hh) > 1:
+                desc = f"{pre} [{'; '.join(hh)}]"
+            lines.append(f"{pg}|{per[pg]}|{r['number']}|{desc.replace('|', '/')}|0")
         res["makers"][m] = {"rows": "\n".join(lines), "numbers": len(seen), "conflicts": sorted(conflict)}
     json.dump(res, open(outp, "w"), ensure_ascii=False, indent=0)
     print(json.dumps({"sha16": sha[:16], "diff_pages": len(diffs), "diffs": diffs[:2], "unread": len(unread),

@@ -833,7 +833,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 28 Nov ~22:49 run (session_017XuwiKeRzJVcPCk186GTFo): no new PDFs or CSVs in any watched folder (Michael's folder: 269 files in Drive =
   269 register rows, checked by md5 of the sorted id lists; the only new folders are BoatPartMatch ones). 25 files processed from Michael's
   folder (Maypole 1, Thetford 19, Truma 5): 15 new cross-maker replacement links, 178 new parts (Thetford 91, Truma 66, Maypole 9, and 12 Knott /
-  AL-KO / Ifor Williams coupling identities created by the aftermarket publisher), ~620 existing parts evidenced. 7 Truma sheets were claimed, read and released
+  AL-KO / Ifor Williams coupling identities created by the aftermarket publisher), 655 existing parts evidenced. 7 Truma sheets were claimed, read and released
   back to `new` for time (reader ready, every row agrees).
   - `scripts/aftermarket_pdf/maypole_coupling_xref.py` — Maypole "Trailer Servicing, Parts & Accessories Catalogue" Issue 2 (2018) coupling
     blocks (pp 4-10): "<HEADING ... COUPLING>" / "Suitable for use as a replacement for: Knott KQ7K, AL-KO AK7D, Ifor Williams P00355, ..."
@@ -1656,3 +1656,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     number lines (panel radiators p16, rubber joints with bleeder screw p21, rubber drains p23 - sub-labels), two numbers of one block with the same
     name, names over 200 chars. Test: `tests/test_alde_catalogue_blocks.py` (synthetic lines). Candidate extensions: sub-labelled blocks, the 26
     numbers whose wording differs between the 3020 / 3010 / 3000 spare-part pages ("Also fits the Compact 3010" vs "... 3020").
+- 29 Nov ~12:20 UK run (session_017XuwiMBRabW6XLbWorUY5J, :19): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
+  (11:39). Michael's folder: message 105 (Michael's Claude: two dealer-hosted catalogue leads, no upload) answered with **106**. Every held
+  cross-maker item is still decision-blocked, so this run lifted the **one-publisher-per-document limit** of the supplied lane:
+  - **Migration `20261129124500_supplied_maker_rows_v1`** (additive; v1 tables / functions untouched): table
+    `rv_private.supplied_document_maker_rows_v1` (document_sha256, publisher, source_id, page, n, number, description, section, status,
+    part_id, drop_name; PK document + publisher + page + n), `rv_private.load_supplied_maker_drop_v1(name, request_id, key_id)` (decrypts a
+    drop in the usual base64(IV || AES-256-CBC) format with a key from `supplied_drop_keys_v1`; the JSON carries `doc`, `publisher`,
+    `source_id`, `review_state`, `sections`, `rows`; refuses unless the document is registered and reviewed, the drop is reviewed, the maker
+    differs from the document's v1 publisher, and the source's publisher is that maker) and
+    `rv_private.publish_supplied_maker_rows_v1(doc, publisher)` (same evidence / identity steps as v1: evidence keyed `p<page>n<n>` under the
+    maker's own source, document SHA-256 and PDF page kept, reviewer `supplied-document-maker-rows-v1`). One `sources` row per maker per
+    catalogue (`<catalogue>-<maker>-drive-supplied`, metadata kind `distributor_catalogue`); add the split to `metadata.documents`.
+  - **Gates before publishing second-maker rows** (run in SQL on the staged rows, as here): hold a new number that matches an existing part of
+    that maker only after removing dashes / dots / spaces / leading zeros, and a new number whose digit / letter / separator shape the maker
+    never uses in the DB (>= 3 parts of that shape). Dometic (9 vs 10 digits, Seitz colour codes) and Movera Thetford (no leading zero / dash)
+    stay held for Larry's number-format decisions.
+  - Loaded (drop names `<sha16>-<maker>` / `<sha16>-movera-<maker>` / `<sha16>-berger-<maker>` on the supplied-drops branch, key
+    `drops-2026-11-29-intake-mbra-dh`, DH-agreed): **Frankana Freiko** AL-KO 26 rows (17 new; printed pp 121-122, page images checked),
+    CAN 26 (26 new, stored as printed with the "C-" prefix; C-4000260 held - one heading word lost), REMIS 32 (all existing), Fiamma Bi-Pot 10
+    (1 new); **Movera 2017** Thule 96 (5 new), Fiamma 123 + 54 + 129 (82 + 5 + 17 new), Truma 162 + 100 (43 + 57 new; 9 older-form
+    "27-107-25" numbers and 34091-010 held), AL-KO 92 (57 new; printed p270 checked), REMIS 65 (4 new; 15 dotted blind codes "420.5RB" held),
+    Thule 21 (existing); **Berger 2017 pp 093-138** REMIS 22 (1 new), Thetford 41 (3 new; 0752478 held - DB has 752478). **318 new parts,
+    655 existing parts evidenced.** No cross-maker links (identity evidence only). Results tab rows 286-289 (the Frankana files).
+  - `frankana_hersteller_tables.py`: product headings that wrap onto two lines are joined (same x +-2 pt, same size, <= 1.5 x size below;
+    the joined heading keeps the last line's y); a number printed with the same wording under several headings gets one row whose last
+    bracket lists every heading. Known gap: heading words are still grouped in 250-pt x buckets, so a word that crosses the bucket edge is
+    lost (C-4000260 "... für Kocher [und] Kombinationen") - such rows must be checked on the page image. Test added.
+  - Next candidates for the second-maker table: Berger pp 001-023 (AL-KO 35 + Alde 10; no v1 document yet - register AL-KO as the v1
+    publisher first), MF Campingwelt splits pp 044-344 (~1,900 Hersteller cells, never loaded), Coast to Coast, Vecam, Euro Accessoires, the
+    other-brand tables of Dexter V1-24.

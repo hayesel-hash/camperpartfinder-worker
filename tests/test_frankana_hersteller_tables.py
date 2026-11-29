@@ -47,3 +47,14 @@ def test_heading_prefers_the_column_heading_and_adds_the_page_title():
     hs2 = [(31, 697, 200, "Toilet 465", 12.0)]
     assert ff.heading_for(hs2, 300, 560, 720) == "Toilet 465"
     assert ff.heading_for(hs2, 300, 560, 900) == ""
+
+
+def test_wrapped_product_heading_is_one_heading():
+    # (x0, y0, x1, y1, text, bold, size, colour): a 12 pt heading wrapped onto two lines 15 pt apart, a second heading
+    # far below at the same x, and a heading in the right-hand column. Synthetic words.
+    w = lambda x0, y0, t: (x0, y0, x0 + 6 * len(t), y0 + 12, t, True, 12.0, 0)
+    words = [w(40, 600, "Knob"), w(70, 600, "black"), w(110, 600, "for"), w(40, 615, "Hobs"),
+             w(40, 700, "Grid"), w(420, 600, "Cap")]
+    hs = sorted(ff.headings(words), key=lambda h: (h[0], h[1]))
+    assert [h[3] for h in hs] == ["Knob black for Hobs", "Grid", "Cap"]
+    assert hs[0][1] == 615  # keeps the last line's y, so the nearest heading above a table still finds it
