@@ -19,7 +19,7 @@ import pdfplumber
 import pymupdf
 
 CODE = re.compile(r"^0\d{5}$")
-LABELS = ("CODE", "SIZE", "INFILL", "HINGE", "VENT", "FRAME", "BLIND", "KEYLESS")
+LABELS = ("CODE", "SIZE", "INFILL", "INFIL", "HINGE", "VENT", "FRAME", "BLIND", "KEYLESS")
 
 
 def group_lines(W):
@@ -41,28 +41,60 @@ def tables(W, bold):
     out, held = [], []
     for li, (yc, ws) in enumerate(lines):
         for ci, w in enumerate(ws):
-            if w[4] != "CODE":
+            left = False
+            if w[4] == "CODE":
+                band = ws[ci + 1:]
+            elif w[4] == "PART":
+                # Aero door table (printed p222): "PART" / "NO." stacked, labels on one line between them, cells
+                # left-aligned under the labels
+                below = [v for yy, vv in lines[li + 1:li + 3] for v in vv if v[4] == "NO." and abs(v[0] - w[0]) < 1.5]
+                if not below:
+                    continue
+                band = sorted([v for yy, vv in lines[li:li + 3] for v in vv if v[0] > w[2] and abs((v[1] + v[3]) / 2 - (w[1] + below[0][3]) / 2) < 4],
+                              key=lambda v: v[0])
+                w = (w[0], w[1], max(w[2], below[0][2]), below[0][3], "CODE")
+                yc = (w[1] + w[3]) / 2
+                left = True
+            else:
                 continue
             hdr = [w]
-            for v in ws[ci + 1:]:
-                if v[4] in LABELS and v[0] - hdr[-1][2] < 60:
+            for v in band:
+                if v[4] in LABELS and v[0] - hdr[-1][2] < 60 and v[4] not in [h[4] for h in hdr]:
                     hdr.append(v)
                 elif v[4] in LABELS:
-                    break
+                    break  # a repeated label starts the next table on the same line
             if len(hdr) < 4:
                 continue
             x0, x1 = hdr[0][0] - 8, hdr[-1][2] + 25
+            nxt = [v[0] for v in ws if v[4] in ("CODE", "PART") and v[0] > hdr[-1][2]]
+            if nxt:
+                x1 = min(x1, min(nxt) - 2)
             cen = [((h[0] + h[2]) / 2, h[4]) for h in hdr]
             # title: nearest bold line above the header inside the table's x-range
-            tl = [b for b in bold if b[1] < yc and yc - b[1] < 40 and b[0] >= x0 - 15 and b[0] < x1]
+            tl = [b for b in bold if b[1] < yc and yc - b[1] < (120 if left else 40) and b[0] >= x0 - 15 and b[0] < x1]
             title = max(tl, key=lambda b: b[1])[2] if tl else None
             rows = {}
             for yc2, ws2 in lines[li + 1:]:
+                if yc2 <= max(yc + 4, w[3]):  # the stacked "NO." line belongs to the header
+                    continue
                 cells_w = [v for v in ws2 if x0 <= (v[0] + v[2]) / 2 <= x1]
                 if not cells_w:
                     continue
                 if not CODE.match(cells_w[0][4]) or abs((cells_w[0][0] + cells_w[0][2]) / 2 - cen[0][0]) > 25:
                     break
+                if left:  # left-aligned cells: each word goes to the last header starting at or left of it
+                    vals = {}
+                    for v in cells_w[1:]:
+                        k = max(i for i, h in enumerate(hdr) if h[0] - 2 <= v[0])
+                        vals[hdr[k][4]] = (vals.get(hdr[k][4], "") + " " + v[4]).strip()
+                    code = cells_w[0][4]
+                    key = tuple((h, vals.get(h, "")) for _, h in cen[1:])
+                    if "CODE" in vals:
+                        held.append((code, "word under the code column")); continue
+                    if code in rows and rows[code] != key:
+                        held.append((code, "printed twice with different cells")); rows[code] = None; continue
+                    rows.setdefault(code, key)
+                    continue
                 cells = [[cells_w[1]]] if len(cells_w) > 1 else []
                 for v in cells_w[2:]:
                     if v[0] - cells[-1][-1][2] > 5:
