@@ -17,6 +17,14 @@ brake_rod_attributes() reads that layout: B header 15-25 pt right of the cell, R
 diagonal label 5-15 pt left of the B header; the columns sorted by x are split into equal contiguous blocks, one per group label,
 and each label's centre must lie inside its block; the FL range is the first word on the Bestell-Nr. baseline.
 
+Wide one-line pairs (printed pp 68-72, 84-88 single-column axle tables "Bestell-Nr. CS 2106 ø160/6/ø205 | Referenz-Nr. CS 2106 ...",
+p116 Klemmschalen "Bestell-Nr. Einachser | Referenz-Nr. Einachser | Bestell-Nr. Tandem | Referenz-Nr. Tandem"): the Referenz-Nr. is on
+the Bestell-Nr.'s baseline but 40-130 pt to its right with no word between them (alko_bpw_reference_pairs.py stops at 40 pt).
+wide_pairs() reads them; the Bestell-Nr. and Referenz-Nr. words must each sit under one header of their kind (header left edge
+-10..+20 pt from the word) and both headers must give the same attribute (at least 4 characters). A cell printed "–" breaks the
+pair. A number paired with two different numbers anywhere is held; the same pair printed on several rows is one claim, with every
+row kept.
+
 Pages whose column labels stand left of the header in other layouts (printed pp 38, 50-51 Zugösen / Auflageböcke) are not
 read: their cells are returned as held.
 
@@ -131,6 +139,58 @@ def brake_rod_attributes(page, words, cells):
     return out
 
 
+def wide_pairs(words):
+    """Same-baseline pairs 40-130 pt apart with no word between them. Returns [(bestell_word, referenz_word)]."""
+    out = []
+    for r in words:
+        if not REF.match(r[4]):
+            continue
+        left = [v for v in words if abs(v[3] - r[3]) < 1.5 and v[2] <= r[0] + 0.5]
+        if not left:
+            continue
+        v = max(left, key=lambda v: v[2])
+        if BEST.match(v[4]) and 40 <= r[0] - v[2] <= 130:
+            out.append((v, r))
+    return out
+
+
+def wide_rows(page, first_pi, words, heading):
+    hdr = headers(page)
+    res = {}
+    lines = []
+    for b in page.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            t = sp("".join(s["text"] for s in l["spans"]))
+            if abs(l["dir"][1]) < 0.1 and re.match(r"^[A-ZÄÖÜ][a-zäöüß]+ ", t) and len(t.split()) >= 3:
+                lines.append((l["bbox"][3], t))
+    for b, r in wide_pairs(words):
+        hb = [h for h in hdr if h["kind"] == "B" and -10 <= h["x0"] - b[0] <= 20]
+        hr = [h for h in hdr if h["kind"] == "R" and -10 <= h["x0"] - r[0] <= 20]
+        why = ""
+        if len(hb) != 1 or len(hr) != 1:
+            why = "no single header over the pair (%d / %d)" % (len(hb), len(hr))
+        elif hb[0]["attr"] != hr[0]["attr"] or len(hb[0]["attr"]) < 4:
+            why = "Bestell / Referenz headers differ or give no attribute"
+        x_first = min([h["x0"] for h in hdr] or [b[0]])
+        line = sorted((w for w in words if abs(w[3] - b[3]) < 1.5), key=lambda w: w[0])
+        lead = " ".join(w[4] for w in line if w[2] < x_first - 2)
+        hdr_bottom = max([0] + [w[3] for w in words if w[4] in ("Bestell-Nr.", "Referenz-Nr.")])
+        sect = [t for y, t in lines if hdr_bottom < y < b[1]]
+        key = (first_pi, b[4], r[4])
+        attr = "" if why else hb[0]["attr"]
+        row = {"lead": lead, "line": " ".join(w[4] for w in line), "column_attribute": attr, "section": sect[-1] if sect else ""}
+        if key in res:
+            res[key]["rows"].append(row)
+            if why:
+                res[key]["held"] = why
+            if attr and attr not in res[key]["column_attribute"].split(" / "):
+                res[key]["column_attribute"] += " / " + attr
+            continue
+        res[key] = {"bestell_nr": b[4], "referenz_nr": r[4], "heading": sp(heading), "layout": "wide",
+                    "column_attribute": attr, "section": sect[-1] if sect else "", "rows": [row], "held": why}
+    return res
+
+
 def pass_a(path, first):
     doc = pymupdf.open(path)
     res = {}
@@ -139,13 +199,15 @@ def pass_a(path, first):
         if "Bestell-Nr." not in text or "Referenz-Nr." not in text:
             continue
         words = [tuple(w[:5]) for w in page.get_text("words")]
+        heading = " ".join(s["text"].strip() for b in page.get_text("dict")["blocks"] for l in b.get("lines", [])
+                           for s in l["spans"] if s["size"] >= 18 and s["bbox"][1] < 150 and s["text"].strip())
+        for (_, bn, rn), v in wide_rows(page, pi, words, heading).items():
+            res[(pi + first, bn, rn)] = {**v, "printed_page": pi + first, "pdf_page": pi + 1}
         prs = stacked(words)
         if not prs:
             continue
         hdr = headers(page)
         lab, _ = groups(page)
-        heading = " ".join(s["text"].strip() for b in page.get_text("dict")["blocks"] for l in b.get("lines", [])
-                           for s in l["spans"] if s["size"] >= 18 and s["bbox"][1] < 150 and s["text"].strip())
         bstarts = sorted(h["x0"] for h in hdr if h["kind"] == "B")
         rod = brake_rod_attributes(page, words, prs)
         for b, r in prs:
@@ -188,7 +250,7 @@ def pass_b(path, first):
     with pdfplumber.open(path) as pdf:
         for pi, page in enumerate(pdf.pages):
             words = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in page.extract_words()]
-            for b, r in stacked(words):
+            for b, r in stacked(words) + wide_pairs(words):
                 res.add((pi + first, b[4], r[4]))
     return res
 

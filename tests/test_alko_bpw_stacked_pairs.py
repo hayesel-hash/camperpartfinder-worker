@@ -48,6 +48,17 @@ class StackedCellsTest(unittest.TestCase):
         self.assertTrue(sp.START.match("Referenz-Nr."))
         self.assertEqual(sp.START.sub("", "Bestell-Nr./"), "")
 
+    def test_wide_one_line_pair(self):
+        # printed p68: "4013994 46.37.373.100 1500 ..." - the Referenz-Nr. ~100 pt right of the Bestell-Nr.
+        words = [(45, 664, 75, 672, "4013994"), (130, 664, 178, 672, "46.37.373.100"), (214, 664, 230, 672, "1500")]
+        self.assertEqual([(b[4], r[4]) for b, r in sp.wide_pairs(words)], [("4013994", "46.37.373.100")])
+
+    def test_dash_cell_breaks_a_wide_pair(self):
+        # printed p116 row "Ø 90 Ø 70 1 – – – 05.803.11.46.0": no AL-KO number for that reference
+        words = [(212, 300, 230, 308, "4021555"), (300, 300, 348, 308, "05.803.11.32.0"),
+                 (388, 314, 392, 322, "–"), (473, 314, 521, 322, "05.803.11.46.0")]
+        self.assertEqual([(b[4], r[4]) for b, r in sp.wide_pairs(words)], [("4021555", "05.803.11.32.0")])
+
     def test_fl_range_shape(self):
         self.assertTrue(sp.FL.match("1400-1500"))
         self.assertIsNone(sp.FL.match("05.803.18.40.0"))

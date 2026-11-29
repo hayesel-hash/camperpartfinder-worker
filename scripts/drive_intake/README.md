@@ -2245,7 +2245,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     question); IRMI distributor supersessions and AL-KO 1213889 -> 1732461 from dealer web pages (no seller-stated supersession lane).
 - 29 Nov ~21:50 UK run (session_017XuwiKwX9G6Xq3ZyxtsBmL, :49): no new PDFs or CSVs in any watched folder since the :19 run (the 21:43-21:48
   Tecnoseal / Jabsco / Dometic SeaStar uploads are in the BoatPartMatch marine folder - another project, not registered). Worked the unread
-  layouts of the AL-KO / BPW supplement 2018 instead: **323 new BPW -> AL-KO legacy-renumbering links, 646 new parts** (AL-KO 323, BPW 323).
+  layouts of the AL-KO / BPW supplement 2018 instead: **411 new BPW -> AL-KO legacy-renumbering links, 822 new parts** (AL-KO 411, BPW 411).
   Results tab rows A530:A531. Key `drops-2026-11-29-intake-kwx-dh` (DH-agreed); payloads `supplied-drops/legacy-2c8a58f9daa662f6-stacked.b64`
   (263 rows, both splits) and `legacy-8af859f55f03169c-p113.b64` (60 rows), decrypted server-side into `legacy_number_map_v1`, published with
   `publish_legacy_number_map_v2(sha)`.
@@ -2259,6 +2259,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     header ("<700 mm", "700-850 mm", ">850-1.000 mm"), the two horizontal group labels over equal contiguous blocks of columns (each label's
     centre must fall inside its block), FL [mm] range = first word on the Bestell-Nr. baseline: 60 claims; name from the facing page 112
     heading (p113 has none). Page images of all six pages checked cell by cell. Test `tests/test_alko_bpw_stacked_pairs.py`.
+  - `wide_pairs()` (same reader): one-line pairs where the Referenz-Nr. stands 40-130 pt right of the Bestell-Nr. with no word between
+    (alko_bpw_reference_pairs.py stops at 40 pt); each word must sit under one header of its kind (-10..+20 pt) and both headers must give the
+    same attribute (>= 4 characters, so dimension letters do not count). Printed pp 68, 70, 72 (SWING CS 2106 / 2506 / 3006 single-column
+    tables), 84, 86, 88 (RONDO DS ...), 116 KLEMMSCHALEN (Einachser / Tandem; a "–" cell breaks the pair; the same pair on several rows or in
+    both columns is one claim with every printed row kept): **88 more claims, 176 more parts** (payload `legacy-2c8a58f9daa662f6-wide.b64`).
+    Run total: **411 BPW -> AL-KO links, 822 new parts**. Held on p116: 4021557 and 4021567 both printed against 05.803.11.77.0.
   - Still not read in the supplement: p56 4012865 / 46.21.379.601 (pdfplumber misses the cell); stacked cells whose labels stand left of
-    the header in other layouts - p38 Zugösen-Umrüstsätze (7: "DIN-Zugöse (d=40 mm)" etc.), pp 50-51 Auflageböcke / ZAV (25); other
-    layouts on pp 23, 25 (05.117.30.0x.0), 68-72 and 84-88 (46.xx.373.10x / 45.xx.373.xxx, 9 each), 112 (28), 116 (46), 127 (1).
+    the header in other layouts - p38 Zugösen-Umrüstsätze (7: "DIN-Zugöse (d=40 mm)" etc.), pp 50-51 Auflageböcke / ZAV (25); pp 23, 25
+    (no headers), p112 (28 pairs under dimension-letter headers), p127 (1).
