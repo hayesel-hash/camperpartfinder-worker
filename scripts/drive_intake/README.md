@@ -1371,5 +1371,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     FreshJet 3 Conversion Kit" 9108750461 / 3314537.000 (no Coleman / GE part number named, like the Furrion kit); p25 "Fits Carefree, LCI &
     Dometic" fabrics (fitment). Still waiting: Item number / Legacy number tables (pp 4-18, 32-35, 38, 40, 42-43) for a legacy-map v2 reader;
     door-panel / accessory identity tables on p44.
+  - **Same catalogue, legacy-map v2:** **`scripts/aftermarket_pdf/dometic_item_legacy_tables.py`** reads the product cards ("Item number" /
+    "Legacy number" key-value tables) and service-parts tables (Item number | Legacy Number | Description, side-by-side groups); pass A
+    pymupdf find_tables, pass B pdfplumber extract_tables; pairs only plain single numbers (no "/", ",", space, "*", "XX" wildcard, N/A, or
+    item = legacy). Only the FIRST value column of a multi-model card is read (WH-10GEA / RM2351 columns; WH-16GEA 9600024393 / 95002SP and
+    RM2354 9105306317 / RM2354RB1F not loaded - extension). Source `dometic-anywhere-rv-catalog-2025-legacy-numbers` (kind manufacturer),
+    one `legacy_map_documents_v1` row (scope `legacy_renumbering`, claim kind default supersession): **62 renumbering claims, 105 new
+    Dometic parts, 19 existing evidenced** (furnaces pp 15-16 incl. the Atwood numbers 31501 / 37357 / 37358 that NBK's cross-reference
+    points to; A/C service parts p13; Fan-Tastic fans p18; toilets pp 34-35; water heaters p40; fridges p42). The publisher takes the new
+    parts' category from the document row, so the batches were staged and published one category at a time (heating, external_equipment,
+    sanitation, refrigeration) - change `category` only when no row of the document is `staged`. Six page-15/18 rows read by one table pass
+    were loaded after the text-layer value and the page image were compared. Not loaded: 3100281p009 (lower-case p inside the number, p13),
+    colour-pair / slash / comma cells (toilets 300 / 310 / 320 / 4410 / 8740 / 8746, A/C 9105305704/9105305705 ...), XX wildcard legacy
+    numbers (B79516.XX1C0, 441003AXX1), sail switches 36165* / 36160* (footnote calls them the new switches), one-pass rows on pp 12-13
+    (3317404.000 / 3315333.034, 3311708.000 / 3313107.103 - the latter conflicts with 3313107.103 printed as its own item on p13,
+    9610005382 / 3312020.000, 9108698985 / 3314082.011) and the item = legacy identity rows (32).
   - Dexter V1-24 pp 194-258 re-checked: the GENUINE DEXTER left/right brake tables hold only K23-... kit numbers that are all in the DB and
     short-form 23-xxx numbers (short-form decision pending), so no extension was written.
