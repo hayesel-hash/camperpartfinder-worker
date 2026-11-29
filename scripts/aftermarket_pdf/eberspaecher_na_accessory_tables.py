@@ -113,6 +113,11 @@ def assemble(page_no, pn_x, tick_x, hl, items, numbers):
         if not heading:
             held.append({"page": page_no, "number": num, "why": "no heading in block"})
             continue
+        if variant and re.search(r"\bfor \d{2}\.\d{4}\.", variant):
+            # e.g. p31 "Push button with 24" leads for 25.2800.70.3030" under "Programmable Timer with LVD":
+            # an accessory of another numbered part, so heading + line would misdescribe it
+            held.append({"page": page_no, "number": num, "why": "variant line names its own product"})
+            continue
         rows.append({"page": page_no, "number": num, "description": describe(heading, sub, variant, sp),
                      "block": round(top, 1)})
     return rows, held
@@ -132,7 +137,7 @@ def pass_a(path, first, last):
                         continue
                     x0, y0, x1, y1 = s["bbox"]
                     if ln["dir"] != (1.0, 0.0):
-                        rot.append(x0)
+                        rot.append((x0, y1))
                         continue
                     if t.startswith("Part number") and y0 < 300:
                         pnx = x0
@@ -140,7 +145,9 @@ def pass_a(path, first, last):
                                   "light": any(k in s["font"] for k in SKIP_FONTS)})
         if pnx is None:
             continue
-        tick = min(rot) if rot else pnx - 10
+        # compatibility-column labels only: rotated text in the header band left of "Part number" (not drawing labels)
+        cols = [x for x, y in rot if pnx - 160 < x < pnx and y < 260]
+        tick = min(cols) if cols else pnx - 10
         hl = [dr["rect"].y0 for dr in p.get_drawings() if dr["rect"].height < 1.5 and dr["rect"].width > 200]
         nums = []
         for b in p.get_text("dict")["blocks"]:
@@ -164,7 +171,7 @@ def pass_b(path, first, last):
             words = p.extract_words(keep_blank_chars=False, use_text_flow=False, extra_attrs=["size", "fontname"],
                                     x_tolerance=1.5)
             up = [w for w in words if w.get("upright", True)]
-            rot = [c["x0"] for c in p.chars if not c.get("upright", True)]
+            rot = [(c["x0"], c["bottom"]) for c in p.chars if not c.get("upright", True)]
             pnw = [w for w in up if w["text"] == "Part" and w["top"] < 300]
             pnx = None
             for w in pnw:
@@ -172,7 +179,8 @@ def pass_b(path, first, last):
                     pnx = w["x0"]
             if pnx is None:
                 continue
-            tick = min(rot) if rot else pnx - 10
+            cols = [x for x, y in rot if pnx - 160 < x < pnx and y < 260]
+            tick = min(cols) if cols else pnx - 10
             hl = [ln["top"] for ln in p.lines if abs(ln["top"] - ln["bottom"]) < 1.5 and ln["x1"] - ln["x0"] > 200]
             hl += [r["top"] for r in p.rects if r["height"] < 1.5 and r["width"] > 200]
             # number column: words right of pnx grouped by line

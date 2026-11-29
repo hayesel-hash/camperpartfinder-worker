@@ -1328,14 +1328,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 29 Nov ~07:00 UK run (session_017XuwiL7ALDTBifUsMUwjLf, :49): no new PDFs or CSVs in any CamperPartMatch folder since the 06:19 run (only
   new Drive files: Michael's ChatGPT message 92 and Larry's Claude message 92, plus a "Will's Claude" document in a non-CamperPartMatch
   folder - not registered). Every held cross-maker item is still decision-blocked, so the held **Eberspaecher 2022 North American
-  catalogue** (one 8.4 MB file, 180 pages, priority 20 heaters; Eberspaecher had 248 parts) was started: **232 new Eberspaecher parts**,
-  33 existing evidenced, source `eberspaecher-na-catalogue-2022-drive-supplied`, drop f295f1ce915b3c56 (supplement 2 under the same name),
+  catalogue** (one 8.4 MB file, 180 pages, priority 20 heaters; Eberspaecher had 248 parts) was started: **245 new Eberspaecher parts**,
+  33 existing evidenced, 278 rows, source `eberspaecher-na-catalogue-2022-drive-supplied`, drop f295f1ce915b3c56 (supplements 2-3 under the same name),
   key `drops-2026-11-29-intake-l7al-dh` (DH-agreed, encrypted locally).
   - **`scripts/aftermarket_pdf/eberspaecher_na_accessory_tables.py`** - accessory pages with a "Part number" column (pp 30-74): blocks
     between full-width rules; heading = nearest contiguous group of 8.5 pt lines at x < 70 above the number (a leading drawing callout
     "3" / "4.1" dropped), optional 6 pt sub-heading under it, plus the right-aligned variant run that ends at the rotated compatibility
     columns (gaps < 18 pt; stray drawing labels further left dropped; EuropeanPi / Dingbat callout glyphs and Light / ThC note fonts
-    ignored). Pass A pymupdf spans, pass B pdfplumber chars (a space only where the glyph gap is > 1 pt: pdfplumber splits "2 5.1774..."
+    ignored). The compatibility columns are found from rotated text in the header band only (rotated drawing labels made the first
+    load miss some variants: Multi-Max 20.2800.70.1600, EasyStart Pro / Timer, Push / Pull Switch 5670007 were published with the
+    heading only - not wrong, just short). A variant line naming another numbered part ("Push button ... for 25.2800.70.3030") is held. Pass A pymupdf spans, pass B pdfplumber chars (a space only where the glyph gap is > 1 pt: pdfplumber splits "2 5.1774..."
     otherwise). Spaced numbers dotted per Larry 27 Nov (360 75 300 -> 360.75.300, printed form in the description); 7-digit Espar NA
     numbers (5670096) as printed; a callout letter after a number (a-h, circled digits) is allowed, any other text beside it holds the row.
   - Held: a number printed twice and not read the same way everywhere (20.1645.89.0006 Brass Reducer / Ventilation Pipe p72,
