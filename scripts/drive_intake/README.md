@@ -1885,7 +1885,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 29 Nov ~15:50 UK run (session_017XuwiKUqXopsV5PFbQ2HiU, :49): no new PDFs or CSVs anywhere since the 15:19 run's registration (newest
   Drive items: message 114 from Michael's ChatGPT - Robertshaw 2024 heating catalogue found, not yet uploaded - and reply 115). Families
   with `new` files: Fiamma 2015 (4 splits) and Hofmeister & Meincke "Alles für den Trailer" - all 5 held; then held batch-4 items were
-  worked (claimed by hand where `status='held'`). **221 new Truma parts**, **2 Truma supersession claims**; no cross-maker links.
+  worked (claimed by hand where `status='held'`). **220 new Truma parts** (95 + 123 + 2), **2 Truma supersession claims**; no cross-maker links.
   Results tab rows A364:A371.
   - **Fiamma 2015** (camperonline.it copy, 4 splits): callout-only exploded drawings like 2009 / 2017 / 2021 -> held for Larry's naming
     decision. 1,876 distinct numbers, 873 not in the DB, 343 of those printed with a trailing "-" (98660-01-; 0 of 3,236 DB Fiamma numbers
