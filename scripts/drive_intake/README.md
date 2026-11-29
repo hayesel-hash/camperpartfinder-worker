@@ -2293,3 +2293,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     distributor's whole-fridge model statement), Heil & Sohn 2019 (spaced AL-KO numbers "173 054 1 ALKO", "OE Vergl.-Nr. nur zu
     Vergleichszwecken"), Agados 2017 (Czech Excel price list "Kód | Produkt | Cena": Agados codes mixed with bought-in numbers; Agados not a
     DB manufacturer - reader not written), Swift 2026 handbook (fitment). Thule Smart Panels PNL900-07: instructions only, done.
+- 29 Nov ~23:25 UK run (session_017XuwiN36ZGgQEeYusZKoPM, :49): no new PDFs or CSVs in any watched folder since the :19 run (the 22:49-22:50
+  Quicksilver / Mercury EMEA uploads are in the BoatPartMatch marine folder - another project, not registered). Worked the remaining held
+  layouts of the AL-KO / BPW supplement 2018 instead: **34 new BPW -> AL-KO legacy-renumbering links, 67 new parts**. Results tab rows
+  A557:A558. Rows staged directly in `legacy_number_map_v1` (small batches, compact VALUES) and published with `publish_legacy_number_map_v2(sha)`.
+  - `alko_bpw_stacked_pairs.py` **`left_label_attributes()`** (new): two-line cells whose diagonal header is "<label lines> | Bestell-Nr./ |
+    Referenz-Nr." with the label LEFT of "Bestell-Nr./" and the header up to 50 pt right of the cell (printed p38 Umrüstsätze Kugelkupplung ->
+    DIN / Nato / Italien / Frankreich-Zugöse; p50 ZAV coupling heads by row "Kugelkupplung / DIN-Zugöse 40,0 ..." and Auflagebock; p51
+    Achsanschluss, Schlauchkabelabstützung Einachser / Tandem, Tandem Diagonalausgleich). Header = the one Bestell-Nr. header -3..+50 pt right
+    of the cell in the NEAREST header band above it (p50: the Auflagebock table's header stands 30 pt right of the ZAV cells, lower down);
+    column label = diagonal lines of that band between the cell's left edge and the header; row label = leading cells of the row (stops at a
+    part number); sub-section = bold 8 pt line under the header band; section = last heading above (>= 9 pt, bold or upper case, four letters
+    in a row so drawing labels "K" / "B" do not count, not "DETAILS"); chapter heading carried from the last page with an 18 pt heading
+    (pp 49-51 continue p48). 29 pairs: 19 new claims, 10 already published from printed pp 115 / 123 (now evidenced from this split too).
+    Duplicate check now counts distinct pairs (the same pair printed on p38 and p50 is not a conflict). Held: 4003522 / "05.085.55.08.0*"
+    (asterisk "*für Achsrohr vkt. 110" on the Referenz-Nr. only).
+  - same reader **`hheader_pairs()`** (new): pairs under horizontal "Bestell-Nr. [attr] | Referenz-Nr." headers (left edges within 4 pt,
+    pdfplumber's U+2011 hyphen normalised): printed pp 23 / 25 (4006475-77 -> 05.117.30.07-09.0), p27 Vertikal- / Horizontalverschraubung
+    (the two rows held since 19:40 as "several pairs on one row" are two one-row tables side by side; updated in place and published), split 2
+    p112 top table (4008548 / 4021412, Ausgleichshebel M 10 / M 12). Tests added to `tests/test_alko_bpw_stacked_pairs.py`.
+  - `alko_bpw_column_attributes.py --to-next` (new option): header lines of the same band up to the next header start (max 50 pt) instead of
+    35 pt - resolves the 8 printed p82 second-axle pairs (five-line "Referenz-Nr. zweite Achse" header). Without the option the output is
+    unchanged; with it no previously resolved attribute in split 2 changes (checked).
+  - Still held in the supplement: p56 4012865 and p82 row 1 4021305 / 45.32.368.620 (pymupdf only), p48 (2), p116 4021557 / 4021567 (both
+    against 05.803.11.77.0), p127 (1), p51 4003522.
+  - Sheets: the Results tab has an empty block at rows 356-379; `append_values` with range A1 lands there (table detection stops at 355).
+    Write with `update_values` at the row after the last filled row instead (read the tail first).

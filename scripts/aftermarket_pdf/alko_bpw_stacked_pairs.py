@@ -27,8 +27,23 @@ the nearest group label (its centre at most half as far as any other) and the ro
 numbers anywhere is held; the same pair printed on several rows is one claim, with every
 row kept.
 
-Pages whose column labels stand left of the header in other layouts (printed pp 38, 50-51 Zugösen / Auflageböcke) are not
-read: their cells are returned as held.
+Left-label layout (printed pp 38, 50-51: Zugösen-Umrüstsätze, ZAV coupling heads, Auflagebock, Achsanschluss,
+Schlauchkabelabstützung, Tandem Diagonalausgleich): each column's diagonal header is "<label lines> | Bestell-Nr./ | Referenz-Nr."
+with the label lines LEFT of "Bestell-Nr./" (or no label at all), and the header starts up to 50 pt right of the cell.
+left_label_attributes() reads it: exactly one Bestell-Nr. header -3..+50 pt right of the cell's left edge in the nearest header band above the cell, exactly one Referenz-Nr.
+header 5-15 pt right of that; the column label = the diagonal lines of the same header band between the cell's left edge (-5 pt)
+and the Bestell-Nr. header; the row label = the words on the Bestell-Nr. baseline left of the row's first cell (the contiguous
+run: at most 90 pt before the cell, gaps <= 60 pt); the sub-section = the last bold 8 pt line between the header band and the cell ("Schlauchkabelabstützung
+Tandem"); the section = the last heading above the cell (>= 9 pt, bold or upper case, <= 60 characters, not "DETAILS"). A cell
+with neither a column label nor a row label is held. Used only for cells the wheel-connection rule does not resolve.
+
+Horizontal-header tables (printed p23 / p25 "UMRÜSTSÄTZE AUF ANDERE VORDERTEILE": "Bestell-Nr. Kugelkupplung | Referenz-Nr.";
+p27 VERTIKAL- / HORIZONTALVERSCHRAUBUNG: two one-row tables side by side): hheader_pairs() pairs a 7-digit word under a horizontal
+"Bestell-Nr." header (left edges within 4 pt) with the Referenz-Nr. on its baseline under the "Referenz-Nr." header next to it
+(same header baseline, no other header between, left edges within 4 pt; at most 60 pt below the header, nothing printed between
+the two numbers). Attribute = the header words between the two labels ("Kugelkupplung", "DIN-Zugöse"), row label = the leading
+cells of the row, table heading = the upper-case line 8-40 pt above the header that starts over the table. Only pairs that no
+other rule resolves are taken from it.
 
 Two independent passes must agree on (printed page, Bestell-Nr., Referenz-Nr.): A pymupdf words, B pdfplumber extract_words.
 A number used in two different pairs (either side) is held. Page images are checked by eye.
@@ -143,6 +158,118 @@ def brake_rod_attributes(page, words, cells):
     return out
 
 
+def section_headings(page):
+    """Horizontal headings: >= 9 pt, four letters in a row (drawing labels "K", "B" are not headings), <= 60 characters, every span bold or the text upper case; not "DETAILS"."""
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            if abs(l["dir"][1]) > 0.1:
+                continue
+            t = sp("".join(s["text"] for s in l["spans"]))
+            if not t or not re.search(r"[A-Za-zÄÖÜäöü]{4}", t) or len(t) > 60 or t == "DETAILS":
+                continue
+            size = max(s["size"] for s in l["spans"])
+            bold = all("Bold" in s["font"] for s in l["spans"] if s["text"].strip())
+            if size >= 9 and (bold or t.isupper()):
+                out.append((l["bbox"][1], l["bbox"][3], l["bbox"][0], t))
+    return sorted(out)
+
+
+def left_label_attributes(page, words, cells):
+    """{bestell_text: {"column_label", "row_label", "sub_section", "section", "position"} or 'why'} for the left-label layout."""
+    rot = []
+    for b in page.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            if abs(l["dir"][1]) > 0.1:
+                t = sp("".join(s["text"] for s in l["spans"]))
+                if t:
+                    rot.append((l["bbox"][0], t, l["bbox"][1], l["bbox"][3]))
+    starts = [r for r in rot if START.match(r[1])]
+    heads = section_headings(page)
+    subs = []
+    for b in page.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            t = sp("".join(s["text"] for s in l["spans"]))
+            if (abs(l["dir"][1]) < 0.1 and t and re.search(r"[A-Za-zÄÖÜäöü]{4}", t) and not BEST.match(t)
+                    and all("Bold" in s["font"] for s in l["spans"] if s["text"].strip())
+                    and 7.5 <= max(s["size"] for s in l["spans"]) < 9):
+                subs.append((l["bbox"][1], l["bbox"][0], l["bbox"][2], t))
+    out = {}
+    for b, r in cells:
+        # header band: the nearest band of headers above the cell (another table's headers may stand right of it lower down)
+        cand = [h for h in starts if h[1].startswith("Bestell") and -3 <= h[0] - b[0] <= 50 and h[3] <= b[1] + 1]
+        top = max([h[3] for h in cand] or [0])
+        hb = [h for h in cand if h[3] >= top - 5]
+        hr = [h for h in starts if h[1].startswith("Referenz") and len(hb) == 1 and 5 <= h[0] - hb[0][0] <= 15
+              and h[2] < hb[0][3] and h[3] > hb[0][2]]
+        if len(hb) != 1 or len(hr) != 1:
+            out[b[4]] = "no single Bestell-Nr. / Referenz-Nr. header (%d / %d)" % (len(hb), len(hr)); continue
+        h = hb[0]
+        lab = sorted(x for x in rot if x not in starts and b[0] - 5 <= x[0] < h[0] and x[2] < h[3] and x[3] > h[2])
+        col = ""
+        for x in lab:  # "Frankreich-" + "Zugöse" -> "Frankreich-Zugöse" (line broken at the hyphen)
+            col = col + x[1] if col.endswith("-") and x[1][:1].isupper() else sp(col + " " + x[1])
+        line = sorted((w for w in words if abs(w[3] - b[3]) < 1.5), key=lambda w: w[0])
+        first = min([w[0] for w in line if BEST.match(w[4]) or w[4] in ("–", "-")] + [b[0]])
+        left = [w for w in line if w[2] < first - 2]
+        run = []
+        for w in reversed(left):
+            if run and run[-1][0] - w[2] > 60:
+                break
+            if not run and first - w[2] > 90:
+                break
+            run.append(w)
+        row = sp(" ".join(w[4] for w in reversed(run)))
+        band_bottom = h[3]
+        sub = [t for y, x0, x1, t in subs if band_bottom < y < b[1] and x0 < b[2] + 150 and x1 > first - 150]
+        sec = [t for y0, y1, x0, t in heads if y0 < b[1]]
+        if not col and not row:
+            out[b[4]] = "neither a column label nor a row label"; continue
+        out[b[4]] = {"column_label": col, "row_label": row, "sub_section": sub[-1] if sub else "",
+                     "section": sec[-1] if sec else "",
+                     "position": [sorted({x[0] for x in starts if x[1].startswith("Bestell") and abs(x[2] - h[2]) < 20}).index(h[0]) + 1,
+                                  len({x[0] for x in starts if x[1].startswith("Bestell") and abs(x[2] - h[2]) < 20})]}
+    return out
+
+
+def hheader_pairs(words):
+    """Pairs under horizontal "Bestell-Nr. ... | Referenz-Nr." headers: {(bestell, referenz): {attr, row_label, table_heading}}."""
+    def norm(t):  # pdfplumber gives the non-breaking hyphen U+2011 on some pages (p27 "Bestell‑Nr.")
+        return t.replace("\u2011", "-")
+    hdr = [w for w in words if norm(w[4]) in ("Bestell-Nr.", "Referenz-Nr.")]
+    out = {}
+    for hb in (w for w in hdr if norm(w[4]) == "Bestell-Nr."):
+        right = sorted((w for w in hdr if abs(w[3] - hb[3]) < 1.5 and w[0] > hb[2]), key=lambda w: w[0])
+        if not right or norm(right[0][4]) != "Referenz-Nr.":
+            continue
+        hr = right[0]
+        attr = sp(" ".join(w[4] for w in sorted(words, key=lambda w: w[0]) if abs(w[3] - hb[3]) < 1.5 and hb[2] < w[0] and w[2] < hr[0]))
+        head = [w for w in words if 8 <= hb[1] - w[3] <= 40 and hb[0] - 100 <= w[0] <= hr[2] + 50]
+        bands = sorted({round(w[3]) for w in head})
+        heading = ""
+        if bands:
+            line = sorted((w for w in head if abs(w[3] - bands[-1]) < 1.5), key=lambda w: w[0])
+            t = sp(" ".join(w[4] for w in line))
+            heading = t if t.isupper() and re.search(r"[A-ZÄÖÜ]{4}", t) else ""
+        for b in words:
+            if not (BEST.match(b[4]) and abs(b[0] - hb[0]) <= 4 and 0 < b[1] - hb[3] <= 60):
+                continue
+            line = sorted((w for w in words if abs(w[3] - b[3]) < 1.5), key=lambda w: w[0])
+            after = [w for w in line if w[0] > b[2]]
+            if not after or not REF.match(after[0][4]) or abs(after[0][0] - hr[0]) > 4:
+                continue
+            r = after[0]
+            run = []
+            for w in reversed([w for w in line if w[2] < b[0] - 2]):
+                # a part number to the left is another table's cell (p27: two tables side by side), never a row label
+                if (run and run[-1][0] - w[2] > 60) or (not run and b[0] - w[2] > 90) or BEST.match(w[4]) or REF.match(w[4]):
+                    break
+                run.append(w)
+            out[(b[4], r[4])] = {"attr": attr, "row_label": sp(" ".join(w[4] for w in reversed(run))), "table_heading": heading,
+                                  "line": " ".join(w[4] for w in line)}
+    return out
+
+
 def wide_pairs(words):
     """Same-baseline pairs 40-130 pt apart with no word between them. Returns [(bestell_word, referenz_word)]."""
     out = []
@@ -227,15 +354,31 @@ def wide_rows(page, first_pi, words, heading):
 def pass_a(path, first):
     doc = pymupdf.open(path)
     res = {}
+    chapter = ""  # last page heading (>= 18 pt) at or before this page, for pages that continue a chapter (printed pp 49-51)
     for pi, page in enumerate(doc):
+        heading0 = " ".join(s["text"].strip() for b in page.get_text("dict")["blocks"] for l in b.get("lines", [])
+                            for s in l["spans"] if s["size"] >= 18 and s["bbox"][1] < 150 and s["text"].strip())
+        if re.search(r"[A-Za-z]{4}", heading0):
+            chapter = sp(heading0)
         text = page.get_text()
         if "Bestell-Nr." not in text or "Referenz-Nr." not in text:
             continue
         words = [tuple(w[:5]) for w in page.get_text("words")]
         heading = " ".join(s["text"].strip() for b in page.get_text("dict")["blocks"] for l in b.get("lines", [])
                            for s in l["spans"] if s["size"] >= 18 and s["bbox"][1] < 150 and s["text"].strip())
+        if re.search(r"[A-Za-z]{4}", heading):
+            chapter = sp(heading)
         for (_, bn, rn), v in wide_rows(page, pi, words, heading).items():
             res[(pi + first, bn, rn)] = {**v, "printed_page": pi + first, "pdf_page": pi + 1}
+        for (bn, rn), v in hheader_pairs(words).items():
+            key = (pi + first, bn, rn)
+            if key in res and not res[key]["held"]:
+                continue
+            attr = ", ".join(x for x in (v["table_heading"], v["attr"], v["row_label"]) if x)
+            res[key] = {"printed_page": pi + first, "pdf_page": pi + 1, "bestell_nr": bn, "referenz_nr": rn,
+                        "heading": sp(heading) or chapter, "layout": "horizontal_header", "column_attribute": attr,
+                        "horizontal_header": v, "section": v["table_heading"], "rows": [{"line": v["line"]}],
+                        "held": "" if (v["attr"] or v["row_label"] or v["table_heading"]) else "no attribute"}
         prs = stacked(words)
         if not prs:
             continue
@@ -266,6 +409,20 @@ def pass_a(path, first):
                 why = "Bestell / Referenz headers differ or give no attribute"
             elif not AXLE_ATTR.match(hb[0]["attr"]):
                 why = "header attribute is not a wheel-connection column (%s)" % hb[0]["attr"]
+            if why:
+                ll = left_label_attributes(page, words, [(b, r)])[b[4]]
+                line_b = " ".join(w[4] for w in sorted((w for w in words if abs(w[3] - b[3]) < 1.5), key=lambda w: w[0]))
+                line_r = " ".join(w[4] for w in sorted((w for w in words if abs(w[3] - r[3]) < 1.5), key=lambda w: w[0]))
+                if isinstance(ll, dict):
+                    attr = ", ".join(x for x in (ll["section"], ll["sub_section"], ll["column_label"], ll["row_label"]) if x)
+                    res[(pi + first, b[4], r[4])] = {
+                        "printed_page": pi + first, "pdf_page": pi + 1, "bestell_nr": b[4], "referenz_nr": r[4],
+                        "heading": sp(heading) or chapter, "column_attribute": attr, "left_label": ll,
+                        "column_position": ll["position"], "table_groups": [], "layout": "left_label",
+                        "row_bestell_line": line_b, "row_referenz_line": line_r,
+                        "x_bestell": round(b[0], 1), "dy": round(r[3] - b[3], 1), "held": ""}
+                    continue
+                why = why + "; left-label rule: " + ll
             line_b = " ".join(w[4] for w in sorted((w for w in words if abs(w[3] - b[3]) < 1.5), key=lambda w: w[0]))
             line_r = " ".join(w[4] for w in sorted((w for w in words if abs(w[3] - r[3]) < 1.5), key=lambda w: w[0]))
             res[(pi + first, b[4], r[4])] = {
@@ -285,6 +442,8 @@ def pass_b(path, first):
             words = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in page.extract_words()]
             for b, r in stacked(words) + wide_pairs(words):
                 res.add((pi + first, b[4], r[4]))
+            for bn, rn in hheader_pairs(words):
+                res.add((pi + first, bn, rn))
     return res
 
 
@@ -296,8 +455,10 @@ def read(path, first):
     only_b = sorted(k for k in b if k not in a)
     # a number in two different pairs is held (either side)
     from collections import Counter
-    cb = Counter(r["bestell_nr"] for r in agreed)
-    cr = Counter(r["referenz_nr"] for r in agreed)
+    # distinct pairs: the same pair printed on two pages (p38 and p50 Zugösen) is not a conflict
+    pairs = {(r["bestell_nr"], r["referenz_nr"]) for r in agreed}
+    cb = Counter(b for b, _ in pairs)
+    cr = Counter(r for _, r in pairs)
     for r in agreed:
         if not r["held"] and (cb[r["bestell_nr"]] > 1 or cr[r["referenz_nr"]] > 1):
             r["held"] = "number printed in more than one pair"

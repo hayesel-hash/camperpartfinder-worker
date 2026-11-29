@@ -66,3 +66,36 @@ class StackedCellsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HorizontalHeaderPairsTest(unittest.TestCase):
+    """hheader_pairs(): word boxes copied from printed p23 (Umrüstsätze auf andere Vorderteile) and p27 (two one-row tables)."""
+
+    def test_p23_header_attribute_and_row_label(self):
+        words = [(50.7, 365.7, 109.3, 376.9, "UMRÜSTSÄTZE"), (111.7, 365.7, 126.6, 376.9, "AUF"), (129.0, 365.7, 160.6, 376.9, "ANDERE"),
+                 (163.0, 365.7, 216.8, 376.9, "VORDERTEILE"),
+                 (129.9, 393.4, 164.8, 403.7, "Bestell-Nr."), (166.8, 393.4, 215.3, 403.7, "Kugelkupplung"),
+                 (227.5, 393.4, 268.6, 403.7, "Referenz-Nr."),
+                 (50.7, 411.1, 60.1, 421.0, "bis"), (62.1, 411.1, 78.1, 421.0, "1200"), (127.3, 410.8, 155.3, 421.0, "4006476"),
+                 (226.5, 411.1, 274.5, 421.0, "05.117.30.08.0"),
+                 (50.7, 425.3, 60.1, 435.2, "bis"), (62.1, 425.3, 78.1, 435.2, "2500"), (127.3, 425.0, 155.3, 435.2, "4006477"),
+                 (226.5, 425.3, 274.5, 435.2, "05.117.30.09.0")]
+        got = sp.hheader_pairs(words)
+        self.assertEqual(set(got), {("4006476", "05.117.30.08.0"), ("4006477", "05.117.30.09.0")})
+        v = got[("4006477", "05.117.30.09.0")]
+        self.assertEqual((v["attr"], v["row_label"], v["table_heading"]), ("Kugelkupplung", "bis 2500", "UMRÜSTSÄTZE AUF ANDERE VORDERTEILE"))
+
+    def test_p27_side_by_side_tables_and_nonbreaking_hyphen(self):
+        words = [(48.4, 577.5, 83.4, 585.5, "Bestell‑Nr."), (113.6, 577.5, 154.8, 585.5, "Referenz‑Nr."),
+                 (242.0, 577.5, 276.9, 585.5, "Bestell‑Nr."), (307.2, 577.5, 348.4, 585.5, "Referenz‑Nr."),
+                 (51.0, 591.3, 79.0, 599.3, "4008386"), (113.4, 591.3, 161.4, 599.3, "05.803.02.25.0"),
+                 (244.6, 591.3, 272.6, 599.3, "4008387"), (306.9, 591.3, 354.9, 599.3, "05.803.02.26.0")]
+        got = sp.hheader_pairs(words)
+        self.assertEqual(set(got), {("4008386", "05.803.02.25.0"), ("4008387", "05.803.02.26.0")})
+        # the left table's cells on the same baseline are not the right table's row label
+        self.assertEqual(got[("4008387", "05.803.02.26.0")]["row_label"], "")
+
+    def test_number_not_under_its_header_is_not_paired(self):
+        words = [(129.9, 393.4, 164.8, 403.7, "Bestell-Nr."), (227.5, 393.4, 268.6, 403.7, "Referenz-Nr."),
+                 (140.0, 410.8, 168.0, 421.0, "4006476"), (226.5, 411.1, 274.5, 421.0, "05.117.30.08.0")]
+        self.assertEqual(sp.hheader_pairs(words), {})

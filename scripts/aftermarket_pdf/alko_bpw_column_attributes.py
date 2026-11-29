@@ -16,7 +16,7 @@ A pair is resolved only when its Bestell-Nr. word and its Referenz-Nr. word each
 (header left edge -3 to +16 pt from the number's left edge; header columns are >= 40 pt apart) and both headers give the same attribute text; otherwise it stays
 held. Page images are checked by eye (the header text is clean in the text layer, but this is one pass).
 
-usage: python3 -I alko_bpw_column_attributes.py <pdf> <pairs.json from alko_bpw_reference_pairs.py --json> <out.json>
+usage: python3 -I alko_bpw_column_attributes.py <pdf> <pairs.json from alko_bpw_reference_pairs.py --json> <out.json> [--to-next]
 """
 import json
 import re
@@ -29,20 +29,27 @@ def sp(s):
     return " ".join(s.replace("\xad", "").split())
 
 
-def headers(page):
+def headers(page, to_next=False):
+    """to_next=True (--to-next): a header takes the diagonal lines of its own band (vertical overlap) up to the next header
+    start to its right, at most 50 pt - for headers that wrap over five lines (printed p82 "Referenz-Nr. zweite Achse | für
+    Tandem incl. Widerlager | geschweißt (ohne | Bremsseilzüge)* | DB 1805 | 5/ø112/R12": the last line starts 37 pt right)."""
     rot = []
     for b in page.get_text("dict")["blocks"]:
         for l in b.get("lines", []):
             if abs(l["dir"][1]) > 0.1:
                 t = sp("".join(s["text"] for s in l["spans"]))
                 if t:
-                    rot.append((l["bbox"][0], t))
+                    rot.append((l["bbox"][0], t, l["bbox"][1], l["bbox"][3]))
     rot.sort()
     starts = [r for r in rot if re.match(r"^(Bestell|Referenz)-Nr\.", r[1])]
     out = []
     for s in starts:
         kind = "B" if s[1].startswith("Bestell") else "R"
-        members = [r[1] for r in rot if s[0] < r[0] < s[0] + 35 and r not in starts]
+        if to_next:
+            nxt = min([t[0] for t in starts if t[0] > s[0]] + [s[0] + 50])
+            members = [r[1] for r in rot if s[0] < r[0] < nxt and r not in starts and r[2] < s[3] and r[3] > s[2]]
+        else:
+            members = [r[1] for r in rot if s[0] < r[0] < s[0] + 35 and r not in starts]
         first = re.sub(r"^(Bestell|Referenz)-Nr\.\s*/?\s*", "", s[1])
         out.append({"x0": s[0], "kind": kind, "attr": sp(" ".join([first] + members))})
     return out
@@ -61,7 +68,7 @@ def groups(page):
     return lab, xz
 
 
-def main(pdf, pairs_json, out):
+def main(pdf, pairs_json, out, to_next=False):
     doc = pymupdf.open(pdf)
     rows = [r for r in json.load(open(pairs_json))["rows"] if r.get("multi")]
     res, held = [], []
@@ -70,7 +77,7 @@ def main(pdf, pairs_json, out):
         pg = r["pdf_page"]
         if pg not in cache:
             p = doc[pg - 1]
-            cache[pg] = (p.get_text("words"), headers(p), groups(p))
+            cache[pg] = (p.get_text("words"), headers(p, to_next), groups(p))
         words, hdr, (lab, xz) = cache[pg]
         bw = [w for w in words if w[4] == r["bestell_nr"]]
         rw = [w for w in words if w[4] == r["referenz_nr"]]
@@ -93,4 +100,4 @@ def main(pdf, pairs_json, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    main(sys.argv[1], sys.argv[2], sys.argv[3], "--to-next" in sys.argv[4:])
