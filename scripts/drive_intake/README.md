@@ -2220,3 +2220,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     every page used. Still held: p27 Verschraubungssätze ZEA (no diagonal header), 8 second-axle pairs on printed p82 (the Referenz header
     wraps over more lines than the window), p48 (2 numbers paired differently elsewhere). Not yet read: ~700 Referenz-Nr. on pages whose
     Bestell-Nr. is not on the same line.
+- 29 Nov ~21:19 UK run (session_017XuwiPERTvR1FHFba3i3uP, :19): **25 PDFs registered** (all in Michael's folder, uploaded 21:17-21:22 with
+  "CamperPartMatch_UK_EU_Source_Manifest_2026-11-29_Adria_Knott_AL-KO.md"; every hash matches the manifest) and all 25 processed: 13 done,
+  12 held. **73 new parts** (Truma 22, AL-KO 20, Dometic 16, Thetford 11, Alde 4), **no cross-maker links**. Key `drops-2026-11-29-intake-pert-dh`
+  (13 drops). Results tab rows A505:A529; message 132 (reply to 130 / 131).
+  - **`scripts/aftermarket_pdf/short_parts_sheets.py`** (new) - three one-table sheets: `seitz_dok_de` (German 2009 Seitz DOK "Pos | Benennung |
+    BG | VEP", e.g. Mini-Heki S DOK 1142 p4; seitz_spare_parts.py does not match it), `alde_sv` (Swedish "Reservdelar till Alde Compact 3030":
+    description then "Art. nr. NNNNNNN"), `pls_table` (PLS "Picture No | PLS Part No | Dometic Part No | Description": only the maker-headed
+    column is read; pass B rows = bands between the Word cell hairline rects, because a wrapped description is vertically centred and its first
+    line sits nearer the row above). Test `tests/test_short_parts_sheets.py`. New sources `alde-spare-parts-sheets-drive-supplied` and
+    `pls-mini-heki-s-service-parts-dometic-drive-supplied` (distributor_catalogue, printed publisher "PLS"; the manifest says Pennine Leisure
+    Supplies, plsgroup.co.uk - not printed in the PDF).
+  - Readers reused unchanged: thetford_eu_spare_list.py + cell guard (C2/C3/C4 0426: 52 rows all known; T1152; T1156), alko_eti_sheet.py
+    (811231, 811237, 811567; 811157 only the left table - pdfplumber find_tables misses the right one), truma_tcpdf_spare_list.py (Aventa comfort,
+    Aventa eco, S 5002 covers). T1152 69233227SP held by hand: printed on the "Door panel" sub-line of an unshaded cell spanning items 11-16.
+  - PLS "PLS Part No" codes equal Seitz's own BG codes (BG2331 ... = DOK 1142), i.e. the sheet effectively pairs old Seitz BG -> new Dometic
+    446000xxxx numbers, but PLS labels them as its own codes: not linked (no seller-stated supersession lane).
+  - Held: Adria 2012 basic spare parts list (~154 codes printed with inner spaces in several shapes - stored form needs Larry), Knott 08-2012
+    both splits (subset fonts without a Unicode map: digits are control characters \x13-\x1c - OCR needed, never decode the font), Knott 02-2018
+    six splits (older edition of the held 2024 Chassis Components catalogue: spec matrices, unbranded ID-Nr. lamps, Winterhoff / Jost / Aspöck
+    under Knott numbers), Cheval Liberté Finland (dealer stock codes), AL-KO ETI 811158 (2003 German layout with spaced numbers; 25 of 26
+    numbers known, only 605 495 new), Truma gas regulators Feb 2019 (single-pack numbers all known; bulk-pack codes not loaded).
+  - Manifest leads not used: AL-KO 700771 / 700764 "BEARING LM 67048/ LM 67010" + Timken's own listing = inference (industry-standard bearing
+    question); IRMI distributor supersessions and AL-KO 1213889 -> 1732461 from dealer web pages (no seller-stated supersession lane).
