@@ -1686,3 +1686,42 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Next candidates for the second-maker table: Berger pp 001-023 (AL-KO 35 + Alde 10; no v1 document yet - register AL-KO as the v1
     publisher first), MF Campingwelt splits pp 044-344 (~1,900 Hersteller cells, never loaded), Coast to Coast, Vecam, Euro Accessoires, the
     other-brand tables of Dexter V1-24.
+- 29 Nov ~12:50 UK run (session_017XuwiPJo9GtdCY91U5YMbS, :49): **69 new PDFs in Michael's folder**, all uploaded under laurencechayes@gmail.com:
+  32 at 12:21-12:27 UTC with `Caravan_Source_Index_2026-11-29.md` (a lead list with original URLs / SHA-256s - the Drive copies of unsplit files
+  match it) and 37 more at 13:13-13:16 UTC (Trigano Service 2018 / 2021 chapters, ECIM 2015, Forzaline 2022, Lagerhaus 2026, Reimo water 2022,
+  Fiamma 2017, Hofstad BPW 2023, Thetford fridge lists, Heki 3 legacy list, AL-KO ETI 811584; no index yet). All 69 registered (Rulquin 2 as
+  `aftermarket_xref` p10, appliance lists p20, others p50). 33 processed (4 done, 29 held), the 36 later ones left `new`.
+  **105 new Alde, 40 new AL-KO and 140 new Whale parts (285), 388 existing parts evidenced; no cross-maker links.**
+  - **Rulquin 2026 (HUMAN DECISION NEEDED)**: "Trailers Equipment est une marque commerciale de RULQUIN, entreprise Trigano" (p3). The brake-cable
+    tables (PDF pp 61-62) print TE codes (1FK71xx) beside columns headed CODE AL-KO / CODE KNOTT that hold Rulquin's own 1TR stock codes; the AL-KO
+    numbers (247282-247289, 299710-299714) and Knott 33921-1.xx in the source index come only from Rulquin's old -> new reference index (pp 165-166,
+    no brand printed) plus AL-KO ETI 811712's cable lengths - an inference across documents, not published. p63 ("N° KNOTT" 35006.10-.28 beside TE
+    1FK7155-7160) and p66 (CODE AL-KO 1213885-1213890 shoe kits beside "GÉNÉRIQUE" TE 1FK7161-7164) are comparison rows without
+    replaces / equivalent wording. Questions for Larry in the register notes.
+  - `alde_service_parts.py`: the 2006 manual heading form ("6:1" line, then "ARTICLE NUMBERS ON EXPLODED DIAGRAM (For spare parts, see page 13)";
+    "8:0" then "SPARE PARTS") - the section-number line must come right before it. Compact 3010 manual: 39 rows (6 new), drop 903a5eddf1f7af7d.
+  - `alde_catalogue_blocks.py` takes the document title as a third argument; Alde No 23 (GB, 2016.08, same layout as No 25): 381/381 number lines
+    agree, 322 rows (99 new, 223 existing), 107 held; drop f67923f720ba1f5e, source `alde-products-spare-parts-no23-drive-supplied`.
+  - **`scripts/aftermarket_pdf/alko_eti_sheet.py`** - AL-KO "ETI" one-page spare-parts sheets (Pos. | Bezeichnung | Material-Nr. or Item |
+    Description | Part No., one or two ruled tables). Logical row = one Pos cell. One number -> all description lines; several numbers -> base
+    line(s) on no number's baseline + each number's own variant line ("Umlenkhebel ... montiert - iH=90:27"); variant text glued onto the base
+    line (ETI 811712 Bowden cables "MOUNTABLE BOWDEN CABLE 350 / 546 LONG" / "530 / 726 LONG" ...), footnote marks (*, +, ++, ** **), empty
+    descriptions and text in the number cell (DIN / NATO / Italien towing eyes) are held. Pass A: pymupdf words + grid from the thin filled
+    rects (verticals crossing the header row, horizontals crossing the Pos column); pass B: pdfplumber find_tables rows (a row whose Pos cell is
+    None continues the previous Pos). pymupdf's own find_tables finds nothing on the Ghostscript sheets. Loaded 811258, 811269, 811270, 811276,
+    811611, 811712 (134 rows, 40 new; source `alko-eti-spare-parts-sheets-drive-supplied`, one drop per sheet). ETI 811584 (Mammut mover,
+    header "Drawing No.", descriptions start further left) fails pass A -> held for an extension.
+  - **`scripts/aftermarket_pdf/whale_service_assemblies.py`** - Whale Service Assemblies Catalogue 1999: 13.8 pt product headings, "<number>
+    <title>" on one baseline in the left (x0 65-76) or right (x0 285-300) number column, "Containing:" + qty lines (no numbers). Lines are
+    grouped by baseline regardless of size (headings like "... Pump Mk.2 (discontinued 1984)" mix sizes) and split into column segments at
+    gaps > 20 pt (two-column pages glued the right column's number into left titles before). Holds: wrapped titles, small (< 7.5 pt) fraction
+    glyphs near the title, titles that differ between printings (the same title under several headings = one row listing every heading).
+    186/186 number lines agree; 140 rows, all new Whale parts (drop 7d5f0232e63cc57f, source `whale-service-assemblies-catalogue-1999-drive-supplied`).
+    Not read: model-identification tables ("GP0650 introduced 1993") and the BP / CS / LD / EL ranges printed in other layouts.
+  - Held after a first look: Thetford European spare-parts compendiums 2012 (5 files: multi-layout; fridge numbers with dashed colour suffixes
+    "623026-07" that no DB Thetford part has; cooker volume mostly Spinflo "PART CODE" lists), Fiamma 2021 price list (6 splits: callout drawings +
+    Code / EUR list, no names; pp 001-021 has 134 numbers not in the DB), Bremsen Schöbel 2026 (6 splits: Bestell-Nr. under maker headings only
+    sometimes, "not necessarily original parts ... original numbers for comparison only"), REMIS 2026-27 (vehicle-application matrices), Dometic
+    Prostor PW awnings (template numbers "5001001 - z", position pairing), Reich easydriver 2023 (small reader needed; Reich not a DB maker).
+  - Drops this run: key `drops-2026-11-29-intake-pjo9-dh` (DH-agreed, encrypted locally). Results tab rows A290:A311. Tests:
+    `tests/test_drive_intake_pjo9_readers.py` (ETI naming rules, the 2006 Alde heading, Whale column segments and wrapped titles).

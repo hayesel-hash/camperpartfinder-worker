@@ -18,16 +18,25 @@ usage: python3 -I alde_service_parts.py <pdf> <out.json> "<product label>"
 import hashlib, json, re, sys
 
 HEAD = re.compile(r"^\d+\.\s+(EXPLODED DRAWING|SPARE PARTS)\s*$")
+# 2006 manuals (Compact 3010): "6:1<tab>" on its own line, then "ARTICLE NUMBERS ON EXPLODED DIAGRAM (For spare parts, see
+# page 13)"; "8:0<tab>" then "SPARE PARTS".  The section number line must come right before the heading.
+HEAD_2006 = {re.compile(r"^ARTICLE NUMBERS ON EXPLODED DIAGRAM\b"): "EXPLODED DRAWING", re.compile(r"^SPARE PARTS$"): "SPARE PARTS"}
+SECNO = re.compile(r"^\d{1,2}:\d$")
 LINE = re.compile(r"^(?:\d{1,2}\.\s+)?(\d{4}) (\d{3})(?!\d)\s*(.*)$")
 CALLOUT = re.compile(r"^\d{1,2}\.$")
 D4, D3 = re.compile(r"^\d{4}$"), re.compile(r"^\d{3}$")
 
 
 def section_of(lines):
-    for l in lines:
-        m = HEAD.match(l.strip())
+    L = [l.strip() for l in lines]
+    for k, l in enumerate(L):
+        m = HEAD.match(l)
         if m:
             return m.group(1)
+        if k and SECNO.match(L[k - 1]):
+            for rx, sec in HEAD_2006.items():
+                if rx.match(l):
+                    return sec
     return None
 
 

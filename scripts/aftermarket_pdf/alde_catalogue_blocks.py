@@ -21,7 +21,8 @@ of one block with the same name, a number printed with two different names, name
 Alde prints some numbers with a space ("1900 875"); the drop stores "1900875" (the supplied lane allows no spaces).
 Only rows on which both passes give the same number and name are kept.
 
-usage: python3 -I alde_catalogue_blocks.py <pdf> <out.json> [--sha-check <sha256>]
+usage: python3 -I alde_catalogue_blocks.py <pdf> <out.json> [<document title>]
+(No 23, 2016.08 edition: same layout; pass its title, e.g. "Alde Products & Spare parts No 23 (GB)")
 Output: supplied-documents JSON (rows page|n|number|description|section) plus held rows and pass differences.
 """
 import hashlib
@@ -327,7 +328,7 @@ def read(pdf_path):
     return out_a, out_b, held_a, held_b, doc.page_count
 
 
-def main(pdf, outp):
+def main(pdf, outp, doc_title="Alde Products & Spare parts No 25 (UK)"):
     sha = hashlib.sha256(open(pdf, "rb").read()).hexdigest()
     a, b, ha, hb, pages = read(pdf)
     sa, sb = set(a), set(b)
@@ -369,7 +370,7 @@ def main(pdf, outp):
         n[pg] = n.get(pg, 0) + 1
         lines.append(f"{pg}|{n[pg]}|{key}|{name.replace('|', '/')}|{code}")
     held += twice
-    out = {"doc": sha, "pages": pages, "title": "Alde Products & Spare parts No 25 (UK)",
+    out = {"doc": sha, "pages": pages, "title": doc_title,
            "extraction": "alde_catalogue_blocks.py: pass A pymupdf dict lines, pass B pdfplumber words by column anchor and baseline; "
                          "rows kept only where both passes give the same number and name",
            "verification": "two independent passes agree on every loaded row; page images checked",
@@ -382,4 +383,4 @@ def main(pdf, outp):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

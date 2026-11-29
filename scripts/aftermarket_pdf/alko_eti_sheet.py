@@ -1,0 +1,206 @@
+"""Two-pass reader for AL-KO "ETI" spare-parts sheets (Ersatzteilinformation, one page: exploded drawing + one or two ruled
+tables "Pos. | Bezeichnung | Material-Nr." (German) or "Item | Description | Part No." (English), e.g. ETI 811269, 811712).
+
+A logical row is one Pos / Item cell (a merged Pos cell can span several number lines).  Naming rules, the same in both passes:
+  - one number in the row: name = every description line of the row, joined;
+  - several numbers: each number needs a description line on its own baseline (its variant, e.g. "iH=90:27") and the row
+    needs at least one description line on no number's baseline (the base, e.g. "Umlenkhebel mit Gelenkkopf ... montiert");
+    name = base + " - " + variant.  Anything else (variant text glued onto the base line, two-line sub-cells) is held.
+  - footnote markers ("*", "+", "++", "** **") in a description or number cell hold the row: their meaning is a sheet note.
+  - rows with no number (order-by-stamp notes such as "Bestellung siehe Einprägung Zn.-Nr. AE") are skipped; rows whose
+    description cell is empty are held.
+Pass A: pymupdf words; columns from the vertical rules (thin filled rects) crossing the header row, logical rows from the
+horizontal rules that cross the Pos column.  Pass B: pdfplumber find_tables (its own cell geometry); a logical row starts at
+a row whose Pos cell exists and runs over the following rows whose Pos cell is merged (None); words from pdfplumber.
+Rows are kept only when both passes give the same (number, name).
+usage: python3 -I alko_eti_sheet.py <out.json> "<eti label>" <pdf> [<pdf> ...]
+"""
+import hashlib, json, re, sys
+
+NUM = re.compile(r"^\d{5,10}$")
+MARK = re.compile(r"^(\*+|\++)$")
+HDR_NUM = {"Material-Nr.", "No."}
+HDR_POS = {"Pos.", "Item"}
+HDR_DESC = {"Bezeichnung", "Description"}
+
+
+def clean(s):
+    return " ".join(s.split())
+
+
+def lines_of(words, tol=2.5):
+    """words (x0, y0, x1, y1, text) -> [(yc, [words sorted by x])] grouped by vertical centre"""
+    out = []
+    for w in sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0])):
+        yc = (w[1] + w[3]) / 2
+        if out and abs(out[-1][0] - yc) <= tol:
+            out[-1][1].append(w)
+        else:
+            out.append([yc, [w]])
+    return [(yc, sorted(ws, key=lambda w: w[0])) for yc, ws in out]
+
+
+def name_row(desc_words, num_words):
+    """-> (rows [(number, name)], held [(number|None, reason, text)])"""
+    nums = [w for w in num_words if NUM.match(w[4])]
+    other = [w for w in num_words if not NUM.match(w[4])]
+    dl = lines_of(desc_words)
+    dtext = clean(" ".join(" ".join(w[4] for w in ws) for _, ws in dl))
+    if not nums:
+        return [], ([] if not other else [(None, "no number in the row", clean(" ".join(w[4] for w in other)) + " | " + dtext)])
+    if other or any(MARK.match(w[4]) for w in desc_words):
+        return [], [(w[4], "footnote marker or text in the number cell", dtext) for w in nums]
+    if not dl:
+        return [], [(w[4], "no description printed", "") for w in nums]
+    if len(nums) == 1:
+        return [(nums[0][4], dtext)], []
+    nl = lines_of(nums)
+    if len(nl) != len(nums):
+        return [], [(w[4], "two numbers on one line", dtext) for w in nums]
+    used, var = set(), {}
+    for yc, ws in nl:
+        hit = [i for i, (dy, _) in enumerate(dl) if abs(dy - yc) <= 3]
+        if len(hit) != 1:
+            return [], [(w[4], "number without its own description line", dtext) for w in nums]
+        used.add(hit[0]); var[ws[0][4]] = clean(" ".join(w[4] for w in dl[hit[0]][1]))
+    base = clean(" ".join(" ".join(w[4] for w in ws) for i, (_, ws) in enumerate(dl) if i not in used))
+    if not base:
+        return [], [(w[4], "variant lines without a separate base line", dtext) for w in nums]
+    return [(n, f"{base} - {v}") for n, v in var.items()], []
+
+
+def headers(words):
+    """-> list of tables {pos_x, desc_x, num_x0, num_x1, y1} from the header words"""
+    tabs = []
+    for w in words:
+        if w[4] in HDR_NUM:
+            if w[4] == "No." and not any(v[4] == "Part" and abs(v[1] - w[1]) < 2 and 0 < w[0] - v[2] < 8 for v in words):
+                continue
+            row = [v for v in words if abs((v[1] + v[3]) / 2 - (w[1] + w[3]) / 2) < 3 and v[0] < w[0]]
+            pos = [v for v in row if v[4] in HDR_POS]
+            desc = [v for v in row if v[4] in HDR_DESC]
+            if not pos or not desc:
+                continue
+            p, d = max(pos, key=lambda v: v[0]), max(desc, key=lambda v: v[0])
+            if not p[0] < d[0] < w[0]:
+                continue
+            tabs.append({"pos_x": p[0], "desc_x": d[0], "hdr_x0": w[0], "hdr_x1": w[2], "y": (w[1] + w[3]) / 2})
+    return tabs
+
+
+def pass_a(page):
+    words = [tuple(w[:5]) for w in page.get_text("words")]
+    H, V = [], []
+    for dr in page.get_drawings():
+        for it in dr["items"]:
+            if it[0] == "re":
+                r = it[1]
+                if r.height < 2 and r.width > 2:
+                    H.append(((r.y0 + r.y1) / 2, r.x0, r.x1))
+                elif r.width < 2 and r.height > 2:
+                    V.append(((r.x0 + r.x1) / 2, r.y0, r.y1))
+            elif it[0] == "l":
+                a, b = it[1], it[2]
+                if abs(a.y - b.y) < 0.5:
+                    H.append((a.y, min(a.x, b.x), max(a.x, b.x)))
+                elif abs(a.x - b.x) < 0.5:
+                    V.append((a.x, min(a.y, b.y), max(a.y, b.y)))
+    out, held = [], []
+    for t in headers(words):
+        xs = sorted({round(x, 1) for x, y0, y1 in V if y0 - 1 <= t["y"] <= y1 + 1})
+        left = [x for x in xs if x < t["pos_x"]]
+        mid1 = [x for x in xs if t["pos_x"] < x < t["desc_x"]]
+        mid2 = [x for x in xs if t["desc_x"] < x < t["hdr_x0"]]
+        right = [x for x in xs if x > t["hdr_x1"]]
+        if not (left and mid1 and mid2 and right):
+            continue
+        x0, xa, xb, x1 = max(left), max(mid1), max(mid2), min(right)
+        bottom = max(y1 for x, y0, y1 in V if abs(x - xb) < 1 and y0 - 1 <= t["y"] <= y1 + 1)
+        pmid = (x0 + xa) / 2
+        ys = sorted({round(y, 1) for y, a, b in H if a - 1 <= pmid <= b + 1 and t["y"] < y <= bottom + 1})
+        for ya, yb in zip(ys, ys[1:]):
+            def cell(c0, c1):
+                return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
+            r, h = name_row(cell(xa, xb), cell(xb, x1))
+            out += r; held += h
+    return out, held
+
+
+def pass_b(pdf_path):
+    import pdfplumber
+    out, held = [], []
+    with pdfplumber.open(pdf_path) as pdf:
+        pg = pdf.pages[0]
+        words = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in pg.extract_words(x_tolerance=1.5, y_tolerance=2)]
+        for t in pg.find_tables():
+            rows = t.rows
+            if not rows or len(rows[0].cells) != 3:
+                continue
+            hdr = clean(" ".join(w[4] for w in words if rows[0].cells[0] and _inside(w, rows[0].bbox)))
+            if not any(h in hdr for h in HDR_NUM) or not any(h in hdr for h in HDR_POS):
+                continue
+            xs = [c for c in rows[0].cells]
+            xa, xb, x1 = xs[1][0], xs[2][0], xs[2][2]
+            groups = []
+            for r in rows[1:]:
+                if r.cells[0] is not None or not groups:
+                    groups.append([r.bbox[1], r.bbox[3]])
+                else:
+                    groups[-1][1] = r.bbox[3]
+            for ya, yb in groups:
+                def cell(c0, c1):
+                    return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
+                r, h = name_row(cell(xa, xb), cell(xb, x1))
+                out += r; held += h
+    return out, held
+
+
+def _inside(w, bb):
+    cx, cy = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
+    return bb[0] <= cx <= bb[2] and bb[1] <= cy <= bb[3]
+
+
+def read(pdf_path):
+    import pymupdf
+    doc = pymupdf.open(pdf_path)
+    if not doc.permissions & pymupdf.PDF_PERM_COPY:
+        raise SystemExit("copy/extraction not permitted by the PDF's owner password: not read")
+    page = doc[0]
+    title = clean(page.get_text().splitlines()[0])
+    a, ha = pass_a(page)
+    b, hb = pass_b(pdf_path)
+    return title, a, b, ha, hb
+
+
+def main(outp, label, *pdfs):
+    res = []
+    for f in pdfs:
+        sha = hashlib.sha256(open(f, "rb").read()).hexdigest()
+        title, a, b, ha, hb = read(f)
+        sb, sa = set(b), set(a)
+        agree = [r for r in a if r in sb]
+        rows, seen, conflict = [], {}, set()
+        for num, name in agree:
+            if num in seen and seen[num] != name:
+                conflict.add(num)
+            seen.setdefault(num, name)
+        n = 0
+        lines = []
+        for num, name in agree:
+            if num in conflict or any(l.split("|")[2] == num for l in lines):
+                continue
+            n += 1
+            lines.append(f"1|{n}|{num}|{name.replace('|', '/')[:200]}|1")
+        held = [{"number": h[0], "reason": h[1], "text": h[2]} for h in ha]
+        held += [{"number": r[0], "reason": "passes disagree (pass A only)", "text": r[1]} for r in a if r not in sb]
+        held += [{"number": r[0], "reason": "passes disagree (pass B only)", "text": r[1]} for r in b if r not in sa]
+        held += [{"number": c, "reason": "number printed with two names on the sheet", "text": ""} for c in sorted(conflict)]
+        res.append({"file": f, "doc": sha, "pages": 1, "title": title, "rows": "\n".join(lines), "n_rows": len(lines),
+                    "pass_a": len(a), "pass_b": len(b), "agree": len(agree), "held": held})
+        print(json.dumps({"sha16": sha[:16], "title": title[:60], "a": len(a), "b": len(b), "agree": len(agree), "rows": len(lines),
+                          "held": len(held)}, ensure_ascii=False))
+    json.dump({"label": label, "sheets": res}, open(outp, "w"), ensure_ascii=False, indent=0)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
