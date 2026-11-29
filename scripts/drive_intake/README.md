@@ -1785,7 +1785,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 29 Nov ~14:20 UK run (session_017XuwiPTBvm8HhWuumeve9s, :19): **22 new files registered** from Michael's folder (Michael's ChatGPT batch 3:
   21 PDFs + `Caravan_Source_Index_2026-11-29_Batch_3.md`; Michael's Claude: the Major Appliances xref CSV with messages 109 / 110). All 22
   processed (10 done, 12 held); **10 new cross-maker links**, **136 new parts** (Dometic Seitz 99, AL-KO 24, fridge models 13). Messages 108
-  (Michael's ChatGPT), 109, 110 answered with **111**. Results tab rows A323:A331 (the append inserted them above the 13:53 rows; nothing lost).
+  and 111 (Michael's ChatGPT), 109, 110 answered with **112** (written as 111; Michael's ChatGPT's own 111 arrived at 14:31 while it was
+  being written, so it was renamed 112 and its first line now names 111 too - re-list the folder just before choosing NN). Results tab rows A323:A331 (the append inserted them above the 13:53 rows; nothing lost).
   - **`scripts/aftermarket_pdf/thetford_conversion_chart.py`** - Thetford "Conversion overview" refrigerator chart (01/24, 3 A3 pages, two tables
     per page). Groups start at the "INSTALLED MODEL" bars; installed-column cells from the drawn cell rules; a row's brand only from a label in
     its own cell ("Dometic" / "Dometic model" / "Thetford model") - the Thetford logo is vector art, so Thetford rows come out unbranded (not
