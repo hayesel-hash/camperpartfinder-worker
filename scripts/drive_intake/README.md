@@ -2316,6 +2316,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     35 pt - resolves the 8 printed p82 second-axle pairs (five-line "Referenz-Nr. zweite Achse" header). Without the option the output is
     unchanged; with it no previously resolved attribute in split 2 changes (checked).
   - Still held in the supplement: p56 4012865 and p82 row 1 4021305 / 45.32.368.620 (pymupdf only), p48 (2), p116 4021557 / 4021567 (both
-    against 05.803.11.77.0), p127 (1), p51 4003522.
+    against 05.803.11.77.0), p51 4003522. Printed p127 is an example type plate (BPW article 46.24.379.183 -> AL-KO ETI-Nummer 827030, a
+    parts-card number) - nothing to load; the page also prints AL-KO service-portal login details, which the intake does not use.
   - Sheets: the Results tab has an empty block at rows 356-379; `append_values` with range A1 lands there (table detection stops at 355).
     Write with `update_values` at the row after the last filled row instead (read the tail first).
