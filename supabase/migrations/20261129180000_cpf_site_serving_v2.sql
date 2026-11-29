@@ -5,8 +5,9 @@
 --  1. Every part with a verified replacement relationship gets an indexable page. The thin-page index hold is off
 --     (index_min_alternatives_unnamed = 1) and claims whose only evidence is a named manufacturer document held as a
 --     private copy (Drive) now count: they are cited by document title and page, never linked.
---  2. pages_for_replacement_only_parts (default true, as BoatPartMatch): parts that are only listed AS a replacement
---     keep their page. Set false to publish pages only for parts that themselves have a replacement.
+--  2. pages_for_replacement_only_parts (default false, Larry 27 Nov 2026: "product pages only for parts with at least
+--     one replacement part"): a part that is only listed AS someone else's replacement gets no page of its own; it is
+--     still shown on the pages of the parts it replaces and answered by search and /api/lookup/.
 --  3. Copy-detection tells (BoatPartMatch 28 Nov 2026): the page RPC returns a secret per-page seed.
 --  4. User-agent strings of unidentified bots only (BoatPartMatch 28 Nov 2026), to block scrapers by name.
 --  5. IndexNow submitter (Bing, Copilot, ChatGPT search, Yandex, Seznam): new and changed URLs, hourly, via pg_net.
@@ -17,7 +18,7 @@
 
 alter table rv_private.site_policy_v1
   add column if not exists publish_nonpublic_sources boolean not null default true,
-  add column if not exists pages_for_replacement_only_parts boolean not null default true,
+  add column if not exists pages_for_replacement_only_parts boolean not null default false,
   add column if not exists tell_key text not null default replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', ''),
   add column if not exists indexnow_key text,
   add column if not exists indexnow_enabled boolean not null default false,
@@ -173,6 +174,11 @@ begin
   left join rv_private.store_sources_v1 ss on ss.id = sp.store_id
   where sp.status = 'published' and sp.url ~ '^https://'
   order by sp.part_id, sp.store_id, sp.fetched_at desc nulls last;
+
+  -- Marketplace listings (eBay exact products, 20261129190000_cpf_ebay_v1), when that migration is applied.
+  if to_regprocedure('rv_private.cpf_refresh_ebay_listings_v1()') is not null then
+    perform rv_private.cpf_refresh_ebay_listings_v1();
+  end if;
 
   update rv_private.site_parts_v1 sp set has_page = true from rv_private.site_pages_v1 pg where pg.part_id = sp.part_id;
 
