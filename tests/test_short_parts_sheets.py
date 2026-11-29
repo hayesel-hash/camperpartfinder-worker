@@ -2,7 +2,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts", "aftermarket_pdf"))
-from short_parts_sheets import alde_a_lines, ART, BG, DOM  # noqa: E402
+from short_parts_sheets import alde_a_lines, pls_a, ART, BG, DOM, PIC  # noqa: E402
+import pymupdf  # noqa: E402
 
 
 def test_alde_sheet_lines_callouts_and_unnumbered_first_item():
@@ -24,3 +25,19 @@ def test_patterns():
     assert ART.match("Art. nr. 3010301") and ART.match("Art.nr. 3030012") and not ART.match("Art. nr. 3010 301")
     assert BG.match("BG 2331").group(1) == "2331" and not BG.match("BG 70 Z")
     assert DOM.match("4460000044") and not DOM.match("S/O") and not DOM.match("BG2331")
+
+
+def test_pls_sub_items_and_part_number_header():
+    """PLS Heki 3 Plus prints sub-items 9A / 9B / 13A; Heki 2 and Midi Heki Electronic head the column "Dometic Part Number".
+    A 9-digit number (446000091) and slash shorthand (4460000240/1/2) are not read as numbers."""
+    assert PIC.match("9A") and PIC.match("13") and not PIC.match("540E12") and not PIC.match("S/O")
+    doc = pymupdf.open()
+    page = doc.new_page()
+    lines = ["Heki 3 Plus", "Picture No", "PLS Part No", "Dometic Part Number", "Description",
+             "8", "S/O", "4460000154", "Crank Gear", "9A", "540E12", "4460000155", "Seal No Ventilation",
+             "12", "S/O", "446000091", "Mounting Trestle", "13A", "BG1256", "4460000146", "Exterior Frame Only",
+             "14", "S/O", "4460000240/1/2", "Mounting Trestle Various"]
+    for i, t in enumerate(lines):
+        page.insert_text((40, 40 + 14 * i), t, fontsize=9)
+    assert pls_a(page) == [("8", "4460000154", "Crank Gear"), ("9A", "4460000155", "Seal No Ventilation"),
+                           ("13A", "4460000146", "Exterior Frame Only")]

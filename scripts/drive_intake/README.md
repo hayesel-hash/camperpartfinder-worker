@@ -2273,3 +2273,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Still not read in the supplement: p56 4012865 / 46.21.379.601 (pdfplumber misses the cell); stacked cells whose labels stand left of
     the header in other layouts - p38 Zugösen-Umrüstsätze (7: "DIN-Zugöse (d=40 mm)" etc.), pp 50-51 Auflageböcke / ZAV (25); pp 23, 25
     (no headers), 2 pairs at the top of p112 (no header), p127 (1).
+- 29 Nov ~22:19 UK run (session_017XuwiKoQV2BHyjX15L6YTD, :19): **23 PDFs registered** (Michael's folder, uploaded 22:16-22:17 UK with
+  "CamperPartMatch_UK_EU_Source_Manifest_2026-11-29_Genfitt_Swift_Heki.md"; every hash matches the manifest) and all 23 processed: 15 done,
+  8 held. **805 new parts** (Ifor Williams 690, Dometic 102, AL-KO 13), **no cross-maker links**. Key `drops-2026-11-29-intake-kot-dh`
+  (14 drops). Results tab rows A532:A554; message 135 (reply to 133 / 134).
+  - `short_parts_sheets.py` pls_table extended: header "Dometic Part Number" as well as "Dometic Part No"; picture numbers with a letter
+    (Heki 3 Plus 9A / 9B / 13A, regex `PIC`). Six PLS Heki tables -> source `pls-heki-rooflight-service-parts-dometic-drive-supplied`
+    (distributor_catalogue, printed publisher PLS): 102 new Dometic 446000xxxx parts. Not loaded: "446000091" (9 digits as printed),
+    "4460000240/1/2/3/4/811" (slash shorthand). Test added to `tests/test_short_parts_sheets.py`.
+  - Unchanged readers: alko_eti_sheet.py (ETI 811134, 811469, 811526, 811874, 811958: 13 new, 38 variant / footnote rows held),
+    ifor_williams_code_desc.py (2014/16 edition, Westwood-hosted copy: 2,022 agreed rows, 690 new codes; P0085 "replaces older type" names
+    no old number), thule_spare_parts_price_list.py (Residence / Panorama / Veduta 2020: 56 rows, all existing).
+  - **Genfitt 2020 "OE REF" catalogue held** for Larry's own-brand / distributor decision (message 126 class): Genfitt G-codes are stock
+    numbers; maker-logo blocks give maker numbers in the OE REF column (Knott SB048, AL-KO 1224334, Bradley KIT255) but the split mixes
+    makers; seven "GENFITT ..." own-brand damper blocks (pp 8, 9, 14, 15: DK630028011 -> SB040, DK630824035 -> KIT3220, DK630824030 ->
+    KIT259, DK630024003 -> KIT260 ...) are the only cross-maker candidates. The manifest's bearing-kit pairs (p66 G12438 -> "SB005 571000")
+    are stock codes against unbranded OE numbers.
+  - Held: Pennine / BCA Converter Parts Catalogue 2023 x4 (same layout as the held 5th edition; p5 "DRM5380 Replaces RM42381L" is a
+    distributor's whole-fridge model statement), Heil & Sohn 2019 (spaced AL-KO numbers "173 054 1 ALKO", "OE Vergl.-Nr. nur zu
+    Vergleichszwecken"), Agados 2017 (Czech Excel price list "Kód | Produkt | Cena": Agados codes mixed with bought-in numbers; Agados not a
+    DB manufacturer - reader not written), Swift 2026 handbook (fitment). Thule Smart Panels PNL900-07: instructions only, done.

@@ -7,7 +7,7 @@ layouts (argument 3):
                 above (two Montagerahmen roof-thickness variants share Pos 30).  VEP (pack unit) is dropped.
   alde_sv       Alde Swedish one-page "Reservdelar till Alde Compact 3030" sheet (InDesign 2023): a description
                 (optionally "<callout>.") followed by "Art. nr. NNNNNNN" / "Art.nr. NNNNNNN".
-  pls_table     PLS spare-parts table (Word 2025): Picture No | PLS Part No | Dometic Part No | Description.  Only the
+  pls_table     PLS spare-parts table (Word 2025): Picture No | PLS Part No | Dometic Part No[/Number] | Description.  Only the
                 column headed with the maker's name ("Dometic Part No") is read as a part number (distributor-catalogue
                 rule); the PLS column is the seller's own code and is never a part.  "S/O" cells are not numbers.
 
@@ -142,21 +142,22 @@ def alde_a_lines(lines):
 
 # ---------------------------------------------------------------- pls_table
 DOM = re.compile(r"^\d{10}$")
+PIC = re.compile(r"^\d{1,2}[A-Z]?$")  # picture numbers; Heki 3 Plus prints sub-items 9A / 9B / 13A
 
 
 def pls_a(page):
     lines = [clean(l) for l in page.get_text().splitlines()]
     lines = [l for l in lines if l]
-    if "Dometic Part No" not in lines:
+    if "Dometic Part No" not in lines and "Dometic Part Number" not in lines:
         return []
     i = lines.index("Description") + 1
     rows = []
     while i + 3 < len(lines) + 1:
-        if not re.match(r"^\d{1,2}$", lines[i]):
+        if not PIC.match(lines[i]):
             break
         pic, own, dom = lines[i], lines[i + 1], lines[i + 2]
         j, desc = i + 3, []
-        while j < len(lines) and not re.match(r"^\d{1,2}$", lines[j]):
+        while j < len(lines) and not PIC.match(lines[j]):
             desc.append(lines[j]); j += 1
         if DOM.match(dom):
             rows.append((pic, dom, clean(" ".join(desc))))
@@ -179,7 +180,7 @@ def pls_b(ppage):
     rows = []
     for a, b in bands:
         ws = sorted([w for w in words if a < (w["top"] + w["bottom"]) / 2 < b], key=lambda w: (round(w["top"]), w["x0"]))
-        pic = [w["text"] for w in ws if w["x1"] < dom_x - 80 and re.match(r"^\d{1,2}$", w["text"])]
+        pic = [w["text"] for w in ws if w["x1"] < dom_x - 80 and PIC.match(w["text"])]
         dom = clean(" ".join(w["text"] for w in ws if dom_x <= w["x0"] < desc_x))
         desc = clean(" ".join(w["text"] for w in ws if w["x0"] >= desc_x))
         if len(pic) == 1 and DOM.match(dom):
