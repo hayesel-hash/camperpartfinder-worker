@@ -1295,3 +1295,6 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     rule); 385311066 printed "12vdc REPLACEMENT MOTOR" on guide p104 (the 24VDC motor elsewhere; misprint, already in the DB); colour
     conflicts as before. **For Larry**: 385880076 is printed "8100 SHORT SERIES BOWL KIT - WHITE" (guide p40) and "8900 SHORT SERIES BOWL KIT -
     WHITE" (p50); 385311730 / 385311731 now also appear as "4700 BOWL KIT - WHITE / BONE" (guide pp 83-86) besides 4300/4400, 9300 and 9400.
+  - Split pp 001-033 pages 21 and 27 (OCR, 44 rows): every number is already loaded from this split's other sheets (apart from the colour
+    conflicts 385340177 / 385345377), so nothing was loaded. All OCR sheets of the four SeaLand splits are now done except the two scanned
+    page images in pp 067-099 (split pp 1, 9); pp 001-033 still waits for the model index pages (pp 3-11).
