@@ -2022,3 +2022,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     holding a Whale-shaped number or fraction glyphs stays held, and so does any next line not followed by "Containing:" (component lists
     such as AK3037 "Outer collars"). 201 agreed number lines (was 186); supplement 1 under drop 7d5f0232e63cc57f: 8 new Whale parts.
     AK8050 left out by hand (p67 "...set of serviceable parts" vs p69 "...set serviceable parts for Mk.5").
+- 29 Nov ~18:40 UK run (session_017XuwiN8XjqJ3xEcbLtCvqc, :19): 19 new PDFs in Michael's folder (uploaded 18:13-18:17 UK with
+  "CamperPartMatch_UK_EU_Source_Manifest_2026-11-29_Baldinger_Trailer_Pool.md"; every Drive hash equals the manifest) registered and all
+  processed: 2 done, 17 held. **270 new Baldinger parts, 1 Baldinger supersession, 54 Thetford parts evidenced; no cross-maker links.**
+  Message 122 (Michael's Claude: no new CSV, Trailblazer roof-vent lead = fitment wording) answered with **123**. Results tab rows
+  A421:A439. Drops key `drops-2026-11-29-intake-mn8x-dh` (DH-agreed, encrypted locally).
+  - **`scripts/aftermarket_pdf/baldinger_spare_parts.py`** - Baldinger AG "Ersatzteilkatalog inkl. Explosionszeichnungen" (gültig ab
+    1.4.2026, Word, 71 pp): ruled "Pos | Bezeichnung | Trucknr" tables; pass A pymupdf `find_tables`, pass B pdfplumber `extract_tables`,
+    rows kept when page, Pos, number and description agree. Default pages = 2 to the page before the TOC entry "Elektromaterial" (p35):
+    the accessory chapters (Vignal lamps, Sörensen lifts, compressors, "Bild | Artikelbeschreibung | Art.Nr.") are Baldinger order
+    numbers for other makers' products = seller numbers, not read. Inside the axle chapters a row whose description names another maker
+    (ALKO / AL-KO, Knott, Maxxis, Trailermaxx, Vignal ...) is held for the same reason; "mit Loctite 278" in a screw description is not a
+    maker name. Superscript footnote marks are stripped ("Bremssattel⁹" was read "Bremssattel9"; `flags & 1` spans after a word). Cells
+    with several numbers ("2672 / 5181" hose + nut, fastener sets) are held. pymupdf sees no table on pp 15, 30, 32 (pdfplumber does): only
+    5413, 8420, 5181 there are not loaded from another page. Manufacturer **Baldinger** added; source
+    `baldinger-spare-parts-catalogue-2026-drive-supplied`; drop f8a4165592ca86f6 (447 rows, 270 new). Legacy-map v2: 2672 -> 8104 (UL brake
+    hose -> steel-braided, "Wird ersetzt durch 8104", condition "Bei Wechsel Achsweise ersetzen", p5; also pp 11/15) - 1 claim. Test
+    `tests/test_baldinger_spare_parts.py`.
+  - Thetford C250 0925 (SPL-Cassette-Toilet-C250.pdf, newer edition of the held C250 list): thetford_eu_spare_list.py + cell guard
+    unchanged; drop 9c5cb564484ee753, 54 rows, 0 new, 54 evidenced (50755 / 93420 now have pages). Same guard holds as the older list.
+  - **Dimatec 2024-2025** (8 splits, Italian distributor): every number is a Dimatec order code = 3-digit group + article ("110 3402.616"
+    Truma Combi spares, "010 3030-9090" Alde Compact 3030, "200 PAN72BDT-BX" own lights); no maker-number column. The DB holds Truma
+    34020-61600 where Dimatec prints 110 3402.616: reading the suffix as Truma's number is inference -> all held.
+  - **Trailer Pool Hauptkatalog No 12** (9 splits): same as the held 2021 catalogue (Trailer Pool stock numbers; other makers' types are
+    fitment). Aspöck "ID-Nr." lamp tables pp 289-307; p54 "Alternative: 016 008 001" pairs two Trailer Pool codes -> all held.
