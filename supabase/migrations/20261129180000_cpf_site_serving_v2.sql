@@ -295,7 +295,7 @@ begin
     url := 'https://api.indexnow.org/indexnow',
     body := jsonb_build_object('host', v_host, 'key', pol.indexnow_key,
       'keyLocation', pol.site_origin || '/' || pol.indexnow_key || '.txt', 'urlList', to_jsonb(v_urls)),
-    headers := jsonb_build_object('Content-Type', 'application/json; charset=utf-8'),
+    headers := jsonb_build_object('Content-Type', 'application/json'),
     timeout_milliseconds := 20000) into v_req;
   insert into rv_private.site_indexnow_v1 (url, lastmod, submitted_at, request_id)
   select url, lastmod, now(), v_req from pg_temp.cpf_indexnow_batch
