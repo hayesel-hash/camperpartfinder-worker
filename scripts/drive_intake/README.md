@@ -1007,7 +1007,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Context for Larry's goal: rv_private.camper_part_relationship_coverage_v1 shows ~79,800 published parts, ~1,500 with a relationship
     (1.9%). Loading parts lists with no counterpart lowers that share; the families still `new` are mostly that kind.
 - 29 Nov ~01:19 UK run (session_017XuwiNBKuF2aNkDTjCxCRX): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration
-  (Michael's folder: message 77 from Michael's Claude, answered with 78). 37 files processed: 12 done, 25 held. **2,169 new Ifor Williams
+  (Michael's folder: message 77 from Michael's Claude, answered with 78). 43 files processed: 12 done, 31 held. **2,169 new Ifor Williams
   parts** and 653 new Böckmann parts (Ifor Williams had 2: the two codes Maypole's cross-references named); P0528 (target of the published Maypole MP1995 claim) is
   now evidenced by Ifor Williams' own catalogue. No new cross-maker links.
   - **Drop keys by Diffie-Hellman: `scripts/supplied/dh_drop_key.py`** (RFC 3526 group 14). `init <dir> <key_id>` keeps a random
@@ -1053,3 +1053,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - "Caravan Rooflights Windows and Ventilation Parts Catalogue 2026" (3 splits) is the **PLS Group** (UK distributor) Product Catalogue
     2026: one code per tile; the Heki spare codes are Seitz / Dometic numbers (8 of 15 BG codes already Dometic parts) but are never
     labelled as the maker's number -> held with the Trigano X-reference question.
+  - First looks of 00:35 confirmed and held: IRMI (2 splits; distributor-stated AL-KO / Knott same-maker "ersetzt Nr." supersessions -
+    no seller-stated supersession lane yet), Schuhknecht (fitment), AGM Ricambi 2024 / 2026 (AGM stock codes), Vapormatic 2013 (268 own
+    codes with "Common applications"; the OE-number disclaimer is printed but no OE numbers are - a Vapormatic document that prints them
+    would link straight to the Ifor Williams parts loaded this run). Results tab rows A179:A221.
