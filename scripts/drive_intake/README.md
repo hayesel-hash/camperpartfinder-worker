@@ -1760,3 +1760,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Lagerhaus batch-2 comparison table (Knott 402677.001 / AL-KO 1224800 ... against Lagerhaus article numbers): the Lagerhaus numbers are the
     retailer's own stock numbers, so they can never become replacement links; the Lagerhaus splits are still `new` for identity evidence.
   - Drops this run: key `drops-2026-11-29-intake-lqhp-dh` (DH-agreed, encrypted locally). Results tab rows A312:A322.
+- 29 Nov ~13:49 UK run (session_017XuwiMLexyMwfrd9Hvfmng, :49): 1 new PDF registered - Michael's ChatGPT uploaded the unchanged
+  **Trailblazer RV "Major Appliances" catalogue pages 309-321** (message 108 from Michael's ChatGPT; the PDF the held p315 xref CSV cites),
+  registered as aftermarket_xref / priority 10 (family `trailblazer rv`). 8 files processed (1 done, 7 held); **4 new AL-KO parts**, 3 existing
+  evidenced; no cross-maker links. No families left `new`.
+  - **Trailblazer RV Section I** (FrameMaker 2012 distributor catalogue): held. Its replacement statements never name the replacing maker:
+    p311 "REPLACEMENT WATER HEATER GAS CONTROLS" (Order # | Mfr. # | Old Mfr. # | ... | Replace Part #: #110-501 / RV-50A -> "Morflo 32312;
+    Phillips NP-S622004-02; ITT/General Control on Atwood Bowen models", #110-509 / RV-50D -> "Morflo 32303, 690-0140, Phillips Mobil-Temp
+    NP-062084-00"), p315 "60389 #110-504 or #110-509 ... (Replaces #3200289)" (so the p315 CSV stays held, now confirmed word for word on the
+    page), p317 combination gas valve #710-201 "will replace Traco / Coleman / DuoTherm" numbers. Camco screens, Dinosaur boards and the Suburban
+    "Conversion Kit to replace Atwood 6-Gallon Models" are model-level fitment. 123 "#" maker numbers on the 13 pages are not in the DB; makers are
+    logos / block headings in a 3-column layout -> waits for the distributor multi-column block reader (same as Section K).
+  - **Reimo Wasser / Sanitär 2022** (4 splits, German retail catalogue) and **Lagerhaus 2026** (2 splits): held, nothing loaded. Reimo: own
+    article numbers only, no maker numbers. Lagerhaus: own 8-digit Art. Nr.; split 2 p37 gives 7 "Vergleichsnummer" (KNOTT 25655C02, KNOTT
+    402677001, AL-KO 1224800, UNIVERSAL 1224801, AL-KO 623749, AL-KO 247283 / 247288) - a retailer's own stock number can never be the replacing
+    part, 4 of the maker numbers are already in the DB; the other comparison numbers are tractor filters (out of scope).
+  - **`alko_eti_sheet.py` extended** for ETI 811584 (Mammut AMS1 mover, "Item | Description | Drawing No."): "Drawing No." is a number header;
+    pass B keeps find_tables row bands but takes the column boundaries from pdfplumber's vertical edges crossing the header row whenever
+    find_tables' header cells contradict the header words (the exploded drawing's ~79k line segments put the Item / Description boundary at
+    x 116 while "Description" starts at x 74). Earlier sheets, whose header cells contain their header words, read exactly as before.
+    7/7 rows agree; drop 0bdf3a03afee3161 (source `alko-eti-spare-parts-sheets-drive-supplied`, key `drops-2026-11-29-intake-mlex-dh`,
+    DH-agreed, encrypted locally): 4 new, 3 existing. Test `tests/test_alko_eti_drawing_no.py`.
+  - Results tab rows A326:A330.

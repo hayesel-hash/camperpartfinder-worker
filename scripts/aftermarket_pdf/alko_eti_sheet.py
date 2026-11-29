@@ -1,5 +1,6 @@
 """Two-pass reader for AL-KO "ETI" spare-parts sheets (Ersatzteilinformation, one page: exploded drawing + one or two ruled
-tables "Pos. | Bezeichnung | Material-Nr." (German) or "Item | Description | Part No." (English), e.g. ETI 811269, 811712).
+tables "Pos. | Bezeichnung | Material-Nr." (German) or "Item | Description | Part No." / "Drawing No." (English), e.g. ETI 811269,
+811712, 811584).
 
 A logical row is one Pos / Item cell (a merged Pos cell can span several number lines).  Naming rules, the same in both passes:
   - one number in the row: name = every description line of the row, joined;
@@ -11,7 +12,10 @@ A logical row is one Pos / Item cell (a merged Pos cell can span several number 
     description cell is empty are held.
 Pass A: pymupdf words; columns from the vertical rules (thin filled rects) crossing the header row, logical rows from the
 horizontal rules that cross the Pos column.  Pass B: pdfplumber find_tables (its own cell geometry); a logical row starts at
-a row whose Pos cell exists and runs over the following rows whose Pos cell is merged (None); words from pdfplumber.
+a row whose Pos cell exists and runs over the following rows whose Pos cell is merged (None); words from pdfplumber.  When
+find_tables' header cells contradict the header words (ETI 811584: the exploded drawing's 79k line segments make it put the
+Item / Description boundary at x 116 while "Description" starts at x 74), the column boundaries come from pdfplumber's own
+vertical edges crossing the header row instead (row bands still from find_tables).
 Rows are kept only when both passes give the same (number, name).
 usage: python3 -I alko_eti_sheet.py <out.json> "<eti label>" <pdf> [<pdf> ...]
 """
@@ -74,7 +78,7 @@ def headers(words):
     tabs = []
     for w in words:
         if w[4] in HDR_NUM:
-            if w[4] == "No." and not any(v[4] == "Part" and abs(v[1] - w[1]) < 2 and 0 < w[0] - v[2] < 8 for v in words):
+            if w[4] == "No." and not any(v[4] in ("Part", "Drawing") and abs(v[1] - w[1]) < 2 and 0 < w[0] - v[2] < 8 for v in words):
                 continue
             row = [v for v in words if abs((v[1] + v[3]) / 2 - (w[1] + w[3]) / 2) < 3 and v[0] < w[0]]
             pos = [v for v in row if v[4] in HDR_POS]
@@ -141,6 +145,21 @@ def pass_b(pdf_path):
                 continue
             xs = [c for c in rows[0].cells]
             xa, xb, x1 = xs[1][0], xs[2][0], xs[2][2]
+            hw = [w for w in words if _inside(w, rows[0].bbox)]
+            hp = [w for w in hw if w[4] in HDR_POS]
+            hd = [w for w in hw if w[4] in HDR_DESC]
+            hn = [w for w in hw if w[4] in HDR_NUM | {"Part", "Drawing"}]
+            if hp and hd and hn and not (xs[0][0] <= (hp[0][0] + hp[0][2]) / 2 <= xs[0][2]
+                                         and xs[1][0] <= (hd[0][0] + hd[0][2]) / 2 <= xs[1][2]):
+                yh = (hd[0][1] + hd[0][3]) / 2
+                ev = sorted({e["x0"] for e in pg.edges if e["orientation"] == "v" and e["top"] - 1 <= yh <= e["bottom"] + 1})
+                n0, n1 = min(w[0] for w in hn), max(w[2] for w in hn)
+                a = [x for x in ev if hp[0][2] < x < hd[0][0]]
+                b = [x for x in ev if hd[0][2] < x < n0]
+                c = [x for x in ev if x > n1]
+                if not (a and b and c):
+                    continue
+                xa, xb, x1 = max(a), max(b), min(c)
             groups = []
             for r in rows[1:]:
                 if r.cells[0] is not None or not groups:
