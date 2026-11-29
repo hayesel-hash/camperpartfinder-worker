@@ -1349,3 +1349,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Not read yet: pp 12-26 heater / installation kit tables (vehicle make / model / engine / year columns - kit identities whose
     descriptions are application data), pp 88-178 Eberspaecher **Kalori** A/C, electric heater and water heater pages (maker-name
     question: Kalori brand under Eberspaecher), p178 accessories. No unit test (needs the real page geometry).
+- 29 Nov ~07:20 UK run (session_017XuwiMyWkWsAvJAKXYY5s5, :19): no new PDFs or CSVs in any CamperPartMatch folder since the 06:49 run (only
+  new Drive files: Michael's ChatGPT message 92 and Michael's Claude message 93, answered with **94**). Held cross-maker sources re-checked:
+  **Dometic "Home Anywhere" RV Product Catalog 2025, PDF p44 right-hand page (printed p87) "Upgrading from Norcold / Instamatic / Sibir to
+  Dometic"** had not been read (only p40 water heaters were). **56 new cross-maker replacement claims** (72 pairs published, 16 of them
+  already published from the 2014 chart), **4 new Dometic parts** (DM2672, DM2682, DM2872, DM2882), source
+  `dometic-anywhere-rv-catalog-2025-fridge-upgrade` (kind aftermarket_manufacturer_pdf, publisher Dometic).
+  - **`scripts/aftermarket_pdf/dometic_upgrade_chart_2025.py`** - right half (x > 612) of the 1224-pt spread; sections "Upgrading from <brand>
+    to Dometic"; columns cut at the header cells' left edges; pass A pymupdf spans (one span per cell), pass B pdfplumber words merged per
+    column; both must give identical rows. Option splitting reuses `split_options` from `dometic_fridge_replacement_chart.py` (bare "2354" /
+    "2882" take the prefix only because RM2354 / DM2882 are printed in full on the page). "(closest option)" kept as
+    `qualifiers.closest_option` + `dometic_wording` and in `conditions`; both cabinet sizes on every claim; dimensions kept as printed (some
+    have no inch mark). Extra holds (never corrected): a bare number after a prefixed ORIGINAL model ("N510, 512"); a slash pair whose second
+    model is not the first plus a suffix ("N841/N871.3"); a Dometic model printed with replacement heights more than 1" apart on different
+    rows - the rows off the model's most common height are held (DM2672 / DM2682 at 59.94" on the 8310, 878, 482/483/682/683/841, 8010 and
+    8682 rows vs 53.75" on 10 rows). The 22 held pairs are in `aftermarket_assertions_v1` with status `held` and the reason. **For Larry**:
+    those Norcold rows look like a Dometic misprint (59.94" is the DM2872 / DM2882 height); they stay held unless he says which models to use.
+    No unit test (needs the real page geometry).
+  - Not staged from this catalogue: left-hand p44 "Replacing Older Models" (old Dometic -> Dometic, "No Direct Replacement" - same wording
+    decision as the 2019 chart pp 2-7); p13 "Coleman to Penguin II conversion kit" 9108750462 / 3314537.014 and "Coleman / GE to Brisk II /
+    FreshJet 3 Conversion Kit" 9108750461 / 3314537.000 (no Coleman / GE part number named, like the Furrion kit); p25 "Fits Carefree, LCI &
+    Dometic" fabrics (fitment). Still waiting: Item number / Legacy number tables (pp 4-18, 32-35, 38, 40, 42-43) for a legacy-map v2 reader;
+    door-panel / accessory identity tables on p44.
+  - Dexter V1-24 pp 194-258 re-checked: the GENUINE DEXTER left/right brake tables hold only K23-... kit numbers that are all in the DB and
+    short-form 23-xxx numbers (short-form decision pending), so no extension was written.
