@@ -2118,8 +2118,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     ALKO / BPW / KNOTT" (fitment) and an unbranded "Cross reference number". 723 such labels in the four splits.
 - 29 Nov ~19:50 UK run (session_017XuwiNCx9NgtFf2B3BqUVe, :49): 6 new PDFs in Michael's folder (uploaded 19:36-19:39 UK by Michael's
   ChatGPT) registered: 5 Dinosaur Electronics instruction sheets and "CamperPartMatch_Numbered_Aftermarket_Source_Pack_2026-11-29.pdf".
-  Processed 17 files (the 6 new ones, the 5 same-maker lists the 19:19 run left `new`, and Dexter seal chart, Timken seal guide and the
-  3 Sargent files from the 20:03-20:09 batch): 11 done, 3 held, 3 skipped. **29 new cross-maker links** (Dexter seal chart 26; Suburban
+  Processed 16 files (the 6 new ones, the 5 same-maker lists the 19:19 run left `new`, and Dexter seal chart, Timken seal guide and the
+  3 Sargent files from the 20:03-20:09 batch): 10 done, 3 held, 3 skipped. **29 new cross-maker links** (Dexter seal chart 26; Suburban
   232613 and Atwood 37875 -> Dinosaur FAN 50 PLUS; Norcold 628672 -> Dinosaur 6212XX), **106 new parts** from parts lists (Thule 59,
   Alde 43, Thetford 4) plus 29 OEM / seal-maker parts created by the aftermarket lane and 5 aftermarket-side parts (Dinosaur 1, Dexter 4).
   Results tab rows A468:A483 (read the last filled row, then `update_values`). DH key `drops-2026-11-29-intake-nci-dh`.
