@@ -1267,7 +1267,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     cbf4982f99602f93 (same key): 67 rows, **35 new Dometic (SeaLand) parts** (4310 flush-mechanism spares, manual-override guides, retrofit water
     valve kit, 9300/9400 water-valve / jet-valve / base kits, control module, swing check valves), 32 existing evidenced. Supplement 3 (split pp 13-14,
     guide pp 46-47 MasterFlush 8600 / 8700 tall: 13 rows, 11 new expected - bowl kits, flapper valve, DBH control module, status panel, flush handle
-    switch 385311703 printed with 9 digits here) was pushed; see the register note for whether it was ingested. **Left out for Larry**: 385311730 /
+    switch 385311703 printed with 9 digits here) ingested: 13 rows, **11 new**, 2 existing evidenced. Run total: **73 new Dometic (SeaLand)
+    parts**, 172 rows. **Left out for Larry**: 385311730 /
     385311731 are printed "4300/4400 BOWL KIT" (guide p34), "9300 BOWL KIT" (pp 53-54) and "9400 BOWL KIT" (p55) - same numbers, three model
     names. Not image-checked yet (reader output in the run, not loaded): split pp 2, 7-9, 12, 17, 18, 23, 28, 29 of pp 034-066 (p12 is the
     MasterFlush "KIT, ..." list with dealer-style wording and an OCR-garbled "864086/49" model run - needs a zoomed check), split pp 21 and 27 of
