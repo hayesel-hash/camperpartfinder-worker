@@ -99,6 +99,9 @@ A listed replacement is what the cited source says, not a fitment guarantee: che
 ## Use and licensing
 
 Public pages may be read, indexed and cited by search engines and AI assistants answering people's questions; please cite the page and its source. Bulk extraction, catalogue reconstruction and model training need a licence: see the [terms of use](${ORIGIN}/terms/).
+
+## Related
+- [BoatPartMatch](https://boatpartmatch.com/): the sister site for marine engine and boat equipment parts, built the same way. Where the same maker's part number is in both databases, the lookup's \`also_on\` field links to it.
 `;
 
 export const OPENAPI = {

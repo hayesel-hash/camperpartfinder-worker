@@ -265,8 +265,10 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + '<main class="part-page' + (wide ? ' wide' : '') + '">' + body + '</main>' + FOOTER + '</body></html>';
 }
 export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a>';
+export const SISTER_LINE = 'Boat parts? Our sister site <a href="https://boatpartmatch.com/">BoatPartMatch</a> does the same for marine engines and equipment.';
 export const FOOTER = '<footer><p>CamperPartFinder lists part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to the catalogue it comes from. A cross-reference is not a guarantee that a part fits your vehicle: check the cited source, model, year and serial number before buying, and use a qualified technician for gas, electrical, brake and other safety-critical work.</p>'
   + '<p><a href="/">Search</a> · <a href="/parts/">Manufacturers</a> · <a href="/categories/">Categories</a> · <a href="/ai/">For AI tools</a> · <a href="/terms/">Terms &amp; database rights</a> · <a href="/privacy/">Privacy</a></p>'
+  + '<p>' + SISTER_LINE + '</p>'
   + '<p>As an eBay Partner, CamperPartFinder may be compensated if you make a purchase through an eBay link.</p></footer>';
 
 const crumbs = (items) => '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › '
@@ -275,6 +277,15 @@ const crumbs = (items) => '<nav class="breadcrumbs" aria-label="Breadcrumb"><a h
 function identityLine(p) {
   if (!p.identity || !p.identity.source_url) return '';
   return '<p class="identity muted small">Part number documented by ' + sourceLink({...p.identity, source_public: true}) + '.</p>';
+}
+
+// The same maker's same part number is also in the BoatPartMatch (marine) database: link to its page there, or to
+// a search there when it has no page yet (nofollow: a search result is not a page to index).
+export function sisterLine(p) {
+  const s = p && p.sister;
+  if (!s || !/^https:\/\/boatpartmatch\.com\/(parts\/[a-z0-9-]+\/[a-z0-9-]+\/|\?part=[A-Za-z0-9]{1,40})$/.test(String(s.url || ''))) return '';
+  return '<p class="sister muted small">Also in our marine database: <a href="' + esc(s.url) + '"' + (s.page === true ? '' : ' rel="nofollow"')
+    + '>' + esc(p.manufacturer + ' ' + p.number) + ' on BoatPartMatch</a>.</p>';
 }
 
 // --- Part page -------------------------------------------------------------------------------------------
@@ -307,7 +318,7 @@ export function renderPartPage(data, brandSlug, numberSlug) {
     : '<div class="thumb" aria-hidden="true">' + PART_ICON + '</div>';
   body += '<section class="hero">' + thumb + '<div><h1>' + esc(label) + '</h1>' + (nameLine ? '<p class="name">' + nameLine + '</p>' : '')
     + '<p class="count"><b>' + esc(fmt(new Set(allAlts.map((a) => a.brand + '|' + a.number)).size)) + '</b> documented cross-reference' + (new Set(allAlts.map((a) => a.brand + '|' + a.number)).size === 1 ? '' : 's') + '</p>'
-    + identityLine(first) + '</div></section>';
+    + identityLine(first) + sisterLine(first) + '</div></section>';
   body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
   if (own.length) {
     body += '<section class="buy-box listings"><h2>Buy ' + esc(label) + '</h2><div class="listing-grid">'
@@ -389,7 +400,7 @@ export function renderSearchPage(data, query) {
     const opts = {perBrand: 0};
     const ownBuy = listingButtons(p.part_id, p.listings);
     body += '<section class="result card"><h2>' + (p.page_url ? '<a href="' + esc(p.page_url) + '">' + esc(label) + '</a>' : esc(label)) + '</h2>'
-      + (p.name ? '<p class="name">' + esc(p.name) + '</p>' : '') + identityLine(p)
+      + (p.name ? '<p class="name">' + esc(p.name) + '</p>' : '') + identityLine(p) + sisterLine(p)
       + (alts.length ? '<p class="answer">' + esc(summarise(label, alts).join(' ')) + '</p>'
         : '<p class="notice">No verified replacement found yet for ' + esc(label) + '. We have the part number from its maker’s catalogue, but no documented replacement or cross-reference.</p>')
       + (ownBuy ? '<div class="buy">' + ownBuy + '</div><p class="muted small">' + esc(listingNote(p.listings)) + '</p>' : '')
@@ -410,6 +421,10 @@ export function renderSearchPage(data, query) {
 const publishedBrands = (brands) => [...(brands || [])].filter((b) => b && SLUG.test(String(b.slug || '')) && b.name && Number(b.pages) > 0)
   .sort((x, y) => String(x.name).localeCompare(String(y.name)));
 
+// Brands with part pages on BoatPartMatch whose parts are also fitted to caravans, motorhomes and RVs (29 Nov 2026).
+export const SISTER_BRANDS = [['jabsco', 'Jabsco', 'Water pumps and toilets'], ['johnson-pump', 'Johnson Pump', 'Pumps and impellers'],
+  ['kohler', 'Kohler', 'Generators'], ['cummins', 'Cummins', 'Engines and generators'], ['ancor', 'Ancor', 'Wire and terminals']];
+
 export function renderBrandIndex(data) {
   const origin = data.origin || ORIGIN;
   const brands = publishedBrands(data.brands);
@@ -419,6 +434,10 @@ export function renderBrandIndex(data) {
   body += '<p class="lead">' + fmt(total) + ' part numbers from ' + brands.length + ' manufacturers, each with at least one documented replacement or cross-reference and a cited source.</p><ul class="brand-grid">';
   for (const b of brands) body += '<li><a href="/parts/' + esc(b.slug) + '/"><b>' + esc(b.name) + '</b><span>' + esc(plural(b.pages, 'part', 'parts')) + '</span></a></li>';
   body += '</ul>';
+  body += '<section class="sister-brands"><h2>Pumps, generators and electrics also used on boats</h2>'
+    + '<p class="muted">These makers’ parts are covered on our sister site for marine parts, BoatPartMatch.</p><ul class="brand-grid">'
+    + SISTER_BRANDS.map(([slug, name, what]) => '<li><a href="https://boatpartmatch.com/parts/' + slug + '/"><b>' + esc(name) + '</b><span>' + esc(what) + '</span></a></li>').join('')
+    + '</ul><p class="muted small">All marine manufacturers: <a href="https://boatpartmatch.com/parts/">BoatPartMatch</a>.</p></section>';
   return shell({title: 'Caravan, motorhome & RV part manufacturers | ' + SITE,
     description: 'Browse ' + brands.length + ' caravan, motorhome and RV part manufacturers and ' + fmt(total) + ' part numbers with sourced replacements and cross-references.',
     canonical: origin + '/parts/', body});

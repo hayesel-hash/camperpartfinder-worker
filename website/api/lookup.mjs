@@ -39,7 +39,11 @@ export function toLookup(data) {
           printed_statement: a.statement || null},
         restrictions: restrictionNotes(a), interchange: a.interchange || null, verified_at: a.verified_at || null,
       })),
-      sellers: (p.listings || []).map((l) => ({seller: l.seller, product_page_via: ORIGIN + '/go/' + l.store + '/' + p.part_id + '/'})),
+      sellers: (p.listings || []).map((l) => ({seller: l.seller, product_page_via: ORIGIN + '/go/' + l.store + '/' + p.part_id + '/',
+        ...(l.marketplace === true ? {exact_product_listing: true, price: l.price ?? null, currency: l.currency || null,
+          condition: l.condition || null, checked_at: l.checked_at || null} : {})})),
+      also_on: p.sister && /^https:\/\/boatpartmatch\.com\//.test(String(p.sister.url || ''))
+        ? [{site: 'BoatPartMatch (marine parts)', url: p.sister.url, same_part: true}] : [],
     };
   });
   return {

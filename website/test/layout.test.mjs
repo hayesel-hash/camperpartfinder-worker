@@ -68,3 +68,17 @@ test('tells: seeded variations change spacing and wording only; never the facts,
   assert.ok(variants.every((v) => strip(v).length > 0));
   assert.match(plain, /"@id":"https:\/\/camperpartfinder\.com\/parts\/grote\/41160\/#page"/);
 });
+
+test('sister site: footer link, marine brands on the manufacturer index, same-part links', async () => {
+  const {renderBrandIndex, sisterLine, SISTER_BRANDS} = await import('../api/_lib/render.mjs');
+  const html = renderPartPage(page([alt(1)], {sister: {site: 'BoatPartMatch', page: false, url: 'https://boatpartmatch.com/?part=41160'}}), 'grote', '41160');
+  assert.match(html, /Our sister site <a href="https:\/\/boatpartmatch\.com\/">BoatPartMatch<\/a>/);
+  assert.match(html, /<a href="https:\/\/boatpartmatch\.com\/\?part=41160" rel="nofollow">Grote 41160 on BoatPartMatch<\/a>/);
+  assert.match(sisterLine({manufacturer: 'Jabsco', number: '2551', sister: {page: true, url: 'https://boatpartmatch.com/parts/jabsco/2551/'}}), /href="https:\/\/boatpartmatch\.com\/parts\/jabsco\/2551\/">/);
+  assert.equal(sisterLine({manufacturer: 'X', number: '1', sister: {url: 'https://evil.example/'}}), '');
+  const idx = renderBrandIndex({brands: [{slug: 'grote', name: 'Grote', pages: 3}]});
+  for (const [slug] of SISTER_BRANDS) assert.ok(idx.includes('https://boatpartmatch.com/parts/' + slug + '/'));
+  const {toLookup} = await import('../api/lookup.mjs');
+  const j = toLookup({parts: [{manufacturer: 'Dometic', number: '9600000535', alternatives: [], listings: [], sister: {url: 'https://boatpartmatch.com/?part=9600000535'}}]});
+  assert.deepEqual(j.parts[0].also_on, [{site: 'BoatPartMatch (marine parts)', url: 'https://boatpartmatch.com/?part=9600000535', same_part: true}]);
+});
