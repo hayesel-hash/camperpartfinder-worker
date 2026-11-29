@@ -55,3 +55,21 @@ def test_dh_exchange_gives_both_sides_the_same_key():
     shared_b = pow(pow(2, a, dh.P), b, dh.P)
     assert hashlib.sha256(str(shared_a).encode()).digest() == hashlib.sha256(str(shared_b).encode()).digest()
     assert dh.P.bit_length() == 2048
+
+
+def test_boeckmann_title_number_description_rows():
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts", "aftermarket_pdf"))
+    import boeckmann_catalogue as bk
+    lines = [
+        (197, 100, "Widget Ring 45 mm", True), (197, 112, "1000001", False),
+        (197, 125, "Widget ring complete 45 mm, for", False), (197, 138, "drawbar KX 20", False),
+        (197, 151, "GEWICHT: 0,020 kg", False),
+        (197, 190, "Widget Set AB 2051A", True), (197, 205, "u. AB", True), (197, 220, "1000002", False),
+        (197, 233, "Spare set AB2051A and AB", False),
+        # a title with two number lines is held
+        (197, 280, "Twin", True), (197, 292, "1000003", False), (197, 305, "1000004", False),
+    ]
+    rows, held = bk.rows_from(lines)
+    assert rows == [("1000001", "Widget Ring 45 mm - Widget ring complete 45 mm, for drawbar KX 20"),
+                    ("1000002", "Widget Set AB 2051A u. AB - Spare set AB2051A and AB")]
+    assert held == [{"title": "Twin", "numbers": ["1000003", "1000004"]}]

@@ -1007,8 +1007,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Context for Larry's goal: rv_private.camper_part_relationship_coverage_v1 shows ~79,800 published parts, ~1,500 with a relationship
     (1.9%). Loading parts lists with no counterpart lowers that share; the families still `new` are mostly that kind.
 - 29 Nov ~01:19 UK run (session_017XuwiNBKuF2aNkDTjCxCRX): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration
-  (Michael's folder: message 77 from Michael's Claude, answered with 78). 29 files processed: 11 done, 18 held. **2,169 new Ifor Williams
-  parts** (Ifor Williams had 2: the two codes Maypole's cross-references named); P0528 (target of the published Maypole MP1995 claim) is
+  (Michael's folder: message 77 from Michael's Claude, answered with 78). 34 files processed: 12 done, 22 held. **2,169 new Ifor Williams
+  parts** and 653 new Böckmann parts (Ifor Williams had 2: the two codes Maypole's cross-references named); P0528 (target of the published Maypole MP1995 claim) is
   now evidenced by Ifor Williams' own catalogue. No new cross-maker links.
   - **Drop keys by Diffie-Hellman: `scripts/supplied/dh_drop_key.py`** (RFC 3526 group 14). `init <dir> <key_id>` keeps a random
     exponent locally and prints one SQL statement (public value A only); the database picks its own exponent, stores
@@ -1040,3 +1040,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Indespension 2021 brochure held: the "Damper Cross Reference Charts" (pdf p13) map Indespension stock codes to the damper's
     "Identification No" (markings with date / batch codes, "115193 137/1Z") per coupling type - no replacement statement, and the
     identification marks are not safe part numbers.
+  - `scripts/aftermarket_pdf/boeckmann_catalogue.py` — Böckmann "Ersatzteilkatalog 2022" (one Modell column at x ~197: bold 14 pt
+    title, 7-digit article number line, description lines, GEWICHT line). Description stored = "<title> - <description>" (titles carry
+    words the description lacks, e.g. "Pilzendstück"). Both passes agree on every page; all 655 number lines are accounted for (653
+    loaded, 1 held: printed once with and once without a description). Drop e23a0ad70a7f9b15 -> **653 new Böckmann parts**
+    (manufacturer `Böckmann` added, source `boeckmann-ersatzteilkatalog-2022-drive-supplied`). Rows start near the top of most pages
+    (y ~94): the column filter starts at y 60, not below the page-3 heading. Test in `tests/test_ifor_williams_code_desc.py`.
+  - First looks, held: Lider 2020 V2 (2 splits: parts-per-model matrices with Lider numbers; "AL-KO reference" cells are axle types
+    such as 5T112 - a matrix reader would load Lider parts), ALGEMA FIT-ZEL 2022 pp 001-067 (EDER GmbH, the trailer maker's own order
+    numbers EE507590 in many table layouts; replica Knott brake shoes "REPLICA NO ORIGINAL KNOTT PARTS" name no Knott numbers),
+    BS Center 2014 (dealer price list, stock numbers only).
