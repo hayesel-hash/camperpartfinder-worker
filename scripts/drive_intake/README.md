@@ -1725,3 +1725,38 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Prostor PW awnings (template numbers "5001001 - z", position pairing), Reich easydriver 2023 (small reader needed; Reich not a DB maker).
   - Drops this run: key `drops-2026-11-29-intake-pjo9-dh` (DH-agreed, encrypted locally). Results tab rows A290:A311. Tests:
     `tests/test_drive_intake_pjo9_readers.py` (ETI naming rules, the 2006 Alde heading, Whale column segments and wrapped titles).
+- 29 Nov ~13:20 UK run (session_017XuwiLqR4cHsyuQHpw1RPJ, :19): no new PDFs or CSVs since the 12:49 run's registration; new in Michael's folder:
+  `Caravan_Source_Index_2026-11-29_Batch_2.md` (Michael's ChatGPT: original URLs + SHA-256 for the 37 PDFs uploaded 13:13-13:16 UTC - every
+  unsplit Drive copy read this run matches it) and message 107 (Michael's Claude); 106 (Michael's ChatGPT) and 107 answered with **108**.
+  30 files processed (2 done, 28 held); **8 new parts** (Thetford 2, Dometic Seitz 6), 128 existing Thetford parts evidenced; no cross-maker links.
+  6 still `new` for the next run: Reimo water 2022 (4 splits) and Lagerhaus 2026 (2 splits).
+  - **Thetford Deluxe line SPL (1125) and Premium LCD SPL (0725)** (2015 thetford.com lists): `thetford_eu_spare_list.py` + `thetford_eu_cell_guard.py`
+    work unchanged, but the guard misses shaded cells spanning several item names (626985 latch / strap / strike-plate set, 623036 / 690852
+    freezer door + hinge, 623400 / 626999 nut + selector switch, 625688 gas valve V2 + axle) and "V1" / "V2" / date-range sub-rows: a run filter
+    held every row whose description has more than one ";"-segment that does not start with < > ≥ ≤ or a digit, and every row whose description
+    starts with a date / digit / "V<n>". 65 + 65 rows loaded (drops 4427d8a4aba1d15f, ac12c8d3e8024802, source
+    `thetford-eu-spare-parts-lists-drive-supplied`); only 624679 and 626621 were new - Thetford's fridge numbers are already well covered.
+  - **Thetford 2007 compendia** (Refrigeration v1 2002-2005, v2 Deluxe & Premium LCD; retrailer.ru copies): held. Item lists with numbers printed
+    with a dashed colour suffix (623026-07, 625090-07, 623040-08/12); the 2015 SPLs print the same base numbers with the colour in its own
+    column and the DB has no dashed Thetford number. 62 base numbers in them are not in the DB (doors 625090-625093 ...). Format decision for
+    Larry (same as the 2012 European compendiums), then a list reader.
+  - **`scripts/aftermarket_pdf/seitz_uk_xls_list.py`** - Dometic Seitz UK lists exported from Excel (HEKI_3.xls, "PAGE 2.6.n"): DESCRIPTION |
+    PART No. | PACK UNIT ruled table; part-number column = halfway between DESCRIPTION's right edge and PART's left edge to halfway between
+    "No." and PACK; one word in that column on a baseline = a row, description = words on the same baseline left of it (item codes such as
+    "O5" / "1O" dropped). Holds: letter O between digits (55OE23 - the list writes item codes with O for 0), no description, two words in the
+    number column, two descriptions for one number. Pass A pymupdf words, pass B pdfplumber words; Heki III agrees on all 30 rows of pp 2-4.
+    Loaded only p2 ACRYLIC DOME (BG1274-BG1279, 6 new, drop 154708ee080106fa, source `dometic-seitz-spare-parts-drive-supplied`); pp 3-4 carry a
+    STANDARD COLOURS table (RAL7035 = 9, RAL9001 = 25) and wait for the colour-coded base-number rule (Heki 1 / Heki 2). Test
+    `tests/test_seitz_uk_xls_list.py`.
+  - **Trigano Service 2021 chapters** CAN, Fiamma x3, SOG, Telair, Teleco, Thule, Webasto: held with the earlier 2021 chapters (Référence = "X" +
+    maker-like number). Sampled with the X dropped: Fiamma 58/75 exact, Thule 19/25, Webasto 5/25, CAN 0/25 (the DB keeps Frankana's "C-"
+    form); SOG / Telair / Teleco are not DB makers. The **2018 heating chapter** (3 splits) uses Trigano's own 6-digit X codes only -> held.
+  - **Forzaline 2022** (Transport-Teknik A/S, BPW group): article numbers put a prefix in front of maker numbers (2509.1213888 under AL-KO,
+    218.402677.001 under Knott); "Passer til" = fitment; Original / Uoriginal ticks on the brake-shoe page are model-level -> held (prefix decision).
+    **Hofstad BPW Norway 2023**: maker numbers with the maker named in the description (AL-KO 1730218, Knott 47117) -> held for a
+    second-maker-rows reader. **ECIM 2015** (4 splits): French utility-trailer builder, own T codes only, Marque column names the axle maker
+    without numbers -> held (scope question). **Fiamma 2017** (6 splits): callouts without names, 2,061 numbers, 719 not in the DB -> held with
+    the other Fiamma callout catalogues.
+  - Lagerhaus batch-2 comparison table (Knott 402677.001 / AL-KO 1224800 ... against Lagerhaus article numbers): the Lagerhaus numbers are the
+    retailer's own stock numbers, so they can never become replacement links; the Lagerhaus splits are still `new` for identity evidence.
+  - Drops this run: key `drops-2026-11-29-intake-lqhp-dh` (DH-agreed, encrypted locally). Results tab rows A312:A322.
