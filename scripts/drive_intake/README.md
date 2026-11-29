@@ -2078,3 +2078,40 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     by pass B), p158 center drawbar brackets (pass B reads one more column), pp 268-269 mudguards (broken font: "P .75 /udguard"), p284 ramps
     (Item / Type / Version header taken as a title - not loaded), p212 1224884 (title is a sentence). p165 photo captions 1 211 502 / 244 088
     / 1 211 257 / 208 631 02 02 / 1 312 110 and the p167 bracket table (prints "211 502" for the p165 caption "1 211 502") not loaded.
+- 29 Nov ~19:20 UK run (session_017XuwiKBqayZPj1sqyUDMEy, :19): 13 new PDFs in Michael's folder (Michael's ChatGPT, uploaded 19:13-19:14 UK
+  with "CamperPartMatch_UK_EU_Source_Manifest_2026-11-29_NB_Parts_Leo_Livio.md"; every Drive hash equals the manifest) registered. Processed 8:
+  3 done, 5 held; the 5 same-maker lists (Alde Compact 3000 x2, Thetford Duplex SOG7 and Topline 160 SHB169, Thule Omnistor 2015) left `new`
+  for the :49 run. **249 verified BPW -> AL-KO links (legacy renumbering), 496 new parts (247 AL-KO + 249 BPW); manufacturer `BPW` added.**
+  Messages 123 (Michael's ChatGPT: Hofstad 164 vs 209 - answer: 209 rows = 45 new + 164 existing evidenced), 124 and 125 answered with
+  **126** (title HUMAN DECISION NEEDED for the Leo Livio / NB Parts own-brand question). Results tab rows A356:A364 (the tab has an empty
+  block at rows 356-377 - `append_values` writes into the first gap after row 355, not after the last row). DH key
+  `drops-2026-11-29-intake-kbq-dh`.
+  - **`scripts/aftermarket_pdf/alko_eti_parts_list.py`** (new) - AL-KO Technology Paderborn ETI spare-parts sheets for the former BPW
+    Fahrzeugtechnik range: two side-by-side "Pos. | Bezeichnung | Material-Nr. (Sach-Nr. BPW-FZT)" tables, AL-KO material number on the
+    first line of the number cell and the BPW-FZT Sach-Nr. in brackets below. Pass A pymupdf words (rows anchored on the Pos. numbers left of
+    the "Bezeichnung" header; the number column starts at the "(Sach-Nr." header because the bracketed number is wider than the material
+    number; the left table ends at the right half's "Pos." header), pass B pdfplumber `extract_tables`. ETI 827007 (ZAF 1,0-3, BPW
+    02.6850.23.00): 32/32 rows agree, checked against the page image. Loaded through the **legacy-map v2 lane** like Dexter/UFP (source
+    `alko-eti-parts-lists-bpw-fzt-drive-supplied`, legacy brand BPW, current brand AL-KO, scope legacy_renumbering): 31 claims; pos. 20 held
+    (Sach-Nr. 02.6850.23.00 = the assembly's own number); "(ERSATZ DURCH POS.1)" kept as a qualifier, not a claim.
+  - **`scripts/aftermarket_pdf/alko_bpw_reference_pairs.py`** (new) - AL-KO "Zusatzkatalog Anhängerkomponenten - Referenz BPW
+    Fahrzeugtechnik" (2018, 146 pp, splits pp 001-073 / 074-146): AL-KO "Bestell-Nr." with the BPW "Referenz-Nr." directly to its right on
+    the same baseline. Pass A pymupdf words on pages with both headers (rotated text such as side tabs and the diagonal header labels is
+    dropped from the row words; headers are found in the unfiltered words), pass B pdfplumber words with no header gate (pdfplumber scrambles
+    the condensed header cells and prints U+2011 hyphens). 339 pairs agree (267 + 72); 218 single-pair lines published (169 + 49) as
+    legacy-map v2 rows sent as an encrypted payload (`supplied-drops/legacy-2c8a58f9daa662f6.b64`, decrypted server-side into
+    `legacy_number_map_v1`; source `alko-bpw-fzt-supplement-2018-drive-supplied`). Part names: Verkaufsbezeichnung (only where the table has
+    that column, weight band stripped, carried down within the table) and/or the group title line ("Achsaggregat RONDO DB2/1355, Radbremse
+    S2005-7 RASK"), then the >= 18 pt page heading; the words printed on the line go into the description. Pages without a heading (printed
+    pp 103, 115, 123) got names by hand afterwards from the facing page / the row text (20 + 20 parts). Printed pp 22, 26, 40, 102 checked row
+    by row against rendered images. **Held:** 119 pairs on lines with several pairs (axle tables pp 27, 54, 60, 64, 82, 114: one pair per
+    wheel-connection / brake-cable column - need a column-attribute reader), 2 numbers paired differently elsewhere, 1 pair only pass A found
+    (p82 4021305), 64 pairs only pass B found (p39 and pages where pymupdf has no headers). Not yet read: ~700 Referenz-Nr. on pages whose
+    Bestell-Nr. is not on the same line (printed pp 50-51, 56-58, 68-78, 84-88, 112-116 ...). Test `tests/test_alko_bpw_readers.py`.
+  - **Leo Livio** chapter 7 (Tyres - Rims - Hubs, 11 pp) held: pp 9-10 "PRODOTTI COMPATIBILI NON ORIGINALI" - Leo Livio article numbers with
+    "Rif. orig." (brake shoe kits, bearing sets, dampers); the chapter does not say Leo Livio makes them and on p9 the original number has no
+    brand of its own (brand only in the "Utilizzo per / For" column). 13 of 25 original numbers are in the DB; the DB's AL-KO 1224805 is a
+    brake drum complete with bearing, Leo Livio lists it as a bearing set. Same decision class as Tegeder / Valeryd "Original".
+  - **NB Parts 2027 EN** (4 splits) held: every footer "Cross-reference numbers are provided for identification purposes only!", legal notice
+    (p355) "We have no business relationship with the respective manufacturers"; NB / OE icon tiles with NB article numbers, "suitable for:
+    ALKO / BPW / KNOTT" (fitment) and an unbranded "Cross reference number". 723 such labels in the four splits.
