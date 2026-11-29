@@ -1274,3 +1274,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     MasterFlush "KIT, ..." list with dealer-style wording and an OCR-garbled "864086/49" model run - needs a zoomed check), split pp 21 and 27 of
     pp 001-033 (image-checked, all numbers already loaded; 4 evidence rows only), and splits pp 067-099 / pp 100-132 (not run yet). No unit test
     for the OCR reader (needs tesseract and the page renders); the baseline rule it reuses is covered by `tests/test_sealand_matrix_rows.py`.
+- 29 Nov ~05:49 UK run (session_017XuwiLCLcxygGDWvRcrJc9): no new PDFs or CSVs in any CamperPartMatch folder (the only new Drive files since
+  the 05:19 run are Michael's ChatGPT message 90 and marine "BoatPartMatch" splits: not registered). Every held cross-maker item is still
+  decision-blocked, so the **remaining SeaLand guide sheets with no text layer** were finished with `sealand_render_ocr.py`: 161 rows,
+  **141 new Dometic (SeaLand) parts**, 20 existing evidenced, key `drops-2026-11-29-intake-lcxy-dh` (DH-agreed, encrypted locally; each
+  drop's earlier loads kept under `supplied_drops_v1.result.previous_load`).
+  - Split pp 100-132 (supplement 2 under 7b7780a9a649bdfa): split pp 5, 7, 10, 11, 12, 15, 24, 28, 29, 30 = guide pp 104 VG II, 106 VG4,
+    109 M-pump, 110-123 holding-tank systems, 127 DTM04/08/12, 128 TW discharge pump, 129 Sanisump: 97 rows, 97 new. Split marked done.
+  - Split pp 067-099 (supplement 2 under 017a34aeb96c0a00): split pp 14-22 = guide pp 80-89 MasterFlush 4606 ... 4848: 39 rows, 27 new.
+    Still held: split pp 1 and 9 are scanned page images (the three OCR passes do not agree on them), p28 only colour-conflict numbers.
+  - Split pp 034-066 (supplement 4 under cbf4982f99602f93): split pp 7-9, 12, 17, 18, 28, 29: 25 rows, 17 new. Every OCR sheet of this split
+    is now read.
+  - **`scripts/aftermarket_pdf/ocr_rowcheck.py`**: one image per sheet with each OCR row's printed crop (220 dpi) and the OCR reading typed
+    beside it, plus a 60 dpi overview; `SKIP=<file>` leaves out numbers already loaded / already checked. This is how the 161 rows were
+    checked (about one image per sheet). The check caught two OCR misreads that two passes shared (385311304 for the printed 385311394,
+    985345892 for 385345892) - the 2-of-3 agreement alone is not enough. Corrected to the printed text after the check: "wi"/"wio" ->
+    "w/"/"w/o", "TWCAP" -> "TW CAP", "VGIl" -> "VGII", "REPL" -> "REP'L"; sheet titles read from the image (the OCR title is often empty).
+  - Left out: note sentences that carry tank model numbers ("... & 319009001.", "322732812 & 322732824.") - a description starting with "&"
+    is never a row; 385311881 (description on two lines: "REMOTE MOUNTED / WATER VALVE / VACUUM BREAKER ASSY", guide p41 - needs a two-line
+    rule); 385311066 printed "12vdc REPLACEMENT MOTOR" on guide p104 (the 24VDC motor elsewhere; misprint, already in the DB); colour
+    conflicts as before. **For Larry**: 385880076 is printed "8100 SHORT SERIES BOWL KIT - WHITE" (guide p40) and "8900 SHORT SERIES BOWL KIT -
+    WHITE" (p50); 385311730 / 385311731 now also appear as "4700 BOWL KIT - WHITE / BONE" (guide pp 83-86) besides 4300/4400, 9300 and 9400.
