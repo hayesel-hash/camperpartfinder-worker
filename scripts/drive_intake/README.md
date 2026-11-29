@@ -1189,3 +1189,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     model columns, "See NOTE n" cells and a "*" footnote) and the Suburban SW6P/SW6D service manual (six-model matrices on 96-dpi fax scans):
     both wait for a model-matrix extension (spanning cells assigned by position). Annotations: check `page.annots()` on old Dometic lists - the
     eBusiness Center left correction notes on some of them.
+- 29 Nov ~04:19 UK run (session_017XuwiNTEdNVy3qaWDv26oT): no new PDFs or CSVs in any CamperPartMatch folder since the 28 Nov 22:19
+  registration (the 47 "BoatPartMatch - Aftermarket Catalogues for Claude" PDFs - Recmar, ARCO, CDI Electronics - are the marine project: not
+  registered). Michael's folder: message 85 (Michael's Claude, Camco catalogue read, no pairs) answered with 86. Every held cross-maker item is
+  still decision-blocked, so the six held **Carefree illustrated parts lists** (folder "20 Aftermarket Parts Catalogues", "08 Carefree - ...")
+  were finished: **6 done, 149 rows, 77 new Carefree parts, 72 existing evidenced**; no cross-maker links.
+  - **`scripts/aftermarket_pdf/carefree_render_ocr_ipl.py`** - Carefree "Microsoft: Print To PDF" lists (Apex, Fiesta manual patio, Mirage,
+    Travel'R adjustable / fixed, Vacation'r) have no text layer: every glyph is a vector outline, so pages render crisply. Two tesseract word-box
+    passes (300 dpi grey psm 6 / 400 dpi thresholded psm 6). The bold italic header words "Part Number" / "Description" are often lost, so the
+    header is the line starting "Item" with "Notes" or "Part"; column boundaries come from the table's vector rules (one thin filled shape per
+    row: a 0.72 pt rectangle or a closed path of line segments; only vertical pieces >= 10 pt long, at the same x over >= 30 pt, so glyph stems
+    such as the R / 1 of left-aligned numbers never count). OCR reads O for 0 in Carefree numbers ("ROO1800"), so each Part Number cell is also
+    read alone (psm 7) with a no-letter-O whitelist (0 of 516 Carefree numbers in the DB contain a letter O): kept only when both whitelisted
+    reads agree and one full-page read equals the number apart from O/0. Placeholders (XXX colour, xxx length, nn arm style, 19xx00) and
+    NLA / Superseded cells are never rows. Rows whose numbers agree but descriptions differ by a character are `candidates` (2 loaded after the
+    image check: R062837-010 "10' Room", R019404-002 "10' lg"). Every row checked by eye on the rendered page image. Test:
+    `tests/test_carefree_render_ocr_ipl.py`.
+  - Drops (key `drops-2026-11-29-intake-nted-dh`, DH-agreed, encrypted locally, source `carefree-ipl-drive-supplied`): Vacation'r 3a6133ae0e68e190
+    (20 rows, 12 new), Travel'R adjustable 315daa8dbbf9d47e (19, 5 new), Travel'R fixed 0175642bd19c4019 (8, 0 new), Mirage e7c17f46485eb79b
+    (25, 16 new), Fiesta pp 13/15/17 5d0e291d24607b92 (48, 15 new), Apex pp 2/5 3b87ac9646df6ff1 (29, 29 new).
+  - Left out after the image check: R001323 (Travel'R fixed: the reader strips "|" tokens, which took the "I" of "Series I" - **reader gap**:
+    a lone "|" / "I" token should be dropped only when it sits on a rule x) and R001998 (Apex p5: a bracketed remark "These components will
+    be available in 2020" spans rows 2-5 and its last line landed in this row's description - another gap: text right of a short in-cell
+    vertical bracket line belongs to no single row).
