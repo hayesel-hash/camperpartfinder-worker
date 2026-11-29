@@ -1,5 +1,5 @@
 """Two-pass reader for the Atwood 2007 RV Appliance Service and Parts Manual "Electronic Water Heaters REPLACEMENT
-PART REFERENCE" pages (split pp 001-093, pages 46-47): rows "[callout] NNNNN description" with a check mark (✗) in each
+PART REFERENCE" pages (split pp 001-093, pages 46-47) and the "Pilot Water Heaters" pages 42-43 (section 1): rows "[callout] NNNNN description" with a check mark (✗) in each
 rotated model column; description continuation lines below the row ("(Use with 93870)", "(post electrode
 connection)") and bold-italic notes printed across the model columns ("No Longer Available (Use 91504)").
 
@@ -68,6 +68,10 @@ def pass_b(page):
     nums = sorted([w for w in W if NUM.match(w[4]) and w[0] < x_model - 60], key=lambda w: w[1])
     if not nums:
         return []
+    # the number column is left-aligned: a 5-digit word inside a description ("Jade Orifice fits 91603 Pilot",
+    # pilot pages p42) is not a row and must not widen the number column
+    x_left = min(w[0] for w in nums)
+    nums = [w for w in nums if w[0] <= x_left + 6]
     x_num1 = max(w[2] for w in nums)
     y_stop = min((w[1] for w in W if MODEL.match(w[4]) and w[1] > nums[-1][1]), default=page.rect.height - 40)
     out = []
@@ -94,6 +98,8 @@ def main(pdf, outp, rng):
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf)
     sections = {"0": "Atwood 2007 RV Appliance Service and Parts Manual: Electronic Water Heaters REPLACEMENT PART "
+                     "REFERENCE (January 2007); model applicability by check-mark column in the source",
+                "1": "Atwood 2007 RV Appliance Service and Parts Manual: Pilot Water Heaters REPLACEMENT PART "
                      "REFERENCE (January 2007); model applicability by check-mark column in the source"}
     rows, diffs, by_num, pages = [], [], {}, []
     for pn in range(a0, a1 + 1):
@@ -104,17 +110,18 @@ def main(pdf, outp, rng):
         a, b = pass_a(p), pass_b(p)
         if a != b:
             diffs.append({"page": pn, "only_a": [x for x in a if x not in b], "only_b": [x for x in b if x not in a]})
+        sec = "1" if p.get_text().lstrip().splitlines()[:3].count("Pilot") or "\nPilot\nWater Heaters" in p.get_text() else "0"
         for n, (num, desc) in enumerate([x for x in a if x in b], 1):
             desc = tidy(desc)
-            rows.append((pn, n, num, desc))
+            rows.append((pn, n, num, desc, sec))
             by_num.setdefault(num, set()).add(desc)
     conflicts = {k: sorted(v) for k, v in by_num.items() if len(v) > 1}
     seen, lines = set(), []
-    for pg, n, num, desc in rows:
+    for pg, n, num, desc, sec in rows:
         if num in conflicts or num in seen:
             continue
-        seen.add(num); lines.append(f"{pg}|{n}|{num}|{desc.replace('|', '/')}|0")
-    supersessions = [{"page": pg, "old": num, "new": NLA_NOTE.search(desc).group(1)} for pg, n, num, desc in rows
+        seen.add(num); lines.append(f"{pg}|{n}|{num}|{desc.replace('|', '/')}|{sec}")
+    supersessions = [{"page": pg, "old": num, "new": NLA_NOTE.search(desc).group(1)} for pg, n, num, desc, sec in rows
                      if NLA_NOTE.search(desc)]
     out = {"doc": sha, "pages": d.page_count, "pages_read": pages, "supersessions": supersessions, "agree": bool(lines), "all_rows_agree": not diffs,
            "diffs": diffs, "conflicts": conflicts, "rows_total": len(rows), "numbers": len(seen), "sections": sections,

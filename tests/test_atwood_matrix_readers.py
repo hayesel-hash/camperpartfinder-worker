@@ -3,6 +3,8 @@
   (small OBS, Wingdings "a" = while supplies last, ZapfDingbats ❖ dropped), continuation rows, model labels;
 - atwood_dropin_reference.py (Drop-in Cooktops PART REFERENCE, page 83): heading prefix for position-only names,
   marks / quantities to rotated columns, second number on a line held.
+29 Nov ~12:00 additions: printed order quantities "(2)" and NA cells in the matrix (pages 75 / 79); Wedgewood "Range &
+Cooktops PART REFERENCE" pages 76-78 (no Item column, "No longer available (use N)" across the grid, ❖ = NLA).
 Tokens are synthetic but use the page's real positions and fonts (Larry's Drive, 29 Nov 2026)."""
 import os, sys, unittest
 
@@ -56,6 +58,53 @@ class MatrixReader(unittest.TestCase):
         r = amp.read_page(t, 71)
         self.assertTrue(any("51885" in h["line"] for h in r["held"]))
         self.assertNotIn("51885", {x["number"] for x in r["rows"]})
+
+
+class MatrixQuantities(unittest.TestCase):
+    def test_quantity_after_number_and_na_cell(self):
+        # positions and fonts of the real page 79 (DV 20 / DV 30 table)
+        R, B = "HelveticaNeue-Roman", "Helvetica-Condensed-Bold"
+        t = [tok("ITEM", 201.7, 347.5, B, 10.8), tok("DESCRIPTION", 246.3, 347.5, B, 29.7),
+             tok("DV", 317.1, 347.5, B, 6.1), tok("20", 323.2, 347.6, B, 6.0), tok("DV", 369.1, 347.5, B, 6.1),
+             tok("30", 375.2, 347.6, B, 6.0)]
+        t += [tok("1", 207.9, 359.7, R, 4.5), tok("Round", 228.1, 359.7, R, 23.7), tok("Grate", 254.3, 359.7, R, 19.8),
+              tok("56378", 314.1, 359.7, R, 22.3), tok("56378", 364.6, 359.7, R, 22.3), tok("(2)", 389.3, 359.7, R, 8.6)]
+        t += [tok("3", 207.9, 383.3, R, 4.4), tok("Burner", 228.1, 383.3, R, 24.1), tok("Knob", 254.7, 383.3, R, 19.1),
+              tok("56380", 314.1, 383.3, R, 22.2), tok("(2)", 338.8, 383.3, R, 8.6), tok("56380", 364.6, 383.3, R, 22.2),
+              tok(")3)", 389.3, 383.3, R, 8.6)]
+        t += [tok("8", 207.7, 465.6, R, 4.5), tok("Left", 227.9, 465.6, R, 13.7), tok("Rear", 244.0, 465.6, R, 16.7),
+              tok("Burner", 263.2, 465.6, R, 24.1), tok("NA", 313.9, 465.6, R, 11.0), tok("56481", 364.4, 465.6, R, 22.3)]
+        r = amp.read_page(t, 79)
+        got = {(x["number"], x["desc"], tuple(x["models"])) for x in r["rows"]}
+        self.assertIn(("56378", "Round Grate", ("DV 20", "DV 30")), got)
+        self.assertIn(("56380", "Burner Knob", ("DV 20", "DV 30")), got)
+        self.assertIn(("56481", "Left Rear Burner", ("DV 30",)), got)
+        self.assertEqual(r["held"], [])
+
+
+class WedgewoodPartReference(unittest.TestCase):
+    COLS = [(275.0, "R-1730"), (301.0, "R-1735"), (328.0, "R-1736")]
+
+    def test_no_item_page(self):
+        B, K = "Helvetica-Condensed-Bold", "Helvetica-Condensed-Black"
+        t = [tok("PART", 57, 77, K), tok("REFERENCE", 94, 77, K)]
+        t += [tok("R-1730", 270, 110), tok("R-1735", 297, 110), tok("R-1736", 323, 110)]  # rotated labels
+        t += [tok("Burner", 67, 132, K), tok("Valves", 94, 132, K)]
+        t += [tok("51096", 87, 144, B, 21), tok("valve", 114, 144), tok("No", 280, 144, B), tok("longer", 293, 144, B),
+              tok("available", 319, 144, B)]
+        t += [tok("53050", 87, 157, B, 21), tok("Top", 114, 157), tok("(2)", 130, 157), tok("No", 280, 157, B),
+              tok("longer", 293, 157, B), tok("available", 319, 157, B), tok("(use", 358, 157, B), tok("56271)", 376, 157, B)]
+        t += [tok("52279", 87, 170, B, 21), tok("Piezo", 114, 170), tok("Button", 138, 170), tok("\x99", 165, 170, "Wingdings", 6),
+              tok("\x99", 299, 170, "Wingdings", 6), tok("\x99", 325, 170, "Wingdings", 6)]
+        t += [tok("53526", 87, 183, B, 21), tok("Bottom", 114, 183), tok("a", 150, 183, "Wingdings", 6),
+              tok("a", 273, 183, "Wingdings", 6), tok("a", 299, 183, "Wingdings", 6)]
+        r = adr.read_page(t, self.COLS, 76, y_start=112.0)
+        got = {x["number"]: (x["desc"], tuple(x["models"])) for x in r["rows"]}
+        self.assertEqual(got["51096"], ("Burner Valves: valve - No longer available", ()))
+        self.assertEqual(got["53050"], ("Burner Valves: Top (2) - No longer available (use 56271)", ()))
+        self.assertEqual(got["52279"], ("Piezo Button - No longer available", ("R-1735", "R-1736")))
+        self.assertEqual(got["53526"], ("Bottom (while supplies last)", ("R-1730", "R-1735")))
+        self.assertEqual(r["held"], [])
 
 
 class DropInReader(unittest.TestCase):

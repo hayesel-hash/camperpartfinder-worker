@@ -30,6 +30,7 @@ import pdfplumber
 import pymupdf
 
 NUM = re.compile(r"^\d{5}$")
+QTY = re.compile(r"^[()]\d{1,2}\)$")
 ITEM = re.compile(r"^(\d{1,2}(?:-?[A-H])?|N/?S|\d{1,2}(?:/\d{1,2})+)$")
 SERIAL = re.compile(r"\(\s*(?:after|before) serial\s*#?\s*[A-Z0-9]+\s*\)", re.I)
 GLYPH_FONTS = ("Dingbat", "Wingding", "Symbol")
@@ -237,8 +238,10 @@ def read_page(tokens: list[dict], pno: int) -> dict:
                     left[-1][2].add("obsolete")
                 elif tx == "a":
                     left[-1][2].add("while supplies last")
-            elif tx in ("*", "∗", "TBD"):
-                continue
+            elif tx in ("*", "∗", "TBD", "NA"):
+                continue  # NA = not used on that model (DV 20 left rear burner, p79)
+            elif QTY.match(tx) and [c for c in cells if -1.5 <= t["x0"] - c[3]["x1"] <= 8]:
+                continue  # printed order quantity right after the number ("56380 (2)", misprinted ")3)" on p79): dropped
             else:
                 odd.append(t)
         if not cells:

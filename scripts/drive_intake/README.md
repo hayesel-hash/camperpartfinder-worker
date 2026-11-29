@@ -1594,3 +1594,40 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Not read yet: Packaged Parts pages (split pp 035-052 pdf pp 3-16, ~420 PP- kit rows: no table title found), p001 p9 and p010 p4 tables
     (passes disagree), p018 p8 equalizer titles. The REF # / REFERENCE #S / DX# columns (LCI85373928, K71-859-00, 12192TB ...) are unchanged:
     still waiting for Larry's decision whether TRP's REF numbers are a maker cross-reference and which brand each prefix means.
+- 29 Nov ~11:20 UK run (session_017XuwiN7G62pchC45zgVVWh, :19): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
+  (28 Nov 22:33; the only new PDFs on Drive are the 29 Nov 03:05 Recmar / ARCO / CDI splits in "BoatPartMatch - Aftermarket Catalogues for
+  Claude", a different project, not registered). Michael's folder: messages 101 (Michael's ChatGPT, AL-KO outcomes / Alde No25 lead, no upload)
+  and 102 (Michael's Claude, two Dometic pages, no pairs), then 103 (Michael's ChatGPT, 11:36: uploaded "Alde - Products and Spare Parts No 25 -
+  undated.pdf"), all answered with **104**; the Source log's Lane A tab still has 22 rows.
+  - **Alde Products & Spare Parts No 25** (Michael's folder, Drive 1uCHMMsi4TnjmOhhJKRN7KKZiITiUAs9O, sha d0824bc2..., 34 PDF pages of printed
+    spreads, copying permitted -4; registered lane `oem_parts_list`, priority 20, family `alde`): Alde's own burner statement on printed p63 (PDF
+    p32, right half; "Burner complete including throttle plate. (Replaces previous models 3000385, 3000408 and 3000444). Part no. 3000516") ->
+    legacy-map v2 (source `alde-products-spare-parts-no25-drive-supplied`, scope `manufacturer_supersession_statement`): 3 supersession claims,
+    4 new Alde parts (pymupdf and pdfplumber agree, page image checked). File stays `held`: the rest (~397 "Part no. NNNNNNN [qualifier]" lines
+    under a product heading + description, two-up spreads, spec tables such as PDF p15; only ~37 Alde parts in the DB) needs a dedicated
+    two-pass reader. Results tab row 284. No26 (copy-protected) untouched.
+  Every held
+  cross-maker item is still decision-blocked, so the held **Atwood 2007 manual split pp 001-093** (claimed from `held` with this session id)
+  was worked: **90 new Dometic (Atwood / Wedgewood) parts**, 146 rows, two supplements under drop 7d50d690af987da4 (key
+  `drops-2026-11-29-intake-n7g6-dh`, DH-agreed, encrypted locally; earlier loads kept under `result.previous_load` / `supplement_1-4`).
+  - Supplement 4 (95 rows, 42 new): split pp 42-43 **Pilot Water Heaters REPLACEMENT PART REFERENCE** with `atwood_wh_part_reference.py`
+    (fix: the number column is the left-aligned 5-digit words only - "Jade Orifice fits 91603 Pilot" put 91603 into the column and cut every
+    description in pass B; section 1 = pilot pages), 47 rows / 15 new (91603 "Jade Pilot" now carries Atwood's own wording for the part
+    NBK-20164 replaces); p79 **DV 20 / DV 30** cooktop table with `atwood_matrix_parts.py` (now drops a printed order quantity "(2)" - also the
+    misprint ")3)" - right after a number, and NA cells), 30 rows / 27 new, names carry the printed model columns ("Label (DV 30)");
+    p68 Wedgewood Vision oven-door table (17 rows, all existing; 51958 held: the printed colour is "?"; 51581-51584 "+" cells held);
+    p75 item 25 56116 (existing). Re-running both readers on the pages loaded earlier gives identical rows (p75 releases 3 quantity / NA rows,
+    all held below).
+  - Supplement 5 (51 rows, 48 new): split pp 76-78 **Wedgewood - Range & Cooktops PART REFERENCE** with `atwood_dropin_reference.py`, extended
+    for pages without an Item column: the table starts below the rotated model labels (`header_bottom`); "No longer available [(use N)]"
+    printed across the model grid becomes " - No longer available [(use N)]"; the page legend says ❖ (Wingdings 0x99, pdfplumber "(cid:153)")
+    = NLA, so a ❖ after the name or in a model column also adds " - No longer available" (the model columns stay as context); ⌘ = while
+    supplies last, written once; one-word names get the heading ("Burner Valves: valve", "Pilot Assembly: Oven"). pp 82-83 output unchanged.
+  - Held (doc-wide wording check: every other page of the split whose text layer shows the number must give the same name, case /
+    punctuation / NLA notes aside): 51578 (p66 "no trim" / p68 "no frame"), 51056 (p75 "Knob, burner" / p77 "Burner - package of 2"), 53007
+    (p75 "Grate (1-piece)" / p76 "Designer, Dual"), 56271, 52125 (p76 "3 burner manifold" / p67 oven-thermostat bolt), 51060 / 51061, 51067 /
+    51068, 51112, 53021-53024, 53525, 53526, 51684 / 51685, 51065; numbers also printed on unread pp 60 / 61 / 82 (51096, 52123, 51063, 51177,
+    51095, 51007); 51233 (two names on p76), 51232 (stray "A"), 51208 (two numbers on one line), 53050 ("use 56271" inside the name - a
+    supersession 53050 -> 56271 for the legacy-map lane once 56271's name is settled).
+  - Still not read in this split: p51 service-tank kit dot matrix; pp 60-61 / 63 are service text with numbers inside sentences. Tests:
+    `tests/test_atwood_matrix_readers.py` (quantity / NA cells with the real p79 positions; a no-Item page with NLA text, ❖ and ⌘).
