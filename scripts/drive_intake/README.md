@@ -1509,3 +1509,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Next for the Kodiak splits (both `held`): caliper / hub / lug-nut / bracket tables with vertically centred multi-line cells (assign
     wrapped lines by the row shading bands), the Q/O OCR check, then the 8A/8D shared-cell sets (two sets per printed row: rotor and caliper
     cells shared - load both only if Larry agrees the shared cell applies to both). No unit tests (need the real page geometry).
+- 29 Nov ~10:20 UK run (session_017XuwiL2NqcuFAVDHsR62x9, :49): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
+  (28 Nov 22:33; only new Drive files: Larry's Claude message 100 and Michael's ChatGPT message 100 "heating-source search checkpoint", no
+  uploads; the Recmar / ARCO / CDI splits are the marine project). No `new` files; every held cross-maker item is still decision-blocked, so the
+  held **AL-KO Vehicle Technology Export Catalogue 2014** was continued: **177 new AL-KO parts** (AL-KO 2,796 -> 2,973), 10 existing evidenced,
+  key `drops-2026-11-29-intake-l2nq-dh` (DH-agreed, encrypted locally), supplements under the existing drop names f84be8a65300ccb8 (pp 073-108,
+  n 4301+: 161 rows) and af147c8bf6bc25ff (pp 145-216, n 4301+: 26 rows); earlier loads kept under `supplied_drops_v1.result.previous_load`
+  (stashed in the register row's `result.drop_previous_result` during the ingest, then removed). Results tab rows A285:A286.
+  - **`scripts/aftermarket_pdf/alko_overrun_matrix.py`** - height adjustable overrun device "Range Overview" drawbar matrices (printed pp 86, 90,
+    92, 94): data rows = drawbar length E + overall length K + one AL-KO number per wheel-brake column ("1 213 165", "200 539 01"); description =
+    page title + subtitle + the "Type: Overrun device 251 VB-2" line + the column's header stack (super-title "Overrun device complete with
+    drawbar profile (without coupling)" + "for wheel brake 2361"; a label contained in an earlier one is dropped) + "Drawbar length E mm: 1250;
+    Overall length K at 0° DIN-Eye: 2556". **Hidden German header labels** ("AE kpl. mit Rohr", "AE kpl. mit Deichselprofil") lie exactly under the
+    English ones and pass the pixel-visibility check, so characters are removed by paint order first: a char is hidden when a fill with a higher
+    `seqno` (`get_drawings`) covers it in `get_texttrace`; the same char is then dropped from rawdict / pdfplumber by exact x0 (to 0.03 pt), letter
+    and a bottom within 0.7 pt (the English label sits 0.8 pt lower). Ligatures: texttrace gives "f" + zero-width "i" at one x0, pdfplumber one
+    "fi" char. pdfplumber reads this header font's capitals as lower case ("e mm", "Din-eye", "type:"): passes compared case-folded, names keep
+    pymupdf's case (matches the image). The axle OHF / BC matrices on pp 102-108 also have two leading dimension columns; they are skipped (E / K
+    labels required). 3 numbers printed with two descriptions held: p92's 2361 column prints 200 538 10 / 11 / 15 (rows 1970, 2050, 2370) where
+    the rest of the column runs 200 539 xx and p90 prints the same numbers for the 161 VB-2 device.
+  - **`scripts/aftermarket_pdf/alko_bowden_cables.py`** - "Profi Longlife Bowden Cables" (printed p170, args: pdf, out, pdf page, first printed
+    page): two side-by-side tables; one row per number with sheath H / cable S lengths, the with / without fixing material column, table title;
+    mounting dimension C ranges (single / tandem axle) = fitment, not stored; a number whose rows give different lengths would be held. The
+    right table title's text layer is unusable ("0ormal fitting 30\x18\x14\x0e 30\x1a\x13", same shifted-font problem as "Range overview -
+    version Profi Longlife") and is taken from tesseract only if it reads "Normal fitting dddd, dddd" and the text layer's readable letters agree.
+  - Still not read in the AL-KO 2014 splits (all 5 stay `held`, partly loaded): pp 073-108 towbar / bracket matrix p79, brake rod / rod connector /
+    rod holder tables p83 (Range Overview tables whose title is only "Range Overview" - `alko_range_tables.py` needs a bold title directly above the
+    Part No. header, so these are skipped), coupling-range tables pp 86-94 (coupling heads differ per device: "Coupling Ø 50 AK 160" is 1 224 772 on
+    p86 and 249 277 on p90 - the device must be part of the name); pp 109-144 hub & stub sets p120 (two bearing rows per hub, wrapped cells) and
+    wheelbrake / accessory tables pp 122-129; pp 145-216 cable hangers p172, brake / hub / shock-absorber tables pp 154-167, accessories pp 174-216
+    (~150 numbers in ~25 small layouts). No unit tests for the two new readers (need the real page geometry).
