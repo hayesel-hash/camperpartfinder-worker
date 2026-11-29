@@ -1809,3 +1809,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (691618SR / 691618, same-maker kit) wait for a small "Spare part number: NNNNN" slide reader (~12 numbers not in the DB). GRANIT 2014 and
     Hofmeister & Meincke 2019 dealer price lists: "OE numbers for comparison only" against the dealers' own order numbers -> no links at any
     tier. Trailblazer Major Appliances CSV (16 rows): all confirmed on the page; held - replacing maker never printed.
+- 29 Nov ~14:50 UK run (session_017XuwiLTwyV6ATt28PRSZNg, :49): no new PDFs or CSVs anywhere since the 14:19 run's registration (newest
+  Drive items are message 111 and reply 112); no family had `new` files, so the run worked on held items (claimed by hand: `status='claimed'`,
+  `claimed_by` = session, only where `status='held'`). 4 held files looked at: 2 done, 2 still held; **20 new Dometic parts**, 11 existing
+  evidenced; no cross-maker links.
+  - **Stale register rows**: Dometic heat pump 630515.321 (991760360) had been finished on 27 Nov ~16:37 (supplement drop
+    `f08c6af5d119fb6c-s1`, 34 rows) but the claim went stale before the register row was updated, and a later reset put it back to `held`
+    with the old note. Before extending a reader for a held file, compare `supplied_document_rows_v1` for its `doc_sha256` with the numbers on
+    the pages - the work may already be loaded. Now `done`.
+  - **`scripts/aftermarket_pdf/dometic_ac_sheet_rows.py`** - the rows `dometic_parts_list.py` / `dometic_option_tables.py` leave on Dometic
+    roof A/C sheets: "- See Note N" rows (the "NOTE N:" text is appended), boxed bare-letter index rows ("B Heater Asm (includes B1 - B5)"),
+    two-line rows, kit tables with several "Part No." columns (each number keeps its column's kit label unless it is printed in every column)
+    and NOTE 1 "Models ending in .421C:" / "Use 3107746.012 ..." lines. Lines are split at 25 pt gaps because boxes beside the table share its
+    baselines; a number must start within 40 pt of its column's left edge (box numbers further right are never a table row's). Pass A pymupdf
+    words, pass B pdfplumber words. 620315.421 (form 3106797.024): 17 new rows agree, image-checked pp 5, 6, 8, 9; supplement drop
+    `1b74f52430172388-s2` (key `drops-2026-11-29-intake-ltwy-dh`): 12 new, 5 existing. Every Dometic number on the sheet is now loaded -> `done`.
+  - **`scripts/aftermarket_pdf/atwood_service_tank_kits.py`** - Atwood "SERVICE TANK KIT PART NUMBERS" dot matrix (2007 manual printed p40 =
+    split pp 001-093 p51): rotated kit-number headers (pdfplumber: non-upright chars grouped by x, read bottom to top), "●" dots per model row,
+    upper-case group headings left of the model rows; "●" note bullets left of the first column are not dots. Each kit = "Service tank kit
+    [<heading>: <models>; ...]" (printed applicability, never a replacement claim). 16 kits agree; 14 loaded (91591 / 91596 already loaded from
+    p49) as supplement `7d50d690af987da4-s6`: 8 new, 6 existing. Split pp 60-61 are Wedgewood gas-system prose with old 7-digit numbers and
+    conditional substitutions ("USE: 51095 ... MUST CHANGE KNOB") - not read (same-maker prose).
+  - **Coleman-Mach S/O quick reference** re-counted: 62 of 80 numbers loaded; 12 are printed with two different names (mostly "Decal Selector
+    ..." vs "Decal Selector Switch ..."), 3 are cut-off / malformed, only 5 wait for a multi-line-cell rule - left held.
+  - Tests: `tests/test_drive_intake_ltwy_readers.py`.
