@@ -1782,3 +1782,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     7/7 rows agree; drop 0bdf3a03afee3161 (source `alko-eti-spare-parts-sheets-drive-supplied`, key `drops-2026-11-29-intake-mlex-dh`,
     DH-agreed, encrypted locally): 4 new, 3 existing. Test `tests/test_alko_eti_drawing_no.py`.
   - Results tab rows A326:A330.
+- 29 Nov ~14:20 UK run (session_017XuwiPTBvm8HhWuumeve9s, :19): **22 new files registered** from Michael's folder (Michael's ChatGPT batch 3:
+  21 PDFs + `Caravan_Source_Index_2026-11-29_Batch_3.md`; Michael's Claude: the Major Appliances xref CSV with messages 109 / 110). All 22
+  processed (10 done, 12 held); **10 new cross-maker links**, **136 new parts** (Dometic Seitz 99, AL-KO 24, fridge models 13). Messages 108
+  (Michael's ChatGPT), 109, 110 answered with **111**. Results tab rows A323:A331 (the append inserted them above the 13:53 rows; nothing lost).
+  - **`scripts/aftermarket_pdf/thetford_conversion_chart.py`** - Thetford "Conversion overview" refrigerator chart (01/24, 3 A3 pages, two tables
+    per page). Groups start at the "INSTALLED MODEL" bars; installed-column cells from the drawn cell rules; a row's brand only from a label in
+    its own cell ("Dometic" / "Dometic model" / "Thetford model") - the Thetford logo is vector art, so Thetford rows come out unbranded (not
+    staged anyway: same maker); the replacement cell spans the group (paragraph cells without a "Model" sub-header start level with the
+    sub-header). Pass A pymupdf words + drawings, pass B pdfplumber words + rects; 49/49 rows agree. Test `tests/test_thetford_conversion_chart.py`.
+    Source `thetford-fridge-conversion-chart-2024` (aftermarket_manufacturer_pdf, publisher Thetford): **10 published** (Dometic RM 6501/6505 ->
+    N4145-A and T2160, RM 7801 L/7805 L -> N4170-A, RM 7855 L / RML 8551 / RML 8555 -> N4175-A, RMD 10.5XT -> T2175; Dometic numbers without the
+    printed space; "dimensions only" caveat + both spec cells in qualifiers). **Held (53, in aftermarket_assertions_v1)**: "No 1:1 replacement
+    available ... N4090-E+ can be used when ..." rows; numbers with "+" / brackets (N4080-E+, N4090-E+, every -E+ variant, RM 7651 L+ ...,
+    RC10.4.90(S)(T)) - `aftermarket_oem_match_v1` calls them unsafe; "N4175-A AUSTRALIA". **Not staged, question for Larry**: 12 rows of
+    Dometic-style models printed under the "Dometic model" row without a label of their own (RMS 10.5S/T, RM 7601 L/7605 L, RMD 10.5/10.5T,
+    RMD 8501/8505, RMD 10.5X/10.5XT, RMD 8551/8555, and on p3 RM 7651 L+ / RM 7851 L+ groups) - brand never inferred.
+  - AL-KO ETI 811206 / 811212 / 811213 / 811214 read with `alko_eti_sheet.py` unchanged (811214 is an Excel 2010 export and reads the same):
+    84 rows, 24 new. Dometic Seitz CaraD-Rplus / CaraD-400 / CaraD-100plus / Rastrollo 2001: `seitz_spare_parts.py`, now also accepting the
+    "Part." header word (CaraD-100plus "Part. No."): 111 rows, 99 new. Heki 3 DOK1093 held (pp 5-6 "Standard colours" table, same rule as the
+    Heki III UK list); S4 German edition held ("Benennung | BG | VE" header not read; English list already loaded). Thetford C400 SPL: 47 rows,
+    all existing. Drops (key `drops-2026-11-29-intake-ptbv-dh`, DH-agreed, encrypted locally): bc0e73f233c40cfa, fc5edde1051a0297,
+    9ac175cc3f07f29b, 19a9470aecd63006, 027a8bb684322853, 2472bd394b8c48d8, c9733cc3b7618177, 415373555fe09299, c2a67d4d05df1b00.
+  - Held: Thetford repair-instruction slides (C200, C260, C500, Sanitation compendium, Deluxe fridge x2) and the Hobby N3115/N4115 door kit
+    (691618SR / 691618, same-maker kit) wait for a small "Spare part number: NNNNN" slide reader (~12 numbers not in the DB). GRANIT 2014 and
+    Hofmeister & Meincke 2019 dealer price lists: "OE numbers for comparison only" against the dealers' own order numbers -> no links at any
+    tier. Trailblazer Major Appliances CSV (16 rows): all confirmed on the page; held - replacing maker never printed.

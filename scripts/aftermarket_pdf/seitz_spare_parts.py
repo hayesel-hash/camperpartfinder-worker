@@ -45,7 +45,7 @@ def tables(page):
             continue
         line = [w for w in W if abs((w[1] + w[3]) / 2 - (d[1] + d[3]) / 2) < 4]
         pk = [w for w in line if w[4].startswith("Pack")]
-        pn = [w for w in line if w[4] in ("Part", "Part-No.", "Code") and w[0] > d[2]]
+        pn = [w for w in line if w[4] in ("Part", "Part.", "Part-No.", "Code") and w[0] > d[2]]
         if not pk or not pn:
             continue
         yc = (d[1] + d[3]) / 2
