@@ -2118,10 +2118,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     ALKO / BPW / KNOTT" (fitment) and an unbranded "Cross reference number". 723 such labels in the four splits.
 - 29 Nov ~19:50 UK run (session_017XuwiNCx9NgtFf2B3BqUVe, :49): 6 new PDFs in Michael's folder (uploaded 19:36-19:39 UK by Michael's
   ChatGPT) registered: 5 Dinosaur Electronics instruction sheets and "CamperPartMatch_Numbered_Aftermarket_Source_Pack_2026-11-29.pdf".
-  Processed 12 files (the 6 new ones + the 5 same-maker lists the 19:19 run left `new` + nothing else waiting): 10 done, 1 held, 1 skipped.
-  **3 new cross-maker links** (Suburban 232613 and Atwood 37875 -> Dinosaur FAN 50 PLUS; Norcold 628672 -> Dinosaur 6212XX), **106 new
-  parts** (Thule 59, Alde 43, Thetford 4) plus 3 OEM parts created by the aftermarket lane and 1 Dinosaur part. Results tab rows A468:A478
-  (read the last filled row, then `update_values`). DH key `drops-2026-11-29-intake-nci-dh`.
+  Processed 17 files (the 6 new ones, the 5 same-maker lists the 19:19 run left `new`, and Dexter seal chart, Timken seal guide and the
+  3 Sargent files from the 20:03-20:09 batch): 11 done, 3 held, 3 skipped. **29 new cross-maker links** (Dexter seal chart 26; Suburban
+  232613 and Atwood 37875 -> Dinosaur FAN 50 PLUS; Norcold 628672 -> Dinosaur 6212XX), **106 new parts** from parts lists (Thule 59,
+  Alde 43, Thetford 4) plus 29 OEM / seal-maker parts created by the aftermarket lane and 5 aftermarket-side parts (Dinosaur 1, Dexter 4).
+  Results tab rows A468:A483 (read the last filled row, then `update_values`). DH key `drops-2026-11-29-intake-nci-dh`.
+  - **20:06-20:09 batch from Michael's ChatGPT (21 PDFs) registered**: Dexter seal chart and Timken seal guide (processed, below), Sargent
+    x3 (processed), and `new` for the next runs: base-vehicle OE cross-references (Ashika, HELLA Pagid, AYD brake pads / discs; Errevi brake
+    systems; UFI x2 and Bosch filters - Fiat Ducato / Ford Transit / Mercedes Sprinter OE numbers), bearing / seal catalogues (SKF 457601
+    pp 001-188 and SKF tapered roller, Timken 7564 light truck & trailer and E0374 commercial vehicle, NTN A1000 x2, Koyo, National 430i
+    industrial seal interchange) and Reich water solutions (German). Base-vehicle automotive parts are a scope question for Larry (raised in
+    the run summary, like Peterson / Grote truck lighting).
+  - **`scripts/aftermarket_pdf/dexter_seal_xref.py`** (new) - Dexter "Seal Replacement & Cross Reference Chart" (1 p, 2018, Dexter-branded;
+    Michael's "Branded Mirror" copy): Dexter | Service Kit No. | National | NOK | Chicago Rawhide. Pass A word columns from the header
+    words, pass B text order (five cells a row, "NO CROSS REFERENCE" = three). Staged like the Grote / SKF interchanges: aftermarket maker
+    Dexter (publisher, speaking about its own seal), oem_brand = the column heading as printed (National / NOK / Chicago Rawhide - no alias
+    to Timken / SKF), service kit as `qualifiers.dexter_service_kit`. Source `dexter-seal-cross-reference-chart-2018-drive-supplied`;
+    26 claims. Held: the row printed "001-003-00" (010-003-00 exists; never corrected). Test `tests/test_dexter_seal_xref.py`.
+  - Timken Seal Interchange Guide 7537 (2011): letter-spaced maker numbers ("1 0 4  DEXTER .... 442251") need their own reader; its 12
+    DEXTER rows use Dexter short forms (102 / 103 / 104 / 1010 / 18173 / P1019 ...), still decision-blocked -> held. Note: Dexter's own chart
+    and Timken agree that 442251 is the National seal for Dexter 010-004-00 / "104" - evidence for the short-form question, not a mapping.
+  - Sargent EC328 / EC500 handbooks: no parts lists -> skipped. "Sargent - Replacement Power Supply Units Source Sheet" is a ReportLab
+    summary by Michael's ChatGPT (EC325 -> EC328 from Sargent's web listing) -> held, needs a web-evidence lane.
   - **`scripts/aftermarket_pdf/dinosaur_install_sheets.py`** (new) - Dinosaur Electronics CorelDRAW instruction sheets, three layouts:
     `6212xx` (the "Replacing Norcold(R) part # | Jumper position" table is part of a 300-dpi page raster: two tesseract passes over the table
     crop, 300 dpi grey psm 6 / 400 dpi thresholded psm 4, rows kept only when both agree, "621267 & 621267.001 67" = two rows; every row also
