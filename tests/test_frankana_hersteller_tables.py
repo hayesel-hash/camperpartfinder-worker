@@ -58,3 +58,22 @@ def test_wrapped_product_heading_is_one_heading():
     hs = sorted(ff.headings(words), key=lambda h: (h[0], h[1]))
     assert [h[3] for h in hs] == ["Knob black for Hobs", "Grid", "Cap"]
     assert hs[0][1] == 615  # keeps the last line's y, so the nearest heading above a table still finds it
+
+
+def test_edition_2021_header_label_and_contents_page():
+    """29 Nov 2026 23:19 run: the 2021/2022 edition prints "Hersteller Nr." and has its own contents page."""
+    assert ff.norm_label("Hersteller Nr.") == "Hersteller-Nr."
+    assert ff.norm_label("Hersteller-Nr.") == "Hersteller-Nr."
+    assert ff.norm_label("Art-Nr.") == "Art-Nr."
+    saved = ff.MAKER_PAGES
+    try:
+        ff.MAKER_PAGES = ff.MAKER_PAGES_2021
+        assert ff.maker_of(61) == "REMIS"      # Remis 61 - 63
+        assert ff.maker_of(150) == "Thetford"  # Toiletten Thetford 141 - 165
+        assert ff.maker_of(174) == "Truma"     # Heizen Truma
+        assert ff.maker_of(280) == "CAN"
+        assert ff.maker_of(55) is None         # EuroCarry: not a DB manufacturer
+        assert ff.maker_of(116) is None        # Spiegel: category page
+    finally:
+        ff.MAKER_PAGES = saved
+    assert ff.maker_of(61) == "Fiamma"         # default (2023/24) mapping unchanged

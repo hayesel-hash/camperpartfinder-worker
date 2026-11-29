@@ -2320,3 +2320,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     parts-card number) - nothing to load; the page also prints AL-KO service-portal login details, which the intake does not use.
   - Sheets: the Results tab has an empty block at rows 356-379; `append_values` with range A1 lands there (table detection stops at 355).
     Write with `update_values` at the row after the last filled row instead (read the tail first).
+- 29 Nov ~23:19 UK run (session_017XuwiLhESNcTkNw4hKqDPq, :19): **38 PDFs registered** from Michael's folder (uploaded 23:11-23:14 UTC under
+  laurencechayes@gmail.com with the unsigned "CamperPartMatch_UK_EU_Source_Manifest_2026-11-29_AL-KO_Dometic_Swift.md"; every split hash matches
+  the manifest). Michael's ChatGPT says in message 137 that it uploaded neither this batch nor the 22:16 one, so register notes now say
+  "uploader not signed" for both. All 38 processed: 9 done, 29 held. **100 new parts, 1,109 maker numbers loaded, no cross-maker links.**
+  Key `drops-2026-11-29-intake-lhkd-dh` (14 v1 drops + 4 second-maker drops). Results tab rows A559:A596; message 138 (reply to 136 / 137).
+  - Dometic TCK T2 / T3 / T4 dry-separation conversion kits for Thetford C220 / C250-C260 / C400-C500 (18 splits): the manuals print **no part
+    numbers at all** (scope of delivery by name, kit number not printed, no Thetford number) -> model fitment, held. A conversion kit that names only
+    the model it converts is not a `replaces_with_kit` claim.
+  - AL-KO ETI 811568 / 811172 / 811966 / 811968 / 811703 / 811885 / 811891 with `alko_eti_sheet.py` unchanged (190 rows, 76 new; 811703's o / oo / ooo
+    marks replaced by the sheet's footnote text in brackets). "811966 IS REPLACED BY 811968" is the ETI parts-card number; pos. 19 1804569 -> 1732672
+    is not stated by AL-KO, so not staged. Thetford S260 0726: thetford_eu_cell_guard.py flagged 8 numbers as "two numbers in one cell" - the page
+    image shows each on its own item line, all 22 loaded. Dometic Seitz S3 DOK 1003 with seitz_spare_parts.py (9 rows).
+  - **`frankana_hersteller_tables.py` edition 2021** (`<pdf> <out.json> 2021`): MAKER_PAGES_2021 from that edition's contents page; "Hersteller Nr."
+    header read as "Hersteller-Nr."; pass A takes the cells from the first per-cell row rule within 30 pt under the header when the header row is
+    one filled rectangle (no per-cell strokes). Default (2023) unchanged; test added. Pass B still misses some last rows of a table and pass A reads
+    nothing on the refrigerator / cooker pages (no description column, printed pp 252-271) - those rows are not loaded. Sources
+    `frankana-freiko-ersatzteilkatalog-2021-2022-<maker>-drive-supplied` (Fiamma, REMIS, Truma, AL-KO, Thetford, CAN).
+  - **Look-alike check before and after publishing** (numbers stripped of punctuation, substring either way, same maker): caught CAN "3000073" etc.
+    (2021 edition prints no "C-" prefix; DB and 2023 edition have C-3000073 with the same text) and Truma "60010-0500" (DB 60010-05000, same item).
+    Those 7 parts were set `state='withdrawn'` and their `supplied_document_rows_v1` rows `held`; nothing corrected.
+  - Held: Reimo 2025 Water/Sanitary chapter x4 (Reimo article numbers + prices only), Swift 2024 / 2025 handbooks (fitment).

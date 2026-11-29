@@ -20,7 +20,11 @@ from the horizontal rules drawn under each row of the description column.
 Only rows both passes give identically (number + description) are kept. A row is read only when its Hersteller-Nr. cell is
 one token of part-number shape on the closing line; empty / multi-token cells are counted as unread. Description =
 description cell + " [<label>: <value>; ...]" for the attribute columns + " [<product heading>]".
-usage: python3 -I frankana_hersteller_tables.py <pdf> <out.json>
+usage: python3 -I frankana_hersteller_tables.py <pdf> <out.json> [2023|2021]
+
+Edition 2021 (Ersatzteilkatalog 2021/2022, mf-campingwelt.de EKAT_2021 copy, ChatGPT splits "... 2021-2022 - pp NNN-MMM"): same
+table layout; some header rows print "Hersteller Nr." (no hyphen), read as "Hersteller-Nr."; maker pages from that edition's own
+contents page (printed p3), MAKER_PAGES_2021. The default (2023) reads exactly as before.
 """
 import collections, hashlib, json, re, sys
 import pdfplumber, pymupdf
@@ -41,6 +45,20 @@ MAKER_PAGES = {
     "Thetford": [(156, 180), (326, 339), (354, 359)],
     "CAN": [(351, 353)],
 }
+# Ersatzteilkatalog 2021/2022, contents page (Inhalt, printed p3). "Kühlschränke" Dometic 234-251 / Thetford 252-261 and
+# "Kochen, Backen, Spülen" Dometic 262-271 / Thetford 272-277 / CAN 278-281 as printed; Maxxair has no entry in this edition.
+MAKER_PAGES_2021 = {
+    "Fiamma": [(5, 23), (24, 53), (54, 54), (56, 60), (139, 140)],
+    "Dometic": [(68, 80), (81, 85), (166, 167), (234, 251), (262, 271), (284, 287)],
+    "Thule": [(288, 309), (310, 315), (316, 332), (333, 333), (334, 338), (339, 339)],
+    "REMIS": [(61, 63)],
+    "Truma": [(94, 105), (170, 213), (214, 215)],
+    "AL-KO": [(111, 111), (112, 112)],
+    "Thetford": [(141, 165), (252, 261), (272, 277)],
+    "CAN": [(278, 281)],
+}
+MAKER_PAGES_2023 = MAKER_PAGES
+EDITION = "2023"
 PRINTED_AS = {"Fiamma": "Fiamma / Fiamma Carry-Bike / Fiamma Safe Door", "Thule": "Thule / Thule Omnistor / Thule Trittstufen",
               "REMIS": "Remis", "Maxxair": "MaxxAir", "Truma": "Truma Mover / Heizen Truma / Truma", "AL-KO": "AL-KO Mover / AL-KO"}
 
@@ -54,6 +72,11 @@ def maker_of(printed):
 
 def sp(s):
     return " ".join((s or "").split())
+
+
+def norm_label(t):
+    """2021 edition header rows print "Hersteller Nr." (two words) as well as "Hersteller-Nr."."""
+    return "Hersteller-Nr." if t in ("Hersteller Nr.", "Hersteller-Nr") else t
 
 
 def printed_page(words):
@@ -160,6 +183,7 @@ def read_a(page):
                 labs[-1] = (labs[-1][0], labs[-1][1], w[2], labs[-1][3] + " " + w[4])
             else:
                 labs.append((w[0], w[1], w[2], w[4]))
+        labs = [(a, b, c, norm_label(t)) for a, b, c, t in labs]
         # groups: each ends with Art-Nr.
         grp = []
         for L in labs:
@@ -185,6 +209,21 @@ def read_a(page):
             chains.append(ch)
         art_c = (grp[-1][0] + grp[-1][2]) / 2
         chain = next((c for c in chains if c[0][0] <= art_c <= c[-1][1]), None)
+        if not chain and EDITION == "2021":
+            # 2021 edition: the header row is one filled rectangle with no per-cell strokes; the first row rule below it
+            # is drawn as one segment per cell, so the cells come from the nearest rule level within 30 pt below.
+            for yl in sorted({round(yy, 1) for a, b, yy in segs if lab_bottom < yy < lab_bottom + 30}):
+                lv = sorted({(round(a, 1), round(b, 1)) for a, b, yy in segs if abs(yy - yl) < 0.3 and b - a > 5})
+                cs, c2 = [], []
+                for a, b in lv:
+                    if c2 and abs(a - c2[-1][1]) > 1:
+                        cs.append(c2); c2 = []
+                    c2.append((a, b))
+                if c2:
+                    cs.append(c2)
+                chain = next((c for c in cs if c[0][0] <= art_c <= c[-1][1] and len(c) >= 3), None)
+                if chain:
+                    break
         if not chain:
             unread.append(f"no header cells at y {y}"); continue
         cell_of = lambda xc: next((i for i, (a, b) in enumerate(chain) if a <= xc <= b), None)
@@ -263,7 +302,7 @@ def read_b(pl):
         for g in groups:
             labs = []
             for c in g:
-                t = sp(" ".join(w[4] for w in ws if c["x0"] - 1 <= w[0] < c["x1"] and top - 1 <= w[1] < bot + 1))
+                t = norm_label(sp(" ".join(w[4] for w in ws if c["x0"] - 1 <= w[0] < c["x1"] and top - 1 <= w[1] < bot + 1)))
                 labs.append((c["x0"], c["x1"], t))
             if any(l[2] == "Hersteller-Nr." for l in labs) and labs[-1][2] == "Art-Nr." and len(labs) >= 3 and not labs[0][2]:
                 tables.append((top, bot, labs))
@@ -306,7 +345,10 @@ def read_b(pl):
     return rows, unread
 
 
-def main(pdf, outp):
+def main(pdf, outp, edition="2023"):
+    global MAKER_PAGES, EDITION
+    EDITION = edition
+    MAKER_PAGES = MAKER_PAGES_2021 if edition == "2021" else MAKER_PAGES_2023
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf); pl = pdfplumber.open(pdf)
     keep, diffs, other, unread, pages_of = collections.defaultdict(list), [], collections.Counter(), [], {}
@@ -360,4 +402,4 @@ def main(pdf, outp):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])
