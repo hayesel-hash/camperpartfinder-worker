@@ -2243,3 +2243,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     numbers known, only 605 495 new), Truma gas regulators Feb 2019 (single-pack numbers all known; bulk-pack codes not loaded).
   - Manifest leads not used: AL-KO 700771 / 700764 "BEARING LM 67048/ LM 67010" + Timken's own listing = inference (industry-standard bearing
     question); IRMI distributor supersessions and AL-KO 1213889 -> 1732461 from dealer web pages (no seller-stated supersession lane).
+- 29 Nov ~21:50 UK run (session_017XuwiKwX9G6Xq3ZyxtsBmL, :49): no new PDFs or CSVs in any watched folder since the :19 run (the 21:43-21:48
+  Tecnoseal / Jabsco / Dometic SeaStar uploads are in the BoatPartMatch marine folder - another project, not registered). Worked the unread
+  layouts of the AL-KO / BPW supplement 2018 instead: **323 new BPW -> AL-KO legacy-renumbering links, 646 new parts** (AL-KO 323, BPW 323).
+  Results tab rows A530:A531. Key `drops-2026-11-29-intake-kwx-dh` (DH-agreed); payloads `supplied-drops/legacy-2c8a58f9daa662f6-stacked.b64`
+  (263 rows, both splits) and `legacy-8af859f55f03169c-p113.b64` (60 rows), decrypted server-side into `legacy_number_map_v1`, published with
+  `publish_legacy_number_map_v2(sha)`.
+  - **`scripts/aftermarket_pdf/alko_bpw_stacked_pairs.py`** (new) - the braked-axle tables print each pair as a two-line cell: AL-KO
+    Bestell-Nr. on the first line, BPW Referenz-Nr. directly below (left edges within 2.5 pt, 6-14 pt lower), one cell per wheel-connection
+    column. Pass A pymupdf words, pass B pdfplumber words; both agree on every published pair. Column attribute from the diagonal headers as
+    in alko_bpw_column_attributes.py, except that the cell's Referenz-Nr. header is the next diagonal line 5-15 pt right of its Bestell-Nr.
+    header (both words share one left edge); only "gemäß Radanschluss CB/DB nnnn | n/ønnn/60°|R12" attributes are accepted; p76's first
+    column prints "Bestell-Nr/." and is accepted. Printed pp 56, 58 (SWING 1.050 / 1.350 kg), 74, 76, 78 (RONDO 1.050 / 1.350 / 1.500 kg):
+    263 claims. `brake_rod_attributes()` reads printed p113 (Bremsgestänge M 10 / M 12): diagonal label 5-15 pt LEFT of the Bestell-Nr.
+    header ("<700 mm", "700-850 mm", ">850-1.000 mm"), the two horizontal group labels over equal contiguous blocks of columns (each label's
+    centre must fall inside its block), FL [mm] range = first word on the Bestell-Nr. baseline: 60 claims; name from the facing page 112
+    heading (p113 has none). Page images of all six pages checked cell by cell. Test `tests/test_alko_bpw_stacked_pairs.py`.
+  - Still not read in the supplement: p56 4012865 / 46.21.379.601 (pdfplumber misses the cell); stacked cells whose labels stand left of
+    the header in other layouts - p38 Zugösen-Umrüstsätze (7: "DIN-Zugöse (d=40 mm)" etc.), pp 50-51 Auflageböcke / ZAV (25); other
+    layouts on pp 23, 25 (05.117.30.0x.0), 68-72 and 84-88 (46.xx.373.10x / 45.xx.373.xxx, 9 each), 112 (28), 116 (46), 127 (1).
