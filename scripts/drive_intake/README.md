@@ -2054,7 +2054,10 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   `drops-2026-11-29-intake-m9f-dh` (DH-agreed, encrypted locally), supplements under the existing drop names f8d4ef3fcde8d6cb (pp 001-072: 6 + 3
   + 13), f84be8a65300ccb8 (pp 073-108: 3), b0d8c03892de7245 (pp 109-144: 1), af147c8bf6bc25ff (pp 145-216: 10 + 5); earlier loads kept under
   `supplied_drops_v1.result.previous_load` (stashed in the register row's `result.drop_previous_result` during each ingest, then removed).
-  Row numbers n 7001+ (earlier supplements stop at 6116). Every row compared with the rendered page image.
+  Row numbers n 7001+ (earlier supplements stop at 6116). Every row compared with the rendered page image. Results tab rows A445:A449.
+  **Results tab: do not use `append_values` with range A1** - rows A356:A368 of the tab are blank, so the API's table detection ends at
+  row 355 and writes into that gap (this run's first append landed at A356:A360; moved to A445:A449 and the gap cleared again). Read the
+  last filled row first and write with `update_values` at the next row.
   - **`alko_range_tables.py`, three changes** (test `tests/test_alko_design_part_tables.py`): (1) a table whose bold title is only "Range
     Overview" now takes the page's own title (>= 18 pt non-bold lines in the top 130 pt: "Axle PLUS braked tandem 1.600 kg – 3.500 kg",
     "Traverse jockey wheel clamp for A-frames up to 3.500 kg", "Standard axle clamps Single axle up to 750 kg"); without a page title it is
