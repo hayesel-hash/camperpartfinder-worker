@@ -40,6 +40,7 @@ test('no secrets in deployed source', () => {
 test('no fixture or sample data in deployed source', () => {
   for (const f of files(root)) {
     const s = readFileSync(f, 'utf8');
-    assert.ok(!/fixtures?\//.test(s) || f.endsWith('package.json'), 'fixture reference in ' + f);
+    if (f.endsWith('.md')) continue; // documentation is not deployed
+    assert.ok(!/fixtures?\//.test(s), 'fixture reference in ' + f);
   }
 });
