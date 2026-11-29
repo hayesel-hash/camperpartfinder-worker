@@ -1325,3 +1325,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     ~3,000 numbers): axle matrices (4 variant columns per OHF/BC row, pp 102-154), overrun-device / drawbar matrices whose rows wrap or
     disagree between passes (e.g. p60 1 251 738 / 1 251 740, p54), tables titled only "Range Overview", ramps p284, bowden cables p170.
     All 5 splits stay `held` (partly loaded). No unit test (needs the real table geometry).
+- 29 Nov ~07:00 UK run (session_017XuwiL7ALDTBifUsMUwjLf, :49): no new PDFs or CSVs in any CamperPartMatch folder since the 06:19 run (only
+  new Drive files: Michael's ChatGPT message 92 and Larry's Claude message 92, plus a "Will's Claude" document in a non-CamperPartMatch
+  folder - not registered). Every held cross-maker item is still decision-blocked, so the held **Eberspaecher 2022 North American
+  catalogue** (one 8.4 MB file, 180 pages, priority 20 heaters; Eberspaecher had 248 parts) was started: **232 new Eberspaecher parts**,
+  33 existing evidenced, source `eberspaecher-na-catalogue-2022-drive-supplied`, drop f295f1ce915b3c56 (supplement 2 under the same name),
+  key `drops-2026-11-29-intake-l7al-dh` (DH-agreed, encrypted locally).
+  - **`scripts/aftermarket_pdf/eberspaecher_na_accessory_tables.py`** - accessory pages with a "Part number" column (pp 30-74): blocks
+    between full-width rules; heading = nearest contiguous group of 8.5 pt lines at x < 70 above the number (a leading drawing callout
+    "3" / "4.1" dropped), optional 6 pt sub-heading under it, plus the right-aligned variant run that ends at the rotated compatibility
+    columns (gaps < 18 pt; stray drawing labels further left dropped; EuropeanPi / Dingbat callout glyphs and Light / ThC note fonts
+    ignored). Pass A pymupdf spans, pass B pdfplumber chars (a space only where the glyph gap is > 1 pt: pdfplumber splits "2 5.1774..."
+    otherwise). Spaced numbers dotted per Larry 27 Nov (360 75 300 -> 360.75.300, printed form in the description); 7-digit Espar NA
+    numbers (5670096) as printed; a callout letter after a number (a-h, circled digits) is allowed, any other text beside it holds the row.
+  - Held: a number printed twice and not read the same way everywhere (20.1645.89.0006 Brass Reducer / Ventilation Pipe p72,
+    22.1000.51.3900 p44 / p68, 206.31.319, 206.00.180), two numbers with one description (Programmable Timer with LVD x4 p31), a
+    left-column note on the number line (152.09.011 "Do not use for flexible exhaust pipes!"), stacked headings with callouts (Mini
+    Controller / Knob p30, pick-up pipes p36), ~40 rows whose variant sits on a slightly different baseline in one pass (pp 35, 38, 59
+    T-pieces, 64 Ducting Union). Two evidence rows first loaded with a cut variant (25.1482.89.0005, 25.1552.05.0100: both existing parts)
+    were corrected in `supplied_document_rows_v1` to the full printed text.
+  - Not read yet: pp 12-26 heater / installation kit tables (vehicle make / model / engine / year columns - kit identities whose
+    descriptions are application data), pp 88-178 Eberspaecher **Kalori** A/C, electric heater and water heater pages (maker-name
+    question: Kalori brand under Eberspaecher), p178 accessories. No unit test (needs the real page geometry).
