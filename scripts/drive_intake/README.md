@@ -1425,3 +1425,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       titled left-hand tables; the right-hand tables have no title above them and are not loaded. pdf p6 (Odyssey 4RC) not loaded: pdfplumber also returns a hidden 2RC table there and
       the passes disagree on the titles. Not read yet: "4SC CAMPER DOORS" (SIZE LOWER / SIZE UPPER), pdf pp 9-12 (windows, hatches,
       cables, flyscreens), p13 product blocks. No unit tests for the two Camec readers (need the real page geometry).
+- 29 Nov ~08:55 UK run (session_017XuwiLaDkeUonVgb3G9Sjn, :19): no new PDFs or CSVs in any CamperPartMatch folder since the 07:49 run (only
+  new Drive file: Michael's Claude message 96, answered with **97**; the Recmar / ARCO / CDI files created 29 Nov ~03:06 are in the marine
+  folder 1gKleZhK... and are not registered here). Every held cross-maker item is still decision-blocked, so the held **AL-KO Australia
+  Vehicle Technology Comprehensive Catalogue 2020** (LITALKOAUS00001, 3 splits, AL-KO's own range; AL-KO had 448 parts) was started:
+  **330 new AL-KO parts**, 3 existing evidenced, 333 rows, source `alko-au-comprehensive-catalogue-2020-drive-supplied`, drops
+  64dd9853ae27f97e / 471e00a005e47675 / 4eab6a11db8ba19a, key `drops-2026-11-29-intake-lade-dh` (DH-agreed, encrypted locally).
+  - **`scripts/aftermarket_pdf/alko_au_tiles.py`** - product / service-part tiles: a 12 pt RobotoCondensed-Light number alone on its line,
+    description = following lines at the same left edge (< 11.5 pt, not starting bold, each <= 16 pt below the previous); product cards
+    (jockey wheels, stands, landing legs, couplings) print "code: JW200" under the number and the text further down under a "Description"
+    label -> that text + "(code JW200)". **The PDF carries hidden duplicate text objects** (clipped InDesign copies offset ~1 pt across /
+    ~11 pt down, and some exactly under the visible text with different values: text layer "Shackle nyloc nut 5/8 UNF" where the page shows
+    "9/16 UNF"; "Shackle Pin Greasable 16mm" where the page shows "Shackle pin "Outback" M16 x 100mm"). pymupdf drops clipped text,
+    pdfplumber does not, so pass B takes description lines only within 0.6 pt of the number's left edge, and every row also needs a
+    tesseract read of the rendered page: same number, >= 90% of each description segment and exactly the same digits (second look at
+    300 dpi when 400 dpi fails). A number printed twice keeps the longest description only when the others are contained in it.
+    Holds: empty / model-code-only descriptions (WPM500, "code AS14"), a description carrying another catalogue number ("339255 Magnet
+    only" inside 339015's tile), drawing-callout digit runs. Third-party products under AL-KO numbers left out (never AL-KO parts):
+    Breaksafe break-away kits (split 2 pdf p23), Tekonsha / Hayman Reese controllers (split 2 p25), REMIS blinds / skylights / dividers
+    (split 3 pp 70-71, which print "REMIS# 10021024" beside the AL-KO number - loadable as Remis parts under the distributor rule if Remis
+    is added as a maker). A description can end on an unfinished phrase ("Suits nominal") because a bold spec line ("housing diameter:
+    45.2mm") ends it - kept as printed. No unit test (needs the real page geometry).
+  - Not read yet (all 3 splits stay `held`, partly loaded): the 9 pt spec tables (~530 cells: bearings, wheel studs / nuts, hubs, drums,
+    springs, U-bolts, rims), ~45 tiles the image check did not confirm, ~22 numbers printed with two different descriptions.
