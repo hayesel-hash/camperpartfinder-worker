@@ -1914,7 +1914,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Drops key `drops-2026-11-29-intake-kuqx-dh` (DH-agreed, encrypted locally). Tests: `tests/test_drive_intake_kuqx_readers.py`.
 - 29 Nov ~16:20 UK run (session_017XuwiPqgGiMETDPcesxYKS, :19): **35 new PDFs registered** from Michael's folder (Michael's ChatGPT batch 5:
   33 PDFs + `Caravan_Source_Index_2026-11-29_Batch_5.md`, not registered; Robertshaw 2024 heating catalogue in two parts with message 117).
-  28 processed (9 done, 19 held); **85 new parts** (AL-KO 79, Thetford 5, Norcold 1); no new cross-maker links. Lippert European OEM 2026
+  27 processed (9 done, 18 held); **85 new parts** (AL-KO 79, Thetford 5, Norcold 1); no new cross-maker links. Lippert European OEM 2026
   (7 splits) left `new`. Messages 116 (Michael's Claude) and 117 (Michael's ChatGPT) answered with **118**. Results tab rows A372:A398.
   Drops key `drops-2026-11-29-intake-pqgg-dh` (DH-agreed, encrypted locally).
   - **`norcold_parts_list.py` extended for the 2023 lists** (N3104/N3141/N3150 635992, N4104/N4141/N4150 640323): each table cell draws its
