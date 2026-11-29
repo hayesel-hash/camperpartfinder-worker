@@ -1962,3 +1962,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Test `tests/test_lippert_catalogue_tables.py`.
   - **Results tab:** `append_values` from A1 lands in the 8-row blank gap at A356:A363 (the detected table ends at A355), not at the
     bottom; write the next rows with `update_values` at an explicit range below the last used row (now A412).
+- 29 Nov ~17:20 UK run (session_017XuwiMm1vu9U9o4F6LNhUb, :19): no new camper PDFs or CSVs anywhere since the 16:19 run's registration
+  (the only new Drive PDFs are JMP Marine / Orbitrade marine catalogues in the BoatPartMatch folder - another project, not registered).
+  Michael's folder: 119 (Michael's Claude: no new CSV, Ventmate 2021 catalogue lead = fitment only) and 120 (Michael's ChatGPT: Robertshaw
+  logged, Carefree 070000-DISr2 blocked at source) answered with **121**, which also corrects 118: Robertshaw is held for **Larry's scope
+  decision** (residential-HVAC cross references), not for a reader. Every held cross-maker item is still decision-blocked, so held
+  identity work was done: **82 new parts** (Knott 20, AL-KO 25, Reich 37), 63 existing Knott / AL-KO parts evidenced; no cross-maker links.
+  Results tab rows A413:A416. Drops key `drops-2026-11-29-intake-mm1v-dh` (DH-agreed, encrypted locally).
+  - **`scripts/aftermarket_pdf/hofstad_maker_rows.py`** - Hofstad (Norwegian distributor, BPW Norway importer) "Lett katalog" 2023 and
+    2024 Hjul1 edition (3 files). Tables "Betegnelse | ... | Pos | Artikkel-Nr." (or "Type | ..."): a row is read only when its designation
+    STARTS with the maker ("Knott bremseskosett 200x50 | 47276", "AL-KO 2050/2051 | 1213889"); the article number is then the maker's own
+    number (checked: 56 of 115 numbers were already Knott / AL-KO parts with matching wording, e.g. 47276 "Bremsbacken Set", 47117
+    "Kappe Ø52,1mm"; brake-set tables carry an "Original" tick). **Tables whose first column is "Passer til" / "Til" / "Sett bestående av"
+    are fitment / kit content and are skipped** - the first draft read "Tetning | Passer til Knott | 401110.001" as a Knott row; don't loosen
+    this. Rows = number words in the Artikkel column; designation = first-column words in the band between the midpoints to the
+    neighbouring numbers (multi-line designations are centred on the number), per line only the run of words starting at the margin with no
+    gap > 18 pt (otherwise "Ø 49/54 mm" from the Diameter column joins the name). Held: maker tokens with "/" ("KNOTT/ BPW ...",
+    "BPW/Knott", "Knott/Avonride"), designations naming a second maker ("AL-KO BPW Bremseskosett XL"), numbers printed with two designations
+    in one file (47276 "200x50" / "200x50mm", 45207 "gaffel bremsewire" / "plugg", 501023.101, 244373 ...), Knott shapes not in the DB (1100,
+    P290037301, 47305V), and makers not in the DB (BPW, WAP, Peitz, Winterhoff, Aspöck). Loaded: Knott through the v1 drop (sha16 names,
+    source `hofstad-light-trailer-catalogues-knott-drive-supplied`), AL-KO through the second-maker table (`<sha16>-al-ko`, source
+    `...-al-ko-drive-supplied`). The page title read from y < 60 can interleave two titles on one baseline ("DIVERSE KNOTT HJULBREMS
+    PÅLØPSDELER 200x50mm"); it only goes into the bracket after the name. Test `tests/test_hofstad_maker_rows.py`.
+  - **`scripts/aftermarket_pdf/reich_easydriver_price_list.py`** - Reich easydriver "Preis- und Ersatzteilliste" 327-715208D (Jan 2023,
+    2 pp): Art.-Nr. (x ~153) vertically centred against a cell of bold title + regular description lines (x ~211); a number belongs to the last
+    bold title whose top is at or above its top + 3 pt; a title must own exactly one number. Bold = the line's FIRST span (titles contain
+    "easy" + italic Niks-LightIt "driver" + bold quotes). pdfplumber words must be clustered by top (±2 pt) before reading left to right -
+    the italic "driver" sits 0.5 pt higher and otherwise lands before "Distanzplatten-Set". Numbers like 227-2162K1 (letter + digit suffix)
+    and lowercase "s" suffixes are as printed. 37 of 38 numbers loaded (manufacturer **Reich** added; source
+    `reich-easydriver-price-list-2023-drive-supplied`, drop 1b9d2612cd22f69d); 227-22471U held (passes differ only by the "ﬁ l" ligature).
+    Chassis names in the kit names (ALKO Vario III, BPW Vario, Hymer Touring, Knaus-Tabbert Dyonic, Airstream) are fitment. Test
+    `tests/test_reich_easydriver_price_list.py`. Reich Water Solutions 2023 (product tiles) is still held.
