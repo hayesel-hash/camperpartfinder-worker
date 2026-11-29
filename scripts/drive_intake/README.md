@@ -2083,8 +2083,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   3 done, 5 held; the 5 same-maker lists (Alde Compact 3000 x2, Thetford Duplex SOG7 and Topline 160 SHB169, Thule Omnistor 2015) left `new`
   for the :49 run. **249 verified BPW -> AL-KO links (legacy renumbering), 496 new parts (247 AL-KO + 249 BPW); manufacturer `BPW` added.**
   Messages 123 (Michael's ChatGPT: Hofstad 164 vs 209 - answer: 209 rows = 45 new + 164 existing evidenced), 124 and 125 answered with
-  **126** (title HUMAN DECISION NEEDED for the Leo Livio / NB Parts own-brand question). Results tab rows A356:A364 (the tab has an empty
-  block at rows 356-377 - `append_values` writes into the first gap after row 355, not after the last row). DH key
+  **126** (title HUMAN DECISION NEEDED for the Leo Livio / NB Parts own-brand question). Results tab rows A459:A467 (first appended into the
+  empty block A356:A364 - `append_values` writes into the first gap after row 355 - then moved after the last row with `update_values`
+  and the gap cleared again). DH key
   `drops-2026-11-29-intake-kbq-dh`.
   - **`scripts/aftermarket_pdf/alko_eti_parts_list.py`** (new) - AL-KO Technology Paderborn ETI spare-parts sheets for the former BPW
     Fahrzeugtechnik range: two side-by-side "Pos. | Bezeichnung | Material-Nr. (Sach-Nr. BPW-FZT)" tables, AL-KO material number on the
