@@ -1241,3 +1241,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     model rows: a dot matrix, not a parts list), p68 Vision door table (a "?" glyph in descriptions, header label noise), p76-78 Wedgewood door
     charts and p79 DV20 / DV30 (quantities inside cells), plus the held numbers above. Split pp 094-186 (couplers, jacks, Levelegs) was looked
     at: neither reader fits its layouts; unchanged.
+- 29 Nov ~05:19 UK run (session_017XuwiKbSQd8Q6n2T1EyapB): no new PDFs or CSVs in any CamperPartMatch folder since the 28 Nov 22:19
+  registration (the 47 PDFs created since then are all in the marine "BoatPartMatch" folder 1gKleZhK...: not registered). Michael's folder:
+  message 88 (Michael's Claude: Thetford 42109 valve-kit sheet, no cross-brand pairs, no CSV) answered with 89. Every held cross-maker item is
+  still decision-blocked (unchanged list above; the 94 staged `dinosaur-xref-ignitor` rows are a 26 Nov web-lane load whose page is still
+  `unreviewed` and whose rows name no OEM brand - not this lane's to touch), so the **held Dometic SeaLand guide sheets with no text layer** were
+  worked.
+  - **`scripts/aftermarket_pdf/sealand_render_ocr.py`** - SeaLand "PARTS LIST" sheets whose text is drawn as vector outlines (page text = only the
+    "Page NN 1/25/2016" footer, thousands of drawing paths). Pages are rendered and read by three tesseract word-box passes (300 dpi grey psm 6 /
+    400 dpi thresholded psm 4 / 400 dpi grey psm 6); OCR boxes are converted to PDF points and the text-layer reader's own baseline rule
+    (`dometic_sealand_parts_list.rows_from`) is applied to each pass. A row is `agreed` when two passes give the same number and description
+    (spaces ignored); `candidates` = number read by two passes, descriptions differ; `one_pass` = number read by one pass only (on the first test
+    page pass A misread 3 of 36 numbers, e.g. 386316906 for 385316906 - no misreading was shared by two passes, but two passes did share
+    description slips such as "wiSCREWS" for "w/SCREWS"). Sheets printed turned on the page (all lines bottom-to-top, e.g. guide pp 19-21 "310
+    TALL GRAVITY FLUSH TOILET", stored with page rotation 180) are found by a quick 150 dpi read at 0 / -90 / 90 degrees and read in their own
+    frame. **Every row must still be checked on the rendered page image**; when building the drop, OCR "wi"/"w" before a capital is corrected to
+    the printed "w/" after that check.
+  - Split pp 001-033: pages 14, 15, 16, 19, 20, 22, 26 loaded as supplement 3 under drop 660e6fe6ae8f70e4 (key `drops-2026-11-29-intake-kbsq-dh`,
+    DH-agreed, encrypted locally; source `dometic-sealand-parts-guide-drive-supplied`; the earlier loads kept under `result.previous_load`):
+    92 rows, **27 new Dometic (SeaLand) parts** (110 / 111 / 210 / 510 PS base kits, 210 base shrouds, 310 seat/cover brackets and hardware,
+    310 wood-seat vacuum-breaker covers and seat/cover replacements, 320 seat/cover kits, 110/111 SEAT/COVER 385344088 / 385344089), 65 existing
+    evidenced. 385340177 / 385345377 left out (colour conflict across sheets, as before). A number repeated on a later sheet keeps the first
+    sheet's wording (385311128 prints "210 BASE KIT - WHITE" here; the DB name from an earlier sheet is "500H BASE KIT - WHITE").
+  - Split pp 034-066: split pages 1, 20, 21, 22 (guide p34 4310, pp 53-55 VacuFlush 9300 / 9400) loaded as supplement 2 under drop
+    cbf4982f99602f93 (same key): 67 rows, **35 new Dometic (SeaLand) parts** (4310 flush-mechanism spares, manual-override guides, retrofit water
+    valve kit, 9300/9400 water-valve / jet-valve / base kits, control module, swing check valves), 32 existing evidenced. Supplement 3 (split pp 13-14,
+    guide pp 46-47 MasterFlush 8600 / 8700 tall: 13 rows, 11 new expected - bowl kits, flapper valve, DBH control module, status panel, flush handle
+    switch 385311703 printed with 9 digits here) was pushed; see the register note for whether it was ingested. **Left out for Larry**: 385311730 /
+    385311731 are printed "4300/4400 BOWL KIT" (guide p34), "9300 BOWL KIT" (pp 53-54) and "9400 BOWL KIT" (p55) - same numbers, three model
+    names. Not image-checked yet (reader output in the run, not loaded): split pp 2, 7-9, 12, 17, 18, 23, 28, 29 of pp 034-066 (p12 is the
+    MasterFlush "KIT, ..." list with dealer-style wording and an OCR-garbled "864086/49" model run - needs a zoomed check), split pp 21 and 27 of
+    pp 001-033 (image-checked, all numbers already loaded; 4 evidence rows only), and splits pp 067-099 / pp 100-132 (not run yet). No unit test
+    for the OCR reader (needs tesseract and the page renders); the baseline rule it reuses is covered by `tests/test_sealand_matrix_rows.py`.
