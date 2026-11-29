@@ -58,6 +58,16 @@ class AldeCatalogueBlocksTest(unittest.TestCase):
         self.assertFalse(a.fraction_ok(["/", "1", "4"], "Drain cock / 1 4 ” R in brass."))  # slash read first: held
         self.assertFalse(a.fraction_ok(["60"], "Pipe bend 60"))  # a drawing label is never part of a line
 
+    def test_fraction_words_by_geometry(self):
+        w = lambda t, x0, x1, top, bottom: {"text": t, "x0": x0, "x1": x1, "top": top, "bottom": bottom, "size": 4.6, "font": "B"}
+        # PDF p13 "1/4” R female": the slash (7.6 pt) starts left of the raised numerator
+        sm = [w("/", 178.6, 182.0, 348, 357), w("1", 179.0, 181.0, 348, 354), w("4", 182.5, 185.0, 351, 356)]
+        out = a.fraction_words(sm)
+        self.assertEqual([x["text"] for x in out], ["1/4"])
+        self.assertEqual(a.frac("tap " + out[0]["text"] + " ” R female."), "tap 1/4” R female.")
+        lone = [w("60", 431, 438, 593, 601)]  # a drawing label stays as it is
+        self.assertEqual(a.fraction_words(lone), lone)
+
     def test_short_desc(self):
         self.assertEqual(a.short_desc("Rubber hose", "Rubber hose EPDM 21,4 x 4,3 mm."), "Rubber hose EPDM 21,4 x 4,3 mm.")
         self.assertEqual(a.short_desc("Load monitor", "Used to limit power consumption of the vehicle. Reduces the output of the "

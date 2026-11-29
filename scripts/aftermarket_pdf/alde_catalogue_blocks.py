@@ -113,6 +113,26 @@ def lines_pymupdf(page):
     return [l for l in out if id(l) not in gone]
 
 
+def fraction_words(sm):
+    """pass B: an inch fraction is three tiny words - a raised numerator, a slash, a lowered denominator - whose x order is
+    not reliable (the slash often starts left of the numerator). Merge each slash with the digit words overlapping it
+    horizontally: the higher one (smaller bottom) is the numerator. Anything else is left as it is (and holds the line)."""
+    out, used = [], set()
+    for s in sm:
+        if s["text"] != "/":
+            continue
+        ds = [w for w in sm if id(w) not in used and w is not s and len(w["text"]) == 1 and w["text"].isdigit()
+              and w["x0"] < s["x1"] + 1 and w["x1"] > s["x0"] - 1]
+        if len(ds) != 2 or abs(ds[0]["bottom"] - ds[1]["bottom"]) < 1:
+            continue
+        num, den = sorted(ds, key=lambda w: w["bottom"])
+        used.update({id(s), id(num), id(den)})
+        out.append({"text": f"{num['text']}/{den['text']}", "x0": min(w["x0"] for w in (s, num, den)),
+                    "x1": max(w["x1"] for w in (s, num, den)), "top": min(w["top"] for w in (s, num, den)),
+                    "bottom": max(w["bottom"] for w in (s, num, den)), "size": s["size"], "font": s["font"], "fraction": True})
+    return out + [w for w in sm if id(w) not in used]
+
+
 def lines_pdfplumber(page):
     H = page.height
     words = page.extract_words(extra_attrs=["fontname", "size"])
@@ -152,7 +172,7 @@ def lines_pdfplumber(page):
         else:
             merged.append([k, list(groups[k])])
     out = []
-    small_words = [w for w in words if w["size"] < 7.8]
+    small_words = fraction_words([w for w in words if w["size"] < 7.8])
     for (a, bl), ws in merged:
         ws.sort(key=lambda w: w["x0"])
         # split a group where a gap > 60 pt separates text runs (two blocks side by side in one anchor zone)
@@ -169,7 +189,8 @@ def lines_pdfplumber(page):
             sm = [sw for sw in small_words if sw["x0"] >= x0 - 1 and sw["x1"] <= x1 + 1 and sw["top"] < bottom and sw["bottom"] > top]
             allw = sorted(r + sm, key=lambda w: (round(w["x0"], 1), w["size"]))
             text = frac(norm(" ".join(w["text"] for w in allw)))
-            small = bool(sm) and not fraction_ok([w["text"] for w in sm], text)
+            pieces = [c for w in sm for c in (w["text"].split("/") + ["/"] if w.get("fraction") else [w["text"]])]
+            small = bool(sm) and not fraction_ok(pieces, text)
             fonts = [w["font"] for w in r]
             ln = {"x0": x0, "top": top, "bottom": bottom, "text": norm(text), "font": fonts[0],
                   "size": max(w["size"] for w in r), "small": small}

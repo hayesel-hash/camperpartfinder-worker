@@ -1634,9 +1634,10 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 29 Nov ~12:00 UK run (session_017XuwiPHYjioe1FuemzxXGB, :49): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
   (29 Nov 11:39, Alde No 25; the only newer Drive file is Larry's Claude message 104). No `new` files and every held cross-maker item is still
   decision-blocked, so the held **Alde Products & Spare parts No 25** (Michael's folder, family `alde`, claimed from `held` with this session id) was
-  read for Alde's own numbers: **336 new Alde parts** (41 -> 377), 3 existing evidenced, 339 rows, source `alde-products-spare-parts-no25-drive-supplied`,
-  drop d0824bc2656ff543 (first load 333 rows + supplement 1 with 6 rows at n 4301+; earlier result kept in `supplied_drops_v1.result`), key
-  `drops-2026-11-29-intake-phyj-dh` (DH-agreed, encrypted locally). File stays `held` (58 numbers waiting). Results tab row 285.
+  read for Alde's own numbers: **341 new Alde parts** (41 -> 382), 3 existing evidenced, 344 rows, source `alde-products-spare-parts-no25-drive-supplied`,
+  drop d0824bc2656ff543 (first load 333 rows + supplement 1 with 6 rows at n 4301+ + supplement 2 with 5 rows at n 4307+; earlier results kept in
+  `supplied_drops_v1.result`; 4 first-load names whose qualifier wraps onto a second line were corrected in place), key
+  `drops-2026-11-29-intake-phyj-dh` (DH-agreed, encrypted locally). File stays `held` (53 numbers waiting). Results tab row 285.
   - **`scripts/aftermarket_pdf/alde_catalogue_blocks.py`** - InDesign two-up spreads: 13 pt page title per half page; product blocks in columns =
     9.5 pt medium heading, 8 pt description, "Part no.<en space>NNNNNNN<tab>qualifier" lines. Pass A pymupdf dict lines (pymupdf sometimes splits a
     tab-separated qualifier "L1= 110 mm" / "L2= 60 mm" into its own line: lines on the part line's baseline to its right are joined); pass B pdfplumber
@@ -1647,7 +1648,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     falling back to heading + qualifier when over 200 chars. Number regex tries the spaced 4+3 form first ("1900 875" -> stored 1900875), else a
     contiguous number: "4070120 1 lt." is 4070120 with qualifier "1 lt." (without that the quantity glued onto the number). A qualifier that wraps
     continues at the qualifier indent on the next line ("With mounted" / "band clips.") and is joined. Inch fractions are drawn as tiny numerator /
-    slash / denominator glyphs: both passes rebuild "1/4”"; when pdfplumber orders the slash first the row is held. A number printed on several
+    slash / denominator glyphs: pass A takes pymupdf's span order ("1" "/" "4"), pass B merges the three tiny pdfplumber words by geometry
+    (the slash often starts left of the numerator; numerator = the raised digit overlapping the slash), both write "1/4”"; any other tiny glyph in
+    a line holds it. A number printed on several
     pages with the same text is one row listing every page title; different text anywhere -> held. Holds: no heading in its column (p8 boiler
     30209090), non-7-digit shapes (30209099, 30109054, 50020-00586 - a Truma-style number in Alde's catalogue, maker not assumed), body text between
     number lines (panel radiators p16, rubber joints with bleeder screw p21, rubber drains p23 - sub-labels), two numbers of one block with the same
