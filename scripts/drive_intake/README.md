@@ -1162,3 +1162,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     layer with errors; needs its own reader), Carefree Vacation'R (OCR reads O for 0 in R00xxxx numbers and merges the Notes column - needs a
     word-box two-pass OCR). Other scans still waiting for OCR: Dometic RM2193 / 106600 / 620325.421 / 59516 (private-font PDFs: OCR the rendered
     pages, never decode the font), SeaLand guide sheets drawn as vector outlines, the other 5 Carefree scans, Suburban service manual.
+- 29 Nov ~03:49 UK run (session_017XuwiMai4BtWmbQXzSJzLY): no new PDFs or CSVs in any CamperPartMatch folder since the 28 Nov 22:19
+  registration (47 new PDFs in "BoatPartMatch - Aftermarket Catalogues for Claude" - Recmar, ARCO, CDI Electronics - are the marine project:
+  not registered). Michael's folder: messages 82-84 only, no files. No `new` files, and every held cross-maker item is still decision-blocked,
+  so held private-font Dometic lists were worked: **3 done (106 new Dometic parts, 78 existing evidenced), 1 looked at and still held**, plus the
+  Suburban water-heater service manual looked at again and still held. No new cross-maker links.
+  - **`scripts/aftermarket_pdf/dometic_render_ocr_list.py`** — Dometic (LaGrange) PageMaker lists whose text layer uses a private font encoding
+    (RM2193, ice maker 106600, 620325.421, 59516; Acrobat Distiller 3.01). The font is never decoded: pages are **rendered** (vector text renders
+    crisply) and read by two tesseract word-box passes (300 dpi grey psm 6 / 400 dpi thresholded psm 4). Fridge / ice-maker tables (Item No. or
+    Index # | Part No. | A-F | Description): letter columns found on the header line or the line under it, each cell "used" when a word with a
+    letter overlaps the column (OCR reads C D as "Cc", "COD", "86D" - position, not text, decides), the rotated product / kit numbers above the
+    letters read as the column legend (crop above the letters, rotated 90 degrees clockwise, both passes must agree, one number per column). Partial
+    rows get "(used on <legend numbers> only)"; a partial row whose number is printed more than once (anywhere, counted per page as the larger of
+    the two passes' counts) is held. `--ac` reads roof-A/C "Index # | Description | Part No." tables: the header is found on the whole page with
+    psm 6, then the table area left of the Customer Option box is cropped and read by both passes (psm 4 splits the cropped table into columns,
+    so pass B uses psm 6 there); the index is whatever stands left of the Description column (OCR reads A1 as "Al"). Every row was also checked by
+    eye on the rendered page image. Test: `tests/test_dometic_render_ocr_list.py`.
+  - Drops (key `drops-2026-11-29-intake-mai4-dh`, DH-agreed, encrypted locally): RM2193 106800 dc74382638af3f87 (50 rows, 44 new, every row A B C D;
+    index 56 "Baffle, flue" 2926212206 left out because a Dometic eBusiness Center sticky note on pdf p6 says the correct number is 2926212602 -
+    question for Larry), ice maker components 106600 bf1f2c907a6a90b6 (58 rows, 56 new; section names carry the page's kit list; numbers printed
+    twice with different kit applicability left out; 3108706.288 / 3108706.296 left out because the DB already holds them undotted - 4 undotted
+    vs 230 dotted Dometic 310xxxx numbers, a format question), 620325.421 roof A/C f801ca0a86471b95 (76 rows, 6 new, 70 existing; option box,
+    Note 1 shrouds and the per-kit sensor table not read). Sources `dometic-us-refrigerator-parts-lists-drive-supplied` /
+    `dometic-ac-parts-lists-drive-supplied`.
+  - Still held: Dometic Duo-Therm 59516 Brisk Air (OCR reads it cleanly, but the parts table is a 4-model matrix with numbers centred across two
+    model columns, "See NOTE n" cells and a "*" footnote) and the Suburban SW6P/SW6D service manual (six-model matrices on 96-dpi fax scans):
+    both wait for a model-matrix extension (spanning cells assigned by position). Annotations: check `page.annots()` on old Dometic lists - the
+    eBusiness Center left correction notes on some of them.
