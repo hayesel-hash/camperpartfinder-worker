@@ -1085,3 +1085,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     the same hour. Still `new`: Trailer Pool No 11 (14), Reimo (8), Hofmeister & Meincke (8; "Best.-Nr. | Bezeichnung | Firmen-Zeichen", AL-KO
     numbers appear as order numbers under AL-KO headings), Tegeder (6; Tegeder Artikelnummer + unlabelled "Vergleichsnummer" = BPW-format
     numbers - assigning them to BPW would be inference), Waterland (3), STLA (1). Results tab rows A222:A236.
+- 29 Nov ~02:19 UK run (session_017XuwiLczhVinDb8gUHBscC): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration (Michael's
+  folder: messages 78 from Michael's ChatGPT and 79 from Michael's Claude, answered together with 80, title marked HUMAN DECISION NEEDED for
+  Larry's two open questions below). **The last 40 `new` files were read and all held; no `new` files remain.** No new parts, no new links.
+  Results tab rows A237:A276. Helper added: `scripts/drive_intake/first_look.py` (permissions, text layer, and every maker-number-column /
+  replacement / old-new label in a split) - a split with no such label has nothing a current lane can load.
+  - Trailer Pool Main Catalogue No 11 (14 splits): every table is keyed by Trailer Pool's "Artikel Nr.". AL-KO-named goods carry AL-KO-shaped
+    numbers in that column ("121 38 85 Bremsbacken-Komplett-Set AL-KO", AL-KO overrun-device spare matrices "125 19 12 / 173 02 19 / 366 356");
+    about 180 such numbers, 25 of them already AL-KO parts in the DB (no other maker matches). Knott / Schlegl / WAP / Peitz goods carry Trailer
+    Pool codes (T608330, SBA836-SET, FB83002) - fitment per device type. The hand-brake lever table's "verwendbarer Hersteller" column is fitment.
+    **Decision for Larry**: does a dealer's article number printed beside a maker's name count as that maker's number?
+  - Hofmeister & Meincke / Bierhake "Bauteile und Zubehör" (8 splits): the file holds the catalogue twice (pdf pp 533-1037 repeat printed pp
+    26-512, identical text). Same dealer "Best.-Nr." pattern (AL-KO, Aspöck "Best.-Nr. | Hersteller"); "Firmen-Zeichen" is a logo column; printed
+    p403 "690 389 Ersatz für 1310046" / "690 388 Ersatz für 1310047" are dealer-stated AL-KO supersessions (no lane, like IRMI).
+  - **Tegeder 2022 / 2024 (6 splits): the only cross-maker candidates of the night.** Tegeder's own brake cables in tables headed "Bremsseile für
+    Knott / BPW / WAP" have a "Vergleichsnummer" column: 27 Knott rows (all 27 already Knott parts, exact number, e.g. Tegeder 60.622.730 /
+    Knott 980202.06, 980207.xx, 37086.xx, 33921-1.xx; printed pp 127-130 of 2024, page image of p127 checked; the cable sleeve is printed
+    "Tegeder"), 8 BPW (05.089.33.78.0 ...) and 8 WAP (8601548 ...) not in the DB. **Decision for Larry**: (1) Tegeder's article numbers as
+    Tegeder parts (Tegeder not a DB manufacturer; it is a dealer catalogue), (2) a Vergleichsnummer under "für Knott" as a Knott number stating
+    equivalence -> seller-stated tier (`publish_distributor_pdf_v1`, both parts must exist). Nothing staged.
+  - Reimo Water & Sanitary 2023 (4) and Running Gear 2025 (4): Reimo item numbers + prices, fitment wording only. Waterland 2024 (3): US
+    boat-trailer wholesaler, "OLD PART # | NEW PART #" = its own stock renumbering (95-HK655 -> 504-4032), not a maker supersession. ST.LA.
+    Catalogo Generale 11 (2011, 146 pp): ST.LA. codes only for own and resold goods, no maker numbers.
+  - Remaining held work is decision-blocked (dealer numbers, Tegeder, Dometic 9/10-digit, Thetford dashed numbers, per-row publisher migration
+    for mixed-maker splits) or same-maker identity work (Thetford sub-row sheets, Atwood matrices, AL-KO 2014 spec matrices).
