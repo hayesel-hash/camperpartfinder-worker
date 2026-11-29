@@ -1112,7 +1112,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 29 Nov ~02:49 UK run (session_017XuwiLqDekhpHDZeVTQg18): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration (Michael's
   folder: message 81 from Michael's ChatGPT only, a Hofmeister & Meincke duplicate-pages reminder already in the register; this run writes no
   messages). No `new` files, so held items were finished instead: **7 Thetford US toilet sheets done** (identity rows that were left "waiting for the
-  supplied lane"), 24 new Thetford parts, 3 new same-maker supersession claims, no cross-maker links.
+  supplied lane"), 22 new Thetford parts (19 from the drops, 3 superseded numbers from the legacy map), 3 new same-maker supersession claims, no cross-maker links.
   - Michael's-folder 2025 revisions (Tecma Silence Plus 2G Rev D, Aria Classic Rev E, Cassette C4 Rev C, C200 S/CS Rev C, C2 Electric Rev D, Porta
     Potti 365 Rev D): thetford_us_sheet.py unchanged, every row checked on the rendered page image; drops 7d90202100c576c0, 8b5cf4dcf6db1846,
     8d05094e298a8318, b5c90a6c0050f28f, 7fb166f37096a658, b68d663d089a8594 (key `drops-2026-11-29-intake-lqde-dh`, DH-agreed, encrypted locally,
