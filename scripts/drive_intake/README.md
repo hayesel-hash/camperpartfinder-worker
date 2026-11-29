@@ -1996,7 +1996,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 29 Nov ~18:10 UK run (session_017XuwiMGTCPAiaPUxDeukFq, :49): no new camper PDFs or CSVs anywhere since the 16:19 registration (the
   only new Drive PDFs are JMP Marine / Orbitrade in the BoatPartMatch folder - another project, not registered; newest Michael's-folder
   items are messages 119-121, read by the :19 run). Every held cross-maker item is still decision-blocked, so held identity work:
-  **26 new parts** (Eberspaecher 20, Thetford 6), no cross-maker links. Results tab rows A417:A419. Key `drops-2026-11-29-intake-mgtc-dh`
+  **34 new parts** (Eberspaecher 20, Whale 8, Thetford 6), no cross-maker links. Results tab rows A417:A420. Key `drops-2026-11-29-intake-mgtc-dh`
   (DH-agreed, encrypted locally).
   - **`eberspaecher_na_accessory_tables.py` pass A** (two fixes, test `tests/test_eberspaecher_na_accessory_tables.py`): (1) number lines are
     read from the spans inside the Part number column only - pymupdf puts the last compatibility column's tick glyph ("~", "#", "E") and
@@ -2017,3 +2017,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     54c1a21cde8a0990, source `thetford-repair-instructions-drive-supplied`. The text layer's "691618SR N3115 REPLACEMENT KIT" is a trap:
     "SR N3115 REPLACEMENT KIT" is WHITE text (0xffffff), invisible on the page - always check span colour against the page image before
     taking a suffix from the text layer. Item.nr. 620028 (magnet, no maker named) and the Skiffy part left out.
+  - **`whale_service_assemblies.py`: two-line titles** (test `tests/test_whale_service_assemblies.py`): a title line followed at the title x
+    (< 14 pt) by one more line in the title's type size and then by "Containing:" is one title; a continuation starting with a quantity,
+    holding a Whale-shaped number or fraction glyphs stays held, and so does any next line not followed by "Containing:" (component lists
+    such as AK3037 "Outer collars"). 201 agreed number lines (was 186); supplement 1 under drop 7d5f0232e63cc57f: 8 new Whale parts.
+    AK8050 left out by hand (p67 "...set of serviceable parts" vs p69 "...set serviceable parts for Mk.5").

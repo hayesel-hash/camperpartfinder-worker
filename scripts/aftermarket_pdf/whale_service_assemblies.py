@@ -76,7 +76,17 @@ def rows_from_words(words):
             continue
         nxt = sorted((l for l in lines if l[1] > y + 1 and abs(l[0] - tx) < 3), key=lambda l: l[1])
         if nxt and nxt[0][1] - y < 14 and not clean(" ".join(t for _, t in nxt[0][3])).startswith("Containing"):
-            held.append({"number": first, "reason": "title may continue on the next line", "text": title + " / " + clean(" ".join(t for _, t in nxt[0][3]))})
+            cont = clean(" ".join(t for _, t in nxt[0][3]))
+            # a two-line title (29 Nov): the continuation line is directly followed (same x, < 14 pt) by "Containing:",
+            # is in the title's type size, holds no number-shaped word / leading quantity and no small glyphs
+            after = nxt[1] if len(nxt) > 1 else None
+            if (after is not None and after[1] - nxt[0][1] < 14
+                    and clean(" ".join(t for _, t in after[3])).startswith("Containing")
+                    and not re.match(r"^\d", cont) and not any(NUM.match(t) for _, t in nxt[0][3])
+                    and all(w[3] >= 7.5 for w in nxt[0][4]) and abs(nxt[0][2] - max(w[3] for w in raw[1:] or raw)) < 0.6):
+                rows.append((first, title + " " + cont, above[-1]))
+                continue
+            held.append({"number": first, "reason": "title may continue on the next line", "text": title + " / " + cont})
             continue
         rows.append((first, title, above[-1]))
     return rows, held, unread
