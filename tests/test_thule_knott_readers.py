@@ -42,3 +42,15 @@ def test_thule_pass_b_pairs_number_with_next_line():
 def test_lci_left_right_callouts_end_a_description():
     assert L.CALL.match("E/L") and L.CALL.match("F/R") and L.CALL.match("AB")
     assert not L.CALL.match("E/X")
+
+
+def test_thule_2012_2020_price_tails_and_comma_prices():
+    # EUR editions print "19,80"; pass A can pick up price-column text when the column starts left of x 525
+    assert T.PRICE.match("19,80") and T.PRICE.match("1,234.50")
+    assert not T.PRICE.match("3,00M")
+    for raw, want in [(" MAIN HOUSING 2000 3.00M 103,12", "MAIN HOUSING 2000 3.00M"),
+                      (" INTEGRATED TENSION ARMS 5200 gen.", "INTEGRATED TENSION ARMS 5200"),
+                      (" 12V MOTOR ASSY 5200 WHITE gen.price", "12V MOTOR ASSY 5200 WHITE"),
+                      (" TENSION RAFTER 2.50M TO1200 see price list", "TENSION RAFTER 2.50M TO1200"),
+                      (" FABRIC 3,00M 6300 31", "FABRIC 3,00M 6300 31")]:
+        assert T.PRICE_TAIL.sub("", raw).strip() == want, raw

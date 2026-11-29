@@ -935,3 +935,45 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     "~N)" -> "; also on N more drawing page(s))"), again checked by SHA-256.
   - Results rows for all 17 Michael-folder files appended to the Source log (A104:A120). Test: `tests/test_drive_intake_lcox_readers.py`.
   - The scratch table `rv_private.drop_ciphertext_scratch_v1` still holds ciphertext only (not dropped: DROP / DELETE ask for confirmation).
+- 29 Nov ~00:19 UK run (session_017XuwiL34m1QehHY8rxeiyz): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration
+  (Michael's folder: messages 74 "published batch confirmed" and 75 "CTS4110 official US sheet prints 9- and 10-digit numbers" from
+  Michael's ChatGPT, answered together with 76). Every remaining `new` file
+  is priority 50 (Lane A distributor / maker catalogues), so the run first looked for cross-maker statements in the likeliest ones
+  (first-look notes written to their rows, not claimed): AGM Ricambi 2024 / 2026 ("AGM 50261735 - AL-KO 10261255" pairs are AGM's own
+  8-digit stock codes: prefix 10 = AL-KO-branded, 12 = Knott, 14 = Ellebi, 16 = OMC, 50 = AGM; the AL-KO numbers printed are the brake
+  the kit fits), Indespension 2021 (printed p25 "Damper Cross Reference Charts" = Indespension stock numbers against each damper maker's
+  identification number: per-row maker, not a replacement statement), IRMI (AL-KO "ersetzt Nr." = distributor-stated same-maker
+  supersessions), Schuhknecht, Vapormatic. None gives a publishable cross-maker link. 22 files processed: 14 done, 8 held. **458 new parts** (Thule 425, Lippert 26,
+  Dometic 6, Knott 1), no cross-maker links.
+  - `thule_spare_parts_price_list.py` extended for the other Thule list editions: EUR prices with a comma ("19,80"); price-column text that
+    pass A picks up when that column starts left of x 525 (a price, "gen. price list", "see price list") is stripped from the end of the
+    description (`PRICE_TAIL`); the number column may start up to x 150 and the description starts right of the number (1200 Blocker G2
+    sheet); when the y 20-36 heading band is empty (or only "SPARE PARTS"), the section is the first line above the first row that is not
+    the "<year> SPARE PARTS LIST" title or the ART.NR. / DESCRIPTION header (the awning model: "5200", "600K", "SAFARI ROOM"). The 2023 list
+    reads as before (tests unchanged, one new test). Drops (key `drops-2026-11-29-intake-l34m`, encrypted server-side, source
+    `thule-omnistor-spare-parts-lists-drive-supplied` created): 2012 V07 29b318ff447d65f0 (380 new: phased-out 5002 / 5500 / 5800 / 600K /
+    Omni V10 / 6002 Hobby awnings, Omnibike and Sport/Elite racks), 2022 cc2bbd08e0ff22d4 (9 new), 2020 sections 5200 19f38bda6cedc744 (21),
+    6300 10abbf15a3b405d2 (3), 8000 6102be6ad3ed92e6 (5), Blocker G2 69a24026fbfe86e1 (4), Caravan Superb eeec9c1bd936cc53 (3). **Only numbers
+    that were not yet Thule parts were sent** (the existing ~2,200 came from the 2023 list), to keep the typed drop JSON small.
+    Thule prints one fabric number for different awnings in different lists (1500602202 = "FABRIC 3M00 4900 31" in 2012, "FABRIC 3.00M
+    5200 31" in 2020, "FABRIC 3,00M 6300 31"): 17 such numbers are not loaded. The 2012 list has an unlabelled left-hand column of old
+    Omnistor numbers (039720, 51542700) beside each ART.NR.: not read (no header, so no old -> new statement); 1500602097-102 not loaded
+    (callouts 15 and 16 both printed "L.H. SPRING ARM COMPL.").
+  - Dometic Seitz Heki 2 legacy list: seitz_spare_parts.py unchanged, drop c762e897fcc3f326 (6 new: ZUB1347-1351, FM0082). Heki 1 (German
+    DOK 1001, 2005) held: every part is a BG base number + colour EDV-Nr. (540E01 + 12 / 09 / 25), like the 18 colour-coded numbers the Heki 2
+    list prints - needs a rule for colour-coded Seitz numbers.
+  - **Trigano Service 2021 chapters (AL-KO, Reich, REMIS, Thetford, Truma, Dometic) held for Larry**: every "Référence" is "X" + what looks
+    like the maker's number (X30090-00077, X10004394). With the X dropped, REMIS 271/274, Truma 531/949, Thetford 586/1417, AL-KO 25/95 are
+    already parts in the DB - but the catalogue never says so, and a distributor's reference is never a part. Dometic X-numbers are 8-9
+    digits (X292949139) against Dometic's 10-digit lists (the CTS4110 question). The 17 Trigano 2026 chapters probably use the same scheme.
+  - Knott 2021 splits pp 053-208: pp 053-078 brake drawings with knott_pos_tables.py (139 rows, 1 new: SK2833, drop f95c7669ca4b8835);
+    pp 079-182 coupling drawings: every order number already a Knott part (bold words there use a shifted private font,
+    "$XÀDXIHLQULFKWXQJ" = Auflaufeinrichtung - not decoded); pp 183-208 held for 11 bearing / hub numbers in spec tables (pdf pp 8-10, 13).
+  - Kwikee electric step manual (Lippert CCD-0001625, Michael's upload): p6 Step Frame Replacement Chart and p5 IMGL charts read by hand in
+    two passes (text-layer word positions: row label + Frame Only / Complete Step column by x; rendered page images): drop cc46c8331af5e0b8,
+    26 rows that were not yet Lippert parts (22 of the manual's 51 numbers already were). Not loaded: 372261 (Series 32 complete step,
+    6 digits beside frame 3722618), 1101427 (printed in one cell with 379162), 781008 (the 2006-2018 IMGL column names no item).
+  - Lesson: when a drop's JSON is typed into SQL, print the FULL document SHA-256 first (one drop had to be retyped because only the
+    16-character prefix had been printed); and type `where encode(sha256(plain),'hex') = '<local sha>'` into the insert so a mismatch
+    stores nothing.
+  - Results rows for all 22 files appended to the Source log (A121:A142). Test: `tests/test_thule_knott_readers.py`.
