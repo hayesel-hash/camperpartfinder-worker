@@ -3,7 +3,7 @@
 // Returns the matching part identities and every served relationship with its type, trust tier, source and
 // stated restrictions. Rate-limited per network; bulk extraction is not permitted (see /terms/).
 import {rpc, pagesToken, clientIp} from './_lib/db.mjs';
-import {ORIGIN, sentence, tierLabel, restrictionNotes, sourceHref} from './_lib/render.mjs';
+import {ORIGIN, sentence, tierLabel, restrictionNotes, sourceHref, pdfPageOf} from './_lib/render.mjs';
 import {query, visitor, send} from './_lib/http.mjs';
 
 export const SCHEMA_VERSION = '1.0';
@@ -29,13 +29,13 @@ export function toLookup(data) {
     return {
       manufacturer: p.manufacturer, part_number: p.number, name: p.name || null, category: p.category_label || null,
       url: abs(p.page_url),
-      identity_source: p.identity ? {publisher: p.identity.publisher, url: sourceHref(p.identity.source_url, p.identity.pdf_page),
-        pdf_page: p.identity.pdf_page ?? null, printed_page: p.identity.printed_page ?? null} : null,
+      identity_source: p.identity ? {publisher: p.identity.publisher, url: sourceHref(p.identity.source_url, pdfPageOf(p.identity)),
+        pdf_page: pdfPageOf(p.identity), printed_page: p.identity.printed_page || null} : null,
       relationships: (p.alternatives || []).map((a) => ({
         relationship: relationshipOf(a), relationship_text: sentence(self, a), trust: a.trust, tier: tierLabel(a),
         manufacturer: a.brand, part_number: a.number, name: a.name || null, url: abs(a.page_url),
-        source: {publisher: a.publisher || null, url: a.source_public === false ? null : sourceHref(a.source_url, a.pdf_page),
-          pdf_page: a.pdf_page ?? null, printed_page: a.printed_page ?? null, publicly_linked: a.source_public !== false,
+        source: {publisher: a.publisher || null, url: a.source_public === false ? null : sourceHref(a.source_url, pdfPageOf(a)),
+          pdf_page: pdfPageOf(a), printed_page: a.printed_page || null, publicly_linked: a.source_public !== false,
           printed_statement: a.statement || null},
         restrictions: restrictionNotes(a), interchange: a.interchange || null, verified_at: a.verified_at || null,
       })),

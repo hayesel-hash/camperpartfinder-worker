@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {fixture} from './helpers.mjs';
 import {renderPartPage, renderSearchPage, renderBrandIndex, renderBrandPage, renderCategoryIndex, renderCategoryPage,
   renderSitemapIndex, renderSiteSitemap, renderBrandSitemap, renderNotFound, fillHome, sourceHref, sourceLabel, sentence,
-  tierLabel, restrictionNotes, summarise, esc, ORIGIN} from '../api/_lib/render.mjs';
+  tierLabel, restrictionNotes, summarise, esc, ORIGIN, pdfPageOf} from '../api/_lib/render.mjs';
 
 const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
@@ -14,7 +14,7 @@ test('manufacturer replacement page: canonical, title, sections, source links at
   assert.match(html, /<title>Air Lift 86001 replacement &amp; cross-reference – Air Lift ProSeries replacement air spring kit/);
   assert.match(html, /<meta name="robots" content="index,follow">/);
   assert.match(html, /Air Lift 86001 is listed as a replacement for/);
-  assert.match(html, /Replacement-Air-Springs-Guide\.pdf#page=1/);
+  assert.match(html, /Replacement-Air-Springs-Guide\.pdf"/); // PDF page 1 vs printed p.38: no anchor
   assert.match(html, /Air Lift Company catalogue p\.38/);
   assert.match(html, /Component-level service part/);
   assert.match(html, /Market availability: not established for the UK/);
@@ -66,7 +66,7 @@ test('every alternative in every fixture page is rendered with a source', () => 
     const html = renderPartPage(data, p.brand_slug, p.page_url.split('/')[3]);
     for (const a of p.alternatives) {
       assert.ok(html.includes(esc(a.brand + ' ' + a.number)), f + ': ' + a.number + ' missing');
-      if (a.source_public) assert.ok(html.includes(esc(sourceHref(a.source_url, a.pdf_page))), f + ': source missing for ' + a.number);
+      if (a.source_public) assert.ok(html.includes(esc(sourceHref(a.source_url, pdfPageOf(a)))), f + ': source missing for ' + a.number);
     }
   }
 });
@@ -91,6 +91,18 @@ test('seller-stated claims are labelled and kept apart from verified ones', () =
 test('fit & function interchanges explain what they do and do not claim', () => {
   const a = {interchange: 'fit_function', column_header: 'Grote Fit & Function', kind: 'aftermarket_replacement', direction: 'replaced_by', trust: 'verified'};
   assert.match(restrictionNotes(a)[0], /appearance or construction may differ.*Grote Fit & Function/);
+});
+
+test('page anchors are dropped when the stored PDF page contradicts the printed page', () => {
+  assert.equal(pdfPageOf({pdf_page: 5, printed_page: '248'}), null);
+  assert.equal(pdfPageOf({pdf_page: 56, printed_page: '55'}), 56);
+  assert.equal(pdfPageOf({pdf_page: 98, printed_page: null}), 98);
+  assert.equal(pdfPageOf({pdf_page: 0}), null);
+  const html = renderPartPage({parts: [{manufacturer: 'Optronics', number: 'X1', alternatives: [{kind: 'aftermarket_replacement', direction: 'replaced_by', trust: 'verified',
+    brand: 'Grote', number: '41160', publisher: 'Grote', source_url: 'https://www.grote.com/c.pdf', source_public: true, pdf_page: 5, printed_page: '248'}], listings: []}]}, 'optronics', 'x1');
+  assert.ok(html.includes('href="https://www.grote.com/c.pdf"'));
+  assert.ok(!html.includes('c.pdf#page=5'));
+  assert.match(html, /Grote catalogue p\.248/);
 });
 
 test('source helpers', () => {

@@ -39,18 +39,27 @@ export function sourceHref(url, pdfPage) {
   return u + '#page=' + n;
 }
 const isPdf = (u) => /\.pdf(\?|#|$)/i.test(String(u || ''));
+// The PDF page to open, or null. Some factory evidence stores the page index inside an extracted excerpt rather
+// than inside the full document at the URL (Grote/Peterson interchanges: PDF page 5 vs printed p.248). When the
+// stored PDF page and the printed page disagree by more than a cover's worth, no page anchor is trusted.
+export function pdfPageOf(x) {
+  const n = Number(x?.pdf_page);
+  if (!Number.isInteger(n) || n < 1) return null;
+  const printed = /^[0-9]{1,4}$/.test(String(x?.printed_page || '')) ? Number(x.printed_page) : null;
+  return printed !== null && Math.abs(n - printed) > 20 ? null : n;
+}
 export function sourceLabel(x) {
   const pub = x.publisher || 'Source';
   const printed = /^[0-9]{1,4}[A-Za-z]?$/.test(String(x.printed_page || '')) ? x.printed_page : null;
   // Some citations only record the publisher's home page: say so rather than imply the link opens the document.
   if (/^https:\/\/[^/?#]+\/?$/.test(String(x.source_url || ''))) return pub + ' website' + (printed ? ' (cited: catalogue p.' + printed + ')' : '');
   if (printed) return pub + ' catalogue p.' + printed;
-  if (isPdf(x.source_url) && Number(x.pdf_page) > 0) return pub + ' document, PDF page ' + x.pdf_page;
+  if (isPdf(x.source_url) && pdfPageOf(x)) return pub + ' document, PDF page ' + pdfPageOf(x);
   if (isPdf(x.source_url)) return pub + ' document';
   return pub + ' source page';
 }
 export function sourceLink(x) {
-  const href = x.source_public === false ? null : sourceHref(x.source_url, x.pdf_page);
+  const href = x.source_public === false ? null : sourceHref(x.source_url, pdfPageOf(x));
   if (!href) return esc((x.publisher || 'Source') + ' document') + ' <span class="muted">(no public copy linked)</span>';
   return '<a href="' + esc(href) + '" rel="nofollow noopener noreferrer" target="_blank">' + esc(sourceLabel(x)) + '</a>';
 }
