@@ -1390,7 +1390,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     short-form 23-xxx numbers (short-form decision pending), so no extension was written.
 - 29 Nov ~07:50 UK run (session_017XuwiKwZ8EBjnhPjew9ajT, :49): no new PDFs or CSVs in any CamperPartMatch folder since the 07:19 run (only
   new Drive files: Michael's ChatGPT message 94 and Larry's Claude message 95; the Source log's Lane A tab still has 22 rows). Every held
-  cross-maker item is still decision-blocked, so two small held maker lists were finished: **45 new Roadmaster parts** (manufacturer
+  cross-maker item is still decision-blocked, so held maker lists were worked: **45 new Roadmaster parts** and **334 new Camec parts** (below) (manufacturer
   `Roadmaster` added; source `roadmaster-tow-bar-instructions-drive-supplied`, key `drops-2026-11-29-intake-kwz8-dh`, DH-agreed, encrypted
   locally): Falcon All Terrain 852481-31 p11 drop 3d46c772d97c377c (18 rows, 18 new), Sterling All Terrain 853326-35 p12 drop
   c62c16439a6ac988 (32 rows, 27 new, 5 shared with the Falcon list). Both files `done`.
@@ -1408,3 +1408,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (qty 2))" (same-maker supersession of a two-number combination: held, never split); "(an upgrade for 910029)" under 910049.
   - Marshall Excelsior 2023-2024 looked at and released (still held): many "Bulk#" entries are length templates ("MER425-\"X\"",
     "Available in 12\", 15\" ... lengths"); concrete numbers sit under stacked variant labels whose text order differs from the page.
+  - **Camec (Australia) catalogue DOORS section** (printed pp 216-227, one 14-page file; manufacturer `Camec` added; source
+    `camec-doors-catalogue-drive-supplied`): **334 new Camec parts** in drop ea097f8a146a4fa6 (same key; supplement 2 under the same name,
+    first load kept under `result.previous_load`). File stays `held` (partly published).
+    - **`scripts/aftermarket_pdf/camec_code_lines.py`** - code-first lines "044437 - DESCRIPTION" (p216 Keyless Entry) and
+      "015646<TAB>DESCRIPTION" (p227 spare-parts list); wrapped continuations = following lines of the same font and size, at the code
+      column or up to 140 pt in (right-aligned "BLACK" under 013556); bold lines are headings; pages with a "CODE" header are tables
+      and skipped; pages to read are passed in (3,14) because p226 product blocks print "042091 - REPLACEMENT HANDLE" /
+      "042092 - REPLACEMENT HANDLE" under two different bold block titles. Pass A pymupdf dict lines, pass B pdfplumber words. 91 rows.
+    - **`scripts/aftermarket_pdf/camec_door_tables.py`** - door specification tables: bold table title over CODE | SIZE | INFILL |
+      HINGE | VENT | FRAME [| BLIND | KEYLESS]; cells cut at gaps > 5 pt and assigned to the nearest header centre (cells are centred;
+      a cell further than half the header spacing holds the row); description = title + "size ..., infill ..., hinge ..., vent ...,
+      frame ..." (AL-KO range-table precedent); a code printed twice with the same cells is one row, with different cells held
+      (044617). pdf pp 4, 5, 7, 8: 243 rows. pdf p6 (Odyssey 4RC) not loaded: pdfplumber also returns a hidden 2RC table there and
+      the passes disagree on the titles. Not read yet: "4SC CAMPER DOORS" (SIZE LOWER / SIZE UPPER), pdf pp 9-12 (windows, hatches,
+      cables, flyscreens), p13 product blocks. No unit tests for the two Camec readers (need the real page geometry).
