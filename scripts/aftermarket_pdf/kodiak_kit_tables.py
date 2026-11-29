@@ -19,7 +19,8 @@ Description = "Disc brake set (<page heading> - <table title>): rotor X, caliper
 fitment and is not stored.
 
 Pass A = pymupdf words, pass B = pdfplumber words; then every agreed row is re-read by tesseract from a 300 dpi crop
-of its line: every number of the row must appear exactly in the OCR text, or the row is held.
+of its line: every number of the row must appear in the OCR text (Q and 0 treated as one glyph, since tesseract reads
+Kodiak's Q as 0), or the row is held.
 
 usage: python3 -I kodiak_kit_tables.py <pdf> <out.json> [first_printed_page]
 """
@@ -159,8 +160,10 @@ def ocr_check(page, row):
     pix = page.get_pixmap(dpi=300, clip=clip)
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     txt = pytesseract.image_to_string(img, config="--psm 7")
-    flat = re.sub(r"\s+", "", txt).upper()
-    missing = [n for n in row["nums"] if n.replace(" ", "") not in flat]
+    flat = re.sub(r"\s+", "", txt).upper().replace("Q", "0")
+    # tesseract reads Kodiak's "Q" as "0" (RTR-11-10Q -> RTR-11-100); the text-layer passes already agree on "Q",
+    # so Q and 0 are treated as the same glyph in this check only
+    missing = [n for n in row["nums"] if n.replace(" ", "").replace("Q", "0") not in flat]
     return missing, " ".join(txt.split())
 
 

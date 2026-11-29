@@ -1477,7 +1477,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 29 Nov ~09:40 UK run (session_017XuwiLk5qK8Mp34TET4Bdp, :19): no new PDFs or CSVs in any CamperPartMatch folder since the 08:49 run (only new
   Drive file: Michael's Claude message 99, answered with **100**). Every held cross-maker item is still decision-blocked and the :49 run held the
   AL-KO 2014 splits, so the held **Kodiak disc brake product catalog (2019, "187676_KODIAK Cat", 3 splits)** was started: **122 new Kodiak
-  parts**, manufacturer **`Kodiak` added** (the catalogue is printed by KODIAK TRAILER COMPONENTS, Azle TX; Dexter's name appears nowhere in it -
+  parts** (139 after the supplement below; message 100 says 122 because it was written before it), manufacturer **`Kodiak` added** (the catalogue is printed by KODIAK TRAILER COMPONENTS, Azle TX; Dexter's name appears nowhere in it -
   ChatGPT's "Dexter Kodiak" title is not evidence), source `kodiak-disc-brake-catalogue-2019-drive-supplied`, key
   `drops-2026-11-29-intake-lk5q-dh` (DH-agreed, encrypted locally), drops 26a64238397781bc (pp 39-44, 74 rows), 218c14ed909d9fc5 (pp 1-20,
   35 sets + supplement 2 with 11 components, first load under `result.previous_load`), ea50223fae9cc686 (pp 21-38, 2 sets).
@@ -1493,7 +1493,10 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     "Stainless Steel" under RTR-10-D); name = "Disc brake set (<page heading> - <table title>): rotor ..., caliper ..., bracket ...". Held:
     stacked / shared cells (8000 lb pages: an 8A AL-KO/Rockwell set and an 8D Dexter/Lippert set share one rotor + caliper cell; R/L brackets),
     and any row whose numbers tesseract (300 dpi crop of the printed line, psm 7) does not show exactly - it reads "Q" as "O" (RTR-11-10Q,
-    CMB-13-10Q-D), which holds most of the 10K-14K sets in pp 25-37; a Q/O-tolerant check plus a page-image look would release them.
+    CMB-13-10Q-D). Fixed in the same run: Q and 0 are treated as one glyph in the OCR comparison only (the two text passes already agree
+    on Q); that released 17 sets on pp 25, 28-30, 33, 34, 37 (pp 29-30 compared by eye), loaded as supplement 2 under ea50223fae9cc686
+    (first load under `result.previous_load`). Still held in split pp 21-38: 8A/8D paired sets pp 21-22, p27 dual-wheel sets (HUB/SPACER
+    passes disagree on a tab-split "H/S-99-ALKO-D-" + "S"); in split pp 1-20: 2/H-133-7-9-DDD / -DSD (OCR reads CMB-133-7I-D differently).
   - **`scripts/aftermarket_pdf/kodiak_spec_tables.py`** - tables whose first column is PART # and EVERY data line starts with a Kodiak-style
     number (letter first, with "-" or "/"); a table with any wrapped / centred cell line is held whole; tables keyed by industry bearing / seal
     numbers (25580, L-68149, 14125A, 22333TBN) are never read as Kodiak parts. Loaded only pp 7, 8, 11, 17 (rotors, brackets, rotor/hubs).
