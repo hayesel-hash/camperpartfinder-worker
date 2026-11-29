@@ -2116,3 +2116,37 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - **NB Parts 2027 EN** (4 splits) held: every footer "Cross-reference numbers are provided for identification purposes only!", legal notice
     (p355) "We have no business relationship with the respective manufacturers"; NB / OE icon tiles with NB article numbers, "suitable for:
     ALKO / BPW / KNOTT" (fitment) and an unbranded "Cross reference number". 723 such labels in the four splits.
+- 29 Nov ~19:50 UK run (session_017XuwiNCx9NgtFf2B3BqUVe, :49): 6 new PDFs in Michael's folder (uploaded 19:36-19:39 UK by Michael's
+  ChatGPT) registered: 5 Dinosaur Electronics instruction sheets and "CamperPartMatch_Numbered_Aftermarket_Source_Pack_2026-11-29.pdf".
+  Processed 12 files (the 6 new ones + the 5 same-maker lists the 19:19 run left `new` + nothing else waiting): 10 done, 1 held, 1 skipped.
+  **3 new cross-maker links** (Suburban 232613 and Atwood 37875 -> Dinosaur FAN 50 PLUS; Norcold 628672 -> Dinosaur 6212XX), **106 new
+  parts** (Thule 59, Alde 43, Thetford 4) plus 3 OEM parts created by the aftermarket lane and 1 Dinosaur part. Results tab rows A468:A478
+  (read the last filled row, then `update_values`). DH key `drops-2026-11-29-intake-nci-dh`.
+  - **`scripts/aftermarket_pdf/dinosaur_install_sheets.py`** (new) - Dinosaur Electronics CorelDRAW instruction sheets, three layouts:
+    `6212xx` (the "Replacing Norcold(R) part # | Jumper position" table is part of a 300-dpi page raster: two tesseract passes over the table
+    crop, 300 dpi grey psm 6 / 400 dpi thresholded psm 4, rows kept only when both agree, "621267 & 621267.001 67" = two rows; every row also
+    checked by eye; Fuses paragraph kept verbatim), `fan50` ("IF you are replacing an OEM fan board such as the Suburban(R) PN232613 or the
+    Atwood(R) /Hydroflame(R) PN37875" -> one row per brand/PN; conditions "mode select jumper STAYS on both pins; red and orange wires do not
+    get used"), `3850712` ("Use ONLY as a REPLACEMENT for PREVIOUSLY PROPERLY INSTALLED Dometic(R) 3850712.01 circuit boards with their 2 way &
+    3 way kits"). Sources `dinosaur-6212xx-installation-rev3-drive-supplied`, `dinosaur-fan50plus-installation-drive-supplied`,
+    `dinosaur-3850712-01-replacement-sheet-drive-supplied` (kind aftermarket_manufacturer_pdf); published by publish_aftermarket_pdf_v2.
+    The two Fan 50 Plus rows had waited in the web lane (`dinosaur-xref-ignitor`, no brand on the chart); this sheet names the brand.
+    **Held: Norcold 619361** - the 6212XX sheet prints jumper 67, Dinosaur's Norcold web chart prints 621270 (the published claim from the web
+    chart keeps 621270). N991 sheet: no brand printed ("original factory boards") -> not used; its six links are already published from the web
+    chart. Micro P-711 sheet: copy-protected -> skipped. Test `tests/test_dinosaur_install_sheets.py`.
+  - The **source pack** is a ReportLab compilation by Michael's ChatGPT ("PDF compiled from public web sources"): held as leads only. MC
+    Enterprises (aftermarket maker's web FAQ: 2007199009MC, 31501MC, 520820MC, 521099MC ...) and Leisure Coachworks via Leisure RV Parts (retailer)
+    need a web-evidence lane or the makers' own PDFs.
+  - `thetford_cooker_lines.py`: item numbers with an upper-case letter ("2A", SHB169 1123) and the legend "is not  available anymore" (two
+    spaces, SOG7 0725) are now read. Topline 160 SHB169 1123 drop 0862362414aa6016 (19 rows, 2 new), Duplex Mk3-4 SOG7 0725 drop aba3d0d9c8127607
+    (14 rows, 2 new); gas taps SSPA0425-0428 (pdfplumber "G as") and 7 merged-cell numbers held.
+  - `alde_service_parts.py`: reads the Compact 3000 92x-94x heading "7:1 / ARTICLE NUMBERS FOR EXLODED DIAGRAM" (sic); pass B groups words
+    into baselines within 1.5 pt (number words end 0.5 pt lower than the description, so `round(bottom)` split every row); a number whose
+    description starts lower-case is prose ("(Replaces earlier models 3000 385, / 3000 408 and 3000 444).") and is skipped by both passes.
+    Drop 8b554be6cfbe953d (61 rows, 43 new; four two-line descriptions completed from the next printed line after the image check). Legacy-map
+    v2 document for 3000 516 "Replaces earlier models 3000 385, 3000 408 and 3000 444": the 3 supersessions were already published at 11:41
+    (evidence added).
+  - Thule 2015 spare parts / price list (95 pp): thule_spare_parts_price_list.py unchanged, drop 58f1bbe4685e6fbd (1711 rows, 59 new, 112
+    conflicting descriptions not loaded). Pages 45, 51, 73, 75, 76, 86, 93, 94 print an **unlabelled** column of older 5- to 8-digit numbers left
+    of ART.NR. (e.g. 51542700 | 1500600296 CONNECT. SUPP. ARM V97 - 5000; 51405700 | 308234 TENSION RFT 2.75M UNIVERSAL) - not read: the list
+    never says what they are, so no renumbering is inferred.

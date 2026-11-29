@@ -26,7 +26,7 @@ import pymupdf
 import pdfplumber
 
 NUM = re.compile(r"^(SSPA|SSPO|SMAO|SSP)[A-Z0-9.]{3,}$")
-ITEM = re.compile(r"^\d{1,3}[a-z]?$")
+ITEM = re.compile(r"^\d{1,3}[a-zA-Z]?$")  # "2A" (SHB169 1123)
 
 
 def clean(s):
@@ -210,7 +210,7 @@ def read(words, rules, glyphs):
 def main(pdf, outp, label):
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf); pl = pdfplumber.open(pdf)
-    legend = any("not available anymore" in p.get_text() for p in d)
+    legend = any("not available anymore" in " ".join(p.get_text().split()) for p in d)  # "is not  available anymore" (SOG7 0725)
     per = {}
     diffs = []
     held = []

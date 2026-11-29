@@ -20,7 +20,8 @@ import hashlib, json, re, sys
 HEAD = re.compile(r"^\d+\.\s+(EXPLODED DRAWING|SPARE PARTS)\s*$")
 # 2006 manuals (Compact 3010): "6:1<tab>" on its own line, then "ARTICLE NUMBERS ON EXPLODED DIAGRAM (For spare parts, see
 # page 13)"; "8:0<tab>" then "SPARE PARTS".  The section number line must come right before the heading.
-HEAD_2006 = {re.compile(r"^ARTICLE NUMBERS ON EXPLODED DIAGRAM\b"): "EXPLODED DRAWING", re.compile(r"^SPARE PARTS$"): "SPARE PARTS"}
+# Compact 3000 92x-94x (V-3000 48 Rev 1107): "7:1" then "ARTICLE NUMBERS FOR EXLODED DIAGRAM" (sic).
+HEAD_2006 = {re.compile(r"^ARTICLE NUMBERS (?:ON|FOR) EXP?LODED DIAGRAM\b"): "EXPLODED DRAWING", re.compile(r"^SPARE PARTS$"): "SPARE PARTS"}
 SECNO = re.compile(r"^\d{1,2}:\d$")
 LINE = re.compile(r"^(?:\d{1,2}\.\s+)?(\d{4}) (\d{3})(?!\d)\s*(.*)$")
 CALLOUT = re.compile(r"^\d{1,2}\.$")
@@ -54,18 +55,32 @@ def pass_a(text):
         desc = m.group(3).strip()
         if not desc and k + 1 < len(L) and L[k + 1] and not LINE.match(L[k + 1]) and not CALLOUT.match(L[k + 1]):
             desc = L[k + 1]
-        if desc:
+        if desc and not prose(desc):
             rows.append((f"{m.group(1)} {m.group(2)}", clean(desc)))
     return rows
 
 
+def baselines(words, tol=1.5):
+    """words grouped by bottom edge within `tol` pt (Compact 3000 92x-94x: number words end 0.5 pt lower than the
+    description words, so round(bottom) put "3000 133" and "Metal cover" on different lines)."""
+    groups = []
+    for w in sorted(words, key=lambda w: w[3]):
+        if groups and w[3] - groups[-1][0] <= tol:
+            groups[-1][1].append(w)
+        else:
+            groups.append((w[3], [w]))
+    return [g[1] for g in groups]
+
+
+def prose(desc):
+    """a number quoted in running text ("(Replaces earlier models 3000 385, / 3000 408 and 3000 444).") is not a row"""
+    return desc[:1].islower()
+
+
 def pass_b(words):
-    by = {}
-    for w in words:
-        by.setdefault(round(w[3]), []).append(w)
     rows = []
-    for y in sorted(by):
-        ws = sorted(by[y], key=lambda w: w[0])
+    for line in baselines(words):
+        ws = sorted(line, key=lambda w: w[0])
         i = 0
         while i < len(ws) - 1:
             a, b = ws[i], ws[i + 1]
@@ -78,7 +93,7 @@ def pass_b(words):
                     if w[0] - x1 > 60:
                         break
                     desc.append(w[4]); x1 = w[2]; j += 1
-                if desc:
+                if desc and not prose(desc[0]):
                     rows.append((f"{a[4]} {b[4]}", clean(" ".join(desc))))
                 i = j
                 continue
