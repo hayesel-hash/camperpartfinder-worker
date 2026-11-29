@@ -1993,3 +1993,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     `reich-easydriver-price-list-2023-drive-supplied`, drop 1b9d2612cd22f69d); 227-22471U held (passes differ only by the "ﬁ l" ligature).
     Chassis names in the kit names (ALKO Vario III, BPW Vario, Hymer Touring, Knaus-Tabbert Dyonic, Airstream) are fitment. Test
     `tests/test_reich_easydriver_price_list.py`. Reich Water Solutions 2023 (product tiles) is still held.
+- 29 Nov ~18:10 UK run (session_017XuwiMGTCPAiaPUxDeukFq, :49): no new camper PDFs or CSVs anywhere since the 16:19 registration (the
+  only new Drive PDFs are JMP Marine / Orbitrade in the BoatPartMatch folder - another project, not registered; newest Michael's-folder
+  items are messages 119-121, read by the :19 run). Every held cross-maker item is still decision-blocked, so held identity work:
+  **26 new parts** (Eberspaecher 20, Thetford 6), no cross-maker links. Results tab rows A417:A419. Key `drops-2026-11-29-intake-mgtc-dh`
+  (DH-agreed, encrypted locally).
+  - **`eberspaecher_na_accessory_tables.py` pass A** (two fixes, test `tests/test_eberspaecher_na_accessory_tables.py`): (1) number lines are
+    read from the spans inside the Part number column only - pymupdf puts the last compatibility column's tick glyph ("~", "#", "E") and
+    tab spans on the number's line, so the line started left of the column and the number was skipped (pp 33-74, 15 numbers); (2) left-hand
+    items are measured by their printed glyphs (`rawdict` chars), not the span box, whose trailing spaces / tabs pushed p59 variant lines past
+    the first compatibility column. pp 30-74 now: 333 agreed, 0 disagreeing, 299 loadable (all 278 earlier rows unchanged), 70 held by
+    rule. Supplements 5 (18 rows, 17 new) and 6 (3 rows, 3 new) under drop f295f1ce915b3c56, every row image-checked. Still held: M-II Box
+    base / lid (same description as another number on p46), the 'held by rule' rows, the p21 vehicle-application kits, pp 88-178 Kalori.
+  - **Thetford T2090C / T2090E compressor-fridge lists**: the cell guard's held rows were written by hand from the text layer (number,
+    baseline, span colour; grey = "Xxxxxx = not available anymore" legend p3) and checked on the rendered page 2, loaded as supplement 1
+    under d227980591531405 / d1dfc2e4f325109a: new 692750 Condenser fan (n/a), 692904 hinge kit items 6-9, 692764 Door cover before
+    E125AADW00430001 (n/a, with the p3 ** spares-kit 692367 footnote), 692756 Control housing (n/a), 692757 Sticker (n/a). Rules used: a
+    cell with one item line gives both its numbers that item; a shaded kit cell gives every item it spans; a number on an item's own
+    baseline takes that item. Held: T2090E 691345 / 693037 (one kit cell spanning Power cord + Fuse). T2090C now done. The other T-series
+    lists (T1090, T2138, T2152, T2156, T2160, T2175) were re-checked: every number they still hold already exists as a Thetford part, so a
+    hand load would be evidence only - left held.
+  - **Thetford Hobby N3115/N4115 door replacement kit** (repair instruction 691619 V02): 691618 loaded (new, 13-item content list), drop
+    54c1a21cde8a0990, source `thetford-repair-instructions-drive-supplied`. The text layer's "691618SR N3115 REPLACEMENT KIT" is a trap:
+    "SR N3115 REPLACEMENT KIT" is WHITE text (0xffffff), invisible on the page - always check span colour against the page image before
+    taking a suffix from the text layer. Item.nr. 620028 (magnet, no maker named) and the Skiffy part left out.

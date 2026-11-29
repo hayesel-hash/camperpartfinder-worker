@@ -129,15 +129,18 @@ def pass_a(path, first, last):
     for pno in range(first, last + 1):
         p = d[pno - 1]
         items, rot, pnx = [], [], None
-        for b in p.get_text("dict")["blocks"]:
+        for b in p.get_text("rawdict")["blocks"]:
             for ln in b.get("lines", []):
                 for s in ln["spans"]:
-                    t = s["text"].strip()
-                    if not t:
+                    ink = [c for c in s["chars"] if c["c"].strip()]
+                    t = "".join(c["c"] for c in s["chars"]).strip()
+                    if not t or not ink:
                         continue
-                    x0, y0, x1, y1 = s["bbox"]
+                    # x extent of the printed glyphs only: a span's bbox also covers trailing spaces / tabs, which pushed
+                    # p59 variant lines ("d = 90 mm (3.5”)      \t \t") past the first compatibility column (29 Nov)
+                    x0, y0, x1, y1 = ink[0]["bbox"][0], s["bbox"][1], ink[-1]["bbox"][2], s["bbox"][3]
                     if ln["dir"] != (1.0, 0.0):
-                        rot.append((x0, y1))
+                        rot.append((s["bbox"][0], s["bbox"][3]))
                         continue
                     if t.startswith("Part number") and y0 < 300:
                         pnx = x0
@@ -152,11 +155,16 @@ def pass_a(path, first, last):
         nums = []
         for b in p.get_text("dict")["blocks"]:
             for ln in b.get("lines", []):
-                if ln["dir"] != (1.0, 0.0) or ln["bbox"][0] < pnx - 8 or ln["bbox"][0] > TAB_X or ln["bbox"][1] <= 215:
+                if ln["dir"] != (1.0, 0.0) or ln["bbox"][1] <= 215:
                     continue
-                t = "".join(sp["text"] for sp in ln["spans"]).strip()
+                # only the spans in the number column: the last compatibility column's tick glyphs ("~", "#", "E")
+                # and tab spans can share the number's line, which then starts left of the column (p33-p68, 29 Nov)
+                sps = [sp for sp in ln["spans"] if pnx - 8 <= sp["bbox"][0] <= TAB_X]
+                if not sps:
+                    continue
+                t = "".join(sp["text"] for sp in sps).strip()
                 if re.match(r"^\d", t):
-                    nums.append((ln["bbox"][1], ln["bbox"][3], ln["bbox"][0], t))
+                    nums.append((ln["bbox"][1], ln["bbox"][3], sps[0]["bbox"][0], t))
         items = [it for it in items if it["x0"] < pnx - 8]
         r, h = assemble(pno, pnx, tick, hl, items, nums)
         out.append((pno, r, h))
