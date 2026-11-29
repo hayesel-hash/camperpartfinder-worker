@@ -22,7 +22,9 @@ p116 Klemmschalen "Bestell-Nr. Einachser | Referenz-Nr. Einachser | Bestell-Nr. 
 the Bestell-Nr.'s baseline but 40-130 pt to its right with no word between them (alko_bpw_reference_pairs.py stops at 40 pt).
 wide_pairs() reads them; the Bestell-Nr. and Referenz-Nr. words must each sit under one header of their kind (header left edge
 -10..+20 pt from the word) and both headers must give the same attribute (at least 4 characters). A cell printed "–" breaks the
-pair. A number paired with two different numbers anywhere is held; the same pair printed on several rows is one claim, with every
+pair. Bare "Bestell-Nr." / "Referenz-Nr." headers under "Bremsgestänge M 10 / M 12" group labels (printed p112, rows by LG [mm]) take
+the nearest group label (its centre at most half as far as any other) and the row's LG value. A number paired with two different
+numbers anywhere is held; the same pair printed on several rows is one claim, with every
 row kept.
 
 Pages whose column labels stand left of the header in other layouts (printed pp 38, 50-51 Zugösen / Auflageböcke) are not
@@ -61,14 +63,16 @@ def headers(page):
             if abs(l["dir"][1]) > 0.1:
                 t = sp("".join(s["text"] for s in l["spans"]))
                 if t:
-                    rot.append((l["bbox"][0], t))
+                    rot.append((l["bbox"][0], t, l["bbox"][1], l["bbox"][3]))
     rot.sort()
     starts = [r for r in rot if START.match(r[1])]
     out = []
     for s in starts:
-        members = [r[1] for r in rot if s[0] < r[0] < s[0] + 35 and r not in starts]
+        # members: diagonal lines of the same header band (vertical overlap), so drawing labels elsewhere on the page
+        # ("G", "FL" in the p112 sketch) never join a header
+        members = [r[1] for r in rot if s[0] < r[0] < s[0] + 35 and r not in starts and r[2] < s[3] and r[3] > s[2]]
         out.append({"x0": s[0], "kind": "B" if s[1].startswith("Bestell") else "R",
-                    "attr": sp(" ".join([START.sub("", s[1])] + members))})
+                    "attr": sp(" ".join([START.sub("", s[1])] + members)), "y0": s[2], "y1": s[3]})
     return out
 
 
@@ -154,8 +158,26 @@ def wide_pairs(words):
     return out
 
 
+def group_labels(page):
+    """Horizontal "Bremsgestänge M nn" labels with the line printed under them: [(centre x, text)]."""
+    d = page.get_text("dict")["blocks"]
+    out = []
+    for b in d:
+        for l in b.get("lines", []):
+            t = sp("".join(s["text"] for s in l["spans"]))
+            if abs(l["dir"][1]) < 0.1 and re.match(r"^Bremsgestänge M \d+$", t):
+                sub = [sp("".join(s["text"] for s in m["spans"])) for bb in d for m in bb.get("lines", [])
+                       if abs(m["dir"][1]) < 0.1 and 0 < m["bbox"][1] - l["bbox"][1] < 12 and m["bbox"][0] < l["bbox"][2]
+                       and m["bbox"][2] > l["bbox"][0]]
+                out.append(((l["bbox"][0] + l["bbox"][2]) / 2, " ".join([t] + sub)))
+    return out
+
+
 def wide_rows(page, first_pi, words, heading):
     hdr = headers(page)
+    glabels = group_labels(page)
+    lg_label = any(abs(l["dir"][1]) > 0.1 and sp("".join(s["text"] for s in l["spans"])) == "LG [mm]"
+                   for b in page.get_text("dict")["blocks"] for l in b.get("lines", []))
     res = {}
     lines = []
     for b in page.get_text("dict")["blocks"]:
@@ -167,17 +189,28 @@ def wide_rows(page, first_pi, words, heading):
         hb = [h for h in hdr if h["kind"] == "B" and -10 <= h["x0"] - b[0] <= 20]
         hr = [h for h in hdr if h["kind"] == "R" and -10 <= h["x0"] - r[0] <= 20]
         why = ""
-        if len(hb) != 1 or len(hr) != 1:
-            why = "no single header over the pair (%d / %d)" % (len(hb), len(hr))
-        elif hb[0]["attr"] != hr[0]["attr"] or len(hb[0]["attr"]) < 4:
-            why = "Bestell / Referenz headers differ or give no attribute"
         x_first = min([h["x0"] for h in hdr] or [b[0]])
         line = sorted((w for w in words if abs(w[3] - b[3]) < 1.5), key=lambda w: w[0])
         lead = " ".join(w[4] for w in line if w[2] < x_first - 2)
+        group_attr = ""
+        if len(hb) == 1 and len(hr) == 1 and hb[0]["attr"] == "" and hr[0]["attr"] == "" and glabels and lg_label:
+            # bare "Bestell-Nr." / "Referenz-Nr." headers under a "Bremsgestänge M nn" group label (printed p112): the nearest
+            # label centre to the pair, at most half as far as any other label; row = its LG [mm] length
+            mid = (b[0] + r[2]) / 2
+            d = sorted((abs(cx - mid), t) for cx, t in glabels)
+            lg = [w[4] for w in line if w[2] < x_first - 2 and re.match(r"^\d{3,4}$", w[4])]
+            if (len(d) == 1 or d[0][0] * 2 <= d[1][0]) and len(lg) == 1:
+                group_attr = "%s, LG [mm] %s" % (d[0][1], lg[0])
+        if len(hb) != 1 or len(hr) != 1:
+            why = "no single header over the pair (%d / %d)" % (len(hb), len(hr))
+        elif group_attr:
+            pass
+        elif hb[0]["attr"] != hr[0]["attr"] or len(hb[0]["attr"]) < 4:
+            why = "Bestell / Referenz headers differ or give no attribute"
         hdr_bottom = max([0] + [w[3] for w in words if w[4] in ("Bestell-Nr.", "Referenz-Nr.")])
         sect = [t for y, t in lines if hdr_bottom < y < b[1]]
         key = (first_pi, b[4], r[4])
-        attr = "" if why else hb[0]["attr"]
+        attr = "" if why else (group_attr or hb[0]["attr"])
         row = {"lead": lead, "line": " ".join(w[4] for w in line), "column_attribute": attr, "section": sect[-1] if sect else ""}
         if key in res:
             res[key]["rows"].append(row)

@@ -2245,7 +2245,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     question); IRMI distributor supersessions and AL-KO 1213889 -> 1732461 from dealer web pages (no seller-stated supersession lane).
 - 29 Nov ~21:50 UK run (session_017XuwiKwX9G6Xq3ZyxtsBmL, :49): no new PDFs or CSVs in any watched folder since the :19 run (the 21:43-21:48
   Tecnoseal / Jabsco / Dometic SeaStar uploads are in the BoatPartMatch marine folder - another project, not registered). Worked the unread
-  layouts of the AL-KO / BPW supplement 2018 instead: **411 new BPW -> AL-KO legacy-renumbering links, 822 new parts** (AL-KO 411, BPW 411).
+  layouts of the AL-KO / BPW supplement 2018 instead: **437 new BPW -> AL-KO legacy-renumbering links, 874 new parts** (AL-KO 437, BPW 437).
   Results tab rows A530:A531. Key `drops-2026-11-29-intake-kwx-dh` (DH-agreed); payloads `supplied-drops/legacy-2c8a58f9daa662f6-stacked.b64`
   (263 rows, both splits) and `legacy-8af859f55f03169c-p113.b64` (60 rows), decrypted server-side into `legacy_number_map_v1`, published with
   `publish_legacy_number_map_v2(sha)`.
@@ -2264,7 +2264,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     same attribute (>= 4 characters, so dimension letters do not count). Printed pp 68, 70, 72 (SWING CS 2106 / 2506 / 3006 single-column
     tables), 84, 86, 88 (RONDO DS ...), 116 KLEMMSCHALEN (Einachser / Tandem; a "–" cell breaks the pair; the same pair on several rows or in
     both columns is one claim with every printed row kept): **88 more claims, 176 more parts** (payload `legacy-2c8a58f9daa662f6-wide.b64`).
-    Run total: **411 BPW -> AL-KO links, 822 new parts**. Held on p116: 4021557 and 4021567 both printed against 05.803.11.77.0.
+    Held on p116: 4021557 and 4021567 both printed against 05.803.11.77.0. Printed p112 (brake rods by LG [mm] length): bare "Bestell-Nr." /
+    "Referenz-Nr." headers, so the pair takes the nearest "Bremsgestänge M 10 / M 12 (Anschluss ...)" label (centre at most half as far as
+    the other label) and the row's LG value: 26 claims (payload `legacy-8af859f55f03169c-p112.b64`). **Fix in `headers()`** of this reader:
+    a header's member lines must overlap the header band vertically - before, sketch labels elsewhere on the page ("G", "FL" on p112) joined
+    any header within 35 pt in x (alko_bpw_column_attributes.headers() still has that behaviour; its published rows were all checked against
+    page images). Run total: **437 BPW -> AL-KO links, 874 new parts**.
   - Still not read in the supplement: p56 4012865 / 46.21.379.601 (pdfplumber misses the cell); stacked cells whose labels stand left of
     the header in other layouts - p38 Zugösen-Umrüstsätze (7: "DIN-Zugöse (d=40 mm)" etc.), pp 50-51 Auflageböcke / ZAV (25); pp 23, 25
-    (no headers), p112 (28 pairs under dimension-letter headers), p127 (1).
+    (no headers), 2 pairs at the top of p112 (no header), p127 (1).
