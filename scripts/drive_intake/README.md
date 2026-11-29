@@ -1474,3 +1474,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Still not read in the AL-KO 2014 splits (all 5 stay `held`, partly loaded): coupling / overrun-device / drawbar matrices pp 54-95 (~255
     numbers in pp 73-95 alone), hub / stub and wheelbrake tables pp 120-129 (~55), brake / hub / shock-absorber / stabiliser spec tables
     pp 154-214 (~170), ramps p284, bowden cables p170. No cross-maker statements in the catalogue.
+- 29 Nov ~09:40 UK run (session_017XuwiLk5qK8Mp34TET4Bdp, :19): no new PDFs or CSVs in any CamperPartMatch folder since the 08:49 run (only new
+  Drive file: Michael's Claude message 99, answered with **100**). Every held cross-maker item is still decision-blocked and the :49 run held the
+  AL-KO 2014 splits, so the held **Kodiak disc brake product catalog (2019, "187676_KODIAK Cat", 3 splits)** was started: **122 new Kodiak
+  parts**, manufacturer **`Kodiak` added** (the catalogue is printed by KODIAK TRAILER COMPONENTS, Azle TX; Dexter's name appears nowhere in it -
+  ChatGPT's "Dexter Kodiak" title is not evidence), source `kodiak-disc-brake-catalogue-2019-drive-supplied`, key
+  `drops-2026-11-29-intake-lk5q-dh` (DH-agreed, encrypted locally), drops 26a64238397781bc (pp 39-44, 74 rows), 218c14ed909d9fc5 (pp 1-20,
+  35 sets + supplement 2 with 11 components, first load under `result.previous_load`), ea50223fae9cc686 (pp 21-38, 2 sets).
+  - **`scripts/aftermarket_pdf/kodiak_desc_tables.py`** - tables with a PART # and a DESCRIPTION column (PART # | DESCRIPTION; REFERENCE # |
+    [ITEM] DESCRIPTION | [QTY] | [KODIAK] PART #; two part columns "KODIAK 338 PART # | KODIAK 338 HD PART #"). The table's x-span is the
+    filled header band (pymupdf drawings / pdfplumber rects) - without it the side notes ("Kodaguard Is Available For This Caliper!") and the
+    rotated page-edge titles ran into the descriptions. Number = word nearest the PART # label centre (Kodiak numbers with no digit, DBC-MB /
+    DBC-MHGB, are allowed); a line without a number continues the row only within 11.5 pt (wrapped cells ~10 pt, rows ~13 pt), otherwise the
+    table ends. Title = nearest bold 10-14.5 pt line above the band. Split pp 39-44 only (2-column tables in pp 1-38 mix FINISH words into the
+    description: not used there).
+  - **`scripts/aftermarket_pdf/kodiak_kit_tables.py`** - disc brake SET tables (PART # | ROTOR or ROTOR/HUB | CALIPER | BRACKET [| HUB/SPACER |
+    BOLT SIZE]); tab-split set numbers ("2/H-" + "12-DDD") joined; the finish line under each row is not stored (p6 2/R-10-DSD prints
+    "Stainless Steel" under RTR-10-D); name = "Disc brake set (<page heading> - <table title>): rotor ..., caliper ..., bracket ...". Held:
+    stacked / shared cells (8000 lb pages: an 8A AL-KO/Rockwell set and an 8D Dexter/Lippert set share one rotor + caliper cell; R/L brackets),
+    and any row whose numbers tesseract (300 dpi crop of the printed line, psm 7) does not show exactly - it reads "Q" as "O" (RTR-11-10Q,
+    CMB-13-10Q-D), which holds most of the 10K-14K sets in pp 25-37; a Q/O-tolerant check plus a page-image look would release them.
+  - **`scripts/aftermarket_pdf/kodiak_spec_tables.py`** - tables whose first column is PART # and EVERY data line starts with a Kodiak-style
+    number (letter first, with "-" or "/"); a table with any wrapped / centred cell line is held whole; tables keyed by industry bearing / seal
+    numbers (25580, L-68149, 14125A, 22333TBN) are never read as Kodiak parts. Loaded only pp 7, 8, 11, 17 (rotors, brackets, rotor/hubs).
+    Left out after checking: p18 wheel studs (a FIT-cell word "All" lands in KNURL DIA.), p23 rotor/hub pairs (9/16" / 5/8" number columns),
+    p31 bracket BRAND column (Rockwell American / Dexter/Lippert / AL-KO = the axle the bracket fits; "brand Dexter/Lippert" in a Kodiak name
+    would mislead - wording decision).
+  - Not stored: "partial list of GM cars that can be used as a reference for replacement pads" (MKD-289 / MKD-215 / MKD-459, no pad maker
+    named) - fitment, no brand, so no cross-maker link; spec bands (rotor size, bolt pattern, fits spindle / axle / wheel). Left out as possible
+    misprints: BH-3MFS-228 (printed "1/8” ID Dot 216”"), DBC-NPT-ADP/ABS (once, same text as DBC-NPT-ADP/BBS), DBC-250-PSTN (two descriptions).
+  - Next for the Kodiak splits (both `held`): caliper / hub / lug-nut / bracket tables with vertically centred multi-line cells (assign
+    wrapped lines by the row shading bands), the Q/O OCR check, then the 8A/8D shared-cell sets (two sets per printed row: rotor and caliper
+    cells shared - load both only if Larry agrees the shared cell applies to both). No unit tests (need the real page geometry).
