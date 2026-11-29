@@ -1942,3 +1942,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     replacement for Evcon/Coleman part number 7707-326"; "Replaces Goodman / Lennox" universal kits) - almost all residential / commercial
     HVAC brands -> held for Larry's scope decision. Part 2 pp 23-28 (catalogue p51 on) is a Robertshaw factory-number -> part-number index
     (same maker). Robertshaw's p59 disclaimer calls the cross references "functional equivalents": keep as a qualifier if loaded.
+- 29 Nov ~17:05 UK run (session_017XuwiKJLzk2TBPh57t2kV8, :49): no new PDFs or CSVs anywhere since the 16:19 run's registration (newest
+  Drive items: Robertshaw parts 1-2 at 16:35 and reply 118 at 16:38, all registered / read). Family `lippert` (Lippert Europe "2026 CATALOG",
+  European OEM caravan components, 7 splits, hashes match the batch-5 index; original 2fdb3bbe...) processed: 6 done, 1 held (partly loaded).
+  **471 new Lippert parts** (469 + 2), no cross-maker links (the catalogue states no replacements). Results tab rows A406:A412.
+  Drops key `drops-2026-11-29-intake-kjlz-dh` (DH-agreed, encrypted locally); drops 1232558fb822e64d, d981ee4feaa78797; source
+  `lippert-europe-oem-catalogue-2026-drive-supplied` (manufacturer, publisher Lippert, URL media.lippert.com Lippert_Europe_Catalog_OEM.pdf).
+  - Splits pp 001-030, 062-091, 092-122, 123-152, 153-183 are product presentation pages (specs, no Part # tables; "WA 121525" is a booster
+    model, "DIN 16421" a standard) -> done, nothing to load. pp 031-061: one Part # table (SARA / MAYDA bed bases, 2 new).
+  - **`lippert_catalogue_tables.py --eu2026`** reads the aftermarket appendix (pp 184-244): headings DINOT-Bold 26 pt + 15 pt subtitle (the
+    DINOT-Black 35 pt section banners are not headings), pass A pymupdf words / pass B pdfplumber words inside the find_tables cell boxes
+    (find_tables' own cell text splits digits across cells here: "152,8 mm 1" | "02,8 mm"), two header rows joined ("Wall Aperture H"),
+    continuation tables reuse the heading of the same header row on the page, "2023039866*" read with the page footnote. 471 numbers
+    agree; split pp 9-11, 19, 38, 55, 56 checked against page images. The 2023 US mode is unchanged (same output on the old tests).
+    Not loaded: 5 numbers with two descriptions (2021104717 LRM 1218 with two subtitles; R-BIKE VAN 2023022085 / 2022013188 /
+    2023022086 / 2022110796 printed once per vehicle make = fitment), 2 heading-less table-leg rows (split p44), and 43 numbers in tables
+    find_tables does not detect (split pp 10, 17, 19, 21, 36-51, 54). A position-only fallback (header MdCn 9.5 pt / cells Cn 9 pt) was
+    tried and dropped: both passes agreed on attribute values shifted under the icon headers ("Foot: Simple 720 mm; H: 380 mm").
+    Test `tests/test_lippert_catalogue_tables.py`.
+  - **Results tab:** `append_values` from A1 lands in the 8-row blank gap at A356:A363 (the detected table ends at A355), not at the
+    bottom; write the next rows with `update_values` at an explicit range below the last used row (now A412).

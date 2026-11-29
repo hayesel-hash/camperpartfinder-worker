@@ -31,3 +31,32 @@ def test_heading_for_picks_nearest_heading_above_and_overlapping():
     assert L.heading_for(groups, (36, 586, 366, 680)) == "REPLACEMENT SHACKLE LINKS"
     assert L.heading_for(groups, (36, 308, 366, 428)) == "REPLACEMENT AXLE AP KITS & COMPONENTS"
     assert L.heading_for(groups, (36, 10, 366, 15)) == ""
+
+
+def test_eu2026_join_header_rows_carries_group_label():
+    top = ["Yellow Clamp #", "Green Clamp #", "Blue Clamp #", "Wall Aperture", "", "", "", "Wall Thickness"]
+    present = [True, True, True, True, False, False, True, True]
+    sub = ["", "", "", "H", "W", "Radius", "", ""]
+    assert L.join_header_rows(top, present, sub) == ["Yellow Clamp #", "Green Clamp #", "Blue Clamp #", "Wall Aperture H",
+                                                     "Wall Aperture W", "Wall Aperture Radius", "", "Wall Thickness"]
+
+
+def test_eu2026_heading_fonts_and_footnote():
+    L.EU2026 = True
+    try:
+        assert L.is_heading_span({"size": 26.0, "font": "DINOT-Bold"})
+        assert not L.is_heading_span({"size": 35.0, "font": "DINOT-Black"})  # section banner ("ACCESSORIES")
+        assert not L.is_heading_span({"size": 15.0, "font": "DINOT-Bold"})   # subtitle line
+
+        class P:
+            def __init__(self, t):
+                self.t = t
+
+            def get_text(self):
+                return self.t
+        assert L.footnote(P("PIUMA\n2023039866*\n* Opal white inner acrylic sheet provides privacy\n")) == \
+            "Opal white inner acrylic sheet provides privacy"
+        assert L.footnote(P("* one note\n* another note\n")) is None
+    finally:
+        L.EU2026 = False
+    assert L.is_heading_span({"size": 19.0, "font": "DINOT-Black"})
