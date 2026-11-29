@@ -1448,3 +1448,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     45.2mm") ends it - kept as printed. No unit test (needs the real page geometry).
   - Not read yet (all 3 splits stay `held`, partly loaded): the 9 pt spec tables (~530 cells: bearings, wheel studs / nuts, hubs, drums,
     springs, U-bolts, rims), ~45 tiles the image check did not confirm, ~22 numbers printed with two different descriptions.
+- 29 Nov ~08:50 UK run (session_017XuwiKnnGrHwSyn4iVPkfi, :49): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
+  (28 Nov 22:33; the only new Drive files are Michael's messages 94, 96, 97, Larry's Claude message 95 and marine "BoatPartMatch" Recmar /
+  ARCO / CDI splits: not registered). `drive_intake_families_v1` has no family with new files; every held cross-maker item is still
+  decision-blocked, so the held **AL-KO Vehicle Technology Export Catalogue 2014** axle matrices (the bulk the 06:19 run left: "axle
+  tables with 4 variant columns per OHF/BC row") were read: **2,018 new AL-KO parts** (AL-KO 778 -> 2,796), 0 existing, key
+  `drops-2026-11-29-intake-knnf-dh` (DH-agreed, encrypted locally), supplements under the existing drop names f84be8a65300ccb8 (pp 073-108:
+  200), b0d8c03892de7245 (pp 109-144: 1,488 + supplement 5 116) and af147c8bf6bc25ff (pp 145-216: 214); earlier loads kept under
+  `supplied_drops_v1.result.previous_load`.
+  - **`scripts/aftermarket_pdf/alko_axle_matrix.py`** - every "Range Overview" table whose header ends in OHF / BC columns (several per page:
+    p150 B 3000-2 / B 3500-2, p152 BT 3500 / BT 4000). Data rows = OHF + BC + one AL-KO number per variant column ("200 150 01", "244 009",
+    "1 222 364"; stored without spaces). Description = page title + subtitle; the label printed over the OHF / BC columns, if any (axle type
+    "B 3000-2"); the column's header stack; "OHF <n> mm; BC <n> mm" - e.g. 20015001 "Axle PLUS braked 900 kg, 100x4; Single Axle Wheel bolts
+    Spherical M 12x1,5 Axle complete; OHF 1250 mm; BC 800 mm". Header stack: per header line, the label with the largest left edge at or left
+    of the column (centred labels are padded with leading spaces, so the span's x0 is the group's first column; a label whose visible text
+    starts inside the column also counts), unless a white vertical header rule lies between label and column - rules covered by a later dark
+    fill (a merged header cell) do not count. Lessons: (1) pp 138 / 140 carry a hidden second "Single axle" / "Tandem axle" line (white text
+    under a clip path): labels are kept only if their box on the 150 dpi render has both light and dark pixels; (2) the rotated section tab
+    ("Axles", x > 556) on odd pages splits the data rows unless dropped (supplement 5 = the rows the first load missed on pp 115 / 117 / 119);
+    (3) pymupdf reads the title font's "PLUS" as "Plus" - descriptions take pdfplumber's letter case (matches the page image); (4) tesseract
+    reads this condensed "5" as "9" now and then (24755105, 247557, 247558 compared with the page image and loaded). Pass A pymupdf spans,
+    pass B pdfplumber words (dedupe_chars, keep_blank_chars); both must agree on number + description; every number re-read by tesseract
+    (400 dpi). Every table page's title / header stack viewed on a page image, sample rows compared cell by cell (pp 104, 118, 140, 150).
+    No unit test (needs the real page geometry).
+  - Still not read in the AL-KO 2014 splits (all 5 stay `held`, partly loaded): coupling / overrun-device / drawbar matrices pp 54-95 (~255
+    numbers in pp 73-95 alone), hub / stub and wheelbrake tables pp 120-129 (~55), brake / hub / shock-absorber / stabiliser spec tables
+    pp 154-214 (~170), ramps p284, bowden cables p170. No cross-maker statements in the catalogue.
