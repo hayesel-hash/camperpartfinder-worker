@@ -6,6 +6,7 @@ import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts", "aftermarket_pdf"))
 import dometic_ac_sheet_rows as dac
 import atwood_service_tank_kits as tank
+import thetford_repair_instruction_parts as tri
 
 
 def w(x0, y, text, width=None):
@@ -76,6 +77,31 @@ class AtwoodTankKits(unittest.TestCase):
         kits, problems = tank.build([(250.0, "91411"), (269.0, "91412")], [(259.5, 166.1)],
                                     [(80.9, 155.0, "GAS"), (88.1, 166.4, "G6A-2")])
         self.assertEqual(len(problems), 1)
+
+
+class ThetfordRepairInstructions(unittest.TestCase):
+    TEXT = """Repair instruction
+A
+Description: Fin clip
+Part Number: 623059
+Look for Service Centres, Point of Sale addresses and other
+11/10
+634522
+"""
+
+    def test_pair_read_and_footer_number_ignored(self):
+        self.assertEqual(tri.page_rows(self.TEXT), [("Fin clip", "623059")])
+        kept, held = tri.classify([(1, "Fin clip", "623059")])
+        self.assertEqual(kept, {"623059": (1, "Fin clip")})
+
+    def test_holds(self):
+        rows = [(3, "Flip top cover", "623615/623616"), (14, "Bottle retainer", "62304212"),
+                (13, "C2 C3 C4 C200 Automatic vent", "23722-74"),
+                (15, "SR HEATER AC 190W", "631752 SR HEATER 12V 190W"), (16, "Heater N145", "631752 SR HEATER 12V 190W"),
+                (20, "SC200CW Pump retainer", "23845")]
+        kept, held = tri.classify(rows)
+        self.assertEqual(kept, {"23845": (20, "SC200CW Pump retainer")})
+        self.assertEqual(len(held), 4)
 
 
 if __name__ == "__main__":
