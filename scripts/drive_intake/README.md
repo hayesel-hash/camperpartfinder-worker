@@ -1131,3 +1131,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Remaining held work is unchanged: decision-blocked (dealer numbers, Tegeder, Dometic 9/10-digit, Thetford dashed numbers, per-row publisher,
     TRP REF#, Keystone builder advisory) or OCR / reader-extension work on same-maker lists (Dometic private-font and scanned lists, SeaLand
     rotated sheets, Atwood matrices, AL-KO 2014 spec matrices).
+- 29 Nov ~03:19 UK run (session_017XuwiPw9BTwgJz3QNmAWUJ): no new PDFs or CSVs in any watched folder since the 28 Nov 22:19 registration (45 new
+  files in "BoatPartMatch - Aftermarket Catalogues for Claude" (Recmar, ARCO, CDI Electronics) are the marine project: not registered). Michael's
+  folder: messages 81 and 83 (Michael's ChatGPT) and 82 (Michael's Claude), answered together with 84. **No new cross-maker links**; every held
+  cross-maker item is still decision-blocked (dealer numbers, Tegeder, TRP REF#, Valeryd "Original", Grote combination cells). Held scans were
+  worked instead: **2 done (88 new Dometic parts, 14 new Lippert parts, 10 Lippert supersession claims)**, 4 looked at again and still held.
+  - **OCR lane (first use): `scripts/aftermarket_pdf/dometic_ocr_parts_list.py`** — scanned Dometic (LaGrange) refrigerator parts lists with no text
+    layer ("Index # | Part No. | [A B] | Description", 10-digit numbers, Prod. # legend box). tesseract 5.3.4 is installed in the cloud workspace
+    (`/usr/local/bin/tesseract`, eng/deu/fra...). Pass A = psm 6 on the embedded 300-dpi page image, pass B = psm 4 on a 1.5x upscaled, thresholded
+    copy; rows kept only when both passes give the same index, number, A/B cells and description; `candidates` = rows only pass A read in full
+    whose number pass B also read on the page (description from pass A, loaded only after the image check). A/B cells become
+    "(prod. no. 921930901, 921931201 only)" from the legend (a document-level legend when all agreed pages print the same one; an unlabelled pair
+    of legend lines counts only when both lines are there). **The two OCR passes are not independent like two text-layer readers: every row was
+    also checked by eye on the rendered page image**; record that in the drop's `verification`. Test: `tests/test_dometic_ocr_parts_list.py`.
+  - Dometic RM2410 parts list 106847 (form 3107294.005): drop 9cefad3d461946c6 (key `drops-2026-11-29-intake-pw9b-dh`, DH-agreed, encrypted
+    locally; source `dometic-us-refrigerator-parts-lists-drive-supplied`): 115 rows (113 agreed + 4 checked candidates, minus 2), 88 new Dometic
+    parts, 27 existing evidenced; pdf pp 5, 7, 9, 11, 12 checked row by row on the page images. Left out: 0561014010 / 0173228008 (DB holds the
+    same parts as 561014010 / 173228008 without the leading zero - format question). **Drop row key is (page, n)**: the first load used the
+    printed index as n, so the second number under index 6 (p5) and index 27 (p7) was dropped by `on conflict`; a 2-row supplement under the same
+    drop name (n = 1006 / 1027) fixed it and the reader now numbers rows by position on the page. When re-queueing a re-pushed drop, the first
+    fetch can still get the old bytes from raw.githubusercontent.com even after your own curl sees the new ones: check the drop's `result.title`
+    and re-queue if it is the old one.
+  - Lippert IDO-484 product change notice (Oct 2021, "Print To PDF" image): legacy-map v2 document c3dead87... (source
+    `lippert-product-change-notices-drive-supplied`, verification_version `manufacturer-pdf-ocr-and-visual-v1`): 10 supersession claims
+    (controllers 175226 / 364557 / 677558 / 812821 -> 2020003067; kits 677593 / 709913 / 731185 / 853506 -> 2021127210, 812805 -> 2021127203,
+    853504 -> 2021127205), each with Lippert's condition (8 pin to 4 pin adapter needed for now, shipped free; backward compatible); 14 new parts.
+  - Tried, still held (notes on the register rows): Dometic RM2310 (older list printing "293 15 10-03/2" = the DB's 10-digit 2931510032; storing
+    the spaced check-digit form as ten digits needs Larry's OK, and the OCR confuses "/" with "9"), Hydro Flame training manual pp 41-54 (model
+    matrices photographed at an angle: tesseract output unusable), Dometic Electrolux CAL61/CAL136 (its "text" pages are themselves a recognition
+    layer with errors; needs its own reader), Carefree Vacation'R (OCR reads O for 0 in R00xxxx numbers and merges the Notes column - needs a
+    word-box two-pass OCR). Other scans still waiting for OCR: Dometic RM2193 / 106600 / 620325.421 / 59516 (private-font PDFs: OCR the rendered
+    pages, never decode the font), SeaLand guide sheets drawn as vector outlines, the other 5 Carefree scans, Suburban service manual.
