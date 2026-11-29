@@ -1631,3 +1631,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     supersession 53050 -> 56271 for the legacy-map lane once 56271's name is settled).
   - Still not read in this split: p51 service-tank kit dot matrix; pp 60-61 / 63 are service text with numbers inside sentences. Tests:
     `tests/test_atwood_matrix_readers.py` (quantity / NA cells with the real p79 positions; a no-Item page with NLA text, ❖ and ⌘).
+- 29 Nov ~12:00 UK run (session_017XuwiPHYjioe1FuemzxXGB, :49): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
+  (29 Nov 11:39, Alde No 25; the only newer Drive file is Larry's Claude message 104). No `new` files and every held cross-maker item is still
+  decision-blocked, so the held **Alde Products & Spare parts No 25** (Michael's folder, family `alde`, claimed from `held` with this session id) was
+  read for Alde's own numbers: **336 new Alde parts** (41 -> 377), 3 existing evidenced, 339 rows, source `alde-products-spare-parts-no25-drive-supplied`,
+  drop d0824bc2656ff543 (first load 333 rows + supplement 1 with 6 rows at n 4301+; earlier result kept in `supplied_drops_v1.result`), key
+  `drops-2026-11-29-intake-phyj-dh` (DH-agreed, encrypted locally). File stays `held` (58 numbers waiting). Results tab row 285.
+  - **`scripts/aftermarket_pdf/alde_catalogue_blocks.py`** - InDesign two-up spreads: 13 pt page title per half page; product blocks in columns =
+    9.5 pt medium heading, 8 pt description, "Part no.<en space>NNNNNNN<tab>qualifier" lines. Pass A pymupdf dict lines (pymupdf sometimes splits a
+    tab-separated qualifier "L1= 110 mm" / "L2= 60 mm" into its own line: lines on the part line's baseline to its right are joined); pass B pdfplumber
+    words assigned to the nearest column anchor at or left of the word (anchors = x0 of the FIRST word of each heading run and of each "Part" word;
+    page-title words are grouped per half page, not by anchor - otherwise a right-half title is cut at the next column), then grouped by baseline.
+    A number belongs to the nearest heading above it in its column; description = body lines between heading and first number line; name =
+    description (first sentence when > 110 chars; "Heading: ..." when it does not start with the heading) + " - <qualifier>" + " (<page title>)",
+    falling back to heading + qualifier when over 200 chars. Number regex tries the spaced 4+3 form first ("1900 875" -> stored 1900875), else a
+    contiguous number: "4070120 1 lt." is 4070120 with qualifier "1 lt." (without that the quantity glued onto the number). A qualifier that wraps
+    continues at the qualifier indent on the next line ("With mounted" / "band clips.") and is joined. Inch fractions are drawn as tiny numerator /
+    slash / denominator glyphs: both passes rebuild "1/4”"; when pdfplumber orders the slash first the row is held. A number printed on several
+    pages with the same text is one row listing every page title; different text anywhere -> held. Holds: no heading in its column (p8 boiler
+    30209090), non-7-digit shapes (30209099, 30109054, 50020-00586 - a Truma-style number in Alde's catalogue, maker not assumed), body text between
+    number lines (panel radiators p16, rubber joints with bleeder screw p21, rubber drains p23 - sub-labels), two numbers of one block with the same
+    name, names over 200 chars. Test: `tests/test_alde_catalogue_blocks.py` (synthetic lines). Candidate extensions: sub-labelled blocks, the 26
+    numbers whose wording differs between the 3020 / 3010 / 3000 spare-part pages ("Also fits the Compact 3010" vs "... 3020").
