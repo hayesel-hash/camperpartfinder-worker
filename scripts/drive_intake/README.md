@@ -1569,3 +1569,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     same wording decision as the p31 BRAND column), DBC-2250-E / DBC-338-HD-E (10,000 lb and 12,000 lb tables word them differently),
     ALN-1375-SS ("wheel bolts" p7 vs "wheel studs" pp 11 / 18), "H/S-99 ALKO-D-S" (printed with a space). No unit tests for the two new
     readers (need the real page geometry).
+- 29 Nov ~11:40 UK run (session_017XuwiLUNnETA3tU7QeZecN, :49): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
+  (28 Nov 22:33; only new Drive file: Michael's ChatGPT message 101 "AL-KO outcomes and Alde source check", no upload; the :19 run answers it).
+  No `new` files; every held cross-maker item is still decision-blocked, so the held **TRP International 2026 Trailer Parts Catalogue** (4 splits,
+  family `trp international`, claimed from `held` with this session id) was worked for TRP's own numbers: **245 new TRP International parts**
+  (323 -> 568), 236 existing evidenced, 481 rows, source `trp-2026-catalog`, key `drops-2026-11-29-intake-lunn-dh` (DH-agreed, encrypted
+  locally), drops 085ce14bbeb06b14 (pp 001-009, 55 rows), 7bfe30234ea7a5bc (pp 010-017, 95), 4b727c16ee216897 (pp 018-034, 303),
+  f9cd4b9dcca8d4aa (pp 035-052, 28). All 4 splits stay `held` (partly loaded; REF# question still with Larry).
+  - **`scripts/aftermarket_pdf/trp_grid_tables.py`** - PART # spec tables drawn as a full cell grid (thin grey strokes). The pages are two-up
+    spreads stored with /Rotate 90: pymupdf words / drawings need `page.rotation_matrix`; pdfplumber rotates by itself (its coordinates are
+    offset by the crop box, so only text results are compared). Rows = the distinct y-ranges of the vertical strokes under the header (each
+    body cell has its own strokes); columns = their x positions; right edge = the first row's bottom rule followed piece by piece from the left
+    edge (without that the left page's tables ran into the right page's). In pdfplumber the rules are `curve_edge` / `rect_edge` objects, not
+    `line`. Header band = the filled header cell around "PART #" (without it image captions such as "E-coat" joined the labels). Group labels
+    over several columns ("DIMENSIONS" over A | B | C, "DESCRIPTION" over AXLE CAP. | BOLT DIA. | INNER RACE | OUTER RACE) are removed from the
+    labels: the two passes do not always put them over the same column. Name = section heading (>= 20 pt, stacked lines joined) + " - " +
+    orange subtitle (two-line subtitles joined) + ": " + DESCRIPTION cell + "; LABEL: value" for the spec columns. Left out of names: REF # /
+    REFERENCE # (unbranded other numbers), PACKAGED PARTS KIT#, BOX / CASE / SKID / PALLET / CRATE packaging columns, SPINDLE / FITS (fitment),
+    N/A cells. "(Complete Kit)" after a number goes into the name. Held: LH/RH pair shorthand ("BK-10E-01/02"), cells with several numbers,
+    rows whose name names another maker or carries DX# / REF # numbers (Dexter / Lippert wording decision, as for Kodiak), tables without a
+    title, numbers printed with two names (also across splits: the marine section repeats TruRyde / brake / jack-handle rows), and numbers a
+    tesseract read of the rendered page (300 dpi, psm 11) does not show (SP-HF-IF-10KSHT-SEU319 / -409 compared by eye and kept). Page images
+    checked: split p010 pdf pp 1-3, 6 and p001 p6. No unit test (needs the real page geometry).
+  - Not read yet: Packaged Parts pages (split pp 035-052 pdf pp 3-16, ~420 PP- kit rows: no table title found), p001 p9 and p010 p4 tables
+    (passes disagree), p018 p8 equalizer titles. The REF # / REFERENCE #S / DX# columns (LCI85373928, K71-859-00, 12192TB ...) are unchanged:
+    still waiting for Larry's decision whether TRP's REF numbers are a maker cross-reference and which brand each prefix means.
