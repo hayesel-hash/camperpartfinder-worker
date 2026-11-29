@@ -2168,3 +2168,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     conflicting descriptions not loaded). Pages 45, 51, 73, 75, 76, 86, 93, 94 print an **unlabelled** column of older 5- to 8-digit numbers left
     of ART.NR. (e.g. 51542700 | 1500600296 CONNECT. SUPP. ARM V97 - 5000; 51405700 | 308234 TENSION RFT 2.75M UNIVERSAL) - not read: the list
     never says what they are, so no renumbering is inferred.
+- 29 Nov ~20:19 UK run (session_017XuwiKcti6DWSAaJ2mxuUm, :19): 2 PDFs registered (Fasco / Regal OEM motor cross-reference, 20:17;
+  "SKF 457601 pp 189-375", missed by the 19:49 registration). 17 files processed (15 held, 2 skipped): the whole remaining 20:03-20:17
+  batch except Reich Water Solutions (left `new`). **131 new cross-maker links**, 147 new parts (Timken 44, SKF 44, Federal-Mogul 43, National 16)
+  plus 6 OEM parts named by National (Dexter 2, AL-KO 4). Results tab rows A484:A500; message 129 (HUMAN DECISION NEEDED: car / van / truck OE).
+  - **`scripts/aftermarket_pdf/timken_set_interchange.py`** (new) - Timken BSAC 2010 catalogue 7564, printed p639 "Set Interchange" (two tables
+    "Interchange Data": Timken | SKF | Federal Mogul | Cone / Cup). Pass A text-line order, pass B word columns from each table's header; the
+    MileMate table below (Timken-only) is cut off at its "Timken Set Number" header. 46 rows, 87 claims (NA cells skipped), source
+    `timken-bsac-7564-2010-drive-supplied`, aftermarket maker Timken (new manufacturer), OEM brands SKF and Federal-Mogul (new; printed "Federal
+    Mogul", kept in `oem_brand_printed`). Cone / cup and its notes ("with locking collar", "When depleted use B39") in
+    `qualifiers.timken_cone_cup_as_printed`. Held in the same file: hub-unit "FM to Timken" / "SKF to Timken" (pdf pp 490-502), rear-wheel repair
+    package (p653), old -> new list (p662) - base-vehicle scope; trailer kits BT100-BT238 (p656) - supplied-lane reader not built.
+  - **`scripts/aftermarket_pdf/national_interchange.py`** (new) - National Oil Seals 430i "Competitive Interchanges" (Federal-Mogul Motorparts 2019,
+    pdf pp 164-707, four "Mfr No. | Mfr. | National" groups a page). The footnote superscript (28 Industrial Size/Type, 29 Minor Width Difference)
+    is glued to the number in the text layer ("47344228"), so pass A uses pymupdf span sizes and pass B pdfplumber char sizes (fake-bold glyphs are
+    drawn 4x - deduplicated; the rotated "INTERCHANGE SECTION" tab is dropped via `upright`). The Mfr. cell is right-aligned: it is the last run
+    left of the National column. Abbreviation legend on pdf pp 161-163 (DEXTE / DEXTR = Dexter Axle, C-R = Chicago Rawhide, AL-KO = AL-KO Kober).
+    Staged only rows whose other number is Dexter (DEXTE, full numbers) / AL-KO or a C-R / NOK / SKF seal already in the database: 44 claims
+    (source `national-430i-industrial-interchange-2019-drive-supplied`). Not staged: DEXTR short forms (102, 104, 1010, P1019 ...), DEXTE
+    001-003-00, 69 Onan engine-seal rows (dashless numbers), ~20,000 industrial rows. Tests `tests/test_bearing_seal_interchanges.py`.
+  - SKF 457601 split pp 189-375: `skf_interchange.py` reads the whole competitor interchange (7,947 rows); its Dexter rows are the 5 published on
+    27 Nov from the batch-2 excerpt; everything else is heavy-truck seals -> held with the commercial-vehicle scope question.
+  - Held for Larry's base-vehicle / commercial-vehicle scope decision: UFI x2, Bosch, Ashika, HELLA PAGID, Errevi, Timken E0374 (48-page OE ->
+    Timken guide incl. BPW / SAF / Ifor Williams; one OE number often lists two Timken bearings - not one-for-one), SKF 457601 x2.
+  - "SKF - Tapered Roller Bearings" is PEER Bearing's catalogue; NTN A1000 x2 are industrial (their interchange is ball bearings / mounted units):
+    held with the industry-standard bearing-number question. AYD and Koyo are copy-protected -> skipped.
+  - Fasco / Regal motor guide: 17 RV rows (8 "Duotherm", 9 "RV Products") held - no alias for "RV Products" (4 of its numbers are in the DB under
+    Coleman-Mach / Dometic from NBK), "Duotherm" may be the old home-heater brand; rest is home HVAC.
