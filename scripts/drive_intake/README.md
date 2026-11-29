@@ -1006,3 +1006,37 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     numbers (2088800403-VP) are not read as AL-KO numbers.
   - Context for Larry's goal: rv_private.camper_part_relationship_coverage_v1 shows ~79,800 published parts, ~1,500 with a relationship
     (1.9%). Loading parts lists with no counterpart lowers that share; the families still `new` are mostly that kind.
+- 29 Nov ~01:19 UK run (session_017XuwiNBKuF2aNkDTjCxCRX): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration
+  (Michael's folder: message 77 from Michael's Claude, answered with 78). 29 files processed: 11 done, 18 held. **2,169 new Ifor Williams
+  parts** (Ifor Williams had 2: the two codes Maypole's cross-references named); P0528 (target of the published Maypole MP1995 claim) is
+  now evidenced by Ifor Williams' own catalogue. No new cross-maker links.
+  - **Drop keys by Diffie-Hellman: `scripts/supplied/dh_drop_key.py`** (RFC 3526 group 14). `init <dir> <key_id>` keeps a random
+    exponent locally and prints one SQL statement (public value A only); the database picks its own exponent, stores
+    sha256(shared secret) as `supplied_drop_keys_v1.key_hex` and returns its public value B plus md5(key_hex); `derive <dir> <B>`
+    writes the same key to a local file and prints its md5 to compare. The key is never printed on either side, so drops can be
+    encrypted locally again (openssl, as make_drops2.py) instead of typing whole drop JSONs into SQL - this run loaded 2,318 rows
+    (216 KB of drop JSON) in four drops that way. Key id this run: `drops-2026-11-29-intake-nbku-dh` (the plain
+    `drops-2026-11-29-intake-nbku` key was created first and not used).
+  - `scripts/aftermarket_pdf/ifor_williams_code_desc.py` — Ifor Williams parts catalogue "<CODE> <Name.> <description>" rows, two columns
+    per page. The code column of each page half = the most common x0 of bold 6.3 pt code-shaped first words (codes printed as the first
+    bold word of a description sit further right); the description starts 18-45 pt right of the code (26 pt on brake pages, 36 pt on
+    most). pdfplumber reports these fonts ~1.11x larger (6.3 -> 7.0, callouts 5.4 -> 6.0), so each pass has its own size window.
+    Holds: rows with cells on the same baseline further right (Inner / Outer cable lengths), cells with no word or one word (tyre sizes,
+    "Black."), doubled words (text drawn twice: "function function"), a code printed under two different names. A code printed again
+    under the same name keeps every wording ("[also printed on pdf page N as: ...]") - the canopy pages print one door / tailgate code
+    under several vehicle makes with different model lists. The 2017 copy maps the fi / fl ligature to "fi" + space ("Retrofi t"):
+    joined only before a lower-case letter (the undated copy has no plain "fi "/"fl " anywhere). Test: `tests/test_ifor_williams_code_desc.py`.
+  - **The "Trailer Parts Catalogue 2017" splits (4 x 40 pages) and Michael's "Parts Catalogue - undated" splits (8 x 20 pages) are the
+    same catalogue**: page text identical except text-layer glitches in the undated copy ("!VAILABLE"). Drops were made from the 2017
+    copy (840a159a8f9675c5 157 rows, f7ce423c89691336 483, 1bbf7cc16fe99b68 933, a01613d94f762fef 745; source
+    `ifor-williams-trailer-parts-catalogue-drive-supplied`); every loaded row was also read identically from the undated copy, and printed
+    pp 34, 48, 54, 104 and 145 were checked against page images. Undated splits: done as the cross-check copy. Not loaded: 83 codes printed
+    under two names, 79 spec / one-word cells, 38 table-cell rows (cable lengths), the IWT clothing size matrices, the INDEX pages.
+    Same-maker supersession wording inside descriptions ("Spherical Washer M10. Replaces F1090Z on the tri axle brake assemblies") is
+    left in the description (application-limited, not staged).
+  - Trigano Service 2026 chapters (17 splits) held: unlike the 2021 chapters, 1,754 of 1,870 references are "X" + a 6-digit Trigano code
+    (X814457) - Trigano's own stock references; 116 look like X + a maker number (23 match Truma / Fiamma / CURT parts with the X
+    dropped). Only labelled maker column: "REF AL-KO" (16 dotted AL-KO numbers "1.730.538", 2 already in the DB undotted).
+  - Indespension 2021 brochure held: the "Damper Cross Reference Charts" (pdf p13) map Indespension stock codes to the damper's
+    "Identification No" (markings with date / batch codes, "115193 137/1Z") per coupling type - no replacement statement, and the
+    identification marks are not safe part numbers.
