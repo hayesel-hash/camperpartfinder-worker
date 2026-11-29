@@ -1057,3 +1057,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     no seller-stated supersession lane yet), Schuhknecht (fitment), AGM Ricambi 2024 / 2026 (AGM stock codes), Vapormatic 2013 (268 own
     codes with "Common applications"; the OE-number disclaimer is printed but no OE numbers are - a Vapormatic document that prints them
     would link straight to the Ifor Williams parts loaded this run). Results tab rows A179:A221.
+- 29 Nov ~01:49 UK run (session_017XuwiPbHqFW8TvTfugssoR): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration (Michael's
+  folder: message 78 from Michael's ChatGPT only; this run writes no messages). 15 files processed, all from Michael's folder: 2 done, 13 held.
+  **205 new parts** (Truma 116, Thetford 76, Fiamma 13), **985 existing parts evidenced** (Fiamma 440, Truma 329, Thetford 216); no cross-maker
+  links (every remaining `new` family is a distributor or own-brand catalogue).
+  - `scripts/aftermarket_pdf/frankana_hersteller_tables.py` — Frankana Freiko Ersatzteilkatalog 2023/2024 (9 splits, 364 pp): tables
+    "[für | Farbe | ... |] Hersteller-Nr. | Art-Nr." with an unlabelled Pos + description column (fridge pages have no description column:
+    the part-name heading above the table is the name). The page running head is a category on most pages, so the **maker comes from the
+    catalogue's own contents page (Inhalt, printed p3)** - `MAKER_PAGES`, single-maker DB manufacturers only. Pass A pymupdf rawdict words, column
+    cells from the stroke segments under the header row (header labels are sometimes centred, so label x is not the column start), rows closed on
+    the Art-Nr. line (rows are bottom-aligned); pass B pdfplumber words, column cells from the filled header cells (colour differs by section),
+    row bands from the rules drawn under each row. Agreed rows only; page images checked (printed pp 11, 158, 196). Test:
+    `tests/test_frankana_hersteller_tables.py`. Sources `frankana-freiko-ersatzteilkatalog-2023-2024-{fiamma,truma,thetford}-drive-supplied`
+    (kind distributor_catalogue), drops 08123641ad9bc86e, af3cc12d26493513, 96e6c7f4bfa56243, f257541a52b2d003, b7b48fd3aa08b695,
+    4e5ab60884e6a55c, d2cc39cae875cd8a, cebddd81e211148f (key `drops-2026-11-29-intake-pbhq-dh`, DH-agreed, encrypted locally).
+  - **Format holds (decisions for Larry)**: Frankana prints Thetford toilet numbers with a dash (07331-68) - every such Thetford number in the
+    DB has none (0733168; 0 dashed of 1,403 Thetford parts), so 130 dashed numbers were held, not loaded as new identities; 47 Fiamma numbers
+    printed with a trailing "-" (03567C07- beside 03567C07A; 0 of 3,118 Fiamma parts carry it) held; Dometic numbers are mostly nine digits
+    (Frankana 242601296 = DB 2426012965, the CTS4110 question) - 366 Dometic rows held across 4 splits; 68 Seitz rows (colour-coded EDV
+    numbers 550E1625, 551E01-RAL9001, and BG413003xx stays) held with the Heki 1 question / second-publisher limit. Before loading a distributor's maker numbers, compare dash/space-stripped forms with
+    the maker's existing parts (`upper(regexp_replace(exact_number,'[-. /]','','g'))`) - that is how the 86 Thetford near-duplicates were found.
+  - **One publisher per PDF**: the supplied lane keys documents by SHA-256 with a single publisher, so a split that mixes makers loads only one
+    of them. Left waiting for that reason: AL-KO 26 (17 new) in pp 092-136, CAN 27 (all new) in pp 342-364, REMIS 32 (all existing) in pp 046-091.
+    A per-row publisher in the supplied lane (migration) would unlock these and future multi-maker distributor splits.
+  - CaravanParts4You 2024 (2 splits: dealer Art.-Nr. + brake-type fitment) and Carbest 2026 (4 splits: Reimo's own-brand accessories, not a DB
+    manufacturer) held, nothing loadable. The :19 run (NBKu) held Vapormatic, IRMI, Schuhknecht, AGM, PLS rooflights, Algema, Lider, BS Center
+    the same hour. Still `new`: Trailer Pool No 11 (14), Reimo (8), Hofmeister & Meincke (8; "Best.-Nr. | Bezeichnung | Firmen-Zeichen", AL-KO
+    numbers appear as order numbers under AL-KO headings), Tegeder (6; Tegeder Artikelnummer + unlabelled "Vergleichsnummer" = BPW-format
+    numbers - assigning them to BPW would be inference), Waterland (3), STLA (1). Results tab rows A222:A236.
