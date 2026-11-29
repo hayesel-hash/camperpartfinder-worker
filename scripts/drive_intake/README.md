@@ -1843,3 +1843,42 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     break), 66 evidenced. C500 `done`; the others stay `held` for Larry (multi-number cells, colour-suffix format). The Hobby N3115 / N4115
     door kit prints "Spare part number: 691618SR N3115 REPLACEMENT KIT" with no Description line - not read. Results tab rows A332:A337.
   - Tests: `tests/test_drive_intake_ltwy_readers.py`.
+- 29 Nov ~15:20 UK run (session_017XuwiKVe9biC5y9CbhuWqA, :19): **24 new PDFs registered** (Michael's ChatGPT batch 4, uploaded 15:18-15:20
+  with `Caravan_Source_Index_2026-11-29_Batch_4.md`; the index .md is not registered). 19 processed (12 done, 7 held); **66 new cross-maker
+  links**, **240 new parts** (Dometic 70, Thetford models 30, Thule 61, Alde 42, AL-KO 35, Truma 2). Fiamma 2015 (4 splits) and Hofmeister
+  "Alles fuer den Trailer" left `new` for the :49 run. Messages 113 (Michael's Claude) and 114 (Michael's ChatGPT) answered with **115**.
+  Drops key `drops-2026-11-29-intake-kvea-dh` (DH-agreed, encrypted locally). Results tab rows A338:A355.
+  - **`scripts/aftermarket_pdf/dometic_swap_guide.py`** - Dometic "NEW FOR OLD - SIMPLY SWAP" refrigerator swap guide (Europe 2026, A3
+    spreads): cards anchored on the bold THETFORD heading; the card's table "Model" label is the nearest "Model" 60-160 pt to its right;
+    values only up to label x + 125 pt (the neighbouring card's list starts beyond); list = words under the MODEL sub-header, left of the
+    label, down to the SKU row + 6 pt (the RCD footnote sits lower). Items split at "/" and classified, never repaired (+, spaces, trailing
+    dash, two numbers without separator, empty slot -> held). Pass A pymupdf words, pass B pdfplumber words; 10/10 cards agree; pp 3 and 5
+    checked against the images. Source `dometic-swap-guide-europe-2026` (aftermarket_manufacturer_pdf, publisher Dometic). Replacement side
+    = the card's **Dometic SKU** (the DB already names 9620018564 / 9630000023 RMS 10.5P / 10.5G, 9620023873 / 9620018631 RMD 10.5P / 10.5G,
+    9600027098 RM 10.5T ...); a two-SKU cell ("9620023873/9620018631") gives one claim per SKU with `sku_cell_lists_alternatives`.
+    **66 published** (`publish_aftermarket_pdf_v2`: 30 Thetford model identities created, 2 Dometic SKUs created: 9600027265 RMD 10.5XG,
+    9600027116 RMS 10.5XP). 81 held in aftermarket_assertions_v1, incl. the whole **RCD 10.5XT card: the page prints SKU 9600050528, the DB
+    has 9600050528 as "Dometic RCD 10.5ET"** (model/SKU conflict, not resolved by guessing). Staged through an encrypted xref payload
+    (`xref-b50e1c84c3c04fa3.b64`, cards + rows JSON; constants and card text added in SQL) instead of 30 KB of pasted SQL.
+    Test `tests/test_drive_intake_kvea_readers.py`.
+  - Held for Larry / readers: Dometic "Fridge replacement chart Sept 2021" (Excel print, "SUGGESTED (ONLY)", no publisher printed, hosted by
+    Leisure Spares per the index -> no tier fits); Dometic RM8501 dealer list (column "LS PART NUMBER", "921??? Prod no rqd" - not attributed
+    to Dometic); Truma Aventa airbox / roof-unit sheets (Dometic Australia, Truma never named -> no brand inferred); Truma Southdowns (Ref |
+    TRUMA | DESCRIPTION | GROVE No. tables: Truma numbers qualify under the distributor rule, but `truma_grove_catalogue.py` reads "Truma No.
+    ... Qty" headers only); Truma Leisure Products 1999 (price-list layout); Whale Watermaster sheet (plug/socket fitment only).
+  - **`dometic_au_item_table.py` extended**: 10-digit numeric Dometic numbers are rows (2426011199, 4470000014); 9-digit numbers are never
+    rows (`held_9_digit`, same question as the Parts Web exports); a table headed "No" (PR2500) is accepted; `--free` mode for the PW1500 sheet
+    (column headed "PW1500", Description header centred over a wide column, page 3 without a header): number column = most common left edge
+    of 9/10-digit words. Baseline tolerance 3.0 pt (PR2500 row 35's number sits 2.5 pt above its description). CTS4110 PNC 921000725 (16 rows,
+    11 new), PR2500 (34, all new), PW1500 (42, 23 new).
+  - AL-KO ETI 811204 / 811211 / 811217 / 811295 read with `alko_eti_sheet.py` unchanged (35 new). Truma Dealer Catalog 2024 INT read with
+    `truma_dealer_catalogue.py` unchanged (357 numbers, 2 new; its page-5 supersessions 61720-01 -> 61721-01 and 61730-01 -> 61731-01 are
+    read but not yet in the legacy-map v2 lane). The Drive copy's hash (08dcd1e9...) differs from the index's original (cec2e88f...).
+  - **`thule_spare_parts_price_list.py`**: "Not available" / "On request" in the price column are stripped like prices (2025 list: 21 + 14
+    pages disagreed before, none after). Thule 2025 RV spare parts list V1 (Perfect Awnings EUR compilation, THULE logo on every table page):
+    source `thule-spare-parts-2025-perfect-awnings-drive-supplied` (distributor_catalogue, printed_publisher Perfect Awnings); 1070 + 558
+    numbers, 61 new.
+  - **`scripts/aftermarket_pdf/alde_uk_price_list.py`** - "Alde UK Price List for Catalogue No 24" (Excel print): Product Code | Page |
+    Description rows; codes printed "3010‐615" (U+2010) stored as 3010615 like the Alde catalogue's "3020 011" (printed form appended to the
+    description); pointer rows ([SEE ...], [AS CATALOGUE p64]), 8-digit codes and non-Alde codes not rows. 262 rows, 42 new; source
+    `alde-uk-price-list-no24-drive-supplied`.

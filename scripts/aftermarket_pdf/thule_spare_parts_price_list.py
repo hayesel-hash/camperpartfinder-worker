@@ -19,7 +19,8 @@ PRICE = re.compile(r"^(\d{1,4}([.,]\d{3})*[.,]\d\d|N/A)$")
 # price-column text that pass A can pick up at the end of a description when the price column starts left of x 525
 # (2012 / 2020 / 2022 lists): a price, "gen. price list", "see price list", "N/A"
 PRICE_TAIL = re.compile(r"\s+(gen\.\s*(price(\s*list)?)?|gen\.price(\s*list)?|see(\s+price(\s+list)?)?|"
-                        r"\d{1,4}([.,]\d{3})*[.,]\d\d|N/A)$", re.I)
+                        r"\d{1,4}([.,]\d{3})*[.,]\d\d|N/A|Not\s+available|On\s+request)$", re.I)
+# "Not available" / "On request" (2025 Perfect Awnings EUR list, 29 Nov 2026) sit in the price column like a price
 
 
 def heading(page):
