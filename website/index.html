@@ -1,40 +1,45 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CamperPartFinder — find replacement parts for caravans, motorhomes and RVs</title>
-<meta name="description" content="Search a caravan, campervan, motorhome or RV part number to find manufacturer replacements, supersessions and aftermarket alternatives, each with its catalogue source.">
+<meta name="description" content="Search a caravan, campervan, motorhome or RV part number for manufacturer replacements, supersessions and aftermarket alternatives, each with its catalogue source, plus eBay prices for the exact part where available.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://camperpartfinder.com/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CamperPartFinder","url":"https://camperpartfinder.com/","description":"Part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to its source.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://camperpartfinder.com/search/?part={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://camperpartfinder.com/#website","name":"CamperPartFinder","url":"https://camperpartfinder.com/","description":"Part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to its source.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://camperpartfinder.com/search/?part={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 </head><body class="home">
-<header class="site-head"><a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span>CamperPart<b>Finder</b></span></a>
-<nav class="site-nav" aria-label="Main"><a href="/parts/">Manufacturers</a><a href="/categories/">Categories</a><a class="nav-ai" href="/ai/">For AI</a></nav></header>
-<main class="page home-main">
+<header class="site-head"><a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a><nav class="site-nav" aria-label="Main"><a href="/parts/">Manufacturers</a><a href="#categories">Categories</a><a class="nav-ai" href="/ai/">For AI</a></nav></header>
+<main>
 <section class="hero-card">
-<h1>Find my part</h1>
-<p class="lead">Enter the part number from the old part, its box or the manual. We show the manufacturer’s replacements and supersessions, aftermarket alternatives, and the catalogue each one comes from.</p>
-<form class="search big" action="/search/" method="get" role="search"><label class="sr" for="part">Part number</label><input id="part" name="part" placeholder="Part number, e.g. 8935 or 41160" maxlength="70" required autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button>Find my part</button></form>
+<div class="hero-body">
+<h1>Find my camper part</h1>
+<p class="lead">Search a caravan, motorhome or RV part number for the manufacturer’s replacements, aftermarket alternatives and the catalogue each one comes from, with eBay prices for the exact part where available.</p>
+<label class="search-label" for="part">Search by part number</label>
+<form class="search" action="/search/" method="get" role="search"><input id="part" name="part" aria-label="Part number" placeholder="Part number, e.g. 8935 or 41160" maxlength="70" required autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Find my part</button></form>
 <p class="hint">Spaces, dashes and dots don’t matter. Letters do: B835 is a different part from 835.</p>
+<p class="browse-label">Don’t know the part number?</p>
+<div class="cta-row"><a class="cta ghost" href="/parts/">Browse by manufacturer <span aria-hidden="true">→</span></a><a class="cta ghost" href="#categories">Browse by category</a></div>
 <!--HOME_STATS-->
+</div>
 </section>
+<p class="try">Try <a href="/parts/wfco/8935/">WFCO 8935</a> or <a href="/parts/grote/41160/">Grote 41160</a>.</p>
 
 <section class="block" aria-labelledby="mfr-h"><div class="row-head"><h2 id="mfr-h">Find parts by manufacturer</h2><a href="/parts/">All manufacturers</a></div>
 <!--HOME_BRANDS-->
-<p class="muted small">Looking by vehicle? We only show vehicle fitment that a manufacturer states, and none is published yet. Use the part number or the appliance maker (fridge, heater, toilet, pump) for now.</p>
+<p class="muted">Looking by vehicle? We only show vehicle fitment that a manufacturer states, and none is published yet. Use the part number or the appliance maker (fridge, heater, toilet, pump) for now.</p>
 </section>
 
-<section class="block" aria-labelledby="cat-h"><div class="row-head"><h2 id="cat-h">Browse by category</h2><a href="/categories/">All categories</a></div>
+<section class="categories" id="categories" aria-labelledby="cat-h"><div class="row-head"><h2 id="cat-h">Shop by category</h2><a href="/categories/">All categories</a></div>
 <!--HOME_CATEGORIES-->
 </section>
 
-<section class="block trust" aria-labelledby="trust-h"><h2 id="trust-h">What you can rely on</h2>
-<div class="trust-grid">
-<div><h3>Every answer has a source</h3><p>Each replacement links to the manufacturer’s or aftermarket maker’s own catalogue, at the page where it’s printed.</p></div>
-<div><h3>Types kept apart</h3><p>Manufacturer supersessions, aftermarket interchanges, conversion kits and seller claims are labelled separately. We never infer a match from similar-looking numbers.</p></div>
-<div><h3>Fitment is yours to check</h3><p>A cross-reference is not a fitment guarantee. Check your model, year and serial number against the source before you buy.</p></div>
-</div></section>
+<section class="features">
+<article class="feature"><div><h2>Find the part. <span>Check the price.</span></h2><p>Every replacement comes with the catalogue it’s listed in. Where eBay has the exact part, its price is shown too.</p><a class="ghost-btn" href="/parts/grote/41160/">See an example <span aria-hidden="true">→</span></a></div><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="8" y="14" width="34" height="40" rx="6" fill="#ffe3d6"/><path d="M30 8l24 24-18 18-24-24V8z" fill="#ff5a1f"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg></article>
+<article class="feature"><div><h2>Types kept apart</h2><p>Manufacturer supersessions, aftermarket interchanges, conversion kits and seller claims are labelled separately. We never infer a match from similar-looking numbers.</p></div><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="6" y="10" width="24" height="44" rx="5" fill="#ff5a1f"/><rect x="34" y="10" width="24" height="44" rx="5" fill="#ffb08c"/></svg></article>
+<article class="feature"><div><h2>For AI assistants</h2><p>A documented JSON lookup answers live part-number questions, with the source and restrictions in every answer.</p><a class="ghost-btn" href="/ai/">How to use it <span aria-hidden="true">→</span></a></div><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="10" y="6" width="38" height="50" rx="5" fill="#ffe3d6"/><rect x="18" y="10" width="38" height="50" rx="5" fill="#ff5a1f"/><path d="M26 24h22M26 32h22M26 40h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></article>
+</section>
 
-<section class="block ai-strip"><h2>For AI assistants and developers</h2><p>CamperPartFinder has a documented JSON lookup for live part-number questions, with sources and restrictions in every answer. <a href="/ai/">How to use it</a>.</p></section>
+<section class="trust"><h2>What makes an answer trustworthy?</h2><p class="muted">A part’s identity, a documented replacement, a vehicle fit and a seller’s listing are separate facts. We show what the evidence establishes and what you still need to check: open the cited source and check your model, year and serial number before buying, and use a qualified technician for gas, electrical and brake work.</p></section>
 </main>
-<footer class="site-foot"><p>CamperPartFinder lists part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to the catalogue it comes from. A cross-reference is not a guarantee that a part fits your vehicle: check the cited source, model, year and serial number before buying, and use a qualified technician for gas, electrical, brake and other safety-critical work.</p>
-<p><a href="/">Search</a> · <a href="/parts/">Manufacturers</a> · <a href="/categories/">Categories</a> · <a href="/ai/">For AI tools</a> · <a href="/terms/">Terms &amp; database rights</a> · <a href="/privacy/">Privacy</a></p></footer>
+<footer><p>CamperPartFinder lists part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to the catalogue it comes from. A cross-reference is not a guarantee that a part fits your vehicle.</p>
+<p><a href="/parts/">Manufacturers</a> · <a href="/categories/">Categories</a> · <a href="/ai/">For AI tools</a> · <a href="/terms/">Terms &amp; database rights</a> · <a href="/privacy/">Privacy</a></p>
+<p>As an eBay Partner, CamperPartFinder may be compensated if you make a purchase through an eBay link.</p></footer>
 </body></html>

@@ -162,7 +162,7 @@ test('click-out: destination comes from the database, is counted, and gets EPN p
   } finally { s.restore(); }
   assert.equal(withAffiliate('https://recpro.com/x', {EPN_CAMPAIGN_ID: '1234567890'}), 'https://recpro.com/x');
   assert.match(withAffiliate('https://www.ebay.com/itm/1', {EPN_CAMPAIGN_ID: '1234567890'}), /campid=1234567890/);
-  assert.equal(withAffiliate('https://www.ebay.com/itm/1', {}), 'https://www.ebay.com/itm/1');
+  assert.match(withAffiliate('https://www.ebay.com/itm/1', {}), /campid=5339258914/); // shared EPN campaign by default
   assert.equal(withAffiliate('http://x.com', {}), null);
 }));
 

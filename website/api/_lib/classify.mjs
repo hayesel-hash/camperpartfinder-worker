@@ -79,3 +79,27 @@ export function countryOf(getHeader) {
   const c = String(getHeader('x-vercel-ip-country') || '').toUpperCase();
   return /^[A-Z]{2}$/.test(c) ? c : '--';
 }
+
+// Bulk scraping tools (BoatPartMatch, 28 Nov 2026): refused on data pages and the API; robots.txt, llms.txt and the
+// legal pages stay open so the terms can be read. Named search engines and AI assistants are never matched here.
+export const SCRAPER_TOOL = /(python-requests|python-httpx|python-urllib|aiohttp|httpx\/|curl\/|wget|go-http-client|node-fetch|axios\/|undici|scrapy|okhttp|apache-httpclient|java\/\d|libwww-perl|headlesschrome|phantomjs|colly|guzzlehttp)/i;
+const OPEN_KINDS = new Set(['robots', 'llms', 'legal']);
+export function refuseScraper(pathname, ua) {
+  if (!SCRAPER_TOOL.test(String(ua || ''))) return false;
+  const p = String(pathname || '/');
+  if (p.startsWith('/api/')) return true;
+  const kind = requestKind(p);
+  return kind !== 'other' && !OPEN_KINDS.has(kind);
+}
+
+// Unidentified automated clients only: keep their user-agent string so they can be identified and blocked by name.
+// Browser user agents are never stored (rv_private.site_bot_agents_daily_v1).
+export const UA_LOGGED_AGENTS = new Set(['other-bot', 'seo-tool']);
+export function botAgentArgs(ua, pathname, country, token, refused = false) {
+  const agent = agentOf(ua);
+  if (!UA_LOGGED_AGENTS.has(agent)) return null;
+  const clean = String(ua || '').replace(/[^\x20-\x7E]/g, '').trim().slice(0, 200);
+  if (!clean) return null;
+  return {p_token: token, p_agent: agent, p_ua: clean, p_kind: refused ? 'refused' : requestKind(pathname),
+    p_country: String(country || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2)};
+}

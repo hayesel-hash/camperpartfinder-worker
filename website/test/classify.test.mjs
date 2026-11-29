@@ -65,3 +65,27 @@ test('internal requests need the internal key or the internal user agent', () =>
   assert.equal(countryOf(h({'x-vercel-ip-country': 'gb'})), 'GB');
   assert.equal(countryOf(h({})), '--');
 });
+
+test('bulk scraping tools are refused on data pages but can read robots, llms and the terms', async () => {
+  const {refuseScraper, botAgentArgs} = await import('../api/_lib/classify.mjs');
+  assert.equal(refuseScraper('/parts/grote/41160/', 'python-requests/2.32'), true);
+  assert.equal(refuseScraper('/api/lookup/', 'curl/8.5'), true);
+  assert.equal(refuseScraper('/robots.txt', 'curl/8.5'), false);
+  assert.equal(refuseScraper('/terms/', 'python-requests/2.32'), false);
+  assert.equal(refuseScraper('/parts/grote/41160/', 'Mozilla/5.0 (compatible; Googlebot/2.1)'), false);
+  assert.equal(refuseScraper('/parts/grote/41160/', 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ChatGPT-User/1.0)'), false);
+  assert.equal(botAgentArgs('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)', '/', 'GB', 't'), null, 'browser UAs are never stored');
+  const b = botAgentArgs('python-requests/2.32 é', '/parts/a/b/', 'us', 't', true);
+  assert.deepEqual(b, {p_token: 't', p_agent: 'other-bot', p_ua: 'python-requests/2.32', p_kind: 'refused', p_country: 'US'});
+});
+
+test('middleware: scrapers get 403, old homepage searches redirect, browsers pass', async () => {
+  const {default: middleware} = await import('../middleware.js');
+  const req = (url, ua) => new Request(url, {headers: {'user-agent': ua}});
+  const r1 = middleware(req('https://camperpartfinder.com/parts/grote/41160/', 'python-requests/2.32'));
+  assert.equal(r1.status, 403);
+  const r2 = middleware(req('https://camperpartfinder.com/?part=8935', 'Mozilla/5.0'));
+  assert.equal(r2.status, 308);
+  assert.equal(r2.headers.get('location'), 'https://camperpartfinder.com/search/?part=8935');
+  assert.equal(middleware(req('https://camperpartfinder.com/parts/grote/41160/', 'Mozilla/5.0 (Macintosh)')), undefined);
+});

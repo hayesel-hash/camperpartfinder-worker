@@ -47,8 +47,9 @@ export const PAGES = {
 <ul><li>Look up parts, read pages and follow the cited sources for your own use or your customers’ use.</li><li>Link to any CamperPartFinder page.</li><li>Quote an individual cross-reference with a link back to the page it came from.</li><li>Index and cite pages through search engines and AI search assistants that respect our robots.txt.</li><li>Use the <a href="/ai/">lookup endpoint</a> for live questions within its limits.</li></ul>
 <h2>4. What you may not do</h2>
 <ul><li>Extract or re-use all or a substantial part of the database, including by repeated and systematic extraction of insubstantial parts.</li><li>Use scrapers, bots or other automated means to collect pages or data, except search-engine and AI-search crawlers acting within our robots.txt.</li><li>Use our content to train or fine-tune machine-learning models without our written permission.</li><li>Circumvent rate limits, access controls or the robots.txt file.</li></ul>
+<p>Our pages carry identifying marks that let us recognise copies of our compilation. Bulk-access tools are refused automatically.</p>
 <h2>5. Sellers and links</h2>
-<p>Links to sellers open their product page for the exact part number shown. We do not check price, stock or the seller’s description. Where a link is an affiliate link we say so beside it.</p>
+<p>Links to sellers open their product page for the exact part number shown. An eBay listing is shown only when its brand and part number match the part exactly; its price and condition are as eBay reported them when last checked and can change. We do not check stock or the seller’s description. eBay links are affiliate links (eBay Partner Network): we may earn a commission if you buy, at no extra cost to you. Where any other link is an affiliate link we say so beside it.</p>
 <h2>6. Sources and corrections</h2>
 <p>If you believe a cross-reference is wrong, or you publish one of the sources we cite and want it changed, tell us and we will review it promptly.</p>
 <h2>7. Liability</h2>

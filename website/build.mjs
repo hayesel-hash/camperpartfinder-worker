@@ -8,6 +8,8 @@ import {mkdir, readFile, writeFile, rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fillHome, shell, renderNotFound} from './api/_lib/render.mjs';
 import {rpc, pagesToken} from './api/_lib/db.mjs';
+
+export const INDEXNOW_KEY = '52c93d621e153d2f661cadf69dbac40a';
 import {PAGES, LLMS_TXT, OPENAPI} from './static-pages.mjs';
 
 export async function loadLive(env = process.env, rpcImpl = rpc) {
@@ -49,6 +51,8 @@ async function main() {
   await put('index.html', home);
   for (const asset of ['style.css', 'robots.txt']) await put(asset, await readFile(new URL('./' + asset, import.meta.url)));
   await put('icon.svg', await readFile(new URL('./static/icon.svg', import.meta.url)));
+  // IndexNow key file (Bing, Copilot, ChatGPT search, Yandex): public by design; the database submits changed URLs.
+  await put(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
   for (const [rel, p] of Object.entries(PAGES)) await put(rel, shell({title: p.title, description: p.description, canonical: p.canonical, body: p.body, jsonld: p.jsonld || []}));
   await put('404.html', renderNotFound(null));
   await put('llms.txt', LLMS_TXT);

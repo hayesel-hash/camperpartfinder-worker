@@ -7,10 +7,16 @@
 //  * manufacturer replacements/supersessions, aftermarket makers' interchanges, conversion kits and
 //    standard-designation equivalents are shown separately, each with its source and stated restrictions;
 //  * fitment to a vehicle is never asserted: the database holds no verified vehicle fitment yet.
+// Layout follows BoatPartMatch (owner, 27 Nov 2026: "as close as possible ... we've done all the thinking there"):
+// light theme, answer first, replacements grouped by brand with 3 shown per brand (the rest in the full search),
+// buy buttons only for listings matched to the exact part (eBay exact-product validation, 20261129190000), and
+// copy-detection tells seeded per page by the database (tells.mjs).
+import {orderBrands, itemRank, citationTell, leadWord, tellSpaces} from './tells.mjs';
 
 export const ORIGIN = 'https://camperpartfinder.com';
 export const SITE = 'CamperPartFinder';
 export const SITEMAP_CHUNK = 5000;
+export const PER_BRAND = 3;
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (k) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[k]));
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -60,7 +66,12 @@ export function sourceLabel(x) {
 }
 export function sourceLink(x) {
   const href = x.source_public === false ? null : sourceHref(x.source_url, pdfPageOf(x));
-  if (!href) return esc((x.publisher || 'Source') + ' document') + ' <span class="muted">(no public copy linked)</span>';
+  if (!href) {
+    const printed = /^[0-9]{1,4}[A-Za-z]?$/.test(String(x.printed_page || '')) ? x.printed_page : null;
+    const page = printed ? ' p.' + printed : (pdfPageOf(x) ? ', PDF page ' + pdfPageOf(x) : '');
+    const name = x.source_label ? x.source_label + (page ? (printed ? ',' : '') + page : '') : (x.publisher || 'Source') + ' document' + (printed ? ' p.' + printed : '');
+    return esc(name) + ' <span class="muted">(no public copy linked)</span>';
+  }
   return '<a href="' + esc(href) + '" rel="nofollow noopener noreferrer" target="_blank">' + esc(sourceLabel(x)) + '</a>';
 }
 
@@ -126,25 +137,55 @@ export function restrictionNotes(a) {
   return notes;
 }
 
-// Retailer product pages the store readers matched to this exact part (maker's number and brand).
+// Retailer listings matched to this exact part (maker's brand and number). eBay listings are shown only when the
+// database validated them as the exact product (never "fits" or "replacement for" listings); they carry a price.
+const CURRENCY = {USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$'};
+export function money(price, currency) {
+  const n = Number(price);
+  if (!(n > 0) || !/^[A-Z]{3}$/.test(String(currency || ''))) return '';
+  return CURRENCY[currency] ? CURRENCY[currency] + n.toFixed(2) : n.toFixed(2) + ' ' + currency;
+}
+const usable = (partId, listings) => UUID.test(String(partId || '')) && Array.isArray(listings)
+  ? listings.filter((l) => l && SLUG.test(String(l.store || ''))).sort((x, y) => (y.marketplace === true) - (x.marketplace === true)).slice(0, 5) : [];
+const goHref = (l, partId) => '/go/' + esc(l.store) + '/' + esc(partId) + '/';
+const goRel = (l) => l.marketplace === true ? 'nofollow sponsored noopener' : 'nofollow noopener';
 export function listingButtons(partId, listings) {
-  if (!UUID.test(String(partId || '')) || !Array.isArray(listings)) return '';
-  return listings.filter((l) => l && SLUG.test(String(l.store || ''))).slice(0, 3)
-    .map((l) => '<a class="btn shop" href="/go/' + esc(l.store) + '/' + esc(partId) + '/" rel="nofollow noopener" target="_blank">View at ' + esc(l.seller || l.store) + '</a>').join('');
+  return usable(partId, listings).map((l) => {
+    const price = l.marketplace === true ? money(l.price, l.currency) : '';
+    const label = l.marketplace === true ? 'Buy on ' + (l.seller || 'eBay') + (price ? ' · ' + price : '') : 'View at ' + (l.seller || l.store);
+    return '<a class="btn ' + (l.marketplace === true ? 'primary' : 'ghost') + ' shop" href="' + goHref(l, partId) + '" rel="' + goRel(l) + '" target="_blank">' + esc(label) + '</a>';
+  }).join('');
 }
 export const LISTING_NOTE = 'Seller links open that seller’s product page for exactly this part number. We have not checked price or stock.';
+export const EBAY_NOTE = 'eBay listings are matched to this exact brand and part number. Price and condition were checked when shown and can change. eBay links are affiliate links: we may earn a commission, at no extra cost to you.';
+export function listingNote(listings) {
+  const ls = Array.isArray(listings) ? listings : [];
+  const notes = [];
+  if (ls.some((l) => l && l.marketplace === true)) notes.push(EBAY_NOTE);
+  if (ls.some((l) => l && l.marketplace !== true)) notes.push(LISTING_NOTE);
+  return notes.join(' ');
+}
+// The cheapest exact eBay listing for a part (for the price column on a card).
+export function bestPrice(listings) {
+  const ls = (Array.isArray(listings) ? listings : []).filter((l) => l && l.marketplace === true && money(l.price, l.currency));
+  if (!ls.length) return null;
+  const l = ls.sort((x, y) => Number(x.price) - Number(y.price))[0];
+  return {text: money(l.price, l.currency), seller: l.seller || 'eBay', condition: l.condition || null};
+}
 
 function altNumber(a) {
   const label = esc(a.brand + ' ' + a.number);
   return /^\/parts\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(String(a.page_url || '')) ? '<a href="' + esc(a.page_url) + '">' + label + '</a>' : label;
 }
 
-function altCard(self, a) {
+function altCard(self, a, seed = null) {
   const notes = restrictionNotes(a);
   const buy = listingButtons(a.part_id, a.listings);
+  const price = bestPrice(a.listings);
   return '<article class="alt' + (isSeller(a) ? ' seller' : '') + '"><div class="alt-head"><span class="tier">' + esc(tierLabel(a)) + '</span>'
     + '<h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div>'
-    + '<p class="src">' + esc(sentence(self, a)) + ' · ' + sourceLink(a) + '</p>'
+    + (price ? '<div class="price"><b>' + esc(price.text) + '</b><span class="muted small">' + esc(price.seller + (price.condition ? ' · ' + price.condition : '')) + '</span></div>' : '')
+    + '<p class="src">' + esc(sentence(self, a)) + ' · ' + citationTell(sourceLink(a), seed, a) + '</p>'
     + (notes.length ? '<ul class="notes">' + notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '')
     + (a.statement ? '<details><summary>Printed statement in the source</summary><p class="quote">' + esc(a.statement) + '</p>'
       + (a.publisher_caveat ? '<p class="muted small">Publisher’s caveat: ' + esc(a.publisher_caveat) + '</p>' : '') + '</details>' : '')
@@ -152,14 +193,25 @@ function altCard(self, a) {
     + '</article>';
 }
 
-function section(title, intro, self, alts, max = 60) {
+const hasBuy = (a) => (Array.isArray(a.listings) && a.listings.length ? 1 : 0);
+function section(title, intro, self, alts, opts = {}) {
   if (!alts.length) return '';
-  const shown = alts.slice(0, max);
-  return '<section class="alts"><div class="section-title"><h2>' + esc(title) + '</h2><small>' + esc(plural(alts.length, 'part', 'parts')) + '</small></div>'
-    + (intro ? '<p class="muted small">' + esc(intro) + '</p>' : '')
-    + shown.map((a) => altCard(self, a)).join('')
-    + (alts.length > shown.length ? '<p class="muted small">' + plural(alts.length - shown.length, 'more is', 'more are') + ' listed in the JSON lookup for this part.</p>' : '')
-    + '</section>';
+  const {seed = null, fullSearch = null, perBrand = PER_BRAND} = opts;
+  const groups = new Map();
+  for (const a of alts) { if (!groups.has(a.brand)) groups.set(a.brand, []); groups.get(a.brand).push(a); }
+  const entries = orderBrands([...groups.entries()].sort((x, y) => String(x[0]).localeCompare(String(y[0]))), seed);
+  let html = '<section class="alts"><div class="section-title"><h2>' + esc(title) + '</h2><small>' + esc(plural(alts.length, 'part', 'parts')
+    + (groups.size > 1 ? ' · ' + plural(groups.size, 'brand', 'brands') : '')) + '</small></div>'
+    + (intro ? '<p class="muted small">' + esc(intro) + '</p>' : '');
+  for (const [brand, list] of entries) {
+    const sorted = [...list].sort((x, y) => hasBuy(y) - hasBuy(x) || itemRank(seed, x) - itemRank(seed, y) || String(x.number).localeCompare(String(y.number)));
+    const shown = perBrand ? sorted.slice(0, perBrand) : sorted;
+    html += shown.map((a) => altCard(self, a, seed)).join('');
+    const more = sorted.length - shown.length;
+    if (more > 0) html += '<p class="more muted small">' + (fullSearch ? '<a href="' + esc(fullSearch) + '">' : '')
+      + esc(plural(more, 'more ' + brand + ' reference', 'more ' + brand + ' references')) + (fullSearch ? '</a>' : '') + ' in the full search.</p>';
+  }
+  return html + '</section>';
 }
 
 function reverseList(self, alts) {
@@ -168,6 +220,7 @@ function reverseList(self, alts) {
   let previous = null;
   return '<section class="history"><h2>' + esc(self) + ' is listed as a replacement for</h2><ul>'
     + alts.slice(0, 80).map((a) => {
+      // (citation tells apply to replacement cards only)
       const notes = restrictionNotes(a).join(' ');
       const showNotes = notes && notes !== previous;
       previous = notes;
@@ -178,7 +231,9 @@ function reverseList(self, alts) {
     + '</ul>' + (alts.length > 80 ? '<p class="muted small">' + plural(alts.length - 80, 'more', 'more') + ' in the JSON lookup.</p>' : '') + '</section>';
 }
 
-export function summarise(label, alts) {
+export const forwardAlts = (alts) => alts.filter((a) => isOemForward(a) || isAftermarketForward(a) || isKitForward(a) || isEquivalent(a));
+export const PART_ICON = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+export function summarise(label, alts, lead = 'including') {
   const oem = alts.filter(isOemForward), after = alts.filter(isAftermarketForward), kits = alts.filter(isKitForward);
   const eq = alts.filter(isEquivalent), rev = alts.filter(isReverse), seller = alts.filter(isSeller);
   const names = (xs) => listJoin(xs.slice(0, 3).map((a) => a.brand + ' ' + a.number)) + (xs.length > 3 ? ' and ' + plural(xs.length - 3, 'other', 'others') : '');
@@ -186,7 +241,7 @@ export function summarise(label, alts) {
   const sup = oem.filter((a) => a.kind === 'supersession'), rep = oem.filter((a) => a.kind === 'replacement');
   if (sup.length) out.push(label + ' is superseded by ' + names(sup) + '.');
   if (rep.length) out.push('Manufacturer-listed replacement' + (rep.length > 1 ? 's' : '') + ': ' + names(rep) + '.');
-  if (after.length) out.push(plural(after.length, 'aftermarket alternative', 'aftermarket alternatives') + ' from makers’ own interchange tables, including ' + names(after) + '.');
+  if (after.length) out.push(plural(after.length, 'aftermarket alternative', 'aftermarket alternatives') + ' from makers’ own interchange tables, ' + lead + ' ' + names(after) + '.');
   if (kits.length) out.push(plural(kits.length, 'conversion kit', 'conversion kits') + ' (not a direct swap).');
   if (eq.length) out.push('Same standard designation as ' + names(eq) + '.');
   const revKits = rev.filter((a) => a.kind === 'conversion_kit_replacement'), revOther = rev.filter((a) => a.kind !== 'conversion_kit_replacement');
@@ -196,7 +251,7 @@ export function summarise(label, alts) {
   return out.length ? out : ['See the sourced cross-references for ' + label + '.'];
 }
 
-export function shell({title, description, canonical, body, jsonld = [], robots = 'index,follow', alternate = null}) {
+export function shell({title, description, canonical, body, jsonld = [], robots = 'index,follow', alternate = null, wide = false}) {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>' + esc(title) + '</title>'
@@ -206,13 +261,13 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
     + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
-    + '</head><body><header class="site-head">' + LOGO
-    + '<form class="hsearch" action="/search/" method="get" role="search"><input name="part" aria-label="Part number" placeholder="Part number" maxlength="70" required><button>Search</button></form></header>'
-    + '<main class="page">' + body + '</main>' + FOOTER + '</body></html>';
+    + '</head><body class="light"><header>' + LOGO + '<a class="hsearch" href="/">Search a part number</a></header>'
+    + '<main class="part-page' + (wide ? ' wide' : '') + '">' + body + '</main>' + FOOTER + '</body></html>';
 }
-export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span>CamperPart<b>Finder</b></span></a>';
-export const FOOTER = '<footer class="site-foot"><p>CamperPartFinder lists part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to the catalogue it comes from. A cross-reference is not a guarantee that a part fits your vehicle: check the cited source, model, year and serial number before buying, and use a qualified technician for gas, electrical, brake and other safety-critical work.</p>'
-  + '<p><a href="/">Search</a> · <a href="/parts/">Manufacturers</a> · <a href="/categories/">Categories</a> · <a href="/ai/">For AI tools</a> · <a href="/terms/">Terms &amp; database rights</a> · <a href="/privacy/">Privacy</a></p></footer>';
+export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a>';
+export const FOOTER = '<footer><p>CamperPartFinder lists part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to the catalogue it comes from. A cross-reference is not a guarantee that a part fits your vehicle: check the cited source, model, year and serial number before buying, and use a qualified technician for gas, electrical, brake and other safety-critical work.</p>'
+  + '<p><a href="/">Search</a> · <a href="/parts/">Manufacturers</a> · <a href="/categories/">Categories</a> · <a href="/ai/">For AI tools</a> · <a href="/terms/">Terms &amp; database rights</a> · <a href="/privacy/">Privacy</a></p>'
+  + '<p>As an eBay Partner, CamperPartFinder may be compensated if you make a purchase through an eBay link.</p></footer>';
 
 const crumbs = (items) => '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › '
   + items.map(([href, label]) => href ? '<a href="' + esc(href) + '">' + esc(label) + '</a>' : esc(label)).join(' › ') + '</nav>';
@@ -236,25 +291,49 @@ export function renderPartPage(data, brandSlug, numberSlug) {
   const title = label + ' replacement & cross-reference' + (nameForTitle ? ' – ' + nameForTitle : '') + ' | ' + SITE;
   const description = (answer.join(' ') + ' Every cross-reference cites its source. Check fitment before buying.').slice(0, 300);
 
+  const seed = typeof data.tell === 'string' ? data.tell : null;
+  const fullSearch = '/search/?part=' + encodeURIComponent(first.number);
+  const brands = new Set(forwardAlts(first.alternatives || []).map((a) => a.brand));
+  const nForward = forwardAlts(first.alternatives || []).length;
+  const visibleAnswer = (nForward ? label + ' has ' + plural(nForward, 'documented alternative', 'documented alternatives')
+    + ' from ' + plural(brands.size, 'brand', 'brands') + '. ' : '') + summarise(label, first.alternatives || [], leadWord(seed)).join(' ');
+
   let body = crumbs([['/parts/', 'Manufacturers'], ['/parts/' + brandSlug + '/', first.manufacturer], [null, first.number]]);
   const nameLine = first.name ? esc(first.name) : (described ? 'Described in the cited sources as: ' + esc(described.name) + ' (' + esc(described.brand) + ')' : '');
-  body += '<section class="hero"><h1>' + esc(label) + '</h1>' + (nameLine ? '<p class="name">' + nameLine + '</p>' : '')
-    + '<p class="count">' + esc(plural(new Set(allAlts.map((a) => a.brand + '|' + a.number)).size, 'documented cross-reference', 'documented cross-references')) + '</p>'
-    + identityLine(first) + '</section>';
-  body += '<p class="answer">' + esc(answer.join(' ')) + '</p>';
-  const ownBuy = listingButtons(first.part_id, first.listings);
-  if (ownBuy) body += '<section class="buy-box"><h2>Where to buy ' + esc(label) + '</h2><div class="buy">' + ownBuy + '</div><p class="muted small">' + esc(LISTING_NOTE) + '</p></section>';
+  const own = usable(first.part_id, first.listings);
+  const photo = own.find((l) => l.marketplace === true && /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || '')));
+  const thumb = photo
+    ? '<a class="thumb photo" href="' + goHref(photo, first.part_id) + '" rel="' + goRel(photo) + '" target="_blank"><img src="' + esc(photo.image_url) + '" alt="' + esc(label) + '" width="96" height="96" loading="lazy"><span class="cap">Photo: ' + esc(photo.seller || 'eBay') + ' listing</span></a>'
+    : '<div class="thumb" aria-hidden="true">' + PART_ICON + '</div>';
+  body += '<section class="hero">' + thumb + '<div><h1>' + esc(label) + '</h1>' + (nameLine ? '<p class="name">' + nameLine + '</p>' : '')
+    + '<p class="count"><b>' + esc(fmt(new Set(allAlts.map((a) => a.brand + '|' + a.number)).size)) + '</b> documented cross-reference' + (new Set(allAlts.map((a) => a.brand + '|' + a.number)).size === 1 ? '' : 's') + '</p>'
+    + identityLine(first) + '</div></section>';
+  body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
+  if (own.length) {
+    body += '<section class="buy-box listings"><h2>Buy ' + esc(label) + '</h2><div class="listing-grid">'
+      + own.map((l) => {
+        const price = l.marketplace === true ? money(l.price, l.currency) : '';
+        return '<a class="listing" href="' + goHref(l, first.part_id) + '" rel="' + goRel(l) + '" target="_blank">'
+          + (l.marketplace === true && /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || '')) ? '<img src="' + esc(l.image_url) + '" alt="" width="160" height="160" loading="lazy">' : '')
+          + '<span class="lt">' + esc(l.title || label) + '</span><span class="lm">' + esc((l.seller || l.store) + (l.condition ? ' · ' + l.condition : '')) + '</span>'
+          + '<span class="lp">' + (price ? '<b>' + esc(price) + '</b>' : '') + '<span class="btn ' + (l.marketplace === true ? 'primary' : 'ghost') + '">' + (l.marketplace === true ? 'View on eBay' : 'View at ' + esc(l.seller || l.store)) + '</span></span></a>';
+      }).join('') + '</div><p class="muted small">' + esc(listingNote(own)) + '</p></section>';
+  }
 
   for (const p of parts) {
     const self = p.manufacturer + ' ' + p.number;
     const alts = p.alternatives || [];
+    const opts = {seed, fullSearch};
     if (parts.length > 1) body += '<h2 class="sub-part">' + esc(self) + (p.name ? ' · ' + esc(p.name) : '') + '</h2>';
-    body += section('Manufacturer replacements and supersessions', 'Stated by the part’s own manufacturer or by the maker of the replacement, in the cited document.', self, alts.filter(isOemForward));
-    body += section('Aftermarket alternatives', 'From the aftermarket maker’s own interchange or cross-reference table. The original manufacturer does not endorse these.', self, alts.filter(isAftermarketForward));
-    body += section('Conversion kits (not a direct swap)', 'These replace the original only with the kit and conditions shown.', self, alts.filter(isKitForward));
-    body += section('Same standard designation', 'Parts both makers catalogue under the same industry-standard designation. Brand quality is not asserted to be equal.', self, alts.filter(isEquivalent));
+    body += section('Manufacturer replacements and supersessions', 'Stated by the part’s own manufacturer or by the maker of the replacement, in the cited document.', self, alts.filter(isOemForward), opts);
+    body += section('Aftermarket alternatives', 'From the aftermarket maker’s own interchange or cross-reference table. The original manufacturer does not endorse these.', self, alts.filter(isAftermarketForward), opts);
+    body += section('Conversion kits (not a direct swap)', 'These replace the original only with the kit and conditions shown.', self, alts.filter(isKitForward), opts);
+    body += section('Same standard designation', 'Parts both makers catalogue under the same industry-standard designation. Brand quality is not asserted to be equal.', self, alts.filter(isEquivalent), opts);
     body += reverseList(self, alts.filter(isReverse));
-    body += section('Seller-stated alternatives', 'Stated by a retailer or distributor. Not verified by either manufacturer: confirm with the cited source.', self, alts.filter(isSeller));
+    body += section('Seller-stated alternatives', 'Stated by a retailer or distributor. Not verified by either manufacturer: confirm with the cited source.', self, alts.filter(isSeller), opts);
+  }
+  if (allAlts.some((a) => Array.isArray(a.listings) && a.listings.some((l) => l && l.marketplace === true))) {
+    body += '<p class="paid">' + esc(EBAY_NOTE) + '</p>';
   }
 
   const cat = first.category_slug && SLUG.test(first.category_slug) && first.category_label
@@ -267,7 +346,7 @@ export function renderPartPage(data, brandSlug, numberSlug) {
 
   const iso = isoDate(data.last_changed);
   const jsonld = [
-    {'@context': 'https://schema.org', '@type': 'ItemPage', name: label + ' replacement & cross-reference', description, url: canonical,
+    {'@context': 'https://schema.org', '@type': 'ItemPage', '@id': canonical + '#page', name: label + ' replacement & cross-reference', description, url: canonical,
       ...(iso ? {dateModified: iso} : {}), inLanguage: 'en', isPartOf: {'@type': 'WebSite', name: SITE, url: origin + '/'},
       about: {'@type': 'Thing', name: label + (first.name ? ' ' + first.name : ''), identifier: first.number,
         additionalProperty: [{'@type': 'PropertyValue', name: 'manufacturer', value: first.manufacturer}]}},
@@ -303,19 +382,25 @@ export function renderSearchPage(data, query) {
   } else {
     body += '<p class="muted">' + esc(plural(parts.length, 'part', 'parts')) + ' with this number' + (parts.length > 1 ? ' from different manufacturers: pick yours.' : '.') + '</p>';
   }
+  // The full search: every documented alternative, grouped by relationship type (part pages show 3 per brand).
   for (const p of parts) {
     const label = p.manufacturer + ' ' + p.number;
     const alts = p.alternatives || [];
-    const shown = [...alts.filter(isOemForward), ...alts.filter(isAftermarketForward), ...alts.filter(isKitForward), ...alts.filter(isEquivalent), ...alts.filter(isReverse), ...alts.filter(isSeller)];
+    const opts = {perBrand: 0};
+    const ownBuy = listingButtons(p.part_id, p.listings);
     body += '<section class="result card"><h2>' + (p.page_url ? '<a href="' + esc(p.page_url) + '">' + esc(label) + '</a>' : esc(label)) + '</h2>'
       + (p.name ? '<p class="name">' + esc(p.name) + '</p>' : '') + identityLine(p)
       + (alts.length ? '<p class="answer">' + esc(summarise(label, alts).join(' ')) + '</p>'
         : '<p class="notice">No verified replacement found yet for ' + esc(label) + '. We have the part number from its maker’s catalogue, but no documented replacement or cross-reference.</p>')
-      + (shown.length ? '<ul class="result-alts">' + shown.slice(0, 6).map((a) => '<li><span class="tier">' + esc(tierLabel(a)) + '</span> ' + altNumber(a)
-        + (a.name ? ' · ' + esc(a.name) : '') + ' <span class="muted small">· ' + sourceLink(a) + '</span></li>').join('') + '</ul>' : '')
-      + (p.page_url ? '<p><a class="btn primary" href="' + esc(p.page_url) + '">See all ' + esc(plural(alts.length, 'cross-reference', 'cross-references')) + ', sources and restrictions</a></p>' : '')
-      + (listingButtons(p.part_id, p.listings) ? '<div class="buy">' + listingButtons(p.part_id, p.listings) + '</div><p class="muted small">' + esc(LISTING_NOTE) + '</p>' : '')
+      + (ownBuy ? '<div class="buy">' + ownBuy + '</div><p class="muted small">' + esc(listingNote(p.listings)) + '</p>' : '')
+      + (p.page_url ? '<p><a class="btn ghost" href="' + esc(p.page_url) + '">Part page for ' + esc(label) + '</a></p>' : '')
       + '</section>';
+    body += section('Manufacturer replacements and supersessions', null, label, alts.filter(isOemForward), opts)
+      + section('Aftermarket alternatives', 'From the aftermarket maker’s own interchange table. The original manufacturer does not endorse these.', label, alts.filter(isAftermarketForward), opts)
+      + section('Conversion kits (not a direct swap)', null, label, alts.filter(isKitForward), opts)
+      + section('Same standard designation', null, label, alts.filter(isEquivalent), opts)
+      + reverseList(label, alts.filter(isReverse))
+      + section('Seller-stated alternatives', 'Not verified by either manufacturer.', label, alts.filter(isSeller), opts);
   }
   body += '<p class="fitment">A listed replacement is what the cited source says, not a fitment guarantee. Check your vehicle’s model, year and serial number against the source before buying.</p>';
   return shell({title: 'Part ' + q + ' – search | ' + SITE, description: 'Replacement and cross-reference search for part number ' + q, canonical: null, body, robots: 'noindex,follow'});
