@@ -1298,3 +1298,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Split pp 001-033 pages 21 and 27 (OCR, 44 rows): every number is already loaded from this split's other sheets (apart from the colour
     conflicts 385340177 / 385345377), so nothing was loaded. All OCR sheets of the four SeaLand splits are now done except the two scanned
     page images in pp 067-099 (split pp 1, 9); pp 001-033 still waits for the model index pages (pp 3-11).
+- 29 Nov ~06:19 UK run (session_017XuwiMLFA38qB5Rc8Y9r57): no new PDFs or CSVs in any CamperPartMatch folder since the 05:49 run (the only
+  new Drive files are Michael's messages 90 (ChatGPT) and 91 (Claude)); both answered with **92** (Kwikee 676061 / 369506 / 379146 and Atwood
+  93243 "(Use with 93870)" already in the DB from earlier loads; "use with" is not a replacement; Power Gear ccd-0001459 not uploaded). Every
+  held cross-maker item is still decision-blocked, so the high-value held **AL-KO Vehicle Technology Export Catalogue 2014** (5 splits, AL-KO's
+  own catalogue; AL-KO had 236 parts) was started: **212 new AL-KO parts** (236 -> 448), 6 existing evidenced, source
+  `alko-vehicle-technology-catalogue-2014-drive-supplied`, key `drops-2026-11-29-intake-mlfa-dh` (DH-agreed, encrypted locally), drops
+  f8d4ef3fcde8d6cb / f84be8a65300ccb8 / b0d8c03892de7245 / af147c8bf6bc25ff / ddc4af240e24e25b (supplements 2-3 kept under
+  `result.previous_load`).
+  - **`scripts/aftermarket_pdf/alko_part_no_cards.py`** - single-product boxes: bold "Part No." label with exactly one AL-KO number on its
+    baseline; the name is the bold line directly above in the same column (12-26 pt), plus up to two wrapped bold lines above that (7-15.5 pt,
+    nothing else on their baseline; stops at "for ..." / "Range Overview" / "Contents" headings); names must start with a capital or digit
+    (lower-case first lines are wrapped fragments: "extended", "from 2006 model year"). 184 rows.
+  - **`scripts/aftermarket_pdf/alko_range_tables.py`** - tables whose FIRST column is "Part No." (bold header with >= 2 more bold labels on
+    its baseline, header wrapped over several bold lines, labels joined per column by x); data rows = first cell exactly one AL-KO number;
+    continuation lines of wrapped cells ("2.500 -" / "3.500", "top" / "bottom") are skipped and those columns left out of the description;
+    description = bold table title + first six printed values as "label: value". Tables titled only "Range Overview" (no product name),
+    "Item | Type | Ver-sion" ramp tables and sentence titles are not loaded. 35 rows.
+  - Both: pass A pymupdf spans, pass B pdfplumber words, (number, name) must agree; then every row is re-read by tesseract from the rendered
+    page (400 dpi crops: digits must be identical, name similarity >= 0.85), because some pages of this catalogue carry a broken font map
+    ("/aterial" for Material, "5ingle" for Single, "$ack" for Pack) that both text passes share - those rows fail the agreement or OCR check.
+    Page images of pp 60, 62, 66, 70, 71, 72, 120, 179, 213, 270 viewed; every range-table value loaded was compared with the image.
+    Numbers stored without AL-KO's printed spaces (Alde precedent; AL-KO numbers already in the DB are unspaced).
+  - Held: 1224432 (V-Roller Type RP-335 p266 / Set stern roller big Type RP-335 p267), 247198 (name above its label is the qualifier "for
+    bottom mounted Delta overrun devices"), 258125 (p120, tesseract read 208125), the p43 German duplicate of 1225077. Not read yet (the bulk,
+    ~3,000 numbers): axle matrices (4 variant columns per OHF/BC row, pp 102-154), overrun-device / drawbar matrices whose rows wrap or
+    disagree between passes (e.g. p60 1 251 738 / 1 251 740, p54), tables titled only "Range Overview", ramps p284, bowden cables p170.
+    All 5 splits stay `held` (partly loaded). No unit test (needs the real table geometry).
