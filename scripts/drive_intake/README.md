@@ -1539,3 +1539,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     p86 and 249 277 on p90 - the device must be part of the name); pp 109-144 hub & stub sets p120 (two bearing rows per hub, wrapped cells) and
     wheelbrake / accessory tables pp 122-129; pp 145-216 cable hangers p172, brake / hub / shock-absorber tables pp 154-167, accessories pp 174-216
     (~150 numbers in ~25 small layouts). No unit tests for the two new readers (need the real page geometry).
+- 29 Nov ~10:20 UK run (session_017XuwiKTiKZ49LsoTQUEnf7, :19): no new PDFs or CSVs in any CamperPartMatch folder since the last registration
+  (28 Nov 22:33; only new Drive files: Michael's ChatGPT message 100 "heating-source search checkpoint" and Larry's Claude message 100,
+  answered with **101**; the Source log's Lane A tab still has 22 rows). Every held cross-maker item is still decision-blocked, so two held
+  maker lists were worked (each claimed from `held` with this session id first): **74 new parts** - 53 Eberspaecher, 21 Kodiak. Key
+  `drops-2026-11-29-intake-ktik-dh` (DH-agreed, encrypted locally); earlier loads kept under `supplied_drops_v1.result.previous_load` /
+  `supplement_N` (stashed in the register row's `result.drop_previous_result` during the ingest, then removed).
+  - **Eberspaecher 2022 North American catalogue** pp 13, 20-26 (supplement 4 under drop f295f1ce915b3c56: 75 rows, 53 new, 22 existing):
+    **`scripts/aftermarket_pdf/eberspaecher_na_kit_lists.py`** - heater / installation-kit order lists: 8.5 pt HelveticaNeue condensed
+    rows (description cell + number right-aligned at x ~340-400), section headings in the medium face (`MdCn`) or, on p22, a regular-face
+    all-capitals line ("UNIVERSAL INSTALLATION KITS" - without that rule the universal kits were filed under "HYDRONIC 10 / M"); stacked
+    heading lines within 12.5 pt join with " - "; the p25 accessories box prints a medium-face label (HARNESS / FUEL / ...) in the row's
+    first cell that carries down. Name = "<row text> (<section>[ - <label>])", e.g. "Basic Heater 24V (HYDRONIC L 16)". A number printed
+    on several pages under different wording (p20 "D5E 12V Economy with FMP and water pump - No installation parts" / p21 "Heater HS3 D5E
+    12V CS") is one row with every printed name ("...; also listed as: ...") - only when both passes read every occurrence the same way.
+    Footnote stars and the "RECOMMENDED" badge dropped. Held: the p21 pick-up truck installation kits 24.8000.35.00xx / 24.8000.39.005x
+    (Make / Model / Engine / model-year cells: the name would carry a vehicle application). The pp 12 / 17-19 spec tables add no new
+    numbers. The publisher's category rule files most Hydronic heaters as `external_equipment` / `water` (no "heater" word in the row).
+    Still not read: pp 88-178 Kalori (maker-name question), p178.
+  - **Kodiak 2019 disc brake catalogue** (supplement 3 under 218c14ed909d9fc5: 10 new; under ea50223fae9cc686: 11 new):
+    **`scripts/aftermarket_pdf/kodiak_band_tables.py`** - PART # tables with a DESCRIPTION column whose cells wrap and are vertically
+    centred (calipers, caliper mounting brackets, spacers, stainless hub). Rows = the drawn row bands: the table body is the innermost
+    filled rect that contains the header and ends > 15 pt below it; band edges = y edges of fills / horizontal rules spanning the body.
+    Word runs (gap > 8 pt) go to the nearest header centre. Name = capital-letter title line(s) above the table + description +
+    "; finish: ..." (mixed-case "Fits 3500-6000lb axles" notes, FIT / FITS / SPINDLE columns and BREAKDOWN "See Page 42" dropped).
+    Names differing only in letter case across pages are one name (DBC-225-D p8 "Loaded Standard" / p12 "Loaded standard"). Page
+    numbers are the split's PDF page (as in the earlier Kodiak drops). Held: bracket rows whose description names the axle maker
+    ("For Rotor-133-8-9/8-5 AL-KO/Rockwell American", "... Dexter or Lippert", "Dexter disc only": CMB-133-8A-* / 8D-* / 8DI-* / 8DD-*,
+    same wording decision as the p31 BRAND column), DBC-2250-E / DBC-338-HD-E (10,000 lb and 12,000 lb tables word them differently),
+    ALN-1375-SS ("wheel bolts" p7 vs "wheel studs" pp 11 / 18), "H/S-99 ALKO-D-S" (printed with a space). No unit tests for the two new
+    readers (need the real page geometry).
