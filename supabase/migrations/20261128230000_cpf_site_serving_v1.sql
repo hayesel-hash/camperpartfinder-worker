@@ -29,8 +29,10 @@ create table if not exists rv_private.site_policy_v1 (
   ip_salt text not null default replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', ''),
   min_verified_alternatives int not null default 1 check (min_verified_alternatives >= 1),
   index_min_alternatives_unnamed int not null default 3 check (index_min_alternatives_unnamed >= 1),
+  -- third_party_compatibility = the seller-stated tier (state 'seller_stated'): shown, labelled, never counted
+  -- towards publication, which needs a verified relationship.
   allowed_kinds text[] not null default array['replacement', 'supersession', 'aftermarket_replacement',
-    'conversion_kit_replacement', 'standard_designation_equivalent'],
+    'conversion_kit_replacement', 'standard_designation_equivalent', 'third_party_compatibility'],
   nonpublic_source_hosts text[] not null default array['drive.google.com', 'docs.google.com'],
   search_per_hour int not null default 240,
   page_per_hour int not null default 900,
