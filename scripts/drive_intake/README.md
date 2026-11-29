@@ -1109,3 +1109,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Catalogo Generale 11 (2011, 146 pp): ST.LA. codes only for own and resold goods, no maker numbers.
   - Remaining held work is decision-blocked (dealer numbers, Tegeder, Dometic 9/10-digit, Thetford dashed numbers, per-row publisher migration
     for mixed-maker splits) or same-maker identity work (Thetford sub-row sheets, Atwood matrices, AL-KO 2014 spec matrices).
+- 29 Nov ~02:49 UK run (session_017XuwiLqDekhpHDZeVTQg18): no new PDFs or CSVs anywhere in Drive since the 28 Nov 22:19 registration (Michael's
+  folder: message 81 from Michael's ChatGPT only, a Hofmeister & Meincke duplicate-pages reminder already in the register; this run writes no
+  messages). No `new` files, so held items were finished instead: **7 Thetford US toilet sheets done** (identity rows that were left "waiting for the
+  supplied lane"), 24 new Thetford parts, 3 new same-maker supersession claims, no cross-maker links.
+  - Michael's-folder 2025 revisions (Tecma Silence Plus 2G Rev D, Aria Classic Rev E, Cassette C4 Rev C, C200 S/CS Rev C, C2 Electric Rev D, Porta
+    Potti 365 Rev D): thetford_us_sheet.py unchanged, every row checked on the rendered page image; drops 7d90202100c576c0, 8b5cf4dcf6db1846,
+    8d05094e298a8318, b5c90a6c0050f28f, 7fb166f37096a658, b68d663d089a8594 (key `drops-2026-11-29-intake-lqde-dh`, DH-agreed, encrypted locally,
+    source `thetford-us-parts-sheets-drive-supplied`): 89 rows, 17 new parts (Aria 19828-19838, Tecma T-PF.P141 + Not Shown 36251-36253, C4 2029162,
+    PP365 25818), 72 existing evidenced. Results tab rows A277:A282.
+  - "Tecma Silence Plus 2G RV Parts List Rev A" (200 Catalogue Intake, not Michael's folder): drop 3eca5cf56bdb37a4 (19 rows, new T-278FR / T-278CFR)
+    and legacy-map v2 document 3eca5cf5... (12 storable rows; new claims 98109 -> T-278FR, 98130B -> T-278CFR, 98155 -> 98130B). Rev A prints
+    38859 -> T-PF.P14/I where Rev D prints T-PF.P14/IKIT (both unstorable: "/").
+  - **Reader gaps to remember** (rows were added by hand from the text-layer spans after the image check, not by the reader): thetford_us_sheet.py's
+    NUM pattern needs a dot in T- numbers, so T-278, T-278C, T-278FR, T-278CFR, T-896 are never read as rows; multi-line seat cells (a seat row and
+    a "Superseded by" row sharing a key cell) make the passes disagree; on Tecma Rev D pass B also mis-assigns the Not Shown block (36251-36253).
+    A sheet that prints "*" without the "Limited Availability" legend (C200 Rev C) must not get "(limited availability)": the row says the asterisk
+    is printed with no legend instead.
+  - Slip caught and corrected: a Results-tab row was first appended for the Rev A sheet, which is not a Michael's-folder file; that row (A283) was
+    cleared again and the drop's `obtained_via` corrected. Check `folder_id = '12ol5LqIt1YeJx3wDy166-Q3K6YpI4A35'` before writing Results rows.
+  - Remaining held work is unchanged: decision-blocked (dealer numbers, Tegeder, Dometic 9/10-digit, Thetford dashed numbers, per-row publisher,
+    TRP REF#, Keystone builder advisory) or OCR / reader-extension work on same-maker lists (Dometic private-font and scanned lists, SeaLand
+    rotated sheets, Atwood matrices, AL-KO 2014 spec matrices).
