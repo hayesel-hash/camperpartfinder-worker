@@ -56,5 +56,38 @@ class GluedBase(unittest.TestCase):
         self.assertEqual(len(held), 2)
 
 
+class FullLinesAndDuplicates(unittest.TestCase):
+    def test_full_name_on_every_line(self):
+        # ETI 811213 item 9 (word boxes as on the sheet): each line repeats the item name -> each line is the full name
+        desc = [(160.0, 808.0, 248.0, 818.0, "Übersetzungshebel"), (251.0, 808.0, 270.0, 818.0, "links"),
+                (160.0, 823.0, 248.0, 833.0, "Übersetzungshebel"), (251.0, 823.0, 276.0, 833.0, "rechts")]
+        nums = [(346.0, 808.0, 380.0, 818.0, "384308"), (346.0, 823.0, 380.0, 833.0, "384309")]
+        rows, held = eti.name_row(desc, nums)
+        self.assertEqual(held, [])
+        self.assertEqual(sorted(rows), [("384308", "Übersetzungshebel links"), ("384309", "Übersetzungshebel rechts")])
+
+    def test_same_number_on_two_lines_held(self):
+        # ETI 811231 item 4: "TENSION SPRING LEFT 2187370003" / "TENSION SPRING RIGHT 2187370003" -> neither name is given
+        desc = [(80.0, 500.0, 120.0, 508.0, "TENSION"), (122.0, 500.0, 150.0, 508.0, "SPRING"), (152.0, 500.0, 170.0, 508.0, "LEFT"),
+                (80.0, 510.0, 120.0, 518.0, "TENSION"), (122.0, 510.0, 150.0, 518.0, "SPRING"), (152.0, 510.0, 175.0, 518.0, "RIGHT")]
+        nums = [(240.0, 500.0, 275.0, 508.0, "2187370003"), (240.0, 510.0, 275.0, 518.0, "2187370003")]
+        rows, held = eti.name_row(desc, nums)
+        self.assertEqual(rows, [])
+        self.assertEqual([(h[0], h[1]) for h in held], [("2187370003", "same number printed on two lines of the row")])
+
+    def test_duplicate_does_not_hide_the_other_numbers(self):
+        # ETI 811237 item 30: base line "Achsstummel für" + variants; 581043 printed under two variants -> only 581043 held
+        desc = [(337.0, 556.0, 375.0, 564.0, "Achsstummel"), (378.0, 556.0, 388.0, 564.0, "für"),
+                (337.0, 567.0, 383.0, 575.0, "Stabilformhebel"), (385.0, 567.0, 420.0, 575.0, "bis900"),
+                (337.0, 577.0, 383.0, 585.0, "Stabilformhebel"), (385.0, 577.0, 440.0, 585.0, "900-1300LL"),
+                (337.0, 587.0, 383.0, 595.0, "Stabilformhebel"), (385.0, 587.0, 440.0, 595.0, "900-1500SL"),
+                (337.0, 598.0, 383.0, 606.0, "Schmiedehebel"), (385.0, 598.0, 440.0, 606.0, "900-1500SL")]
+        nums = [(505.0, 567.0, 530.0, 575.0, "583563"), (505.0, 577.0, 530.0, 585.0, "581043"),
+                (505.0, 587.0, 530.0, 595.0, "581043"), (505.0, 598.0, 530.0, 606.0, "583664")]
+        rows, held = eti.name_row(desc, nums)
+        self.assertEqual(sorted(r[0] for r in rows), ["583563", "583664"])
+        self.assertEqual([h[0] for h in held], ["581043"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -60,6 +60,19 @@ def name_row(desc_words, num_words):
         return [], [(w[4], "no description printed", "") for w in nums]
     if len(nums) == 1:
         return [(nums[0][4], dtext)], []
+    rows, held = _name_multi(desc_words, nums, dl, dtext)
+    # one number printed on two lines ("TENSION SPRING LEFT 2187370003" / "TENSION SPRING RIGHT 2187370003", ETI 811231;
+    # 581043 under two Achsstummel variants, ETI 811237): the same part for both variants, so neither variant name may be given
+    # to it; the row's other numbers keep their names
+    seen = [w[4] for w in nums]
+    dup = {x for x in seen if seen.count(x) > 1}
+    if dup:
+        held = [h for h in held if h[0] not in dup] + [(x, "same number printed on two lines of the row", dtext) for x in sorted(dup)]
+        rows = [r for r in rows if r[0] not in dup]
+    return rows, held
+
+
+def _name_multi(desc_words, nums, dl, dtext):
     nl = lines_of(nums)
     if len(nl) != len(nums):
         return [], [(w[4], "two numbers on one line", dtext) for w in nums]
@@ -71,12 +84,28 @@ def name_row(desc_words, num_words):
         used.add(hit[0]); var[ws[0][4]] = clean(" ".join(w[4] for w in dl[hit[0]][1])); idx[ws[0][4]] = hit[0]
     base = clean(" ".join(" ".join(w[4] for w in ws) for i, (_, ws) in enumerate(dl) if i not in used))
     if not base:
+        if full_lines(dl):
+            return [(n, var[n]) for n in var], []
         glued = glued_base(dl)
         if glued is None:
             return [], [(w[4], "variant lines without a separate base line", dtext) for w in nums]
         base, variants = glued
         return [(n, f"{base} - {variants[idx[n]]}") for n in var], []
     return [(n, f"{base} - {v}") for n, v in var.items()], []
+
+
+def full_lines(dl, tol=2.0):
+    """Every number line repeats the item name in full ("Rückmatikhebel links" / "Rückmatikhebel rechts", "BRAKING PLATE WELDED
+    LEFT" / "BRAKING PLATE WELDED RIGHT"): each line is that number's complete description.  Accepted only when there are at least
+    two lines, all start at the same x (left-aligned, within tol), all begin with the same word of 3+ letters, and no two lines
+    are identical (two numbers printed with one name are not told apart)."""
+    if len(dl) < 2:
+        return False
+    starts = [ws[0][0] for _, ws in dl]
+    first = {ws[0][4] for _, ws in dl}
+    texts = [clean(" ".join(w[4] for w in ws)) for _, ws in dl]
+    return (max(starts) - min(starts) <= tol and len(first) == 1 and sum(c.isalpha() for c in next(iter(first))) >= 3
+            and len(set(texts)) == len(texts))
 
 
 def glued_base(dl, tol=2.0, right_tol=6.0):

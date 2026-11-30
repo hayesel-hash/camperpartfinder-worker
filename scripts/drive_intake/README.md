@@ -2490,3 +2490,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   the old keys belong to other sessions) - an update alone runs unattended, no confirmation needed. Results tab rows A660:A667.
   - Still held on 811712: adjusting screws L/R (description wraps over two lines, number centred between them), auto-reverse lever and wheel bolts
     (centred variants), item 20 brake drums / spare-parts set, footnote rows (+, ++, ** **).
+  - **Second extension, same run: `full_lines()`** - a multi-number row whose every line repeats the item name in full, left-aligned
+    ("Rückmatikhebel links" / "Rückmatikhebel rechts", "BRAKING PLATE WELDED LEFT" / "... RIGHT", "VERSCHLUSSKAPPE Ø40" / "Ø48"): each line is that
+    number's complete name (all lines start at the same x within 2 pt, share the same first word of 3+ letters, no two lines identical). **Bug fixed
+    with it:** a number printed on two lines of one row (811231 "TENSION SPRING LEFT 2187370003" / "TENSION SPRING RIGHT 2187370003", 811237
+    Arretierhebel 385248 L/R, 581043 under two Achsstummel variants) used to collapse into one row named after the LAST line; such numbers are now
+    held ("same number printed on two lines of the row") while the row's other numbers keep their names. The one earlier load affected among these
+    27 sheets: 811237 n36 581043 "Achsstummel für - Stabilformhebel 900 bis 1500 kg SL" (the sheet also prints 581043 for "900 bis 1300 kg LL") -
+    incomplete name, left as is, noted on the register row for review. Other ETI sheets read with this reader before 30 Nov were not re-checked for
+    this case.
+  - 26 more rows as supplements (7 drops re-keyed to `drops-2026-11-30-intake-0349-eti-dh`): 811200 +8 (all NEW: return springs, expander locks,
+    adjusting wheels L/R), 811214 +2 (1 new, Verschlusskappe), 811213 +4, 811157 +4, 811231 +4, 811237 +2, 811204 +2. **Run total: 90 rows, 14 new AL-KO
+    parts, 76 existing evidenced, no cross-maker links.** Results tab rows A668:A674. Tests in `tests/test_alko_eti_glued_base.py` (9 with the
+    drawing-no test).
