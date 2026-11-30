@@ -16,7 +16,7 @@ import sys
 import pdfplumber
 import pymupdf
 
-ART = re.compile(r"^\d{5}-\d{5}$")
+ART = re.compile(r"^\d{5}-(?:\d{5}|\d{2})$")  # NNNNN-NN assembly numbers (46091-01) added 30 Nov 2026
 TITLE = re.compile(r"^Spare parts (.+?)\s*$")
 UNITS = {"PC", "PCS", "M", "SET", "KG", "L"}
 

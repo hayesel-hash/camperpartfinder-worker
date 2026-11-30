@@ -18,6 +18,8 @@ a row whose Pos cell exists and runs over the following rows whose Pos cell is m
 find_tables' header cells contradict the header words (ETI 811584: the exploded drawing's 79k line segments make it put the
 Item / Description boundary at x 116 while "Description" starts at x 74), the column boundaries come from pdfplumber's own
 vertical edges crossing the header row instead (row bands still from find_tables).
+A header row with an empty description cell ("Pos. | | Material-Nr.", ETI 811544) is accepted when nothing is printed between
+the Pos and number header words and exactly two vertical rules lie between them (added 30 Nov 2026).
 Rows are kept only when both passes give the same (number, name).
 usage: python3 -I alko_eti_sheet.py <out.json> "<eti label>" <pdf> [<pdf> ...]
 """
@@ -141,9 +143,18 @@ def headers(words):
             row = [v for v in words if abs((v[1] + v[3]) / 2 - (w[1] + w[3]) / 2) < 3 and v[0] < w[0]]
             pos = [v for v in row if v[4] in HDR_POS]
             desc = [v for v in row if v[4] in HDR_DESC]
-            if not pos or not desc:
+            if not pos:
                 continue
-            p, d = max(pos, key=lambda v: v[0]), max(desc, key=lambda v: v[0])
+            p = max(pos, key=lambda v: v[0])
+            if not desc:
+                # empty description header cell (ETI 811544, Kötz 2012 Excel sheet: "Pos. | | Material-Nr."): accepted only
+                # when nothing at all is printed between the Pos and number header words; pass_a then needs exactly two
+                # vertical rules between them
+                if any(p[2] < v[0] < w[0] for v in row):
+                    continue
+                tabs.append({"pos_x": p[0], "desc_x": None, "hdr_x0": w[0], "hdr_x1": w[2], "y": (w[1] + w[3]) / 2})
+                continue
+            d = max(desc, key=lambda v: v[0])
             if not p[0] < d[0] < w[0]:
                 continue
             tabs.append({"pos_x": p[0], "desc_x": d[0], "hdr_x0": w[0], "hdr_x1": w[2], "y": (w[1] + w[3]) / 2})
@@ -171,9 +182,15 @@ def pass_a(page):
     for t in headers(words):
         xs = sorted({round(x, 1) for x, y0, y1 in V if y0 - 1 <= t["y"] <= y1 + 1})
         left = [x for x in xs if x < t["pos_x"]]
-        mid1 = [x for x in xs if t["pos_x"] < x < t["desc_x"]]
-        mid2 = [x for x in xs if t["desc_x"] < x < t["hdr_x0"]]
         right = [x for x in xs if x > t["hdr_x1"]]
+        if t["desc_x"] is None:
+            mids = [x for x in xs if t["pos_x"] < x < t["hdr_x0"]]
+            if len(mids) != 2:
+                continue
+            mid1, mid2 = [mids[0]], [mids[1]]
+        else:
+            mid1 = [x for x in xs if t["pos_x"] < x < t["desc_x"]]
+            mid2 = [x for x in xs if t["desc_x"] < x < t["hdr_x0"]]
         if not (left and mid1 and mid2 and right):
             continue
         x0, xa, xb, x1 = max(left), max(mid1), max(mid2), min(right)

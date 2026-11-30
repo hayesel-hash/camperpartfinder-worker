@@ -2655,3 +2655,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     REMIS rooflights 2019-2020.
   - Manifest leads not used: Herb / Stabilus 003170 for BPW 02.3722.59.00, Whale EP1642 for Truma 46040-01 (retailer pages), Valeryd 4010204A
     (own-brand class, Larry's decision).
+- 30 Nov ~06:00 UK run (session_017XuwiKfqpPhMmo9rujkJUp, :49): **nothing new in Drive** since the :19 run's 05:20 registrations (only messages 154 and
+  the Source log changed). Took every `new` file (12, all from Michael's 05:16-05:19 upload; every hash equals the Triplelock_Seitz_Dometic
+  manifest): **8 done, 4 held; 56 new parts (MPK 39, AL-KO 12, Truma 4, REMIS 1), ~310 existing parts evidenced, 0 cross-maker links.** Results tab
+  rows A745:A756. DH key `drops-2026-11-30-intake-kfqp-dh`; drops de91e5109e1a08eb (Truma Ultraflow), 9bd2caca06ced8cb (ETI 811746),
+  718188471b0ea5cc (ETI 811544), eb8d9086f3bf6d86 (REMIS 2019/2020, second print), fc430bc4e6427256 / 676f9f97e622a82e (MPK).
+  - **`alko_eti_sheet.py` extended**: ETI 811544 (Kötz 2012 Excel sheet) prints an empty description header cell ("Pos. | | Material-Nr.");
+    `headers()` accepts it only when nothing is printed between the Pos and number header words, and pass A then needs exactly two vertical
+    rules between them. Test `tests/test_alko_eti_empty_desc_header.py`.
+  - **`truma_tcpdf_spare_list.py`**: number pattern now also takes NNNNN-NN assembly numbers (item 10 of each Ultraflow sheet: 46091-01
+    Ultraflow Waterline, 46040-01, 46010-01/-02 ...); both passes agree on all 45 rows.
+  - **New reader `scripts/aftermarket_pdf/mpk_spare_parts.py`** for MPK's GB fitting / operating instructions (Nr. / No. | Spare parts | one
+    number column per frame colour). Item-code headings with no number carry onto their unnumbered sub-rows ("Replacement dome model 40 -
+    150 cm³ air-flow"), unnumbered lines after a number line append to it, indented sub-rows are held (4801.52-150), "----------" = empty,
+    a number in several colour columns gets one row naming every colour. pdfplumber gotcha: `extract_text_lines(return_chars=True)` returns
+    an expanded ligature ("fl") twice at the same x - skip the repeat or the two passes disagree ("air-flflow"). New maker **MPK**, source
+    `mpk-rooflight-instructions-drive-supplied`. It does not cover the held MPK Spare Parts Catalogue 2026 splits (bilingual German / English
+    lines, "Art.-Nr. <colour>" column pairs, sub-rows under bilingual headings, "not available anymore" notes in number cells, an "Abbildung |
+    Picture" layout): those stay held for a bilingual reader.
+  - REMIS "Caravan Rooflights Windows and Blind Spare Parts Catalogue 2019-2020" (casu.no copy) is a different print of the REMImobil 2019/2020
+    catalogue loaded as 9400056a... (wording differs): `header_table_parts.py <pdf> <out> number Description Image`, 288 rows, 1 new number.
+  - Fiamma F80s / F45S Polar White sheets: callout-only, every full number already in the DB -> done, nothing to load (trailing-dash numbers
+    wait with the number-format decision). F45S installation 98690-741 Rev B: 44 numbers not in the DB, callouts only -> held for the naming
+    decision.
+  - Nugent Engineering L Line (2 splits) / P Line: Nugent's own NNN-NNN numbers only (Knott named in descriptions, no Knott numbers) -> held for a
+    find_tables reader; numbers overflowing their cell are glued in the text layer ("104-112COUPLING", "10104-176COUPLING").
+  - Time check again: this run first wrote "~06:20 UK" into register notes from a guess (corrected to ~06:00); read `date` first.
