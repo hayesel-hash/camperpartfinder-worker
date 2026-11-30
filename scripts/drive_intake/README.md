@@ -2420,7 +2420,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     `moveDimension` (rows 356-379 -> after the last row). Use `update_values` at the row after the last filled row.
   - SAS Products 2024-2025 hitch-lock / wheel-clamp catalogue (4 splits, family `sas products`) registered here; claimed by the 01:49 run at 01:50.
   - `tests/test_drive_intake_pjo9_readers.py::WhaleRows::test_wrapped_title_held` fails on main before this run's changes (not touched here).
-- 30 Nov ~02:35 UK run (session_017XuwiKC9gLKnTMc9i8zPoC, :49): nothing new in Drive since the :19 run's 01:22 registrations (only message 142, a
+- 30 Nov ~01:50 UK run (session_017XuwiKC9gLKnTMc9i8zPoC, :49): nothing new in Drive since the :19 run's 01:22 registrations (only message 142, a
   Google Doc, which this run does not act on). Took the one open family: **SAS Products 2024-2025 catalogue, 4 splits** from Michael's folder (hashes
   equal the 30 Nov AL-KO / Böckmann / Clydesdale manifest). 4 done. **130 new parts (new maker `SAS Security Products`, Sussex), 132 rows, no
   cross-maker links.** Key `drops-2026-11-30-intake-kc9g-dh` (3 drops: 17e4405151da68e2, 2933199018c90f6c, 824a117305168071), source
@@ -2436,3 +2436,15 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - "Replacement barrel lock for AL-KO AK301 & AK351 hitch heads" / "for Knott Avonride hitch heads" / "for Bradley Auto & Doublelock hitch heads"
     name hitch MODELS, not numbered parts: fitment, never a link (and those four codes are held anyway for the two-text rule).
   - Split pp 001-009 is cover / contents / Sold Secure pages only (done, nothing to load).
+  - **Replacement-lock table (split 035-068 p31 = printed p65) read after the first load**: `fitted_label()` takes the "Fitted to" label as the
+    label-column words between the horizontal cell rules above and below the row (pymupdf drawings / pdfplumber edges; rules start at the column's
+    left edge and may stop at the Picture column) and appends "[fitted to: FORT HITCHLOCKS (excluding FORT 2 GOLD)]". 28 rows agree and match the
+    page image; 9002601 (Extra Keys, printed under five groups) is a two-text number and not loaded. **Pending:** the drop 824a117305168071 on the
+    supplied-drops branch was re-pushed with these 28 rows appended (n 101-128; the 81 earlier rows unchanged, so the re-ingest only adds rows) and
+    the branch serves the new bytes, but the re-queue SQL (`update supplied_drops_v1 set status='queued', request_id=null where name=
+    '824a117305168071'`; then fetch + ingest) timed out waiting for a confirmation nobody could answer in this unattended run - it most likely
+    did not run. The same statement also deletes the failed registration row `8fa6d9d38d33ef5a` (a supplement drop under another name: refused
+    with "drop name does not match document hash" - one drop per document; that file was removed from the branch). Next run: re-queue,
+    fetch, ingest, then delete the failed row.
+  - Still held in SAS: locking wheel bolts (merged model cells + Set Quantity / Seat / Thread columns), 9610013 / 9610023 (tick columns), two-text
+    numbers, p5 leg-lock spares (no Product Code header).

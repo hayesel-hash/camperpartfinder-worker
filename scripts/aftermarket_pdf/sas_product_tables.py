@@ -29,8 +29,34 @@ def mid(w):
     return (w[1] + w[3]) / 2
 
 
-def read_page(W, page_w, guide=False):
-    """W: list of (x0, top, x1, bottom, text). Returns (rows, held, table_codes)."""
+def fitted_label(W, rules, h, code):
+    """Group label of the "Fitted to" column for one row: the words of that column between the horizontal rules
+    (spanning the column) above and below the row. None when the rules are missing."""
+    fx0, fx1 = h["fitted"]
+    # cell rules start at the label column's left edge; they may stop at the Picture column (centred header word)
+    ys = sorted({round(y, 1) for y, x0, x1 in rules if abs(x0 - (fx0 + 6)) <= 8 and x1 - x0 >= 0.6 * (fx1 - fx0) and y > h["top"] - 4})
+    m = mid(code)
+    above = [y for y in ys if y < m]
+    below = [y for y in ys if y > m]
+    if not above or not below:
+        return None
+    y0, y1 = max(above), min(below)
+    lw = sorted([w for w in W if fx0 <= w[0] < fx1 and y0 < mid(w) < y1], key=lambda w: (mid(w), w[0]))
+    lines = []
+    for w in lw:
+        if lines and abs(lines[-1][0] - mid(w)) < 2.5:
+            lines[-1][1].append(w[4])
+        else:
+            lines.append([mid(w), [w[4]]])
+    out = ""
+    for _, ws in lines:
+        t = " ".join(ws)
+        out = t if not out else (f"{out} {t}" if t.startswith("(") else f"{out}, {t}")
+    return norm(out) or None
+
+
+def read_page(W, page_w, guide=False, rules=()):
+    """W: list of (x0, top, x1, bottom, text); rules: horizontal rules (y, x0, x1). Returns (rows, held)."""
     rows, held, in_tables = [], [], set()
     prods = sorted([w for w in W if w[4] == "Product"], key=lambda w: (w[1], w[0]))
     heads = []
@@ -49,7 +75,9 @@ def read_page(W, page_w, guide=False):
         nxt_prod = [q[0] for q in prods if abs(q[1] - p[1]) < 4 and q[0] > d[0]]
         right_words = [w[0] for w in band if w[0] > d[2] + 4 and w[4] not in DESC_HEADS]
         right = min(right_words + nxt_prod + [page_w]) - 3
-        fitted = any(w[4] == "Fitted" and abs(w[1] - p[1]) < 30 and w[0] < p[0] for w in W)
+        fw = [w for w in W if w[4] == "Fitted" and abs(w[1] - p[1]) < 30 and w[0] < p[0]]
+        pic = [w[0] for w in W if w[4] == "Picture" and abs(w[1] - p[1]) < 30 and fw and fw[0][0] < w[0] < p[0]]
+        fitted = (fw[0][0] - 6, (min(pic) if pic else p[0]) - 4) if fw else None
         heads.append(dict(x0=p[0] - 8, xd=d[0] - 4, right=right, top=band_bot, fitted=fitted, y=p[1]))
     for h in heads:
         below = [g["y"] for g in heads if g["y"] > h["y"] + 5 and g["x0"] < h["right"] and g["right"] > h["x0"]]
@@ -101,7 +129,11 @@ def read_page(W, page_w, guide=False):
             in_tables.add(w[4])
             text = norm(" ".join(texts.get(k, [])))
             if h["fitted"]:
-                held.append((w[4], "fitted-to group label not read", text))
+                label = fitted_label(W, rules, h, w)
+                if label and text:
+                    rows.append((w[4], f"{text} [fitted to: {label}]"))
+                else:
+                    held.append((w[4], "fitted-to group label not read", text))
             elif merged:
                 held.append((w[4], "table with merged model cells (one text spans several codes)", text))
             elif text in same:
@@ -134,8 +166,17 @@ def sections(path):
 
 def pass_a(path, secs):
     import pymupdf
-    return [read_page([w[:5] for w in p.get_text("words")], p.rect.width, "SELECTOR GUIDE" in secs[i])
-            for i, p in enumerate(pymupdf.open(path))]
+    res = []
+    for i, p in enumerate(pymupdf.open(path)):
+        rules = []
+        for g in p.get_drawings():
+            for it in g["items"]:
+                if it[0] == "l" and abs(it[1].y - it[2].y) < 0.5 and abs(it[1].x - it[2].x) > 20:
+                    rules.append((it[1].y, min(it[1].x, it[2].x), max(it[1].x, it[2].x)))
+                elif it[0] == "re" and it[1].height < 1.5 and it[1].width > 20:
+                    rules.append(((it[1].y0 + it[1].y1) / 2, it[1].x0, it[1].x1))
+        res.append(read_page([w[:5] for w in p.get_text("words")], p.rect.width, "SELECTOR GUIDE" in secs[i], rules))
+    return res
 
 
 def pass_b(path, secs):
@@ -144,7 +185,9 @@ def pass_b(path, secs):
     with pdfplumber.open(path) as pdf:
         for i, p in enumerate(pdf.pages):
             ws = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in p.extract_words(keep_blank_chars=False)]
-            res.append(read_page(ws, float(p.width), "SELECTOR GUIDE" in secs[i]))
+            rules = [(float(e["top"]), float(e["x0"]), float(e["x1"])) for e in p.edges
+                     if e["orientation"] == "h" and e["x1"] - e["x0"] > 20 and e["height"] < 1.5]
+            res.append(read_page(ws, float(p.width), "SELECTOR GUIDE" in secs[i], rules))
     return res
 
 

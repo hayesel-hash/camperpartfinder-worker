@@ -70,6 +70,18 @@ class SasProductTablesTest(unittest.TestCase):
         rows, held = sas.read_page(F, 595)
         self.assertEqual(rows, [])
         self.assertEqual(held[0][1], "fitted-to group label not read")
+        # with the cell rules (split 035-068 p31): label lines between the rules above and below the row
+        F2 = [w(34, 115, "Fitted"), w(70, 115, "to"), w(248, 115, "Picture"), w(323, 110, "Product", width=36),
+              w(323, 120, "Code", width=24), w(379, 115, "Model")]
+        F2 += words(34, 140, "FORT HITCHLOCKS") + words(34, 156, "(excluding FORT 2 GOLD)")
+        F2 += [w(323, 140, "9006113", width=44)] + words(379, 140, "Lock with 3 keys")
+        F2 += [w(323, 158, "9006213", width=44)] + words(379, 158, "Lock with 3 keys - Keyed Alike")
+        F2 += words(34, 178, "FORT 2 GOLD HITCHLOCK") + [w(323, 178, "9003113", width=44)] + words(379, 178, "Lock with 3 Keys")
+        rules = [(135.5, 28.3, 216.9), (174.0, 28.3, 216.9), (195.0, 28.3, 216.9)]
+        rows, held = sas.read_page(F2, 595, rules=rules)
+        self.assertEqual(rows, [("9006113", "Lock with 3 keys [fitted to: FORT HITCHLOCKS (excluding FORT 2 GOLD)]"),
+                                ("9006213", "Lock with 3 keys - Keyed Alike [fitted to: FORT HITCHLOCKS (excluding FORT 2 GOLD)]"),
+                                ("9003113", "Lock with 3 Keys [fitted to: FORT 2 GOLD HITCHLOCK]")])
 
 
 if __name__ == "__main__":
