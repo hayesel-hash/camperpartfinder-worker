@@ -217,42 +217,77 @@ def pass_b(pdf_path):
     with pdfplumber.open(pdf_path) as pdf:
         pg = pdf.pages[0]
         words = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in pg.extract_words(x_tolerance=1.5, y_tolerance=2)]
-        for t in pg.find_tables():
-            rows = t.rows
-            if not rows or len(rows[0].cells) != 3:
-                continue
-            hdr = clean(" ".join(w[4] for w in words if rows[0].cells[0] and _inside(w, rows[0].bbox)))
-            if not any(h in hdr for h in HDR_NUM) or not any(h in hdr for h in HDR_POS):
-                continue
-            xs = [c for c in rows[0].cells]
-            xa, xb, x1 = xs[1][0], xs[2][0], xs[2][2]
-            hw = [w for w in words if _inside(w, rows[0].bbox)]
-            hp = [w for w in hw if w[4] in HDR_POS]
-            hd = [w for w in hw if w[4] in HDR_DESC]
-            hn = [w for w in hw if w[4] in HDR_NUM | {"Part", "Drawing"}]
-            if hp and hd and hn and not (xs[0][0] <= (hp[0][0] + hp[0][2]) / 2 <= xs[0][2]
-                                         and xs[1][0] <= (hd[0][0] + hd[0][2]) / 2 <= xs[1][2]):
-                yh = (hd[0][1] + hd[0][3]) / 2
-                ev = sorted({e["x0"] for e in pg.edges if e["orientation"] == "v" and e["top"] - 1 <= yh <= e["bottom"] + 1})
-                n0, n1 = min(w[0] for w in hn), max(w[2] for w in hn)
-                a = [x for x in ev if hp[0][2] < x < hd[0][0]]
-                b = [x for x in ev if hd[0][2] < x < n0]
-                c = [x for x in ev if x > n1]
-                if not (a and b and c):
+        for t0 in pg.find_tables():
+            for rows in _column_groups(t0.rows, words):
+                if not rows or len(rows[0].cells) != 3:
                     continue
-                xa, xb, x1 = max(a), max(b), min(c)
-            groups = []
-            for r in rows[1:]:
-                if r.cells[0] is not None or not groups:
-                    groups.append([r.bbox[1], r.bbox[3]])
-                else:
-                    groups[-1][1] = r.bbox[3]
-            for ya, yb in groups:
-                def cell(c0, c1):
-                    return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
-                r, h = name_row(cell(xa, xb), cell(xb, x1))
-                out += r; held += h
+                hdr = clean(" ".join(w[4] for w in words if rows[0].cells[0] and _inside(w, rows[0].bbox)))
+                if not any(h in hdr for h in HDR_NUM) or not any(h in hdr for h in HDR_POS):
+                    continue
+                xs = [c for c in rows[0].cells]
+                xa, xb, x1 = xs[1][0], xs[2][0], xs[2][2]
+                hw = [w for w in words if _inside(w, rows[0].bbox)]
+                hp = [w for w in hw if w[4] in HDR_POS]
+                hd = [w for w in hw if w[4] in HDR_DESC]
+                hn = [w for w in hw if w[4] in HDR_NUM | {"Part", "Drawing"}]
+                if hp and hd and hn and not (xs[0][0] <= (hp[0][0] + hp[0][2]) / 2 <= xs[0][2]
+                                             and xs[1][0] <= (hd[0][0] + hd[0][2]) / 2 <= xs[1][2]):
+                    yh = (hd[0][1] + hd[0][3]) / 2
+                    ev = sorted({e["x0"] for e in pg.edges if e["orientation"] == "v" and e["top"] - 1 <= yh <= e["bottom"] + 1})
+                    n0, n1 = min(w[0] for w in hn), max(w[2] for w in hn)
+                    a = [x for x in ev if hp[0][2] < x < hd[0][0]]
+                    b = [x for x in ev if hd[0][2] < x < n0]
+                    c = [x for x in ev if x > n1]
+                    if not (a and b and c):
+                        continue
+                    xa, xb, x1 = max(a), max(b), min(c)
+                groups = []
+                for r in rows[1:]:
+                    if r.cells[0] is not None or not groups:
+                        groups.append([r.bbox[1], r.bbox[3]])
+                    else:
+                        groups[-1][1] = r.bbox[3]
+                for ya, yb in groups:
+                    def cell(c0, c1):
+                        return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
+                    r, h = name_row(cell(xa, xb), cell(xb, x1))
+                    out += r; held += h
     return out, held
+
+
+class _Row:
+    def __init__(self, cells):
+        self.cells = cells
+        live = [c for c in cells if c is not None]
+        self.bbox = (min(c[0] for c in live), min(c[1] for c in live), max(c[2] for c in live), max(c[3] for c in live)) \
+            if live else None
+
+
+def _column_groups(rows, words):
+    """find_tables may return both side-by-side halves of an ETI table as ONE table (ETI 811402: 7 cells per row =
+    Pos | Bezeichnung | Material-Nr. | spacer | Pos | Bezeichnung | Material-Nr.).  -> one list of 3-cell rows per half,
+    each half starting at a header cell that holds a Pos header word; a 3-cell table is returned unchanged.  Rows whose
+    3 cells of a half are all None (the half's merged / empty part) are dropped; a row whose Pos cell is None but whose
+    other cells exist stays a continuation row.  Added 30 Nov 2026."""
+    if not rows or len(rows[0].cells) == 3:
+        return [rows]
+    hdr = rows[0].cells
+    starts = []
+    for i, c in enumerate(hdr):
+        if c is None or i + 2 >= len(hdr) or None in hdr[i:i + 3]:
+            continue
+        if any(w[4] in HDR_POS and _inside(w, c) for w in words):
+            starts.append(i)
+    out = []
+    for i in starts:
+        sub = []
+        for r in rows:
+            cells = list(r.cells[i:i + 3])
+            if all(c is None for c in cells):
+                continue
+            sub.append(_Row(cells))
+        out.append(sub)
+    return out
 
 
 def _inside(w, bb):

@@ -3003,3 +3003,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     catalogue code M2024RV -> drop 3c61a0aa248a02ae, source `valterra-supplement-catalogue-2024-2025-drive-supplied`: 73 new. Held at drop-building:
     DG72410VP / DG72410WVP and DG72411VP / DG72411WVP (each pair printed with one name). "Fits Dometic WH-6GEA" (bug screen) = fitment, name text only.
   - No cross-maker statements in either catalogue. Waiting on Larry / Michael: "pp NNN-NNN" copies under 10 MB of the three large files.
+- 30 Nov ~12:20-12:55 UK run (session_017XuwiLub5U3sc1RF36kEiJ, :19): **12 PDFs registered** from Michael's folder - 8 Lane A files uploaded 12:14-12:15 UTC
+  under Larry's account (manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Schlegl_Thetford.md", every hash equal) and the 4 "pp NNN-MMM"
+  splits of "Valterra-RV Aftermarket-2021-.pdf" uploaded 12:28-12:29 UTC by Michael's ChatGPT (message 179; the 18.8 MB original set to `skipped` with a pointer).
+  Processed all 12: **9 done, 3 held; 3 new AL-KO supersessions (same maker), 0 cross-maker links.** Results tab rows A896:A907. DH key
+  `drops-2026-11-30-intake-lub5-dh`. Messages in: 177, 178, 179; out: 180.
+  - **`alko_eti_sheet.py` pass B extended** (`_column_groups`): pdfplumber's find_tables returned both side-by-side halves of ETI 811402 as ONE 7-cell table
+    (Pos | Bezeichnung | Material-Nr. | spacer | Pos | ...); it is now split into 3-cell halves at every header cell holding a Pos word -> 33/33 agree.
+  - AL-KO ETIs 811402 / 811514 / 811657: drops 32ff853eb4650c5e, 6d55fd2e6f5d17ef, 390f88fdb06b280e (25 new AL-KO parts). Legacy-map v2 from the change notes:
+    NEW 704643 -> 703610 and 703066 -> 1362413 (811514 rev B 16843, Pos 15 / 31), 1540044 -> 1540229 (811657 rev B 17165, Pos 14); evidence added to
+    358893 -> 702126 (811402). The three old numbers were not in the DB (created by the publisher). Checked: none of them is printed as current on another sheet.
+  - **New reader `scripts/aftermarket_pdf/thetford_product_columns.py`** (test `tests/test_thetford_product_columns.py`): Thetford one-page product-column
+    sheets (Twusch 042026, Fresh-up sets 122024): card title over the number's column (lines no wider than the column pitch, so the centred page heading
+    "Discover our current product range ..." is not a title), variant label under the number (Left / Right), Material / Compatible-with cells, a title
+    footnote marker replaced by the footnote text. 7 + 7 rows, 11 new Thetford parts (drops 25b7045542786606, f171d0457a9cce25). "Compatible with" is
+    fitment text only. S220 SPL 1126 read with thetford_eu_spare_list.py (19/19, all existing; drop 13d86028c79271d8).
+  - **New reader `scripts/aftermarket_pdf/schlegl_parts_tables.py`** (test `tests/test_schlegl_parts_tables.py`): Schlegl Section II Ersatzteile 2015
+    (60 pp): header box "Pos. | Bezeichnung | Artikel-Nr." separate from the body box (the table ends where the chain of rules at the Bezeichnung /
+    Artikel-Nr. boundary ends); bands from the row rules (SET rows are ruled, single-number bands are one cell: "Set 1 - SET Bremsbackensatz ..."); in
+    unruled bands one row per baseline, centred numbers take the lines within 9 pt, a description line with no number / Pos holds its neighbours.
+    "101 214" stored as 101214. 290 new Schlegl parts (manufacturer `Schlegl` added, source `schlegl-ersatzteilkatalog-2015-drive-supplied`, drop
+    102c8c7e6071b535). Held: Schwinghebel Links / Rechts matrices pp 4, 6, 8 and the Bremsseilzug table p12 (other layouts), 105879 (two names on a page),
+    105886 (passes disagree on p9: "Druckfeder" / "Rückzugfeder").
+  - **Valterra RV Aftermarket Catalogue 2021** (4 splits): same table style as the OEM catalogue -> `valterra_oem_tables.py` unchanged: 399 + 394 + 459 + 27
+    rows, 0 diffs; 1269 of the 1274 numbers read are in the catalogue's Part# | Page index (split 4 pdf pp 23-31). **Reader bug found by the index check:**
+    a one-row table whose description starts with a part-number-shaped word ("TM22110VP | CR1632 Batteries, 3-Volt, 6 pack") makes both passes take
+    CR1632 as the number (the part-column x is the mode of the LAST leading part-number word per row, and a one-row table has no mode). CR1632 and
+    TM22193VP (index lists TM22193) were removed at drop-building; fix candidate: take the part column from the table header / all tables on the page.
+    Diamond electrical pages (split 4 pdf pp 7-22) and the Hott Rod page (p21, a gas-to-electric water-heater kit, not a replacement statement) not
+    read; 56 index numbers not read (mostly A10-20xx on catalogue pp 67-69, and numbers printed under two names).
+  - Maypole Security & Leisure catalogue 2016 (2nd issue, 44 pp, product tiles, ~194 MP codes) held for a tile reader; its "Fits ALKO AKS3504" lines are fitment.
+  - Careful: a hand-typed hash in `legacy_map_documents_v1` (390f88fd...e8f5 for e2f5) was caught and corrected at once - take hashes from
+    `supplied_documents_v1` in SQL instead of typing them. A raw.githubusercontent.com re-push of a drop under the same name can be served stale for
+    several minutes: compare the served bytes before queueing.
