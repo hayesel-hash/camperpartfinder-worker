@@ -2953,3 +2953,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     layouts) now load as supplements under the same v1 name with publisher Maypole.
   - Timestamps: this run also guessed two note times ahead of the clock (11:10 / 11:15 / Results 11:12) and corrected them from `date`
     within minutes. Run `date` immediately before writing any time.
+- 30 Nov ~11:20-11:45 UK run (session_017XuwiPoKfU6hoRbsj5mz, :19): **no new PDFs** in any watched folder since the :49 run's 11:09 registration (the only
+  Drive changes: Michael renamed the held "Valterra - RV product line - 2020.pdf" to "Valterra - electrical - 2020.pdf" at 11:15 UTC - one revision, same
+  bytes and hash; messages 173-175; the Source log). No family had `new` files and every held cross-maker item is still decision-blocked, so the held
+  **Valterra electrical catalogue** (Michael's Claude lists Valterra as wanted) was worked: **262 new Valterra parts, 0 cross-maker links**; still held for
+  tile pages 3-9. Results tab row A890; message **176** (reply to 173 / 174 / 175). DH key `drops-2026-11-30-intake-pokf-dh`; drop 590f250126b53330 (v1
+  n 1-236 + supplement 1 n 301-326, previous result kept as `result.previous_load`), source `valterra-electrical-lighting-catalogue-2020-drive-supplied`
+  (publisher Valterra, printed brand "Diamond, Division of Valterra Products").
+  - **New reader `scripts/aftermarket_pdf/valterra_diamond_lists.py`** (list pages 10-17): rows = number (first word of its column line) + description on the
+    same baseline, under a blue (0x00539b) Futura-Heavy section heading (wrapped lines joined) and an optional black Futura-Heavy 9 pt /
+    Futura-CondensedBold 10 pt sub-heading (stacked lines joined); name "<HEADING> - <sub-heading> - <row text>", pack sizes ("1/card", "3/bag") kept
+    because VP / PB numbers differ only by pack. Columns from the heading x positions; lines split at every number and at gaps > 25 pt. Holds: description
+    wraps onto the next line (a following line at the description's x with no number), no description on the number's line, another number on the line,
+    two names. pdfplumber decodes the heading font's small capitals as mixed case ("inDicAtOr LiGhts") -> headings compared case-insensitively, stored in
+    capitals as rendered; pdfplumber `bottom` differs by ~0.7 pt between the bold number and the regular description -> pass B uses the text-matrix
+    baseline (`chars[0]["matrix"][5]`). Dotted leaders (p17) stripped. Page-image check: p10 "CONTOUR ROCKER SPDT" prints the final T outside the text
+    layer (both passes read "SPD") -> its 7 rows (DG2C21VP ... DG2F21VP) left out at drop-building time.
+  - **New reader `scripts/aftermarket_pdf/valterra_diamond_tiles.py`** (product tiles; fits page 2 only): blue band rectangles (pymupdf get_drawings /
+    pdfplumber rects + curves - the top band is a closed path) give the band text; per number: "<n> Pack" label straight above, colour label straight
+    above that, tile title (CondensedBold ~10 pt) nearest above in its column with stacked lines, CondensedMedium attribute lines between title and boxes.
+    Band text cut before "Also use for ..." (lamp-base fitment). pdfplumber letter-spaces the band text, so names are compared without spaces (pass A
+    spacing stored). Two numbers with one name (DG72627VP / DG72628VP: the lumen lines sit inside the box) held. Pages 3-9 use other layouts (12 pt
+    titles under the boxes, hierarchical option tables with right-aligned numbers on p6, "DGnnnnnVP <description>" list rows on p4) -> still held.
+  - Test: `tests/test_valterra_diamond_lists.py` (both readers, synthetic numbers).
+  - Michael's Claude (175): five new PDFs (Valterra plumbing 68.2 MB, Valterra RV Aftermarket 2021 18.8 MB, Valterra OEM 2020-2021 5.65 MB, Valterra
+    Supplement 2024 5.44 MB, "CTC RV-caravan&leisure-2026" 33.7 MB) are in Michael's My Drive root, not in the folder and not visible to Larry's account
+    (metadata lookup: not found) -> not registered; register them when they appear in the folder (over 10 MB -> needs_split). The CTC file is probably the
+    Coast to Coast 2026 catalogue already read in four splits.
