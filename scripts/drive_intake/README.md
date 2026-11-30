@@ -2420,3 +2420,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     `moveDimension` (rows 356-379 -> after the last row). Use `update_values` at the row after the last filled row.
   - SAS Products 2024-2025 hitch-lock / wheel-clamp catalogue (4 splits, family `sas products`) registered here; claimed by the 01:49 run at 01:50.
   - `tests/test_drive_intake_pjo9_readers.py::WhaleRows::test_wrapped_title_held` fails on main before this run's changes (not touched here).
+- 30 Nov ~02:35 UK run (session_017XuwiKC9gLKnTMc9i8zPoC, :49): nothing new in Drive since the :19 run's 01:22 registrations (only message 142, a
+  Google Doc, which this run does not act on). Took the one open family: **SAS Products 2024-2025 catalogue, 4 splits** from Michael's folder (hashes
+  equal the 30 Nov AL-KO / Böckmann / Clydesdale manifest). 4 done. **130 new parts (new maker `SAS Security Products`, Sussex), 132 rows, no
+  cross-maker links.** Key `drops-2026-11-30-intake-kc9g-dh` (3 drops: 17e4405151da68e2, 2933199018c90f6c, 824a117305168071), source
+  `sas-security-products-catalogue-2024-2025-drive-supplied`. Results tab rows A640:A643.
+  - **`scripts/aftermarket_pdf/sas_product_tables.py`** (new): red-header "Product Code | Model / Description [| ...]" tables. Columns from the
+    header words; the model column starts right after the codes (the "Model" header is centred in some tables); a cell is the words from the column
+    start with gaps under 8 pt (so "2500 daN" / "800mm" of the next column is not taken); description lines are given to the nearest code within
+    9 pt (wrapped rows whose code is vertically centred). Pass A pymupdf words, pass B pdfplumber words. Held, not loaded: tables with merged model
+    cells (a code with no text - locking wheel bolts), the "Fitted to | Picture | Product Code | Model" replacement-lock page (rows read "Lock with
+    3 keys"; the group label spans rows), rows whose text equals another code's in the same table (told apart only by tick columns, 9610013 /
+    9610023), selector-guide pages (fitment), codes outside product tables, and numbers printed with two texts in a split or across splits
+    (9003313 / 9003413 / 9004712 / 9005712 / 8300071 / 8300075 / 9120050 / 9120063 / 9120075 / 9220021). Test: `tests/test_sas_product_tables.py`.
+  - "Replacement barrel lock for AL-KO AK301 & AK351 hitch heads" / "for Knott Avonride hitch heads" / "for Bradley Auto & Doublelock hitch heads"
+    name hitch MODELS, not numbered parts: fitment, never a link (and those four codes are held anyway for the two-text rule).
+  - Split pp 001-009 is cover / contents / Sold Secure pages only (done, nothing to load).
