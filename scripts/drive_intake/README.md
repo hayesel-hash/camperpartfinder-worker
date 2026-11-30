@@ -3122,12 +3122,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     published, 5 staged as a second source (wholesale cards p22 PF284012 / PF287011, p23 PF287017, p25 PF282001 / PF284008), 1 new claim PF184011 ->
     Streamway 2185-4 (second row of the p29 two-row card, layout kept in `qualifiers.card_layout`); PF60-1 (no "Replaces") held. Results rows A942:A943.
     Totals this run: **14 Valterra -> Streamway claims** (13 distinct Streamway-numbered pairs + PF184011), 9 Streamway parts.
-- 30 Nov ~14:19-14:45 UK run (session_017XuwiKfhPbjrnsPwumTPms, :19): **14 PDFs registered** from Michael's folder - the Lane A batch uploaded
+- 30 Nov ~14:19-14:50 UK run (session_017XuwiKfhPbjrnsPwumTPms, :19; the commit message for the first push said 14:45 before the run
+  ended): **14 PDFs registered** from Michael's folder - the Lane A batch uploaded
   14:16-14:19 UTC under Larry's account (manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Thetford_Thule.md", every hash equal:
   6 AL-KO ETIs, Thetford Triplex SOH71XXX / SOH77XXX 0326, Thule Omnistor price list 2019, Humer 10/2015, Multiroue axles) plus Michael's Lane B
   uploads (Camco water-heater / range catalogue, TriMark Service & Replacement Rev5) and a byte-identical second Camco copy from Michael's
-  ChatGPT (14:33, `skipped` as duplicate). **9 done, 4 held, 1 skipped; 2,138 rows loaded, 42 new parts (AL-KO 34, Thetford 5, Thule 3),
-  2,096 existing evidenced, 0 cross-maker links.** DH key `drops-2026-11-30-intake-kfhp-dh`; drops 2172ebb670ccc924 (811028), 2064c954e054e77e
+  ChatGPT (14:33, `skipped` as duplicate). **10 done, 3 held, 1 skipped; 2,238 rows loaded, 142 new parts (TriMark 100, AL-KO 34,
+  Thetford 5, Thule 3), 2,096 existing evidenced, 0 cross-maker links.** DH key `drops-2026-11-30-intake-kfhp-dh`; drops 2172ebb670ccc924 (811028), 2064c954e054e77e
   (811037), aae43c446a0344c9 (811247), 06007a7baa6dab68 (811335), ce0e9bf23679c883 (811401), 319a66079c02f1fd (811268 Rev C),
   eb2cbd140d1b1a33 (SOH77), 9f4a4eadfc8aae02 (SOH71), 6628837024142c03 (Thule 2019). Results tab rows A944:A957; message **184** (reply to
   181 Claude, 181 ChatGPT, 182, 183).
@@ -3150,5 +3151,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     appliance scope question (as Robertshaw).
   - Thule 2019 price list: thule_spare_parts_price_list.py unchanged (1,884 loaded, 174 two-description numbers not loaded); p108 "(*) see
     1500602806" on the slide-out motors (one pass only) is a possible same-maker supersession - not staged. TriMark Rev5 held for a product-
-    sheet reader ("Part # | Handing | Finish | Key Code ..." tables vary per product; "060-0450 ... is being replaced by the 060-0460" is a
-    product-code note). Humer (seller price tiles, no maker column) and Multiroue (distributor stock refs, Knott brakes only as fits lists) held.
+    sheet reader at first, then read (below). Humer (seller price tiles, no maker column) and Multiroue (distributor stock refs, Knott brakes only as fits lists) held.
+  - **New reader `scripts/aftermarket_pdf/trimark_product_tables.py`** (test `tests/test_trimark_product_tables.py`): TriMark Service &
+    Replacement Parts Rev5 per-product tables (header line "Part # | <columns that vary per product>", a title bar "ddd-dddd <product>" above).
+    Labels and values are centred, so a word goes to the nearest label centre; two-line cells are centred vertically on their row ("Customer /
+    Install"), so every non-number word goes to the nearest part-number line. 103 agreeing rows from pp 8-42, 100 loaded (drop eb63e4d687976fdc,
+    new source `trimark-service-replacement-parts-drive-supplied`, new manufacturer `TriMark`): **100 new TriMark parts**. Left out after the
+    image check: 22676-08 (p24 interleaved two-line cells), 19750-02 (p40 table footnote absorbed), 18609-01 (p10 title bar names "Flush Mounted
+    Pop-Up T-Handle" under the page heading "020-0700 Flush Pull Handle"); 10330-35 / 11414-09 are printed in two tables (pp 10, 11) with
+    different names. Not read: pp 17 / 34 (no title bar within 40 pt), image tables pp 6-7 / 9, key blanks p50. Same-maker notes: "060-0450 ...
+    is being replaced by the 060-0460" (product codes), "Retrofits with most 030-0400". Results row A954 rewritten; message **185** corrects 184.
