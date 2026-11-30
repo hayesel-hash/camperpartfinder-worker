@@ -195,7 +195,60 @@ def pls_b(ppage):
     return rows
 
 
-LAYOUTS = {"seitz_dok_de": (seitz_a, seitz_b), "alde_sv": (alde_a, alde_b), "pls_table": (pls_a, pls_b)}
+# ---------------------------------------------------------------- thetford_kit_numbers
+# Thetford repair instruction cover page listing a kit's variants (N3000 / N4000 door swing kit 691095 / 1123-V03,
+# 30 Nov 2026): first line = kit name ("DOOR SWING KIT N3000/N4000"), then "Spare part numbers", then one
+# "NNNNNN (<variant>)" line per number until "Content".  Name = kit name + " (" + variant + ")".  A number line without a
+# bracketed variant, or a variant that does not close on its line, ends the list (held, never guessed).
+KIT_LINE = re.compile(r"^(\d{6})\s+\(([^()]+)\)$")
+
+
+def kit_lines(lines):
+    if len(lines) < 3 or "Spare part numbers" not in lines[:4]:
+        return []
+    name = lines[0]
+    rows = []
+    for l in lines[lines.index("Spare part numbers") + 1:]:
+        m = KIT_LINE.match(l)
+        if not m:
+            break
+        rows.append(("", m.group(1), f"{name} ({m.group(2)})"))
+    return rows
+
+
+def kit_a(page):
+    return kit_lines([clean(l) for l in page.get_text().splitlines() if clean(l)])
+
+
+def kit_b(ppage):
+    """pdfplumber words by position: the kit name is printed left of the "Spare part numbers" header on the same baseline,
+    and the number lines start at the header's x; lines are rebuilt from those two columns only.  x_tolerance 1: at the
+    default 3 pdfplumber glues this sheet's narrow word gaps ("DOORSWING", "Sparepart")."""
+    words = ppage.extract_words(x_tolerance=1, keep_blank_chars=False, use_text_flow=False)
+    hdr = [w for w in words if w["text"] == "Spare"]
+    hdr = [h for h in hdr if any(w["text"] == "numbers" and abs(w["top"] - h["top"]) < 2 for w in words)]
+    if not hdr:
+        return []
+    h = hdr[0]
+    name = [w for w in words if abs(w["top"] - h["top"]) < 2.5 and w["x1"] < h["x0"] - 10]
+    col = sorted([w for w in words if w["top"] > h["top"] + 2 and w["x0"] >= h["x0"] - 3], key=lambda w: (w["top"], w["x0"]))
+    lines = []
+    for w in col:
+        if lines and abs(lines[-1][0] - w["top"]) < 2.5:
+            lines[-1][1].append(w["text"])
+        else:
+            lines.append([w["top"], [w["text"]]])
+    out = [clean(" ".join(w["text"] for w in sorted(name, key=lambda w: w["x0"]))), "Spare part numbers"]
+    for top, ts in lines:
+        line = clean(" ".join(ts))
+        if not KIT_LINE.match(line):
+            break
+        out.append(line)
+    return kit_lines(out)
+
+
+LAYOUTS = {"seitz_dok_de": (seitz_a, seitz_b), "alde_sv": (alde_a, alde_b), "pls_table": (pls_a, pls_b),
+           "thetford_kit_numbers": (kit_a, kit_b)}
 
 
 def main(pdf, outp, layout, label):

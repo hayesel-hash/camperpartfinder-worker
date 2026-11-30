@@ -74,3 +74,15 @@ def test_qualifier_printed_under_the_number_holds_it():
     words = HEADER + line(110, "23", ["Electrode", "oven"], [(0, "SSPA0626")]) + line(124, None, [], extra=[(333, "≥"), (345, "06-12-16")])
     rows, held = m.read(words, [], [])
     assert rows == [] and held == [("SSPA0626", "qualifier printed under the number in its cell")]
+
+
+def test_na_sub_row_is_not_a_sub_heading():
+    # SOH70XXX / SOH75XXX 2025-26: "Rear Left | n.a | n.a." between numbered sub-rows must not become the parent of
+    # "Rear Right", and "n.a." must not become the second column's sub-heading
+    words = HEADER + line(110, "8", ["Thermocouples", "hob"], extra=[(405, "For"), (425, "lid"), (443, "shut")]) \
+        + line(124, None, ["Rear", "Left"], extra=[(340, "n.a"), (420, "n.a.")]) \
+        + line(138, None, ["Rear", "Right"], [(0, "SSPA0676"), (1, "SSPA0670")])
+    rows, held = m.read(words, [], [])
+    assert held == []
+    assert rows == [("SSPA0676", "8", "Thermocouples hob: Rear Right", False, ""),
+                    ("SSPA0670", "8", "Thermocouples hob: Rear Right", False, " [For lid shut]")]

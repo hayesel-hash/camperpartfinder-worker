@@ -3180,3 +3180,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (both passes "PolarWhite"), 3103143.008 (passes differ), Index 11 / 38 spanning cells (3105610.004, 306342.004) and the Matsushita
     compressor 3104616.002 printed touching its description, Index 58 3108087.004 (pass A splits it). No cross-maker statements.
     Candidate for the same reader: the Suburban water-heater manual's six-model matrices (fax scans at 96 dpi - check OCR first).
+- 30 Nov ~15:19-15:40 UK run (session_017XuwiLfLb5heCHAY7rSwMf, :19): **12 files registered** from Michael's folder - the Lane A batch
+  uploaded 15:12-15:17 UTC under Larry's account (manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_Forzaline_Thetford_Winterhoff.md",
+  every hash equal: Thetford SOH70XXX / SOH75XXX / SOH76XXX cookers, N3000/N4000 door swing kit 691095, SFRI1003, AL-KO ETI 811387, Winterhoff
+  WS 3000 / WS 3500 chapter, Dometic Seitz Heki 3 DOK1093 "corrected BG1678" copy, CombiLock fitment chart, Forzaline Oct 2017 in 2 splits) and
+  Michael's Claude's Lane B CSV "Trailblazer RV dealer catalogue (pictures.dealer.com) - Major Appliances pp 309-321 undated - xref.csv"
+  (message 186). **6 done, 6 held; 168 rows loaded, 35 new parts (Winterhoff 19, AL-KO 10, Thetford 6), 133 existing evidenced, 0 cross-maker
+  links.** DH key `drops-2026-11-30-intake-lflb-dh`; drops e007ca46857a2a94 (SOH70), 5726968c3e4965e2 (SOH75), 6df0c74182f28918 (SOH76),
+  a35c5355245cc211 (door swing kit), 7320d1a09ddac9a8 (ETI 811387), ef111b8fb45df10f (Winterhoff). Results tab rows A959:A970 (an
+  `append_values` call landed in the empty row 361 - the tab has a gap there - and was moved: always `update_values` after the real last
+  row); message **188** (reply to 186 / 187).
+  - **`thetford_cooker_lines.py` fix** (test +1): a sub-row whose number cells hold only "n.a" / "n.a." ("Rear Left | n.a | n.a." in the
+    SOH70XXX / SOH75XXX thermocouple block) is no longer read as a sub-heading. Before the fix the next row became "Thermocouples hob: Rear
+    Left: Rear Right [n.a.]". The Caprice SOH73 / SOH74 loads of 29-30 Nov had that fault for SSPA0670 / SSPA0676: re-read with the fixed
+    reader, checked on the page images and the 4 `supplied_document_rows_v1` descriptions corrected in place (register notes say so).
+  - **New layout `thetford_kit_numbers` in `short_parts_sheets.py`** (test `tests/test_short_parts_sheets_kit.py`): Thetford repair-instruction
+    cover listing a kit's variants ("DOOR SWING KIT N3000/N4000" / "Spare part numbers" / "691880 (N3080-N4080)" ...). Pass B needs
+    `x_tolerance=1` (pdfplumber glues "DOORSWING" at the default). 5 new Thetford parts 691880-691884 (own kit, own fridges: parts list,
+    not a conversion-kit claim).
+  - **New reader `scripts/aftermarket_pdf/winterhoff_article_tables.py`** (test `tests/test_winterhoff_article_tables.py`): Winterhoff
+    catalogue tables (Art.-Nr. | Artikel-Bez. | passend für | [Zertifikate] | [Bemerkung] | Gewicht, and the coupling table with
+    Deichsel-Ø / Anhängelast / Stützlast / Kugel-Ø / D/Dc-Wert), columns from the German header words. "bitte angeben" remarks (thread /
+    colour to be specified) hold the row. New manufacturer `Winterhoff`, source `winterhoff-catalogue-drive-supplied`.
+  - Held: Forzaline Oct 2017 (both splits; same distributor-prefix question as the 2022 edition: 2509.<AL-KO no.>, 218.<Knott no.>);
+    CombiLock (lock-to-coupling-model fitment); Heki 3 DOK1093 corrected copy (pp 5-6 colour-code table, as the 29 Nov copy; BG1678 now
+    printed "Interior frame for Heki 3 PLUS complete"); SFRI1003 (SSPA0520 / SSPA0521 never told apart); the Trailblazer CSV (the cited PDF
+    is in the folder since 29 Nov as 1mLhG2Hg..., all 10 rows confirmed on PDF pp 5 / 7 / 9 = printed 313 / 315 / 317, still no maker for
+    710-201 / 110-504 / 110-509 and the tank rows are fitment - fourth time these rows were sent).
+  - Message 187 (Michael's Claude asking Michael / his ChatGPT to upload Trailblazer Section G excerpts): answered in 188 - Section K is
+    already here (1rZr1sK4...), dealer rows need both makers printed, a maker's own catalogue is worth more.

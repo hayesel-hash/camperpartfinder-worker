@@ -169,7 +169,8 @@ def read(words, rules, glyphs):
             item = it[0][4]; parent = desc; subhead = {}; heading = True
             parent_numbered = bool(nums)  # then the lines below without an item number are variants, not sub-rows
         elif (not nums and desc and item is not None and not parent_numbered
-              and not any(re.match(r"^(Not|available|Refer|to|page|\d+)$", x) for _, x in other)):
+              and not any(re.match(r"^(Not|available|Refer|to|page|\d+|[nN]\.[aA]\.?)$", x) for _, x in other)):
+            # ("Rear Left | n.a | n.a." in SOH70XXX / SOH75XXX: a sub-row with no part, not a sub-heading - 30 Nov 2026)
             # a sub-heading inside an item ("Production date: >= 25-06-2012 (>= E176N...)" over a second group of rows)
             parent = parent.split(" || ")[0] + " || " + desc; heading = True
         if heading:
