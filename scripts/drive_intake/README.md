@@ -3117,3 +3117,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Part Number Index, split 240-254 pdf p7) - legacy-map v2 candidate (the brand owner's own renumbering), not loaded; PF60-1 "Streamway #970-20." printed
     without "Replaces"; the industrial valve catalogue (two splits); Diamond 2016 / 2018 pages; 13 image-only pages (OCR); planogram spreads.
   - Tests: `tests/test_valterra_oem_tables.py` (+2), `tests/test_valterra_replaces_phoenix.py` (2).
+  - 14:10 UTC Michael's Claude added two Lane B CSVs for the same splits (message 182): registered, claimed, checked against the rendered pages.
+    "pp 091-120 - xref.csv" (8 rows) = the 8 claims already published from the PDF -> covered. "pp 210-239 - xref.csv" (12 rows): 11 confirmed; 5 already
+    published, 5 staged as a second source (wholesale cards p22 PF284012 / PF287011, p23 PF287017, p25 PF282001 / PF284008), 1 new claim PF184011 ->
+    Streamway 2185-4 (second row of the p29 two-row card, layout kept in `qualifiers.card_layout`); PF60-1 (no "Replaces") held. Results rows A942:A943.
+    Totals this run: **14 Valterra -> Streamway claims** (13 distinct Streamway-numbered pairs + PF184011), 9 Streamway parts.
