@@ -3053,3 +3053,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     numbers, mostly new), A/V tiles pdf 22, 15 rows where the passes differ (pdfplumber splits soft-hyphen headings "T ERMINAL"), TM22110VP.
   - The same SPDT rule may release the 7 held "CONTOUR ROCKER SPDT" rows of the 2020 electrical catalogue (`1d2Z9vM9dL2YuAVQ5bspf5KL3pRWd2ewl`)
     if its "T" is in the text layer there (its note says it is missing - check before loading).
+- 30 Nov ~13:22-13:45 UK run (session_017XuwiNgEi8C8Kw2noZomAu, :19): **17 PDFs registered** from Michael's folder - the Lane A batch uploaded 13:15-13:17 UTC
+  under Larry's account (manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Fiamma_IforWilliams.md", every hash equal): 7 AL-KO ETIs, Truma
+  Aventa compact 10/2018, Thetford C250-C260 waste tank 0317, Ifor Williams Complete Numbered Parts Catalogue 2012 (2 splits), Fiamma Complete Spare
+  Parts Catalogue 2013 (6 splits). Processed all 17: **11 done, 6 held; 58 new parts (44 AL-KO, 14 Truma), ~2,270 existing evidenced, 0 cross-maker
+  links.** No reader changes - every file read with an existing reader. DH key `drops-2026-11-30-intake-ngei-dh`. Results tab rows A909:A927. No new
+  messages from Michael's AIs since 179; message **181** sent (results + the two manifest leads + "no more callout-only Fiamma catalogues").
+  Note: 181 says "about 2,500 existing parts confirmed" - the sum is 2,273 (AL-KO 198, Truma 26, Thetford 28, Ifor Williams 2,021).
+  - **AL-KO ETIs 811057 / 811191 / 811261 / 811357 / 811229 / 811239** are the old "Ersatzteilliste" layout -> `alko_ersatzteilliste.py` (alko_eti_sheet.py
+    finds 0 rows on them; check the first line of the text layer: "Ersatzteilliste" = old reader). 811610 Rev B (Excel 2016 sheet) -> `alko_eti_sheet.py`.
+    Drops d9222fb885c23228, cf084417e6a3af13, 5c87c95ac5e24831, e95fad69bc6d50d6, dd421caeed497812, 83d2294e624d5c35, fd2ccd35b188355f.
+    Left out at drop-building after the page-image check: 700643 on 811261 (both passes glued the bold sheet notes "HB = Handbremshebel / Bitte bei
+    Bestellung die ETI-Nr. angeben" onto Pos 25.5 - no 15 pt gap on that sheet), 380265 on 811261 (printed iH=90:30; 811057 + DB say iH=90:27; 811191
+    prints 626665 for 90:30), 21873708 on 811357 / 811229 (number on the Pos 27 / 23 line under the pair "Nachstellschraube und / Nachstellmutter": both
+    passes name it "Nachstellmutter"; DB: Adjusting nut & bolt). Candidate reader rule: a Pos row with no number directly above a numbered row whose
+    description ends the sentence ("... und") belongs to that row.
+  - 811610 change note B 31337 "Abreisseil Nr. 1732798 war Nr. 368605." -> legacy-map v2 (Pos 17), evidence on the published 368605 -> 1732798.
+  - **HELD leads from the manifest** (both waiting for Larry): (1) ETI 811191 "Pos. 1 370999 w. 364839" - "w." not spelled out (other notes print
+    "war"/"WAS"); 364839 is in the DB as "Zugöse ... - Italien" from another ETI (811035 has the same title). (2) Ifor Williams 2017 catalogue pdf p34
+    "F1171 Spherical Washer M10. Replaces F1090Z on the tri axle brake assemblies." (+ F1172 / F1091Z): scoped to tri-axle brake assemblies and F1090Z /
+    F1091Z are still printed as current nuts on the same page -> same handling as AL-KO 702750 -> 705703. Note added to the 2017 split's register row.
+  - Truma Aventa compact (+ remote / iNet Box / CP plus sheets): `truma_tcpdf_spare_list.py` unchanged, drop 213f832641879359, 14 new. Thetford C250-C260
+    waste tank 0317: `thetford_eu_spare_list.py` unchanged, drop 54be139aa2af66ed, 0 new (28 evidenced).
+  - Ifor Williams 2012 (Mickes Offroad copy): `ifor_williams_code_desc.py` unchanged; the reader returns only rows both passes give identically
+    (609 + 1,412), its `agree` flag is false because other rows differ - set `agree` true on a copy before building the drop (rows field is already the
+    agreed subset). Drops 1a60f2043b77dd6a / ac3f7584edfce442: 0 new, 2,021 evidenced (2014-16 / 2017 editions cover it).
+  - Fiamma 2013 (6 splits): callout-only drawings, held like the 2009 / 2014 editions (1,291 distinct Fiamma-shaped numbers by word census; not compared
+    with the DB this run).
+  - Held item finished: **Valterra electrical 2020** (`1d2Z9vM9dL2YuAVQ5bspf5KL3pRWd2ewl`): the final "T" of "CONTOUR ROCKER SPDT" IS in this file's text
+    layer (black Futura span at x 485.9 touching the blue heading) -> the touching-letter rule reads SPDT; supplement 2 under 590f250126b53330 (n 401-407):
+    0 new (already loaded from the 2021 split), 7 evidenced. The held file was set to `claimed` by this session while working and back to `held` after.
+    The ingest overwrote `supplied_drops_v1.result` again; `supplement_1` was written back by hand.
+  - Timestamps: notes written at "~13:48" / "~13:52" were ahead of the clock (actual 13:35 / 13:37) and were corrected in SQL within minutes. Run `date`
+    before every time you write.
