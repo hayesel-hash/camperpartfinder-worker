@@ -2841,7 +2841,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Families still `new`: agriest (2, French distributor), zadi 2024-25 (2; the 2026-27 splits are held for a Zadi reader), wm trost (1, distributor).
 - 30 Nov ~09:20-09:50 UK run (session_017XuwiPbCdMwRGC88T74qbj, :19): **10 PDFs + 2 CSVs registered** from Michael's folder (PDFs uploaded 09:13-09:14
   UTC under laurencechayes@gmail.com, uploader not signed; manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Thetford_STLA.md", every hash
-  equal; CSVs = Michael's Claude, message 165). Processed all 19 open files (12 new + the 7 left `new` by earlier runs): **8 done, 11 held; 4 new AL-KO
+  equal; CSVs = Michael's Claude, message 165). Processed all 17 open files (12 new + the 5 left `new` by earlier runs): **8 done, 9 held; 4 new AL-KO
   supersessions (same maker), 61 new AL-KO parts (59 identities + 2 old numbers created by the legacy publisher), 0 cross-maker links.** Results tab rows
   A848:A864; messages **167** (reply to 165 / 166) and **169** (reply to 168, Michael's check of "Larry's PDF list" against the folder). DH key
   `drops-2026-11-30-intake-pbcd-dh`; drops ab3ab3ca97ae32e4, 3dc7356da20c4c76, 8aceeb4dc122f374, 456b3be5e8b49deb, c2decac5c35aa87b (ETIs 811011 / 811678 /
