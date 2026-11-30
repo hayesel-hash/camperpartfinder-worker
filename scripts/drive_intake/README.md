@@ -2783,6 +2783,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     "Ablagen / shelves" page heading above them; the page shows "Duschestangen / shower rails". Parts, supplied rows and evidence quotes of
     3022.30.00, 3022.30.01, 3022.30.02, 3022.70.00, 3028.30.00, 3711.20.00 were renamed "Duschestangen shower rails - <model>". **Check for the
     next run:** comet_article_tiles.py takes only the top-of-page heading, so other 2019 COMET pages with a second left-margin heading lower on
-    the page (pumps, accessories pp 011-020, ventilation) may carry the same mistake - compare tile names with the rendered pages.
+    the page may carry the same mistake. Checked this run: accessories pp 011-020 (only p8 has several heading blocks; its four loaded
+    spouts sit under the first one, names right) and ventilation (one heading block per page) are fine; the pumps catalogue is not re-checked.
   - Still held for readers: LILIE 2026 catalogue / 2024 leaflet (transposed "Art. Nr." tables with lettered attribute rows - comet_column_attrs.py
     does not fit as is), Indespension coupling guide matrix, WAP spare parts catalogue, Agados price list.
