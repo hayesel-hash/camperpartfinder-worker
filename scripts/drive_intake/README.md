@@ -2371,3 +2371,21 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Manifest leads not used: dealer-web supersessions (Dometic 4460000016/17 -> 4460004067, Knott 28748C02 -> 401598C002) and Filtapac for
     Carver 46810-01 (Crusader p105 prints "ideal as a replacement for the Mk II Carver filter" with no Carver / Truma number; F101 is a Crusader
     "Code:"; the OEM number comes from a retailer web page).
+- 30 Nov ~00:50 UK run (session_017XuwiMJi8kgtBsVP1Ai75n, :49): **nothing new in Drive** (newest PDFs are the 00:12-00:14 Michael uploads the :19 run
+  already processed; no new folders). With every family empty, the run re-checked held files whose remaining work needs a reader, not a decision.
+  **1 cross-maker link, 8 new parts.** Results tab rows A614:A615.
+  - **`scripts/aftermarket_pdf/timken_cv_crossref.py`**: Timken Commercial Vehicle Bearings E0374-GB "Cross-Reference Guide" (pdf pp 167-214,
+    three columns a page, bold 12 pt maker headings, "MAKER..." continuations, rows "Timken no. | OE no." with no header). Pass A pymupdf text lines
+    (a digit-free line is a heading - the first heading on a page has no leading space), pass B pdfplumber words per column / baseline; 9,878 rows agree,
+    3 differ (MAN p191). Flags, never splits: `pair_both_sides` (cone/cup pairs on both sides), `multi_oe` (" / " or ", " in the OE cell; BPW / MAN print
+    single numbers with commas, 02,6401,20,00), `shared_oe` (one OE number against several Timken numbers in a section = the two bearings of a hub).
+    Published only the IFOR WILLIAMS row **Timken SET49 -> Ifor Williams P00002** (source `timken-cv-bearing-catalogue-e0374-gb-drive-supplied`);
+    18590/18520 -> P0001/P0002 staged as held (IW P0001 is the cup). DOMESTIC TRAILER names no maker; BPW rows are heavy commercial bearings, none in
+    the DB. The other ~90 sections wait for Larry's base-vehicle / commercial-vehicle scope decision - the reader output is ready to stage.
+  - **`scripts/aftermarket_pdf/timken_trailer_kits.py`**: Timken 7564 "Trailer Wheel Bearing Kits" (pdf p656, printed p623): 8 kits BT100-BT238 with
+    axle size and contents in the description (drop b4adef58e493589f, key `drops-2026-11-30-intake-mji8-dh`, source
+    `timken-bsac-7564-trailer-kits-drive-supplied`). Cone / cup industry numbers and the unbranded seal numbers stay in the description. pdfplumber reads
+    that page's header font in mixed case ("timken", "O.d."), so header words are matched case-insensitively. Tests: `tests/test_timken_readers.py`.
+  - Still decision-gated (no reader work left that creates links): Robertshaw (residential HVAC), Fasco/Regal ("RV Products" / "Duotherm" brand),
+    National 430i / Timken 7537 Dexter short forms, Maypole "alternative for" pairs, own-brand class (Genfitt, NB Parts, Leo Livio, Tegeder, Valeryd,
+    Miriad HEATEK HE300B -> Truma 40050-14200), base-vehicle filters / brakes (UFI, Bosch, Ashika, HELLA PAGID, Errevi), WFCO 2026 sharper copy.
