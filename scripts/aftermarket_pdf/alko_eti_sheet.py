@@ -84,6 +84,12 @@ def _name_multi(desc_words, nums, dl, dtext):
         if len(hit) != 1:
             return [], [(w[4], "number without its own description line", dtext) for w in nums]
         used.add(hit[0]); var[ws[0][4]] = clean(" ".join(w[4] for w in dl[hit[0]][1])); idx[ws[0][4]] = hit[0]
+    # a base line printed BETWEEN two number lines is a sub-heading for the numbers below it ("UMLENKHEBEL KOMPLETT" /
+    # "DEICHSELPROFIL GEKRÖPFT" + 3 numbers / "DEICHSELPROFIL GERADE" + 3 numbers, ETI 811642): joining every base line into one
+    # name would give both groups the same name, so the row is held (added 30 Nov 2026)
+    lo, hi = min(idx.values()), max(idx.values())
+    if any(lo < i < hi for i in range(len(dl)) if i not in used):
+        return [], [(w[4], "sub-heading line between the number lines", dtext) for w in nums]
     base = clean(" ".join(" ".join(w[4] for w in ws) for i, (_, ws) in enumerate(dl) if i not in used))
     if not base:
         if full_lines(dl):

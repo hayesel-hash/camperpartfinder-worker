@@ -282,7 +282,13 @@ def read_page(page, pix, label, legend):
 def item_span(items):
     if not items:
         return "no item number"
-    return ("item " + items[0]) if len(items) == 1 else f"items {items[0]}-{items[-1]}"
+    if len(items) == 1:
+        return "item " + items[0]
+    # a range only when the printed item numbers run on without a gap; otherwise list them as printed (T1156E 0724 prints
+    # "28" / "35" in the freezer-door cell, which is not items 28-35; added 30 Nov 2026)
+    if all(i.isdigit() for i in items) and [int(i) for i in items] == list(range(int(items[0]), int(items[0]) + len(items))):
+        return f"items {items[0]}-{items[-1]}"
+    return "items " + ", ".join(items)
 
 
 def main(pdf, outp, doc_label):

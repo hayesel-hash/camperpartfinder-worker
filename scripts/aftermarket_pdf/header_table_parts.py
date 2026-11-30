@@ -10,12 +10,17 @@ the number column takes the description words on its own baseline.
 Only rows both passes give identically are kept; a number printed with two different descriptions is not loaded.
 Rows whose description wraps onto a second line are read by pass A only and so are left out ("diffs").
 Section = the page's first text line under the running header.
-usage: python3 -I header_table_parts.py <pdf> <out.json> <num_label> <desc_label> [<stop_labels,comma,separated>]"""
+Number shape: default 5-10 letters/digits; pass "fiamma" as the 6th argument for Fiamma numbers (98683-105, 05918-01A,
+06177A250; added 30 Nov 2026 for the Fiamma Vent 40 price-list page). Numbers printed with a trailing dash ("05918-01-") match
+neither shape and are not read (they wait for Larry's Fiamma number-format decision). With a shape given, the number
+column may start up to 40 pt left of its header word (the Vent 40 page prints "Item no." right of its numbers).
+usage: python3 -I header_table_parts.py <pdf> <out.json> <num_label> <desc_label> [<stop_labels,comma,separated>] [fiamma]"""
 import hashlib, json, re, sys
 import pymupdf
 
 NUM = re.compile(r"^(?=(?:\D*\d){3})[0-9A-Z]{5,10}$")
 INT = re.compile(r"^\d{1,3}$")
+NUM_SHAPES = {"fiamma": re.compile(r"^\d{5}(?:-\d{2,3}[A-Z]?|-\d{2}[A-Z]|[A-Z]\d{2,4})$")}
 
 
 def norm(s):
@@ -35,7 +40,7 @@ def pass_a(page):
     return out
 
 
-def pass_b(page, num_label, desc_label, stops):
+def pass_b(page, num_label, desc_label, stops, lead=20):
     W = page.get_text("words")
     heads = sorted([w for w in W if w[4] == num_label], key=lambda w: w[0])
     out = []
@@ -50,7 +55,7 @@ def pass_b(page, num_label, desc_label, stops):
         if nxt_num:
             # the next table's first column header sits left of its number header
             right = min(right, nxt_num[0] - 40)
-        xn0, xn1 = h[0] - 20, d[0] - 4
+        xn0, xn1 = h[0] - lead, d[0] - 4
         N = [w for w in W if w[1] > h[3] and xn0 <= w[0] < xn1 and NUM.match(w[4])]
         if not N:
             continue
@@ -66,13 +71,16 @@ def pass_b(page, num_label, desc_label, stops):
     return out
 
 
-def main(pdf, outp, num_label, desc_label, stops=""):
+def main(pdf, outp, num_label, desc_label, stops="", shape=""):
+    global NUM
+    if shape:
+        NUM = NUM_SHAPES[shape]
     stops = set(s for s in stops.split(",") if s)
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf)
     rows, diffs, secs = [], [], {}
     for i, p in enumerate(d):
-        b = pass_b(p, num_label, desc_label, stops)
+        b = pass_b(p, num_label, desc_label, stops, 40 if shape else 20)
         if not b:
             continue
         a = pass_a(p)
@@ -99,4 +107,4 @@ def main(pdf, outp, num_label, desc_label, stops=""):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])

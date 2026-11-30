@@ -2681,3 +2681,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Nugent Engineering L Line (2 splits) / P Line: Nugent's own NNN-NNN numbers only (Knott named in descriptions, no Knott numbers) -> held for a
     find_tables reader; numbers overflowing their cell are glued in the text layer ("104-112COUPLING", "10104-176COUPLING").
   - Time check again: this run first wrote "~06:20 UK" into register notes from a guess (corrected to ~06:00); read `date` first.
+- 30 Nov ~06:20-06:45 UK run (session_017XuwiMeQ3szMCEuDvbvP57, :19): **34 PDFs registered** from Michael's folder (8 at 06:20, 26 at 06:21-06:23
+  UTC, all under laurencechayes@gmail.com, uploader not signed; manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Indespension_LILIE_Fiamma.md",
+  every hash checked equal). Processed 31: **30 done, 1 held** (LILIE 2025 water chapter, 3 splits, left `new` for the next run).
+  **7 new BPW -> AL-KO claims (ETI 827057), 1 AL-KO supersession (358893 -> 702126), 159 new parts** (AL-KO 140, BPW 7, Thetford 11, Fiamma 1 -
+  incl. the 14 created by the legacy-map publisher), ~350 existing evidenced. Results tab rows A757:A787; messages 157 (reply to 154 / 155 / 156)
+  and 158 (correction of 157's totals - add up before writing, messages are never edited). DH key `drops-2026-11-30-intake-meq3-dh`; drops
+  74ccecd6fb75325e, 6d5c679c9cfe8017, 5ffb40d1caef1d87, ea3d05f72bfb047b, f10321d70ecf3d3f, 1a240749c31a86bb (ETIs 811161 / 811437 / 811467 /
+  811626 / 811642 / 811947), 6eca7bbc209521e7 / c862f27a46e51de7 (Thetford T1152E 1025 / T1156E 0724), f9b5a15870a2ac16 (ETI 827040 AL-KO
+  identities), bf62927cf7b8fbad, f3ab68141f648df9, cd97adde1217dda4, 921e4ff9972cbb9a (ETIs 811960 / 811754 / 811401 / 811494), 23afc3a8c5b4b07f /
+  2565db7f9b592fe7 (Thetford T1090E / T1090EX 0425), c600f84c87e1b200 (Fiamma Vent 40).
+  - **`alko_eti_sheet.py`**: a multi-number row with a non-number line BETWEEN two number lines is held ("sub-heading line between the number
+    lines"): ETI 811642 Pos 11 prints "UMLENKHEBEL KOMPLETT" / "DEICHSELPROFIL GEKRÖPFT" + 3 numbers / "DEICHSELPROFIL GERADE" + 3 numbers, and
+    joining every base line gave 694106 and 695298 the same name. Test `tests/test_alko_eti_subheading.py`. Also watch "ET-SET: ..." cells
+    printed in their own description cell under a drum's merged Pos cell (811947 1224803): the reader names them "BREMSTROMMEL ... - ET-SET ..."
+    - removed by hand after the page-image check.
+  - **AL-KO BPW sheets need the printed label**: 827057 (English) prints "Material-No. (Part-No. BPW-FZT)" -> legacy-map v2 (7 claims, rows
+    inline in a VALUES CTE). 827040 (German) prints only "Material-Nr." with a bracketed second number under each AL-KO number -> loaded as
+    AL-KO identities only, like 827029; 52 pairs wait for 827040_en (asked in 157). The manifest calling them BPW is not evidence.
+  - **Same-maker change notes** "POS n: 702126 WAR/WAS 358893" (rev B, change 16694) staged in legacy-map v2 (scope
+    manufacturer_supersession_chart, source alko-eti-spare-parts-sheets-drive-supplied) only where Pos n on that sheet is the named part
+    (811401 Pos 15, 811437 Pos 15, 811494 Pos 33); ETI 811161 prints the same "POS 15" note but its seal is Pos 17 -> not staged.
+  - **`thetford_eu_spare_list.item_span`**: items written as a range only when they run on without a gap (T1156E prints "28" / "35" in the
+    freezer-door cell -> "items 28, 35"). Test `tests/test_thetford_item_span.py`. T1152E 1025 has separate "Spare part number" / "Spare part
+    assy number" columns, which settles 69233227SP = Door panel. T1090E 0425 prints 693326 for both the items 1-2 kit and item 16 Shelf large
+    -> held by hand (T1090EX: Shelf large 693325).
+  - **`header_table_parts.py`**: optional 6th argument `fiamma` (number shape NNNNN-NNN / NNNNN-NNA / NNNNNANNN; trailing-dash forms still
+    not read; number column may start 40 pt left of its header word). Used for the Fiamma Vent 40 price-list page (new source
+    `fiamma-spare-parts-price-pages-drive-supplied`).
+  - **Fiamma Complete Spare Parts Catalogue 2025 (13 new splits)** = the same 82,005,158-byte catalogue processed 26-27 Nov as
+    "Fiamma_2025_spare_parts" -> done, nothing new (2405 of 2416 numbers in the DB; the rest 98673-365, trailing-dash forms, fragments).
+    Indespension coupling guide held for a matrix reader (own numbers only).
+  - Pre-existing test failure (not from this run): `tests/test_drive_intake_pjo9_readers.py::WhaleRows::test_wrapped_title_held`.
