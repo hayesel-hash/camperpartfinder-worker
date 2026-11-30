@@ -80,7 +80,11 @@ def headers(words):
             pos.append((max(cand, key=lambda w: w[0]), n))
     halves = []
     for i, (p, n) in enumerate(pos):
-        right = pos[i + 1][0][0] - 4 if i + 1 < len(pos) else 10000
+        # the next table to the right is the next header on the SAME header line: a third table lower down (ETI 811299
+        # "Sonderausführung" table under the left half, its "Pos." further right than the top-left one) does not end
+        # the top-left half
+        nxt = [q for q, m in pos if q[0] > p[0] and abs(m[1] - n[1]) < 20]
+        right = min(q[0] for q in nxt) - 4 if nxt else 10000
         right = min(right, n[2] + 16)  # number cells end ~9 pt right of the header word
         top = max(p[3], n[3]) + 9  # below the two-line header ("Ersatzteil-" / "Nummer")
         halves.append({"x0": p[0] - 12, "x1": right, "pos": (p[0] - 8, p[2] + 6), "num_x0": n[0] - 13, "top": top})

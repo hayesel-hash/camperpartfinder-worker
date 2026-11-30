@@ -2448,3 +2448,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     fetch, ingest, then delete the failed row.
   - Still held in SAS: locking wheel bolts (merged model cells + Set Quantity / Seat / Thread columns), 9610013 / 9610023 (tick columns), two-text
     numbers, p5 leg-lock spares (no Product Code header).
+- 30 Nov ~02:20 UK run (session_017XuwiLXmg6RCbdp1eZ1cG6, :19): **15 PDFs registered** from Michael's folder (uploaded 02:19-02:20 UTC under
+  laurencechayes@gmail.com; the unsigned "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_Whale_Sanymo_AL-KO.md" followed at 02:21 and every hash
+  matches). All 15 done. **7 same-maker supersessions published, 115 new parts (AL-KO 41, Sanymo 40, Whale 6, SAS 28), no cross-maker links.**
+  Key `drops-2026-11-30-intake-lxmg-dh` (14 drops). Results tab rows A644:A659; message 146 (reply to 144 / 145).
+  - **SAS pending re-queue finished**: drop 824a117305168071 re-queued, fetched, ingested -> 28 replacement-lock rows, 28 new SAS parts. The failed
+    registration row `8fa6d9d38d33ef5a` is still in `supplied_drops_v1` (status failed, harmless); deleting it needs a confirmation an unattended
+    run cannot give - leave it or delete it in a session with someone present.
+  - **Whale "Self Venting Submersible and In Line Electric Pump Range" sheet (AH_Nov06)**: Old Code / New Code rows of the Model Specifications table
+    (two passes, same x columns) -> legacy-map v2, scope `manufacturer_supersession_chart`, source `whale-pump-range-old-new-sheet-2007-drive-supplied`:
+    GP8815->GP1352, GP9955->GP1392, GP8825->GP1354, GP9965->GP1394, GP9216->GP1652, GP9255->GP1692 (qualifiers model / voltage / pump_type / fuse).
+  - **AL-KO ETI 811426 change note** "Pos.11: 1221462 war 690251" -> legacy-map v2 (source `alko-eti-spare-parts-sheets-drive-supplied`), 690251 ->
+    1221462 Gummipuffer SOFT DOCK, note says it is stated for that sheet (ETI 811280 AKS 2004 / 811342 AKS 3004 still print 690251; the Grove list
+    calls 690251 the AKS 3004 and 1221462 the AKS 2004 buffer). No other change note in this batch names old -> new numbers.
+  - **`alko_ersatzteilliste.py` fix**: the right edge of a table half is the next header on the SAME header line (|dy| < 20 pt). ETI 811299 has a
+    third "Sonderausführung" table under the left half whose "Pos." stands further right than the top-left "Pos."; it used to cut the top-left half
+    off before its number column (18 rows lost). Test added. Re-ran the fixed reader on the 19 ETIs loaded at 01:19: no sheet changes (811061 /
+    811267 give one more row each, the 20888004 / 287283 rows that run held by hand).
+  - 12 old German ETIs (811031, 811041, 811141, 811149, 811197, 811202, 811220, 811280, 811299, 811342, 811383, 811426) + English ETI 811589 with
+    `alko_eti_sheet.py`: 811589 item 1 (four drawbar-arm numbers in one cell with wrapped names) comes out garbled ("ZINC DIPPED ZINC DIPPED
+    GROUNDED GROUNDED - DISTANCE ARM ..."): those 4 rows were dropped from the drop by hand (the numbers are loaded from 811383). A reader fix
+    would pair each number with the wrapped lines below it up to the next number.
+  - **New maker `Sanymo`** (brand of VADAC B.V., Deventer). **`scripts/aftermarket_pdf/sanymo_price_list.py`**: price-list pages "Product |
+    Article Code | Retail Price" with bold group headings; holds codes printed with two texts and codes that differ from a product page naming
+    exactly one model with one "Article Code:" (XP-12 6020020 vs 6020120; 6030100 "SANYMO3" / "AquaSnap DWP-10"). Test `tests/test_sanymo_price_list.py`.
+    The catalogue calls the BT-6 tank / HE elements replacements "for the Truma Therme TT2" by model only - no Truma number, no link.
+  - Manifest leads not used (dealer / retailer web pages, not in any uploaded PDF): AL-KO drawbar arms -> 1335378 / 1335379 / 1650356 / 1652401,
+    704439 -> 706481, Sanymo HE300B <-> Truma 40050-14200 (HEATEK web shop), Whale EP1642 <-> Truma 46040-01, Truma PCB and Flojet supersessions.

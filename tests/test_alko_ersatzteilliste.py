@@ -14,8 +14,8 @@ def w(x, top, text, h=11, width=None):
     return (x, top, x + (width or 4.4 * len(text)), top + h, text)
 
 
-def header(top=175, num="Ersatzteil-", pos_x=75, num_x=247):
-    return [w(pos_x, top, "Pos.", width=17), w(143, top, "Benennung", width=47), w(num_x, top - 4, num, width=38),
+def header(top=175, num="Ersatzteil-", pos_x=75, num_x=247, ben_x=143):
+    return [w(pos_x, top, "Pos.", width=17), w(ben_x, top, "Benennung", width=47), w(num_x, top - 4, num, width=38),
             w(num_x + 3, top + 8, "Nummer", width=34)]
 
 
@@ -79,6 +79,22 @@ class RowAssemblyTest(unittest.TestCase):
         rows, held = ael.read_words(words)
         self.assertEqual(rows, [])
         self.assertEqual(held[0][2], "description line without a number below the first number")
+
+    def test_third_table_lower_down_does_not_cut_the_top_left_half(self):
+        # ETI 811299 (30 Nov 02:19 upload): two tables side by side at the top and a "Sonderausführung" table under the
+        # left one whose "Pos." header stands further right than the top-left "Pos."; before the fix the top-left half
+        # ended just left of that lower "Pos." and lost every number cell (18 rows)
+        words = (header(175, "Zeichnungs-", pos_x=65, num_x=232) + header(175, "Zeichnungs-", pos_x=310, num_x=475, ben_x=380)
+                 + header(665, "Zeichnungs-", pos_x=90, num_x=232, ben_x=150) + [
+                     w(66, 214, "2"), w(92, 214, "Skt.-Schraube", width=55), w(256, 214, "701", width=13),
+                     w(272, 214, "959", width=13),
+                     w(311, 214, "21"), w(333, 214, "Stoßdämpfer", width=49), w(497, 214, "690", width=13),
+                     w(513, 214, "388", width=13),
+                     w(92, 690, "28"), w(118, 690, "Steckerhalter", width=50), w(160, 690, "7-polig", width=26),
+                     w(256, 690, "643", width=13), w(272, 690, "103", width=13)])
+        rows, held = ael.read_words(words)
+        self.assertEqual(sorted(r[:2] for r in rows), [("643103", "Steckerhalter 7-polig"),
+                                                       ("690388", "Stoßdämpfer"), ("701959", "Skt.-Schraube")])
 
 
 if __name__ == "__main__":
