@@ -2917,11 +2917,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     b2d70c584c02e292(-reich, -al-ko), 925f87a40fa59c89(-fiamma), c01556ecb642860b, de71e424f81cf61d.
   - Reimo 2023 windows chapter (2 splits) held like the other Reimo catalogues (Reimo article numbers only; Dometic S3/S4/S5 replacement panes = fitment).
   - Careful with hand-typed hashes in source metadata: one Frankana split hash was mistyped (060a for 070a) and corrected; generate them from the files.
-- 30 Nov ~10:50-11:15 UK run (session_017XuwiP1rRTPifDxSWniAxB, :49): **no new PDFs** since the :19 run's 10:21 registrations; one new
+- 30 Nov ~10:50-11:20 UK run (session_017XuwiP1rRTPifDxSWniAxB, :49): **no new PDFs** since the :19 run's 10:21 registrations; one new
   **Lane B CSV** from Michael's Claude arrived at 11:06 (message 173) and was registered + processed. No family had `new` files and every
-  held cross-maker item is still decision-blocked, so three held OEM items that only needed a reader were worked: **5 files done, 1 CSV
-  held; 51 new parts (36 Progressive Dynamics, 4 Whale, 11 Thetford), 22 existing evidenced, 0 new cross-maker links.** Results tab rows
-  A887:A888. DH key `drops-2026-11-30-intake-p1rr-dh`.
+  held cross-maker item is still decision-blocked, so held OEM items that only needed a reader were worked: **5 files done, Maypole
+  partly loaded (still held), 1 CSV held; 58 new parts (36 Progressive Dynamics, 4 Whale, 11 Thetford, 4 Maypole, 3 Knott), 33 existing
+  evidenced, 0 new cross-maker links.** Results tab rows A887:A889. DH key `drops-2026-11-30-intake-p1rr-dh`.
   - **New reader `scripts/aftermarket_pdf/pd_catalogue_models.py`** (test `tests/test_pd_catalogue_models.py`): Progressive Dynamics 2020
     catalogue product pages (free-form). Only labelled model numbers are read (Retail / OEM / OEM-Retail Model, MODEL(S):, MODEL NO.:,
     Model #, "<model> Converter" spec rows, "Retail Models:" over a number line, a bare model over its own "VDC, NN Amp" line); series
@@ -2945,5 +2945,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (male thread) / 02621 (female thread); the DB name of 02620 from another source says "mit Innengewinde" - seen, not changed.
   - Michael's CSV "Dometic (publisher not printed) - Mobile Living Made Easy Catalogue p131 Water Heater Repair Parts - xref.csv": all 7 rows
     are fits_model with model designations as targets and no maker / brand on the line -> held, nothing stageable even if confirmed.
+  - **Maypole catalogue Issue 2** registered in the supplied lane at last: v1 drop 7e737e83392b02c2 (publisher Maypole) = the 13 coupling
+    codes from `maypole_coupling_xref.py`'s agreed rows (4 new: MP202, MP1927, MP1993, MP2030; 9 evidenced). That makes the document
+    available to the second-maker table: **new reader `scripts/aftermarket_pdf/maypole_oe_brake_sets.py`** (p32 Brand | Size | OE Reference)
+    -> drops `7e737e83392b02c2-knott` (3 new Knott parts 520065.003 / 520066.004 / 520067.004) and `-al-ko` (1213888 / 1213889 evidenced),
+    loaded with `load_supplied_maker_drop_v1` + `publish_supplied_maker_rows_v1`. Maypole's other ~700 MP codes (pdf pp 11-88, ~25 table
+    layouts) now load as supplements under the same v1 name with publisher Maypole.
   - Timestamps: this run also guessed two note times ahead of the clock (11:10 / 11:15 / Results 11:12) and corrected them from `date`
     within minutes. Run `date` immediately before writing any time.
