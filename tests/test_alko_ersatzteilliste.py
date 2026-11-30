@@ -96,6 +96,35 @@ class RowAssemblyTest(unittest.TestCase):
         self.assertEqual(sorted(r[:2] for r in rows), [("643103", "Steckerhalter 7-polig"),
                                                        ("690388", "Stoßdämpfer"), ("701959", "Skt.-Schraube")])
 
+    def test_description_starting_left_of_the_usual_column(self):
+        # ETI 811335 right table (30 Nov 14:17 upload): rows 28-47 start their description at x 332.6, rows 48-52 at
+        # x 328.3; before the fix "Skt.-Mutter" fell outside the description zone and both passes read "M10 DIN 934-8 A3C"
+        words = [w(307.7, 180.9, "Pos.", width=17), w(375.7, 180.9, "Benennung", width=44.2),
+                 w(476.3, 180.9, "Zeichnungs-", width=47.8), w(491.4, 192.9, "Nummer", width=32.6),
+                 w(307.1, 207.0, "28", width=8.9), w(332.6, 207.0, "Scheibe", width=29.1), w(364.0, 207.0, "10", width=8.9),
+                 w(375.1, 207.0, "DIN", width=13.9), w(391.2, 207.0, "1440", width=17.8), w(411.2, 207.0, "A3C", width=15.7),
+                 w(495.1, 207.0, "702", width=13.4), w(510.7, 207.0, "796", width=13.4),
+                 w(307.1, 220.3, "49", width=8.9), w(328.3, 220.3, "Skt.-Mutter", width=39.4), w(370.0, 220.3, "M10", width=15.5),
+                 w(387.7, 220.3, "DIN", width=13.9), w(403.8, 220.3, "934-8", width=20.4), w(426.5, 220.3, "A3C", width=15.6),
+                 w(495.1, 220.3, "700", width=13.4), w(510.7, 220.3, "109", width=13.4)]
+        rows, held = ael.read_words(words)
+        self.assertEqual(held, [])
+        self.assertEqual([r[:2] for r in rows], [("702796", "Scheibe 10 DIN 1440 A3C"),
+                                                 ("700109", "Skt.-Mutter M10 DIN 934-8 A3C")])
+
+    def test_sheet_notes_end_the_table(self):
+        # ETI 811037 (30 Nov 14:18 upload): the bold notes follow Pos 24 with no 15 pt gap; before the fix the row was
+        # "Scheibe Bestellung die ETI-Nr. angeben" ("Bitte bei" sits left of the description zone)
+        words = header(176, pos_x=318, num_x=470, ben_x=380) + [
+            w(320, 365, "24", width=9), w(342, 365, "Scheibe", width=30), w(497, 365, "700", width=13),
+            w(513, 365, "140", width=13),
+            w(322, 380, "AE", width=11), w(335, 380, "=", width=5), w(343, 380, "Auflaufeinrichtung", width=75),
+            w(322, 393, "Bitte", width=20), w(344, 393, "bei", width=13), w(359, 393, "Bestellung", width=45),
+            w(406, 393, "die", width=13), w(421, 393, "ETI-Nr.", width=30), w(453, 393, "angeben", width=35)]
+        rows, held = ael.read_words(words)
+        self.assertEqual(held, [])
+        self.assertEqual([r[:2] for r in rows], [("700140", "Scheibe")])
+
 
 if __name__ == "__main__":
     unittest.main()

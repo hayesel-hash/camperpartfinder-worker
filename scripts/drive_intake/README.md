@@ -3122,3 +3122,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     published, 5 staged as a second source (wholesale cards p22 PF284012 / PF287011, p23 PF287017, p25 PF282001 / PF284008), 1 new claim PF184011 ->
     Streamway 2185-4 (second row of the p29 two-row card, layout kept in `qualifiers.card_layout`); PF60-1 (no "Replaces") held. Results rows A942:A943.
     Totals this run: **14 Valterra -> Streamway claims** (13 distinct Streamway-numbered pairs + PF184011), 9 Streamway parts.
+- 30 Nov ~14:19-14:45 UK run (session_017XuwiKfhPbjrnsPwumTPms, :19): **14 PDFs registered** from Michael's folder - the Lane A batch uploaded
+  14:16-14:19 UTC under Larry's account (manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Thetford_Thule.md", every hash equal:
+  6 AL-KO ETIs, Thetford Triplex SOH71XXX / SOH77XXX 0326, Thule Omnistor price list 2019, Humer 10/2015, Multiroue axles) plus Michael's Lane B
+  uploads (Camco water-heater / range catalogue, TriMark Service & Replacement Rev5) and a byte-identical second Camco copy from Michael's
+  ChatGPT (14:33, `skipped` as duplicate). **9 done, 4 held, 1 skipped; 2,138 rows loaded, 42 new parts (AL-KO 34, Thetford 5, Thule 3),
+  2,096 existing evidenced, 0 cross-maker links.** DH key `drops-2026-11-30-intake-kfhp-dh`; drops 2172ebb670ccc924 (811028), 2064c954e054e77e
+  (811037), aae43c446a0344c9 (811247), 06007a7baa6dab68 (811335), ce0e9bf23679c883 (811401), 319a66079c02f1fd (811268 Rev C),
+  eb2cbd140d1b1a33 (SOH77), 9f4a4eadfc8aae02 (SOH71), 6628837024142c03 (Thule 2019). Results tab rows A944:A957; message **184** (reply to
+  181 Claude, 181 ChatGPT, 182, 183).
+  - **`alko_ersatzteilliste.py` fixes** (tests +2 in `tests/test_alko_ersatzteilliste.py`): (1) the description zone starts right of the widest
+    Pos token of the half - ETI 811335 Pos 48-52 descriptions start at x 328.3 instead of 332.6 and both passes had silently dropped the first
+    word ("M10 DIN 934-8 A3C" for "Skt.-Mutter M10 DIN 934-8 A3C"; Kugelmutter 2088890006 held as "no description"); (2) a sheet-note line
+    ("AE = ...", "Bitte bei Bestellung ...") ends the table even with no 15 pt gap - ETI 811037 Pos 24 was "Scheibe Bestellung die ETI-Nr.
+    angeben", now "Scheibe" 700140 (same cause as 700643 on 811261, left out on 30 Nov 13:29; 700643 already exists, not re-run).
+  - **ETI 811268 Rev C** (alko_eti_sheet.py unchanged): left out at drop-building after the image check - the right-hand Pos 9 "BIS 750 KG" drums
+    printed without the base name (586450, 578826, 1804988, 569775, 578825), the ET-SET rows 1224801 / 1224803 (glued to the drum name), and
+    **1370160**: the table prints it for drum Ø130x4 M14x1,5 but the Rev C note says "1372493 Bremstrommel komplett Ø130x4 M14x1.5 neu hinzu".
+  - **Manifest leads, both still held:** AL-KO 364839 -> 370999 (811247 / 811037 do not print 370999; AL-KO's only wording is 811191's "370999 w.
+    364839"; the manifest's spelled-out sources are dealer pages Masta / Easonderdelen, not fetched). Thetford SSPA0552 -> SSPA0551: SOH77 prints
+    SSPA0552 1000W struck with the remark "Use 800W version" (a wattage, no number) - waits for Larry's OK to resolve it to the 800W row. Manifest
+    also re-raises ETI 827007 "replace Pos 2 ZKB 4014839 (BPW 02.1801.10.20) with Pos 1 WW 13-N 1860759 + mounting parts" (not re-read; AL-KO's
+    own part replacing AL-KO's, with kit parts -> same-maker supersession with conditions, for Larry).
+  - **Camco "Aftermarket Specialists" water-heater / range catalogue (44 pp) held - scope:** the only other-maker numbers are residential range
+    elements (GE WB44x..., Hotpoint, Kenmore, Whirlpool, Frigidaire, Jenn-Air, Chromalox CH...) listed under Camco stock numbers on pdf pp 24,
+    26-27; RV anode rods 11533 / 11553 / 11563 / 11593 say only "for Atwood / Suburban (Mor-Flo) water heaters". Waits with the residential-
+    appliance scope question (as Robertshaw).
+  - Thule 2019 price list: thule_spare_parts_price_list.py unchanged (1,884 loaded, 174 two-description numbers not loaded); p108 "(*) see
+    1500602806" on the slide-out motors (one pass only) is a possible same-maker supersession - not staged. TriMark Rev5 held for a product-
+    sheet reader ("Part # | Handing | Finish | Key Code ..." tables vary per product; "060-0450 ... is being replaced by the 060-0460" is a
+    product-code note). Humer (seller price tiles, no maker column) and Multiroue (distributor stock refs, Knott brakes only as fits lists) held.

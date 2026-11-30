@@ -7,7 +7,10 @@ Row assembly (the same in both passes; only the word source differs):
   - columns per table half from the header words: Pos. column around the "Pos." header, number cell from just left of
     the "Ersatzteil-"/"Zeichnungs-" header to the half's right edge, description zone in between;
   - a logical row starts at a Pos token ("1", "3.1", "25.2") and runs to the next Pos token; the last row of a half ends
-    at the first vertical gap > 15 pt (the drawing and the bold sheet notes are not rows);
+    at the first vertical gap > 15 pt (the drawing and the bold sheet notes are not rows) or at a sheet-note line
+    ("AE = Auflaufeinrichtung", "Bitte bei Bestellung ...") printed with no gap (30 Nov 2026, ETI 811037);
+  - description words are everything right of the widest Pos token and left of the number cell (30 Nov 2026: ETI 811335
+    Pos 48-52 start 4 pt left of the other rows);
   - a number-cell line = optional label ("DIN", "NATO", "Italien", "Ausf. A:", "Links:") + digit groups; the number is
     the digit groups joined ("208 880 04 05" -> 2088800405; shapes ddd ddd [dd [dd]] or 7 digits);
   - each description line is split at a gap > 8 pt into a description part and a variant part (variant part must start
@@ -32,6 +35,7 @@ POS = re.compile(r"^\d{1,2}[a-z]?(\.\d{1,2})?$")
 GRP = re.compile(r"^\d+$")
 MARK = re.compile(r"^(\*+|\++)$")
 NUM_HDR = ("Ersatzteil-", "Zeichnungs-")
+NOTE_LINE = re.compile(r"^(Bitte bei Bestellung|[A-Z]{1,3} = [A-Z])")
 
 
 def clean(s):
@@ -109,11 +113,20 @@ def read_half(words, h):
             if prev is not None and yc - prev > 15 and not is_pos(lw[0]):
                 end = yc - 4  # strictly above the first line after the gap
                 break
+            # the bold sheet notes ("AE = Auflaufeinrichtung", "Bitte bei Bestellung die ETI-Nr. angeben") can follow the
+            # last row with no 15 pt gap (ETI 811037 Pos 24, 811261 Pos 25.5): they end the table (added 30 Nov 2026)
+            if prev is not None and NOTE_LINE.match(" ".join(w[4] for w in lw)):
+                end = yc - 4
+                break
             prev = yc
     if end is not None:
         poss = [w for w in poss if w[1] < end]
     rows, held = [], []
     desc_x0 = h["pos"][1] + 2
+    # description words may start a few points left of desc_x0 (ETI 811335 Pos 48-52: "Skt.-Mutter" at x 328.3 while the
+    # other rows start at 332.6, so desc_x0 - 4 dropped the first word and both passes agreed on "M10 DIN 934-8 A3C");
+    # anything right of the widest Pos token of this half is description (added 30 Nov 2026)
+    desc_lo = min(desc_x0 - 4, max((w[2] for w in poss), default=desc_x0 - 4) + 3)
     for i, p in enumerate(poss):
         if end is not None and p[1] >= end:
             break
@@ -124,7 +137,7 @@ def read_half(words, h):
         band = [w for w in ws if top <= (w[1] + w[3]) / 2 - 0 and (w[1] + w[3]) / 2 < bot + 1.5 and w is not p
                 and not (w[0] >= h["pos"][0] and w[2] <= h["pos"][1] and POS.match(w[4]) and abs(w[1] - p[1]) < 2)]
         numw = [w for w in band if w[0] >= h["num_x0"]]
-        descw = [w for w in band if w[0] < h["num_x0"] and w[0] >= desc_x0 - 4]
+        descw = [w for w in band if w[0] < h["num_x0"] and w[0] >= desc_lo]
         posno = p[4]
         if any(MARK.match(w[4]) for w in band) or any("*" in w[4] for w in band):
             held.append((posno, None, "footnote marker in the row", " ".join(w[4] for w in band)))
