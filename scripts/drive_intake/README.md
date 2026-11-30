@@ -3122,8 +3122,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     published, 5 staged as a second source (wholesale cards p22 PF284012 / PF287011, p23 PF287017, p25 PF282001 / PF284008), 1 new claim PF184011 ->
     Streamway 2185-4 (second row of the p29 two-row card, layout kept in `qualifiers.card_layout`); PF60-1 (no "Replaces") held. Results rows A942:A943.
     Totals this run: **14 Valterra -> Streamway claims** (13 distinct Streamway-numbered pairs + PF184011), 9 Streamway parts.
-- 30 Nov ~14:19-14:50 UK run (session_017XuwiKfhPbjrnsPwumTPms, :19; the commit message for the first push said 14:45 before the run
-  ended): **14 PDFs registered** from Michael's folder - the Lane A batch uploaded
+- 30 Nov ~14:19-14:44 UK run (session_017XuwiKfhPbjrnsPwumTPms, :19; the first commit message's "14:45" was written at 14:37, ahead
+  of the clock): **14 PDFs registered** from Michael's folder - the Lane A batch uploaded
   14:16-14:19 UTC under Larry's account (manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Thetford_Thule.md", every hash equal:
   6 AL-KO ETIs, Thetford Triplex SOH71XXX / SOH77XXX 0326, Thule Omnistor price list 2019, Humer 10/2015, Multiroue axles) plus Michael's Lane B
   uploads (Camco water-heater / range catalogue, TriMark Service & Replacement Rev5) and a byte-identical second Camco copy from Michael's
