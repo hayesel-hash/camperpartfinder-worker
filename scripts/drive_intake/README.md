@@ -2606,3 +2606,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     27 / 29 Nov; confirmed again on PDF p7 of 1mLhG2Hg9EWUYZlr3Mdea5U7pCNyLox6j -> held (no maker named, "or", no publisher).
   - **Time check:** the UK clock is GMT now; read `date` before writing times into titles / the Results tab (this run first wrote 05:05 / 0508
     from a guess and corrected them to 04:36).
+- 30 Nov ~05:10 UK run (session_017XuwiMTELffibcrSHWrGiU, :49): **nothing new in Drive** since the :19 run's 04:25 registrations (only message 152,
+  the BPW_WAP_COMET manifest and the Source log changed). Took the open family **COMET Pumpen (9 files)** and the held **AL-KO ETI 827029**:
+  **8 done, 2 held; 262 new parts (COMET-Pumpen 206, AL-KO 56), 52 existing evidenced, 0 replacement links.** Results tab rows A725:A734.
+  DH key `drops-2026-11-30-intake-mtel-dh`; drops 0ccc387fcdfe2bdd (827029), dab79c00f8c98a1a, 65ab0b43e9f3f277, f1d590b77d2df219,
+  c62f31ab224864be, 59e16d9308aa3234, ec32461bd5e6f464, 9f6555019745c1f2.
+  - **New maker `COMET-Pumpen`** (COMET-Pumpen Systemtechnik GmbH & Co. KG, Pfaffschwende; named with the "-Pumpen" suffix to keep it apart from
+    Comet S.p.A., the Italian pump maker). Source `comet-pumpen-catalogues-2019-drive-supplied` (kind manufacturer, comet-pumpen.de URLs from the
+    manifest in `metadata.documents`).
+  - **`scripts/aftermarket_pdf/comet_article_tiles.py`**: bold article numbers NNNN.NN.NN. Tile = bold lines directly under the number (same left
+    edge); model matrix (pumps pp 2-10) = page heading + bold model head over the column + bold row label left of the number (German and English
+    label columns joined separately with " / "; line-end hyphens kept as printed, "Rück-schlagventil"). Gates: the nearest bold line above the
+    number must equal the head above the column's topmost number (catches the "Don´t start to suck!" slogan on p3 and the image-title grid on p12),
+    >= 2 peer model heads on one baseline and a left-margin heading block, a variant-row cell whose first line differs from the row's spec cells is
+    held, a page heading made of two blocks (p20 "Faserfeinfilter" + "Schlauchstutzen") holds the page, a number printed with two texts in one
+    document is held, non-bold numbers (p24 performance table) are skipped. Pass A pymupdf spans split into bold / size runs, pass B pdfplumber
+    words with font names. Test `tests/test_comet_article_tiles.py` (synthetic lines). Descriptions are as printed, including COMET's own German /
+    English mismatches (5809.02.00, 5230.02.00).
+  - Held: **Brass taps 2019** and **Plastic taps 2024** (numbers head spec-table columns: Bezeichnung / Auslauf / Farbe rows; plastic numbers are
+    regular-weight "S2654.20.21") -> a column-attribute reader that pairs each column cell with its row label; shower pages of the accessories
+    catalogue need the same reader.
+  - **`scripts/aftermarket_pdf/alko_cable_matrix.py`**: ETI 827029 brake-cable matrix (A / B length rows x ohne / mit Doppelmutter / mit Gabelkopf /
+    mit Kugelscheibe), both passes agree on all 56 cells. Loaded as **56 AL-KO identities only**: this sheet prints NO label for the second number
+    of each cell (05.089.33.74.0 ...), unlike 827030 etc. ("Sach-Nr. BPW-FZT"), so it is not read as BPW (no brand inferred, whatever the manifest
+    says). The 56 BPW-looking pairs wait for a labelled copy (German 827029_de?) or Larry's decision.
