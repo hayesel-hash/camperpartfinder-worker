@@ -2389,3 +2389,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Still decision-gated (no reader work left that creates links): Robertshaw (residential HVAC), Fasco/Regal ("RV Products" / "Duotherm" brand),
     National 430i / Timken 7537 Dexter short forms, Maypole "alternative for" pairs, own-brand class (Genfitt, NB Parts, Leo Livio, Tegeder, Valeryd,
     Miriad HEATEK HE300B -> Truma 40050-14200), base-vehicle filters / brakes (UFI, Bosch, Ashika, HELLA PAGID, Errevi), WFCO 2026 sharper copy.
+  - Atwood 2007 manual split pp 094-186, hardware section (split pp 49-93): ~570 distinct Atwood hardware numbers (couplers, surge actuators,
+    foundation brakes, jacks and jack repair-kit matrices, Levelegs, landing legs, pin boxes, gooseneck couplers), none in the DB under Dometic.
+    Held for a BRAND decision (the Atwood -> Dometic alias fits the appliance business Dometic bought; the jacks / couplers line may need its own
+    maker) and for about a dozen table layouts. Nothing staged.
