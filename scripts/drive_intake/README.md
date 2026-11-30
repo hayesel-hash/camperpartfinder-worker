@@ -2547,3 +2547,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Art.-Nr. (looks like Frankana's numbering, not printed). 150 Truma-shaped numbers, 72 already Truma parts.
   - Manifest leads not used: NB Parts / Valeryd web pages (own-brand class, Larry's decision), retailer / trade pages for Truma supersessions
     (30030-98400 -> 30030-47100, 30630-07 -> 30630-01, 46030 -> 46031-01, 36022-53/54 -> 36023-53/54) - not in any uploaded PDF.
+- 30 Nov ~03:50 UK run (session_017XuwiN4daiWSirbKBXuegq, :49): **nothing new in Drive** since the :19 run's 03:25 registrations (only message 148
+  and the 03:24 Frankana / AL-KO / La Rose manifest, which the :19 run already matched). Took the one open family: **La Rose Diffusion catalogue
+  2021, 4 splits** from Michael's folder (hashes equal the manifest; original 81cbc3f2...). **All 4 done, nothing to load (0 rows, 0 parts, 0 links).**
+  Results tab rows A708:A711.
+  - La Rose Diffusion (Vierzon, FR) is a trailer-parts distributor. Every table's only number column is La Rose's own "Réf." order code: category-
+    prefixed ("20_B_20774504", "07_U_700650.001", "17_L_900.087", "09_C_246959") or bare. Bare codes are sometimes an AL-KO number (1224110 = AL-KO
+    eye end F68/E in the DB) and sometimes not (2214104 / 0740025 on the ETI 811278 page, p301), so the column cannot be read as maker numbers and no
+    maker number is derived from a code by stripping its prefix. ETI numbers are section titles only.
+  - Not loaded: "Réf. sur corps" columns of the coupling / axle damper tables (p202 Knott, p203 AL-KO, p225, notes p272 / p275) = the marking on the
+    damper body used to identify a fitted damper, not stated as the maker's part number (Knott ones are wildcard patterns "87 0003**", some AL-KO
+    ones pairs "2063630-1217384" / "1422087 ou 15043034"); 22 of the AL-KO markings already exist as AL-KO parts from AL-KO's own lists. Brake-shoe
+    "Réf. sur machoire" and drum casting "N° brut dans tambour" numbers (p346-353) are identification marks. "Peut remplacer les MULTIPOINT 1 et 2 /
+    le EARPOINT III" (p144) names lamp models only. No statement that one maker's numbered part replaces another's.
+  - **Sheets gotcha:** `append_values` with range `'Results (Larry’s Claude)'!A1` writes into the first gap of the sheet (rows 356-383 are empty),
+    not after the last row. Read column A first and write with `update_values` to the explicit rows after the last one (this run's rows first landed
+    at A356:A359 and were moved to A708:A711; the gap cells were cleared again).
+  - Held-file re-check: no held file became loadable - the remaining cross-maker holds all wait for Larry's decisions (own-brand sellers, base-vehicle
+    scope, TRP REF# / DX#, Rulquin, Robertshaw, Dexter short forms, Dometic / Fiamma number formats); the Thetford T-series holds would add evidence
+    only (every held number already exists).
