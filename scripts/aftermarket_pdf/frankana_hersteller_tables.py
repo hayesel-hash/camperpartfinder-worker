@@ -20,11 +20,13 @@ from the horizontal rules drawn under each row of the description column.
 Only rows both passes give identically (number + description) are kept. A row is read only when its Hersteller-Nr. cell is
 one token of part-number shape on the closing line; empty / multi-token cells are counted as unread. Description =
 description cell + " [<label>: <value>; ...]" for the attribute columns + " [<product heading>]".
-usage: python3 -I frankana_hersteller_tables.py <pdf> <out.json> [2023|2021|2026]
+usage: python3 -I frankana_hersteller_tables.py <pdf> <out.json> [2023|2021|2026|2020]
 
 Edition 2021 (Ersatzteilkatalog 2021/2022, mf-campingwelt.de EKAT_2021 copy, ChatGPT splits "... 2021-2022 - pp NNN-MMM"): same
 table layout; some header rows print "Hersteller Nr." (no hyphen), read as "Hersteller-Nr."; maker pages from that edition's own
 contents page (printed p3), MAKER_PAGES_2021. The default (2023) reads exactly as before.
+Edition 2020 (Ersatzteilkatalog 2020, hosted as 2020-2021; added 30 Nov 2026): read like 2021 (same header-row fallback), maker
+pages from its own contents page, MAKER_PAGES_2020.
 """
 import collections, hashlib, json, re, sys
 import pdfplumber, pymupdf
@@ -72,6 +74,23 @@ MAKER_PAGES_2026 = {
     "Reich": [(115, 117)],
     "Thetford": [(155, 179), (326, 339), (358, 363)],
     "CAN": [(355, 357)],
+}
+# Ersatzteilkatalog 2020 (cover "2020 Ersatzteilkatalog", hosted as "Ersatzteilkatalog 2020-2021.pdf"; ChatGPT splits "Complete
+# Caravan and Motorhome Spare Parts Catalogue 2020-2021 - pp NNN-MMM"), contents page (Inhalt, printed p3), single-maker DB
+# entries only. Left out: "Gasversorgung 212-213" (no maker in the entry), GO2 / Winterhoff / Hartal / Polyplastic / Gok /
+# Vulkana / Cadac (not in the DB), category entries (Spiegel, Hubtische, Pumpen und Armaturen, Rollosysteme without a maker ...).
+# "Thule Trittstufen 294-297" lies inside "Thule Omnistor Markisen 286-307" as printed (same maker either way).
+MAKER_PAGES_2020 = {
+    "Fiamma": [(5, 20), (21, 23), (24, 53), (54, 54), (56, 60), (139, 140)],
+    "Dometic": [(68, 80), (81, 85), (89, 93), (166, 167), (230, 247), (258, 267), (282, 285)],
+    "Thule": [(286, 307), (308, 313), (320, 336), (337, 337)],
+    "REMIS": [(61, 63), (280, 281)],
+    "MPK": [(66, 67)],
+    "Truma": [(94, 105), (170, 170), (171, 171), (172, 177), (178, 185), (186, 195), (196, 197), (198, 201), (202, 211)],
+    "Reich": [(108, 110)],
+    "AL-KO": [(111, 111), (112, 112)],
+    "Thetford": [(141, 165), (248, 257), (268, 273)],
+    "CAN": [(274, 277)],
 }
 MAKER_PAGES_2023 = MAKER_PAGES
 EDITION = "2023"
@@ -225,7 +244,7 @@ def read_a(page):
             chains.append(ch)
         art_c = (grp[-1][0] + grp[-1][2]) / 2
         chain = next((c for c in chains if c[0][0] <= art_c <= c[-1][1]), None)
-        if not chain and EDITION == "2021":
+        if not chain and EDITION in ("2020", "2021"):
             # 2021 edition: the header row is one filled rectangle with no per-cell strokes; the first row rule below it
             # is drawn as one segment per cell, so the cells come from the nearest rule level within 30 pt below.
             for yl in sorted({round(yy, 1) for a, b, yy in segs if lab_bottom < yy < lab_bottom + 30}):
@@ -364,7 +383,7 @@ def read_b(pl):
 def main(pdf, outp, edition="2023"):
     global MAKER_PAGES, EDITION
     EDITION = edition
-    MAKER_PAGES = {"2021": MAKER_PAGES_2021, "2026": MAKER_PAGES_2026}.get(edition, MAKER_PAGES_2023)
+    MAKER_PAGES = {"2020": MAKER_PAGES_2020, "2021": MAKER_PAGES_2021, "2026": MAKER_PAGES_2026}.get(edition, MAKER_PAGES_2023)
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf); pl = pdfplumber.open(pdf)
     keep, diffs, other, unread, pages_of = collections.defaultdict(list), [], collections.Counter(), [], {}

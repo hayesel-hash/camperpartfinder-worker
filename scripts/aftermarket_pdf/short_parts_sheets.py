@@ -143,20 +143,27 @@ def alde_a_lines(lines):
 # ---------------------------------------------------------------- pls_table
 DOM = re.compile(r"^\d{10}$")
 PIC = re.compile(r"^\d{1,2}[A-Z]?$")  # picture numbers; Heki 3 Plus prints sub-items 9A / 9B / 13A
+# the maker-number column header; the undated Mini Heki Plus sheet (30 Nov 2026) prints just "Dometic No"
+PLS_DOM_HEADERS = ("Dometic Part No", "Dometic Part Number", "Dometic No")
 
 
 def pls_a(page):
     lines = [clean(l) for l in page.get_text().splitlines()]
     lines = [l for l in lines if l]
-    if "Dometic Part No" not in lines and "Dometic Part Number" not in lines:
+    if not any(h in lines for h in PLS_DOM_HEADERS):
         return []
     i = lines.index("Description") + 1
     rows = []
     while i + 3 < len(lines) + 1:
         if not PIC.match(lines[i]):
             break
-        pic, own, dom = lines[i], lines[i + 1], lines[i + 2]
-        j, desc = i + 3, []
+        pic, own, j = lines[i], lines[i + 1], i + 2
+        both = own.split()
+        if len(both) == 2 and DOM.match(both[1]) and not DOM.match(both[0]):
+            own, dom = both  # seller code and Dometic number on one text line (Mini Heki Plus sheet, row 8)
+        else:
+            dom, j = lines[i + 2], i + 3
+        desc = []
         while j < len(lines) and not PIC.match(lines[j]):
             desc.append(lines[j]); j += 1
         if DOM.match(dom):

@@ -41,3 +41,19 @@ def test_pls_sub_items_and_part_number_header():
         page.insert_text((40, 40 + 14 * i), t, fontsize=9)
     assert pls_a(page) == [("8", "4460000154", "Crank Gear"), ("9A", "4460000155", "Seal No Ventilation"),
                            ("13A", "4460000146", "Exterior Frame Only")]
+
+
+def test_pls_dometic_no_header_and_code_number_on_one_line():
+    """PLS Mini Heki Plus sheet (30 Nov 2026): the column is headed "Dometic No", and row 8 prints the seller code and the
+    Dometic number on one text line ("DS4460000022 4460000022"); the seller code is never read as a part."""
+    doc = pymupdf.open()
+    page = doc.new_page()
+    lines = ["Pic No", "PLS Part No", "Dometic No", "Description",
+             "7", "BG1804", "4460000017", "Interior Frame Complete with Roller blind & Flyscreen",
+             "8", "DS4460000022 4460000022", "Mounting Frame - Roof 43-60mm (Special Order)",
+             "9", "BG1113", "4460000023", "Spring Clamp for Interior Frame"]
+    for i, t in enumerate(lines):
+        page.insert_text((40, 40 + 14 * i), t, fontsize=9)
+    assert pls_a(page) == [("7", "4460000017", "Interior Frame Complete with Roller blind & Flyscreen"),
+                           ("8", "4460000022", "Mounting Frame - Roof 43-60mm (Special Order)"),
+                           ("9", "4460000023", "Spring Clamp for Interior Frame")]

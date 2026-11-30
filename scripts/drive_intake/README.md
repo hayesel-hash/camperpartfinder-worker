@@ -2885,3 +2885,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Not read (held inside the done files): Ford Transit p15 (header band not detected), the German Ducato three-level header (Front / ohne Ablagefach
     oben / Sensorpaket: passes disagree), REMIcare Van Ducato door pages where pdfplumber drops the first heading line, sun-visor adapter 10057562 and
     lower sun screen 10036732 (merged cells). Candidate extension: three-level headers.
+- 30 Nov ~10:19-10:50 UK run (session_017XuwiNJE8jsqccavqbGUtZ, :19): **19 PDFs registered** from Michael's folder (uploaded 10:13-10:16 UTC under
+  laurencechayes@gmail.com, uploader not signed - message 171 says Michael's ChatGPT did not upload them; manifest
+  "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Frankana_Reimo.md", every hash equal). Processed all 19: **10 done, 9 held; 2 new AL-KO
+  supersessions (same maker), 64 new parts (28 AL-KO + 1 old number created by the legacy publisher, 22 Dometic RM7, 7 Dometic Mini Heki Plus, 3 Fiamma,
+  3 Truma), ~1,020 existing parts evidenced, 0 cross-maker links.** Results tab rows A868:A886; message **172** (reply to 170 / 171). DH key
+  `drops-2026-11-30-intake-nje8-dh`.
+  - **AL-KO ETIs** (alko_eti_sheet.py / alko_ersatzteilliste.py unchanged; drops ae3f86a050e5c106, 2fa9fdb008ecc770, 83f6c6ad7091dd80, a06d5c5077ee7857,
+    d2e631314eeab772, 9c911a7c8d377b21, 580a316b94b2bd75): legacy-map v2 from the change notes - NEW 626813 -> 204549 (811224 Rev B change 16151, Item 25;
+    626813 was last printed on the older German ETI 811223) and 704730 -> 705699 (811594 Rev D change 17738, Item 8); evidence added to 702121 -> 647287,
+    701935 -> 2076810609, 358893 -> 702126, 703571 -> 706090, 703570 -> 706089. **HELD 702750 -> 705703** (811594 Pos 6): 702750 NUT HEX M12 DIN 985-10 A3C is
+    printed as current on 20+ AL-KO sheets in the DB incl. 811289 Rev C (2019) - same handling as 705526 -> 706654. 811331's "1 Stck." quantities were
+    stripped from the names at drop-building time (regex `\s*\d+\s*-?\s*Stck\.?$`); its "Pos.7 geändert" prints no old number.
+  - **New reader `scripts/aftermarket_pdf/dometic_rm7_service_numbers.py`** (test `tests/test_dometic_rm7_service_numbers.py`): numbered spare parts inside
+    the Dometic RM / RMT 7 service manual 599 5175-18 EN (no parts list): 6.4 gas burner list (rows = jet-number lines; spanning Model / Burner cells go to
+    the nearest row - a first find_tables-based version gave the KZ43 50 mbar row the 76X models and was replaced), door-lock bulletin p47 ("<number>,
+    <desc> or <number> <desc>", "before Serial-No. 337...." on both numbers of the line, wrapped washer sentence), compact-fitting spares p49 (label then
+    number), service kit p50 ("label:" and number, sometimes on one pdfplumber line). 26/26 agree, 22 new; source
+    `dometic-rm-rmt-7-service-manual-2006-drive-supplied` (kind manufacturer_service_manual), drop 27b27d11a3f6041b. Old / new knobs and sliders (before /
+    from serial 337) are configuration-specific, NOT linked.
+  - **`short_parts_sheets.py pls_table` extended**: header "Dometic No" accepted; a seller code and the Dometic number on one text line
+    ("DS4460000022 4460000022") split (test added). PLS Mini Heki Plus: 9 rows, 7 new (drop f569ddc2764df056, added to source
+    `pls-heki-rooflight-service-parts-dometic-drive-supplied`). BG / DS seller codes not loaded.
+  - **`frankana_hersteller_tables.py` edition 2020** (`MAKER_PAGES_2020` from the 2020 contents page, printed p3; read like 2021): v1 drops ingested
+    `unreviewed`, gates (exact / punctuation-insensitive look-alike / shape with case kept) run in SQL, then reviewed + published; second-maker drops for
+    the other makers of a split. Sources `frankana-freiko-ersatzteilkatalog-2020-{fiamma,remis,truma,reich,al-ko,thetford,can}-drive-supplied`.
+    Published: Fiamma 225 + 46 + 6, REMIS 49, Truma 77 + 357, Reich 17, AL-KO 15, Thetford 67, CAN 5. Held: 48 Fiamma trailing "-", 107 Thetford dashed
+    colour suffixes (25806-79; 101 look like DB numbers without the dash), 12 Reich lower-case suffixes (227-2080w ...; the p109 drawing callouts print
+    them upper case), 102 Dometic numbers (format decision). Split pp 299-340 (Thule Omnistor / bike carriers) prints only Frankana Art-Nr. (B-602492 ...),
+    no Hersteller-Nr. column. Thetford refrigerator pages still give no pass-A rows. Drops fe2d05029a9e9999, 30821cef3d1f4c3d(-fiamma),
+    b2d70c584c02e292(-reich, -al-ko), 925f87a40fa59c89(-fiamma), c01556ecb642860b, de71e424f81cf61d.
+  - Reimo 2023 windows chapter (2 splits) held like the other Reimo catalogues (Reimo article numbers only; Dometic S3/S4/S5 replacement panes = fitment).
+  - Careful with hand-typed hashes in source metadata: one Frankana split hash was mistyped (060a for 070a) and corrected; generate them from the files.
