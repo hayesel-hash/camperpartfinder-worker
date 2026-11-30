@@ -60,6 +60,11 @@ def tables(words, headings):
             ctn = next(w for w in l if w[4] == "Ctn.")
             ret = next(w for w in l if w[4] == "Retail")
             hdrs.append((i, ctn[0], ret[0], ctn[3]))
+        elif t[-2:] == ["Ctn.", "Qty."]:
+            # undated RV aftermarket / OEM editions (the 293-page "RV plumbing" compilation): the header is only
+            # "Ctn. Qty." over the quantity column; the price column is printed empty -> the row closes at the quantity
+            ctn = l[-2]
+            hdrs.append((i, ctn[0], None, ctn[3]))
     rows = []
     for h, (li, ctn_x, ret_x, hy) in enumerate(hdrs):
         end = hdrs[h + 1][0] if h + 1 < len(hdrs) else len(lines)
@@ -69,7 +74,7 @@ def tables(words, headings):
         for j in range(li + 1, end):
             l = lines[j]
             q = [w for w in l if QTY.match(w[4]) and ctn_x - 12 <= w[0] <= ctn_x + 45]
-            p = [w for w in l if PRICE.match(w[4]) and ret_x - 20 <= w[0] <= ret_x + 30]
+            p = [w for w in l if PRICE.match(w[4]) and ret_x - 20 <= w[0] <= ret_x + 30] if ret_x is not None else q
             if q and p:
                 cand.append(j)
                 qx[j] = q[0][0]
@@ -118,12 +123,32 @@ def tables(words, headings):
     return rows
 
 
+def coloured(c):
+    """pdfplumber fill colour that is neither white nor black (the page band prints white Helvetica-Black text)."""
+    c = tuple(c) if isinstance(c, (list, tuple)) else (c,)
+    if len(c) == 4:
+        return any(c[:3]) and c != (0, 0, 0, 1)
+    return not (all(v >= 0.99 for v in c) or all(v <= 0.01 for v in c))
+
+
+def head_font(font, size, is_coloured):
+    """Table headings: Calibri-Bold 18-22 pt (2020-2021 OEM catalogue, 2024 supplement, 2021 aftermarket catalogue)
+    or Helvetica-Black 15-36 pt in the heading blue (undated aftermarket / OEM editions); white band text and black
+    shadow copies are not headings."""
+    if "Calibri-Bold" in font:
+        return 17.4 <= size <= 22.6 and is_coloured
+    if "Helvetica-Black" in font:
+        return 15.0 <= size <= 36.0 and is_coloured
+    return False
+
+
 def headings_a(page):
     seen, out = set(), {}
     for b in page.get_text("dict")["blocks"]:
         for l in b.get("lines", []):
             for s in l["spans"]:
-                if "Calibri-Bold" not in s["font"] or not 17.4 <= s["size"] <= 22.6 or s["color"] == 0:
+                white = s["color"] == 0xFFFFFF and "Helvetica-Black" in s["font"]
+                if not head_font(s["font"], s["size"], s["color"] != 0 and not white):
                     continue
                 key = (tuple(round(v) for v in s["bbox"]), s["text"])
                 if key in seen:
@@ -175,9 +200,11 @@ def pass_a(page):
 
 def pass_b(ppage):
     pg = ppage.dedupe_chars()
-    ws = pg.extract_words(extra_attrs=["fontname", "size"], keep_blank_chars=False)
+    ws = pg.extract_words(extra_attrs=["fontname", "size", "non_stroking_color"], keep_blank_chars=False)
     words = [(w["x0"], w["x1"], w["top"], w["bottom"], w["text"]) for w in ws]
-    hw = [w for w in ws if "Calibri-Bold" in w["fontname"] and 17.4 <= w["size"] <= 22.6]
+    # (Calibri headings: pass B never checked the colour - dedupe_chars removes the shadow copy)
+    hw = [w for w in ws if head_font(w["fontname"], w["size"],
+                                     "Helvetica-Black" not in w["fontname"] or coloured(w["non_stroking_color"]))]
     heads = []
     for l in cluster([(w["x0"], w["x1"], w["top"], w["bottom"], w["text"]) for w in hw]):
         txt, x0 = "", l[0][0]
@@ -194,12 +221,17 @@ def pass_b(ppage):
 
 def key(r):
     # pdfplumber decodes a line-break soft hyphen as "-" ("Alumi- num"); pymupdf's is removed by clean()
-    return tuple(re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", x).replace(" ", "") for x in r)
+    # pdfplumber drops the raised (R) / TM marks of the undated editions ("Slunky Hose Support"): compared without them,
+    # the stored name is pass A's text with the marks
+    return tuple(re.sub(r"(?<=[a-z])-\s+(?=[a-z])", "", x).replace(" ", "").replace("\u00ae", "").replace("\u2122", "")
+                 for x in r)
 
 
 def index_numbers(page):
     t = page.get_text()
-    if "Part#" not in t or "Page#" not in t:
+    top = " ".join(t.split("\n")[:3])
+    dotted = re.search(r"\bINDEX\b", top) and t.count(" .  .  . ") + t.count(". . . .") > 20
+    if ("Part#" not in t or "Page#" not in t) and not dotted:  # undated editions: "100 INDEX" + dot leaders
         return set()
     return {w[4] for w in page.get_text("words") if PN.match(w[4])}
 

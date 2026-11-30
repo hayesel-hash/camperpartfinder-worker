@@ -63,3 +63,29 @@ def test_heading_join_skips_other_half_and_clean():
     assert vot.clean("Alumi­ num Wheels") == "Aluminum Wheels"
     assert vot.key(("Z1", "H", "Alumi- num")) == vot.key(("Z1", "H", "Aluminum"))
     assert vot.PN.match("E40A-8") and vot.PN.match("A10-2150BKBU") and not vot.PN.match("Waste")
+
+
+def test_undated_edition_ctn_qty_header_without_retail():
+    # undated RV aftermarket / OEM editions: header "Ctn. Qty." only; the row closes at the carton quantity
+    words = [w(350, 200, "Ctn."), w(376, 200, "Qty.")]
+    for y, num, desc, qty in ((215, "QX200", "Test Elbow, 90 deg, 3in Hose", "20"),
+                              (230, "QX200BK", "Test Elbow, Black, Bulk", "25")):
+        words.append(w(36, y, num))
+        x = 91
+        for t in desc.split():
+            words.append(w(x, y, t))
+            x += 6 * len(t) + 4
+        words.append(w(359, y, qty))
+    words.append(w(440, 228, "QX200"))  # photo label right of the table
+    rows = vot.tables(words, [(180, 36, "Test Inlet Fittings")])
+    assert rows == [("QX200", "Test Inlet Fittings", "Test Elbow, 90 deg, 3in Hose"),
+                    ("QX200BK", "Test Inlet Fittings", "Test Elbow, Black, Bulk")]
+
+
+def test_heading_fonts_and_marks():
+    assert vot.head_font("Helvetica-Black", 16.0, True)
+    assert not vot.head_font("Helvetica-Black", 20.0, False)  # white page band
+    assert vot.head_font("ABCDEF+Calibri-Bold", 18.0, True)
+    assert not vot.head_font("Helvetica-Condensed-Bold", 16.0, True)
+    assert vot.coloured((1.0, 0.9, 0.1, 0.0)) and not vot.coloured((0.0, 0.0, 0.0, 0.0))
+    assert vot.key(("QX1", "Test", "Slunky® Hose")) == vot.key(("QX1", "Test", "Slunky Hose"))

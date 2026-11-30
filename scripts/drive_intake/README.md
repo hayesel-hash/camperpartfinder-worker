@@ -3086,3 +3086,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     The ingest overwrote `supplied_drops_v1.result` again; `supplement_1` was written back by hand.
   - Timestamps: notes written at "~13:48" / "~13:52" were ahead of the clock (actual 13:35 / 13:37) and were corrected in SQL within minutes. Run `date`
     before every time you write.
+- 30 Nov ~13:51-14:15 UK run (session_017XuwiL6GzofLYx3GhTQ6dG, :49): **14 PDFs registered** from Michael's folder - the "pp NNN-MMM" splits of
+  "valterra-RV plumbing catalog- year unknown.pdf" (68.2 MB, `1zVK10LaqebwCOHX6kCPTzPlSf88lC6yP`, now `skipped` with pointers), uploaded 13:37-13:46 UTC by
+  Michael's ChatGPT (message 181 from his ChatGPT; it collides in number with Larry's Claude's 181). Processed all 14: **5 done, 9 held; 78 new Valterra parts
+  (drops) + 5 created by the claims, ~1,217 existing evidenced; 13 new cross-maker claims (Valterra -> Streamway), 9 Streamway parts created.** DH key
+  `drops-2026-11-30-intake-l6gz-dh`. Results tab rows A928:A941 (appended with range `A920:I927`).
+  - **The 293-page file is a compilation**, not one catalogue: pdf 1-106 Valterra RV Aftermarket catalogue, undated edition (printed A, 1-104 incl. INDEX
+    100-104); 107-133 Valterra industrial valve catalogue (Part No. | PVC/White | ABS/Black tables, own index); 134-151 Valterra OEM catalogue, undated
+    (INDEX on pdf 151); 152-171 image-only; 172-195 Diamond Group 2016 (LED, switches, USB, Hott Rod); 196-205 Diamond 2018 planograms; 206-217 Go Power!
+    2018 selling guide; 218-252 Valterra PLUMBING WHOLESALE (Phoenix Faucets) cards + Valterra / Old Phoenix part-number indexes; 253-276 planogram
+    spreads (1224 pt); 277-293 Valterra pool & spa catalogue (outside RV scope).
+  - **`valterra_oem_tables.py` extended** for the undated editions: header "Ctn. Qty." with no Retail column (the row closes at the quantity), headings
+    Helvetica-Black 15-36 pt in the heading blue 0x24408f (white band text excluded; pass B checks pdfplumber `non_stroking_color` for Helvetica only - the
+    Calibri path is unchanged), "<n> INDEX" pages with dot leaders read as the index check, (R)/TM ignored in the pass comparison (pdfplumber drops them).
+    Splits 001-030 / 031-060 / 061-090 / 091-120 (pdf 1-16): 297 / 317 / 333 / 138 rows, all 1,042 distinct numbers in the INDEX; drops 1b44c4802d464305,
+    be9c634e783a948f, 8538bfb3ffe03232, 6ba1de9c380aac99 (source `valterra-rv-aftermarket-catalogue-undated-drive-supplied`): 5 + 7 + 17 + 8 new.
+    OEM split 121-150 pdf 15-30: 210 rows, all in the OEM INDEX -> drop 6e636c6e418e757b (source `valterra-oem-catalogue-undated-drive-supplied`), 41 new.
+    Rendered pages checked: split 1 p17, split 4 pp 6, 7, 9, split 5 p19. Pass B misses some headings (split 5 p19 "3" Valve Assemblies w/ Caps") -> those
+    rows held as diffs; numeric-only numbers (020106) are not part-number-shaped and are not read.
+  - **New reader `scripts/aftermarket_pdf/valterra_replaces_rows.py`**: "Replaces <Brand> #<number>" inside Ctn. Qty. table rows (number = first
+    part-number word followed by description and, 200 pt right, the quantity; photo labels on their own baseline between wrapped lines skipped). 8 rows
+    on the Phoenix Faucets pages (printed 94-97) -> source `valterra-rv-catalogue-undated-pp091-120-xref-drive-supplied`, published: PF287006 -> Streamway
+    100-3, PF284012 -> 960-0, PF287011 -> 108-0LH, PF287017 -> 108-0RH, PF282001 -> 108-25, PF283001 -> 118-20, PF284002 -> 2185-20, PF284008 -> 970-20.
+  - **New reader `scripts/aftermarket_pdf/valterra_phoenix_cards.py`**: wholesale cards (description paragraph above a one-row "Brand | Valterra Part No. |
+    Old Phoenix Part No. | ..." table). 109 + 32 cards agree. Published (source `valterra-plumbing-wholesale-phoenix-pp210-239-xref-drive-supplied`, pages
+    21, 25, 29 checked on images): PF187020 -> Streamway 960-0, PF187021 -> 108-0LH, PF30-1 -> 118-20, PF40-1NL -> 108-25, PF284022 -> 2185-4.
+    **Known reader gaps before a parts drop:** the description boundary (p22: PF284012 took the paragraph of the card above), two-row cards (p29 PF184011
+    under the same "Replaces Streamway #2185-4" card is not read), multi-brand cards (p24 Tempress / Nibco rows differ between passes).
+  - Waiting: the "Old Phoenix Part No." -> Valterra PF renumbering printed on every wholesale card (e.g. 61-5-0 -> PF187020; check list: the Old Phoenix
+    Part Number Index, split 240-254 pdf p7) - legacy-map v2 candidate (the brand owner's own renumbering), not loaded; PF60-1 "Streamway #970-20." printed
+    without "Replaces"; the industrial valve catalogue (two splits); Diamond 2016 / 2018 pages; 13 image-only pages (OCR); planogram spreads.
+  - Tests: `tests/test_valterra_oem_tables.py` (+2), `tests/test_valterra_replaces_phoenix.py` (2).
