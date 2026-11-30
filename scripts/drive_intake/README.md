@@ -2839,3 +2839,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - **REMIS Mobil product catalogue 2024 (EN)** held for the REMIS matrix reader (same layout as the held 2026-2027 splits; 193 numbers, 182 new);
     p41 "REMItop Vista 10059520 - Successor to the REMItop Streamline: 100% compatible" prints no Streamline number, so no supersession.
   - Families still `new`: agriest (2, French distributor), zadi 2024-25 (2; the 2026-27 splits are held for a Zadi reader), wm trost (1, distributor).
+- 30 Nov ~09:20-09:50 UK run (session_017XuwiPbCdMwRGC88T74qbj, :19): **10 PDFs + 2 CSVs registered** from Michael's folder (PDFs uploaded 09:13-09:14
+  UTC under laurencechayes@gmail.com, uploader not signed; manifest "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_ALKO_Thetford_STLA.md", every hash
+  equal; CSVs = Michael's Claude, message 165). Processed all 19 open files (12 new + the 7 left `new` by earlier runs): **8 done, 11 held; 4 new AL-KO
+  supersessions (same maker), 61 new AL-KO parts (59 identities + 2 old numbers created by the legacy publisher), 0 cross-maker links.** Results tab rows
+  A848:A864; messages **167** (reply to 165 / 166) and **169** (reply to 168, Michael's check of "Larry's PDF list" against the folder). DH key
+  `drops-2026-11-30-intake-pbcd-dh`; drops ab3ab3ca97ae32e4, 3dc7356da20c4c76, 8aceeb4dc122f374, 456b3be5e8b49deb, c2decac5c35aa87b (ETIs 811011 / 811678 /
+  811378 / 811825 / 811831), a8307c08accb19c2, d9763eed9c77e742 (Thetford N3000 Dec 2025, 2 splits), 7d847ed20d452247 (N4000 Aug 2025). No new readers.
+  - **AL-KO change notes -> legacy-map v2** (English sheets, "POS n WAS ..."): 811011 rev B change 16151 "POS 19 WAS 354259, POS 25 WAS 702121" (354259 ->
+    204549 new; 702121 -> 647287 already published from 811174's German note of the same change); 811678 rev B change 22059 "POS.22 WAS 1651270" -> 1652821
+    wheel bolt (Baldinger BT 16250 axle sheet); 811378 rev A release (change column FREIGABE) "2072400202 was 602692" (the note names both numbers; AL-KO
+    602692 is not the Airstream 602692 already in the DB - the publisher matches by brand); 811825 rev C / 811831 rev B change 31238 "Breakaway cable No.
+    1356034 was 209385." (one claim, two evidence rows; the newest other sheets in the DB still printing 209385 are 2013, older than the change).
+  - **Thetford N3000 / N4000 2025 editions**: thetford_eu_spare_list.py + cell guard unchanged, plus a run filter that drops rows with unbalanced brackets
+    (cut-off "(production date: > July" descriptions), a one/two-letter bracket note ("690152107" + "[R]" = a number wrapped onto two lines; the page
+    prints 690152107R) and rows whose number came out of an italic "(old SR 691101 is not available anymore)" note (the reader made a 691101 row with
+    note "(old SR is not"). Every agreed number was already a Thetford part (286 rows re-evidenced, 0 new). Not read: N4000 p33 control panel (072323,
+    692244, 692245, 69288727 still missing from the DB - same one-line-header gap as the held older N4000 list).
+  - **Data fix for Larry (not done):** the older N4000 list (doc c67fffe17310da76, p11) created a Thetford part **"690152107"** from the same wrapped cell
+    (evidence quote "690152107 | Frameless [R] ..."); the real number is 690152107R (also a part). Left in place: removing / merging a part needs a decision.
+  - Held: both **Carefree CSVs** (cited web PDFs not in the folder; the web-fetch permission request goes unanswered in a scheduled run - tried once via
+    the web-fetch agent, refused, not bypassed; Michael's ChatGPT also got 403 in 166); **WM Trost** compendium (distributor's re-typed ETI lists, AL-KO
+    numbers printed with spaces + Knott / BPW pages, no change notes); **ST.LA Group No 11** (2 splits = the held STLA 2011 catalogue); **Zadi 2024-25**
+    (2 splits, with the held 2026-27 splits for a Zadi reader); **Agriest 2024-25** (2 splits, distributor stock numbers only).
+  - **Times again:** this run first stamped register notes, the Results tab and the supplied-drops commit message ("~09:55 UK") 10-20 minutes ahead of
+    the real time (guessed instead of read). Register notes and Results stamps were corrected from `date`; the supplied-drops commit message was left.
+    Message 169's title time was corrected seconds after creation. Run `date` before every timestamp.
