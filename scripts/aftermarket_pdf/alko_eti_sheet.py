@@ -6,7 +6,9 @@ A logical row is one Pos / Item cell (a merged Pos cell can span several number 
   - one number in the row: name = every description line of the row, joined;
   - several numbers: each number needs a description line on its own baseline (its variant, e.g. "iH=90:27") and the row
     needs at least one description line on no number's baseline (the base, e.g. "Umlenkhebel mit Gelenkkopf ... montiert");
-    name = base + " - " + variant.  Anything else (variant text glued onto the base line, two-line sub-cells) is held.
+    name = base + " - " + variant.  If there is no such base line, glued_base() accepts the case where the variants are printed
+    RIGHT-aligned and the base only once, left of them on the first line ("MOUNTABLE BOWDEN CABLE 350 / 546 LONG" over
+    "530 / 726 LONG"; added 30 Nov 2026).  Anything else (centred variants, two-line sub-cells) is held.
   - footnote markers ("*", "+", "++", "** **") in a description or number cell hold the row: their meaning is a sheet note.
   - rows with no number (order-by-stamp notes such as "Bestellung siehe Einprägung Zn.-Nr. AE") are skipped; rows whose
     description cell is empty are held.
@@ -61,16 +63,43 @@ def name_row(desc_words, num_words):
     nl = lines_of(nums)
     if len(nl) != len(nums):
         return [], [(w[4], "two numbers on one line", dtext) for w in nums]
-    used, var = set(), {}
+    used, var, idx = set(), {}, {}
     for yc, ws in nl:
         hit = [i for i, (dy, _) in enumerate(dl) if abs(dy - yc) <= 3]
         if len(hit) != 1:
             return [], [(w[4], "number without its own description line", dtext) for w in nums]
-        used.add(hit[0]); var[ws[0][4]] = clean(" ".join(w[4] for w in dl[hit[0]][1]))
+        used.add(hit[0]); var[ws[0][4]] = clean(" ".join(w[4] for w in dl[hit[0]][1])); idx[ws[0][4]] = hit[0]
     base = clean(" ".join(" ".join(w[4] for w in ws) for i, (_, ws) in enumerate(dl) if i not in used))
     if not base:
-        return [], [(w[4], "variant lines without a separate base line", dtext) for w in nums]
+        glued = glued_base(dl)
+        if glued is None:
+            return [], [(w[4], "variant lines without a separate base line", dtext) for w in nums]
+        base, variants = glued
+        return [(n, f"{base} - {variants[idx[n]]}") for n in var], []
     return [(n, f"{base} - {v}") for n, v in var.items()], []
+
+
+def glued_base(dl, tol=2.0, right_tol=6.0):
+    """Variant text glued onto the base line (ETI 811712: "MOUNTABLE BOWDEN CABLE 350 / 546 LONG" over "530 / 726 LONG",
+    "BRAKING PLATE LEFT 2051 AAA" over "RIGHT 2051 AAA").  Every description line is a number line, the variants are printed
+    RIGHT-aligned in the cell and the base is printed once, left of the variant column, on the first line only.
+    -> (base, [variant per description line]) or None.  Accepted only when: the lines' right edges agree within right_tol;
+    the first line splits where its words reach the leftmost start of the other lines (within tol), with at least one word on
+    each side; and the base's last word ends left of that start (no overlap, so no word could belong to either part)."""
+    if len(dl) < 2:
+        return None
+    first, rest = dl[0][1], [ws for _, ws in dl[1:]]
+    rights = [ws[-1][2] for _, ws in dl]
+    if max(rights) - min(rights) > right_tol:
+        return None
+    m = min(ws[0][0] for ws in rest)
+    k = next((i for i, w in enumerate(first) if w[0] >= m - tol), None)
+    if not k:
+        return None
+    if first[k - 1][2] > m - 1.0:
+        return None
+    base = clean(" ".join(w[4] for w in first[:k]))
+    return base, [clean(" ".join(w[4] for w in first[k:]))] + [clean(" ".join(w[4] for w in ws)) for ws in rest]
 
 
 def headers(words):

@@ -2475,3 +2475,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     The catalogue calls the BT-6 tank / HE elements replacements "for the Truma Therme TT2" by model only - no Truma number, no link.
   - Manifest leads not used (dealer / retailer web pages, not in any uploaded PDF): AL-KO drawbar arms -> 1335378 / 1335379 / 1650356 / 1652401,
     704439 -> 706481, Sanymo HE300B <-> Truma 40050-14200 (HEATEK web shop), Whale EP1642 <-> Truma 46040-01, Truma PCB and Flojet supersessions.
+- 30 Nov ~03:00 UK run (session_017XuwiMksk22JnoH6R6YKgj, :49): **nothing new in Drive** since the :19 run's 02:20 registrations (only message
+  146 and the Source log changed). Held-file re-check instead: **`alko_eti_sheet.py` `glued_base()`** - multi-number rows whose variants are printed
+  RIGHT-aligned with the base name only once, on the first number's line ("MOUNTABLE BOWDEN CABLE 350 / 546 LONG" over "530 / 726 LONG",
+  "BRAKING PLATE LEFT 2051 AAA" over "RIGHT 2051 AAA"). Accepted only when the lines' right edges agree within 6 pt, the first line splits where the
+  other lines start (within 2 pt) and the base's last word ends left of that start; centred variants (811712 auto-reverse lever / wheel bolts) stay
+  held. Test `tests/test_alko_eti_glued_base.py`. Re-ran old vs new reader over 27 ETI sheets read with this reader: 8 sheets gain rows, the other 19
+  none. **64 rows loaded as supplements** (only rows whose number is not yet in that document's rows, n after the earlier max; earlier rows
+  untouched) under the existing drop names 1a6a73b93bad619d (811712, +14), 19a9470aecd63006 (811214, +10), 8d2e7f4fd010c059 (811469, +12),
+  934262e90668afa0 (811966, +10), 436c277e02b5037b (811968, +10), fcc34a1e8e264260 (811958, +4), 8627c7454f602620 (811295, +2),
+  dfb2c93708778fde (811874, +2): **5 new AL-KO parts** (1650403 / 1650404 braking plates, 1650468 / 1650469 adjusting levers L/R 2051 AAA, one of the
+  811295 Distanzbuchse pair 625660 / 647747), 59 existing evidenced; every non-Bowden new row checked on the rendered sheet. Re-queued drops were
+  re-keyed to the new DH key `drops-2026-11-30-intake-0349-eti-dh` (`update supplied_drops_v1 set key_id = ..., status = 'queued', request_id = null`;
+  the old keys belong to other sessions) - an update alone runs unattended, no confirmation needed. Results tab rows A660:A667.
+  - Still held on 811712: adjusting screws L/R (description wraps over two lines, number centred between them), auto-reverse lever and wheel bolts
+    (centred variants), item 20 brake drums / spare-parts set, footnote rows (+, ++, ** **).
