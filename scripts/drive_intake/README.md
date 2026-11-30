@@ -2980,3 +2980,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Supplement 2024 5.44 MB, "CTC RV-caravan&leisure-2026" 33.7 MB) are in Michael's My Drive root, not in the folder and not visible to Larry's account
     (metadata lookup: not found) -> not registered; register them when they appear in the folder (over 10 MB -> needs_split). The CTC file is probably the
     Coast to Coast 2026 catalogue already read in four splits.
+- 30 Nov ~11:50-12:15 UK run (session_017XuwiMx7RKt7o6GZTfarng, :49): **5 new PDFs registered** from Michael's folder (the five files message 175
+  listed are now in the folder, parent 12ol5..., created there 11:33 UTC): "Valterra - OEM - 2020-2021.pdf" and "Valterra-Supplement-Catalog-2024.pdf"
+  (`new`), "valterra-RV plumbing catalog- year unknown.pdf" (68.2 MB), "Valterra-RV Aftermarket-2021-.pdf" (18.8 MB) and "CTC RV-caravan&leisure-2026.pdf"
+  (33.7 MB; probably the Coast to Coast 2026 catalogue already read in four splits, original SHA-256 per source.txt d784f563...) as `needs_split`.
+  `family` is generated from the title, so the supplement got its own family ("valterra-supplement-catalog-2024.pdf"). **2 done, 293 new Valterra parts,
+  16 existing evidenced, 0 cross-maker links.** DH key `drops-2026-11-30-intake-mx7r-dh`. Results tab rows A356:A360 (appending with range `A1` lands in
+  the empty band A356:A390, not after the last row ~A890 - pass a range near the end next time).
+  - **New reader `scripts/aftermarket_pdf/valterra_oem_tables.py`** (test `tests/test_valterra_oem_tables.py`): Valterra OEM / Supplement catalogues'
+    ruled tables "part | description | Ctn. Qty. | Retail" under a Calibri-Bold 18-22 pt heading. Pass A pymupdf words + dict spans, pass B pdfplumber
+    words of `dedupe_chars()`; same row rule (quantity cell near the Ctn. x, price cell near Retail x: "$61.16", "$ 154.48" (two words) or bare
+    "11.65"). The part column x = mode of the last leading part-number-shaped word per row (photo labels can stand left of the number on the same
+    baseline, or right of the price); the description ends at the row's quantity cell (the header text starts over the description column);
+    wrapped lines at the description indent continue the row (a photo label's own line in between is skipped). Headings are printed twice
+    (shadow copy colour 0x000000, sometimes cut "Assemblie" + "s"): pass A drops black spans and identical bbox+text, pass B dedupes chars;
+    two-line headings join (same x, <= 30 pt below, even when the other half of a spread prints a heading in between); the page band
+    (FuturaStd / Gibson) is not a heading. Spreads (page width > 900) are read half by half. Soft hyphens: pymupdf "Alumi­ num" joined,
+    pdfplumber "Alumi- num" compared equal. Name = "<heading> - <row description>". Index pages (Part# | Page#) are read as the check.
+  - Valterra OEM Catalogue 2020-2021 (21 pp): 236 rows, both passes agree on all, equal to the 236 index numbers exactly -> drop 31874cb95eb1862d,
+    source `valterra-oem-catalogue-2020-2021-drive-supplied`: 220 new, 16 evidenced. Rendered pp 3, 4, 6, 7, 11, 14, 15 checked.
+  - Valterra Supplement Catalog 2024-2025 (9 PDF pages of spreads): 77 rows agree; all part-number tokens on the table pages read except the
+    catalogue code M2024RV -> drop 3c61a0aa248a02ae, source `valterra-supplement-catalogue-2024-2025-drive-supplied`: 73 new. Held at drop-building:
+    DG72410VP / DG72410WVP and DG72411VP / DG72411WVP (each pair printed with one name). "Fits Dometic WH-6GEA" (bug screen) = fitment, name text only.
+  - No cross-maker statements in either catalogue. Waiting on Larry / Michael: "pp NNN-NNN" copies under 10 MB of the three large files.
