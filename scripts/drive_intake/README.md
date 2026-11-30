@@ -2341,3 +2341,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (2021 edition prints no "C-" prefix; DB and 2023 edition have C-3000073 with the same text) and Truma "60010-0500" (DB 60010-05000, same item).
     Those 7 parts were set `state='withdrawn'` and their `supplied_document_rows_v1` rows `held`; nothing corrected.
   - Held: Reimo 2025 Water/Sanitary chapter x4 (Reimo article numbers + prices only), Swift 2024 / 2025 handbooks (fitment).
+- 30 Nov ~00:20 UK run (session_017XuwiM67rC3qUvFngNGQkP, :19): **16 PDFs + 1 CSV registered** from Michael's folder (PDFs uploaded 00:12-00:14
+  UTC under laurencechayes@gmail.com with the unsigned "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_Enduro_Thule_Crusader.md"; every hash
+  matches the manifest; message 139 confirms Michael's ChatGPT uploaded nothing, so notes say "uploader not signed"). 17 processed: 7 done,
+  10 held. **185 new parts (Enduro 109, Thule 56, AL-KO 20), 2,104 rows loaded, no cross-maker links.** Key `drops-2026-11-30-intake-m67-dh`
+  (6 drops). Results tab rows A597:A613; message 140 (reply to 139).
+  - **New maker `Enduro`** (EAL GmbH, Wuppertal; caravan movers / AutoSteady). **`scripts/aftermarket_pdf/enduro_spare_parts.py`**: catalogue
+    99472 (03/2019), rows "<callout> <Bezeichnung> Art.-Nr. <n>" (callout split off at a gap > 8 pt), group heading = last line starting left of
+    the callout column, model block top right (model in 18 pt + superscript "+" / "SMART" joined without a space, then "Art.-Nr." of the
+    complete mover -> row "Enduro EM303+"). Slash shorthand (90908/9, 90737/38, 90449R/S, "90902/91231 alt/neu") held, numbers printed with
+    two descriptions (8) not loaded, Montageset pages 22-23 (qualifier before Art.-Nr.) held. Source `enduro-ersatzteile-katalog-2019-drive-supplied`.
+  - **`scripts/aftermarket_pdf/alko_mover_brochure.py`**: AL-KO "Rangierhilfen MAMMUT und RANGER" 499 796 D (08/2022) Übersicht tables
+    (Typ | [Achsen] | Gewicht | Best.-Nr.; table footnote kept in the section) and the Montagezubehör table (row band = midpoints between
+    numbers; "empfohlen für MAMMUT / RANGER" X / – kept in the name). 16 new AL-KO parts. Source `alko-rangierhilfen-mammut-ranger-2022-drive-supplied`.
+  - **`scripts/aftermarket_pdf/thule_infotec_kits.py`**: Thule InfoTec 2020-05 accessory pages: article-number box lines ("307063 Thule Awning
+    Fixation Kit TO 1200"), the TO 5200 LED rail LENGTH x WHITE / ANODISED / ANTHRACITE matrix, the windslip "AWNING TENT LENGTH" label row.
+    The QuickFit overview grid ("307205 | 307206" under awning types) is fitment and not read; curtain sets and running-text numbers held.
+    43 new Thule parts. Transformation Kit 309623 (Thule profiles -> Omnistor 5002/5500/5800) and Fiamma fixation kit 307061 are fitment, not
+    `replaces_with_kit` (no numbered part replaced). Tests for the three readers: `tests/test_mover_infotec_enduro_readers.py`.
+  - Unchanged readers: alko_eti_sheet.py (ETI 811529: 37 rows, 4 new; 811023: 15 rows, 8 held), thule_spare_parts_price_list.py (complete
+    Thule 2020 list, Rose Awnings copy: 1,780 numbers, 13 new, 151 two-description numbers not loaded; source
+    `thule-spare-parts-list-2020-rose-awnings-drive-supplied`).
+  - Held: AL-KO ETI 811267 / 811135 (2003 German "Ersatzteilliste" layout like 811158: Pos. | Benennung | Zeichnungs-Nummer, spaced numbers,
+    no ruled grid, weight-variant prefixes "bis 750 kg: 586 406" in the number cell; ~7 numbers new in all three sheets - a reader of that layout,
+    or current ruled-table editions, would finish them; 811267's "287 283" inside the 247 281-290 Bowden-cable run is not loaded without a
+    second source). Crusader Products "The Bigger Red Book 2025" x8 (UK retail distributor: Crusader "Code:" stock numbers; maker numbers
+    only inside product names, Thetford model names N4080E / T2090C mixed with SSPA02xx spare numbers - needs a per-maker product-block reader).
+  - Atwood water-heater xref CSV (Michael's Claude): 3 note rows, nothing to confirm; 91420 -> 91504 already published from the Atwood 2007 manual.
+  - Manifest leads not used: dealer-web supersessions (Dometic 4460000016/17 -> 4460004067, Knott 28748C02 -> 401598C002) and Filtapac for
+    Carver 46810-01 (Crusader p105 prints "ideal as a replacement for the Mk II Carver filter" with no Carver / Truma number; F101 is a Crusader
+    "Code:"; the OEM number comes from a retailer web page).
