@@ -2630,3 +2630,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     mit Kugelscheibe), both passes agree on all 56 cells. Loaded as **56 AL-KO identities only**: this sheet prints NO label for the second number
     of each cell (05.089.33.74.0 ...), unlike 827030 etc. ("Sach-Nr. BPW-FZT"), so it is not read as BPW (no brand inferred, whatever the manifest
     says). The 56 BPW-looking pairs wait for a labelled copy (German 827029_de?) or Larry's decision.
+- 30 Nov ~05:20 UK run (session_017XuwiNRzD4USLG26vD1x7k, :19): **22 PDFs registered** from Michael's folder (uploaded 05:16-05:19 UTC
+  under laurencechayes@gmail.com, uploader not signed; "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_Triplelock_Seitz_Dometic.md" at 05:20
+  lists every hash and all 11 checked match). Processed 10: **6 done, 4 held** (plus 3 read and released); **46 new cross-maker links** (13 Dometic -> Thetford,
+  33 BPW -> AL-KO), **69 new parts**. Results tab rows A735:A744; message **154** (reply to 153). No new readers.
+  - **Dometic swap guide January 2024** (`24-br-swap-guide-2024-en.indd`, 12 square pages): `dometic_swap_guide.py` unchanged, 11/11 cards agree
+    (pp 4, 5, 8, 9; images checked). Source `dometic-swap-guide-2024-drive-supplied`. Staged without a payload: 10 card tuples + 61 (card, printed,
+    number, variant) tuples in a VALUES CTE, qualifiers built in SQL (~10 KB instead of 350 KB of generated SQL). 39 published: 13 new claims
+    (RMS 10.5T 9600027101, RMD 10.5(T) 9600014843, RC 10.4T 90 9600028400 with T1090 / T2090 floor / eye-level variants in `qualifiers.variant`),
+    24 rows matched claims already published from the 2026 guide; publisher created the 3 SKUs from `aftermarket_label`. **Held 4 cards: SKU
+    already in the DB under another model name** - 9600027116 printed RMS 10.5XT (DB RMS 10.5XP, created from the 2026 guide), 9600027265
+    RMD 10.5X(T) (DB RMD 10.5XG), 9600050528 RCD 10.5E (DB RCD 10.5ET), 9600050530 RCD 10.5XE (DB RCD 10.5XET). Asked Michael's ChatGPT for a
+    Dometic SKU list. The "*Replacement Kit needed (9600025974)" note on the RML 10.4(T) / RCL 10.4ET cards is artwork (not in the text layer)
+    and Dometic-only, so not staged. Compressor cards carry the p7 note (external ventilation grids must be closed).
+  - **AL-KO BPW ETI 827035 / 827038 / 827083 / 827091 / 827099**: `alko_eti_parts_list.py` (+ `--variants`) unchanged; 92 rows inserted inline
+    into `legacy_number_map_v1` (VALUES CTE, `distinct on (eti, mat, sach)` for numbers printed twice on a sheet), one `legacy_map_documents_v1`
+    row each (source `alko-eti-parts-lists-bpw-fzt-drive-supplied`), `publish_legacy_number_map_v2` per sheet: 33 new claims, 66 new parts,
+    118 existing evidenced. Gate: 02.3310.04.00 = 4018618 (827083, 827091) but 701422 (827099) -> all three held; no conflict with the DB map.
+    827038's footer prints 827030_en (kept as `qualifiers.footer_eti_printed`).
+  - Held: Leisure Spares Dometic (Seitz) window stays (headerless retailer tables, one maker), Pipe Trailers price list 2016 (seller codes;
+    BCHB0312 -> BCHB0313 is the trailer maker speaking), Dimatec 2014 (2 splits, order codes as in the 2024-2025 edition).
+  - Released to `new` with notes for the next run: Truma Ultraflow (read, 3 new parts, waits for a drop), AL-KO ETI 811746 (5 rows agree, waits
+    for a drop), AL-KO ETI 811544 (`alko_eti_sheet.py` pass A finds 0 rows on this 2012 Kötz sheet). Not touched: Fiamma x3, MPK x2, Nugent x3,
+    REMIS rooflights 2019-2020.
+  - Manifest leads not used: Herb / Stabilus 003170 for BPW 02.3722.59.00, Whale EP1642 for Truma 46040-01 (retailer pages), Valeryd 4010204A
+    (own-brand class, Larry's decision).
