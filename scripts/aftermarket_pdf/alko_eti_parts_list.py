@@ -146,8 +146,121 @@ def read(path, held=None):
     return agreed, disagree
 
 
+def _variant_cells_a(path):
+    """Pass A for multi-number cells: every material number word with the Sach-Nr. directly below it and the
+    description words on its own baseline. The base name is the left-aligned start of the cell's first line, up to
+    the first gap > 9 pt (variant text is right-aligned beside each number: "Bremstrommel    98x4 M12x1,5 bis 1350kg");
+    a later line that starts at the description column's left edge is a full name of its own."""
+    out = {}
+    doc = pymupdf.open(path)
+    for pi, page in enumerate(doc):
+        words = page.get_text("words")
+        heads = [w for w in words if w[4] in POS_HEAD]
+        for h in heads:
+            x0h = h[0]
+            same = [w for w in words if abs(w[1] - h[1]) < 12 and w[0] > x0h]
+            mats = [w for w in same if w[4] in NUM_HEAD] or [w for w in same if w[4] in ("Material-Nr.", "Material-No.")]
+            bez = [w for w in same if w[4] in DESC_HEAD]
+            if not mats or not bez:
+                continue
+            shift = 4 if mats[0][4] in NUM_HEAD else 6
+            mx = min(mats, key=lambda w: w[0] - x0h)[0] - shift
+            bx = min(bez, key=lambda w: w[0] - x0h)[0]
+            nxt = [w[0] for w in heads if w[0] > x0h + 20 and abs(w[1] - h[1]) < 12]
+            right = min(nxt) - 2 if nxt else mx + 90
+            anchors = sorted([w for w in words if POSNUM.match(w[4]) and x0h - 15 < w[0] and w[2] < bx - 2
+                              and w[1] > h[3] + 2], key=lambda w: w[1])
+            for i, a in enumerate(anchors):
+                top = a[1] - 1
+                if i + 1 >= len(anchors):
+                    continue  # last row of a column: no safe bottom edge
+                bottom = anchors[i + 1][1] - 1
+                cell = [w for w in words if top <= w[1] < bottom and bx - 3 <= w[0] < right]
+                nums = sorted([w for w in cell if w[0] >= mx], key=lambda w: w[1])
+                mws = [w for w in nums if MAT.match(w[4])]
+                if len(mws) < 2:
+                    continue
+                desc = [w for w in cell if w[0] < mx]
+                first = sorted([w for w in desc if abs(w[3] - mws[0][3]) < 2], key=lambda w: w[0])
+                if not first or abs(first[0][0] - bx) > 3:
+                    continue
+                base = [first[0]]
+                for w in first[1:]:
+                    if w[0] - base[-1][2] > 9:
+                        break
+                    base.append(w)
+                base_txt = " ".join(w[4] for w in base)
+                rows = []
+                for m in mws:
+                    below = [w for w in nums if 4 < w[1] - m[1] < 12 and not MAT.match(w[4])]
+                    sn = sach(below[0][4]) if len(below) == 1 else None
+                    line = sorted([w for w in desc if abs(w[3] - m[3]) < 2], key=lambda w: w[0])
+                    if m is mws[0]:
+                        var = [w for w in line if w not in base]
+                        name = base_txt + (" " + " ".join(w[4] for w in var) if var else "")
+                        full = " ".join(w[4] for w in line)
+                    elif line and abs(line[0][0] - bx) <= 3:
+                        name = full = " ".join(w[4] for w in line)
+                    else:
+                        full = " ".join(w[4] for w in line)
+                        name = base_txt + (" " + full if full else "")
+                    rows.append({"material_number": m[4], "bpw_fzt_number": sn,
+                                 "sach_printed": below[0][4] if len(below) == 1 else None,
+                                 "line": _norm(full), "description": _norm(name)})
+                out[(pi + 1, _pos(a[4]))] = rows
+    return out
+
+
+def _variant_cells_b(path):
+    out = {}
+    with pdfplumber.open(path) as pdf:
+        for pi, page in enumerate(pdf.pages):
+            for t in page.extract_tables():
+                hdr = next((i for i, r in enumerate(t) if r and (r[0] or "").strip() in POS_HEAD), None)
+                if hdr is None:
+                    continue
+                h = t[hdr]
+                groups = [j for j, c in enumerate(h) if (c or "").strip() in POS_HEAD and j + 2 < len(h)
+                          and (h[j + 1] or "").strip() in DESC_HEAD and (h[j + 2] or "").startswith("Material")]
+                for r in t[hdr + 1:]:
+                    for j in groups:
+                        if len(r) <= j + 2 or not POSNUM.match((r[j] or "").strip()):
+                            continue
+                        nums = [x.strip() for x in (r[j + 2] or "").split("\n") if x.strip()]
+                        lines = [_norm(x) for x in (r[j + 1] or "").split("\n") if x.strip()]
+                        out[(pi + 1, _pos(r[j].strip()))] = {"nums": nums, "lines": lines}
+    return out
+
+
+def read_variants(path):
+    """Multi-number cells read by both passes. A cell is accepted only when pass B's number cell is exactly
+    material, Sach-Nr., material, Sach-Nr. ... in pass A's order and pass B's description lines equal pass A's
+    lines number by number. Returns (rows, held)."""
+    a, b = _variant_cells_a(path), _variant_cells_b(path)
+    rows, held = [], []
+    for k, ra in a.items():
+        rb = b.get(k)
+        exp = []
+        for r in ra:
+            exp += [r["material_number"], r["sach_printed"]]
+        ok = (rb is not None and all(r["bpw_fzt_number"] for r in ra) and rb["nums"] == exp
+              and len(rb["lines"]) == len(ra) and all(rb["lines"][i] == ra[i]["line"] for i in range(len(ra))))
+        if not ok:
+            held.append({"key": k, "a": ra, "b": rb})
+            continue
+        for i, r in enumerate(ra):
+            rows.append({"page": k[0], "pos": k[1], "variant_index": i + 1, "description": r["description"],
+                         "printed_line": r["line"], "extra": "", "material_number": r["material_number"],
+                         "bpw_fzt_number": r["bpw_fzt_number"], "sach_printed": r["sach_printed"]})
+    return rows, held
+
+
 if __name__ == "__main__":
     held = []
+    if "--variants" in sys.argv:
+        vr, vh = read_variants(sys.argv[1])
+        print(json.dumps({"rows": vr, "held": vh}, ensure_ascii=False, indent=1))
+        sys.exit(0)
     agreed, disagree = read(sys.argv[1], held)
     if "--json" in sys.argv:
         print(json.dumps({"rows": agreed, "disagree": disagree, "held": held}, ensure_ascii=False, indent=1))
