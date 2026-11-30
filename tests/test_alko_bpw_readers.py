@@ -16,6 +16,23 @@ class EtiNumberShapesTest(unittest.TestCase):
         self.assertEqual(eti.SACH.match("(03.320.10.02.0)").group(1), "03.320.10.02.0")
         self.assertIsNone(eti.SACH.match("02.1801.59.10"))  # brackets are part of the printed form
 
+    def test_bare_sach_number_and_english_headers(self):
+        # 30 Nov: ETI 827090 prints the Sach-Nr. without brackets; English sheets use Item / Description / (Part-No.
+        self.assertEqual(eti.sach("02.5022.06.13"), "02.5022.06.13")
+        self.assertEqual(eti.sach("(03.302.21.75.0)"), "03.302.21.75.0")
+        self.assertIsNone(eti.sach("1860821"))
+        self.assertIsNone(eti.sach("-"))
+        self.assertIn("Item", eti.POS_HEAD)
+        self.assertIn("Description", eti.DESC_HEAD)
+        self.assertIn("(Part-No.", eti.NUM_HEAD)
+
+    def test_item_numbers_with_letter(self):
+        self.assertTrue(eti.POSNUM.match("448a"))
+        self.assertTrue(eti.POSNUM.match("13a"))
+        self.assertEqual(eti._pos("55a"), "55a")
+        self.assertEqual(eti._pos("441"), 441)
+        self.assertIsNone(eti.POSNUM.match("444 / 444a"))
+
     def test_replacement_note(self):
         m = eti.REPL.search("KUGELKUPPLUNG ZKB 1,0-1-A (ERSATZ DURCH POS.1)")
         self.assertEqual(m.group(1), "1")

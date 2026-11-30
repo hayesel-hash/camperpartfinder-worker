@@ -2566,3 +2566,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Held-file re-check: no held file became loadable - the remaining cross-maker holds all wait for Larry's decisions (own-brand sellers, base-vehicle
     scope, TRP REF# / DX#, Rulquin, Robertshaw, Dexter short forms, Dometic / Fiamma number formats); the Thetford T-series holds would add evidence
     only (every held number already exists).
+- 30 Nov ~04:20 UK run (session_017XuwiLspRQuP4grzjibiNd, :19): **21 PDFs + 1 CSV registered** from Michael's folder (PDFs uploaded 04:20-04:23 UTC
+  under laurencechayes@gmail.com, uploader not signed - Michael's ChatGPT says in 151 it signs its own manifests; the unsigned
+  "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_BPW_WAP_COMET.md" followed at 04:25 and every hash checked matches. The COMET accessories
+  catalogue was re-split while uploading: Drive file 1KwAsIbP... was renamed "pp 001-010" and got new bytes, "pp 011-020" followed - register a
+  split only after its title / size stop changing). Processed 13: **10 done, 3 held; 137 new verified BPW -> AL-KO claims (legacy renumbering),
+  272 new parts, 242 existing parts evidenced.** COMET Pumpen (9 files) claimed, looked at and released to `new` with layout notes for the :49
+  run. Results tab rows A712:A724; message **152** (reply to 150 / 151). DH key `drops-2026-11-30-intake-lspr-dh`.
+  - **`alko_eti_parts_list.py` extended** for the AL-KO BPW ETI 8270xx sheets: English headers (Item | Description | Material-No. (Part-No.
+    BPW-FZT)); Sach-Nr. printed without brackets (827090) via `sach()` / `SACH_BARE`, printed form kept in `sach_printed`; item numbers with a
+    letter ("448a"); headers with only "Material-Nr." (827030: number column starts 6 pt left of it); pass B finds the header row anywhere in the
+    pdfplumber table (these sheets give ONE 6-column table with an empty first row) and reads every Pos./Item column group. Cells with several
+    material numbers (variants: left / right, blau / schwarz, drum sizes, wheel bolts) or "-" are returned in `held`. Tests in
+    `tests/test_alko_bpw_readers.py`.
+  - **Cross-sheet gates before staging** (the sheets contain copy errors): a Sach-Nr. printed with two material numbers in the batch or in
+    `legacy_number_map_v1`, a pair printed with opposite descriptions (DIN- vs NATO-Öse, blau / schwarz with English blue / black mapped to German,
+    M10 vs M12) -> every row of that pair held (17 pairs, 44 rows; e.g. 827002 prints 1860788 for both the EM220R-B coupling and the NATO eye,
+    4017103 is the DIN eye on 827002 but the NATO eye on 827004, 02.1801.74.10 is 1861423 on 827002/003 but 1860797 on 827004, 827031 pos 24 an M10
+    nut with the M12 nut's Sach-Nr.). Part names come from the German sheets where the pair is printed there.
+  - Loaded as an encrypted payload (`supplied-drops/legacy-731135a45eb80a61.b64`, 257 rows) decrypted server-side into `legacy_number_map_v1`; one
+    `legacy_map_documents_v1` row per sheet (source `alko-eti-parts-lists-bpw-fzt-drive-supplied`), then `publish_legacy_number_map_v2(sha)` per
+    sheet (0 held by the function).
+  - Held: **827029** brake-cable matrix (lengths A / B x variant columns, AL-KO number over Sach-Nr. per cell) -> matrix reader; variant cells on
+    827030 / 031 / 032 / 039; 827003 pos 40-45 (AL-KO numbers with no Sach-Nr., identity-only). Lead not staged: 827030 change note A17118
+    "4014991 ersetzt durch 1337123" (AL-KO same-maker; no printed name for 4014991).
+  - **WAP Spare Parts Catalogue 2019** held for a dedicated reader: ~20 matrix layouts, no other maker named anywhere (no cross-maker links), WAP
+    not a DB maker. **COMET Pumpen** (9 files): own catalogues, no cross-maker statements; spec matrices (model column heads over article numbers
+    like 1500.13.00, variant row heads) -> identity rows via the supplied lane; new maker needed.
+  - Michael's Claude CSV "Dealer Parts Catalogue (trailblazerrvtc copy ...) - Section I ... - xref.csv": the same p315 row as the CSVs held on
+    27 / 29 Nov; confirmed again on PDF p7 of 1mLhG2Hg9EWUYZlr3Mdea5U7pCNyLox6j -> held (no maker named, "or", no publisher).
+  - **Time check:** the UK clock is GMT now; read `date` before writing times into titles / the Results tab (this run first wrote 05:05 / 0508
+    from a guess and corrected them to 04:36).

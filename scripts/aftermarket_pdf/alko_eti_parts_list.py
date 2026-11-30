@@ -14,6 +14,13 @@ A row is returned only when both passes agree on pos, material number, Sach-Nr. 
 Output JSON rows: page, pos, description, extra (second description line), material_number,
 bpw_fzt_number, note flags (e.g. "ERSATZ DURCH POS.n" -> replaced_by_pos).
 
+30 Nov 2026 extensions (ETIs 827002-827090): English sheets ("Item | Description | Material-No. (Part-No. BPW-FZT)");
+Sach-Nr. printed without brackets on some sheets (827090) -> SACH_BARE, the printed form is kept in `sach_printed`;
+item numbers with a letter ("55a"); pdfplumber returns both halves as ONE 6-column table whose header row is not the
+first row -> pass B finds the header row and reads every Pos./Item column group. Number cells holding several
+material numbers (variants such as 827032 item 84: three hub groups) or "-" instead of a material number are
+reported in `held`, never split or guessed.
+
 Usage: python3 -I alko_eti_parts_list.py <pdf> [--json]
 """
 import json, re, sys
@@ -23,33 +30,54 @@ import pymupdf
 
 MAT = re.compile(r"^\d{6,8}$")
 SACH = re.compile(r"^\((\d{2}\.\d{4}\.\d{2}\.\d{2}|\d{2}\.\d{3}\.\d{2}\.\d{2}\.\d)\)$")
+SACH_BARE = re.compile(r"^(\d{2}\.\d{4}\.\d{2}\.\d{2}|\d{2}\.\d{3}\.\d{2}\.\d{2}\.\d)$")
 REPL = re.compile(r"\(ERSATZ DURCH POS\.\s*(\d+)\)")
+POS_HEAD = ("Pos.", "Item")
+DESC_HEAD = ("Bezeichnung", "Description")
+NUM_HEAD = ("(Sach-Nr.", "(Part-No.")
+POSNUM = re.compile(r"^\d{1,3}[a-z]?$")
+
+
+def sach(tok):
+    """BPW-FZT Sach-Nr. from a printed token, bracketed or bare; None if it is not one."""
+    tok = tok.strip()
+    m = SACH.match(tok) or SACH_BARE.match(tok)
+    return m.group(1) if m else None
+
+
+def _pos(tok):
+    return int(tok) if tok.isdigit() else tok
 
 
 def _norm(s):
     return " ".join(s.split())
 
 
-def pass_a(path):
+def pass_a(path, held=None):
     out = []
     doc = pymupdf.open(path)
     for pi, page in enumerate(doc):
         words = page.get_text("words")
-        heads = [w for w in words if w[4] == "Pos."]
+        heads = [w for w in words if w[4] in POS_HEAD]
         for h in heads:
             x0h = h[0]
             # this half's columns: "Bezeichnung" and "Material-Nr." headers to the right of this Pos. header
             same = [w for w in words if abs(w[1] - h[1]) < 12 and w[0] > x0h]
             # "(Sach-Nr." starts the number column: the bracketed old number is wider than the material number
-            mats = [w for w in same if w[4] == "(Sach-Nr."]
-            bez = [w for w in same if w[4] == "Bezeichnung"]
+            mats = [w for w in same if w[4] in NUM_HEAD]
+            bez = [w for w in same if w[4] in DESC_HEAD]
+            shift = 4
+            if not mats:
+                # sheets whose header is only "Material-Nr." (827030: unbracketed Sach-Nr. right-aligned under it)
+                mats = [w for w in same if w[4] in ("Material-Nr.", "Material-No.")]
+                shift = 6
             if not mats or not bez:
                 continue
-            mx = min(mats, key=lambda w: w[0] - x0h)[0] - 4
+            mx = min(mats, key=lambda w: w[0] - x0h)[0] - shift
             bx = min(bez, key=lambda w: w[0] - x0h)[0]
             nxt = [w[0] for w in heads if w[0] > x0h + 20 and abs(w[1] - h[1]) < 12]
             right = min(nxt) - 2 if nxt else mx + 90
-            anchors = sorted([w for w in words if re.fullmatch(r"\d{1,3}", w[4]) and x0h - 15 < w[0] and w[2] < bx - 2
+            anchors = sorted([w for w in words if POSNUM.match(w[4]) and x0h - 15 < w[0] and w[2] < bx - 2
                               and w[1] > h[3] + 8], key=lambda w: w[1])
             gaps = sorted(b[1] - a[1] for a, b in zip(anchors, anchors[1:]))
             step = gaps[len(gaps) // 2] if gaps else 26
@@ -64,11 +92,14 @@ def pass_a(path):
                     else:
                         desc_lines.setdefault(round(w[3]), []).append(w[4])
                 lines = [" ".join(v) for k, v in sorted(desc_lines.items())]
-                if len(nums) != 2 or not MAT.match(nums[0]) or not SACH.match(nums[1]):
+                if len(nums) != 2 or not MAT.match(nums[0]) or not sach(nums[1]):
+                    if held is not None and nums:
+                        held.append({"page": pi + 1, "pos": _pos(a[4]), "cell": nums, "lines": lines,
+                                     "reason": "number cell is not exactly one material number + one Sach-Nr."})
                     continue
-                out.append({"page": pi + 1, "pos": int(a[4]), "description": _norm(lines[0]) if lines else "",
+                out.append({"page": pi + 1, "pos": _pos(a[4]), "description": _norm(lines[0]) if lines else "",
                             "extra": _norm(" ".join(lines[1:])), "material_number": nums[0],
-                            "bpw_fzt_number": SACH.match(nums[1]).group(1)})
+                            "bpw_fzt_number": sach(nums[1]), "sach_printed": nums[1]})
     return out
 
 
@@ -77,29 +108,34 @@ def pass_b(path):
     with pdfplumber.open(path) as pdf:
         for pi, page in enumerate(pdf.pages):
             for t in page.extract_tables():
-                if not t or not t[0] or (t[0][0] or "").strip() != "Pos.":
+                hdr = next((i for i, r in enumerate(t) if r and (r[0] or "").strip() in POS_HEAD), None)
+                if hdr is None:
                     continue
-                for r in t[1:]:
-                    if len(r) < 3 or not (r[0] or "").strip().isdigit():
-                        continue
-                    nums = (r[2] or "").split("\n")
-                    if len(nums) != 2 or not MAT.match(nums[0].strip()) or not SACH.match(nums[1].strip()):
-                        continue
-                    dl = [x for x in (r[1] or "").split("\n")]
-                    out.append({"page": pi + 1, "pos": int(r[0]), "description": _norm(dl[0]),
-                                "extra": _norm(" ".join(dl[1:])), "material_number": nums[0].strip(),
-                                "bpw_fzt_number": SACH.match(nums[1].strip()).group(1)})
+                h = t[hdr]
+                groups = [j for j, c in enumerate(h) if (c or "").strip() in POS_HEAD and j + 2 < len(h)
+                          and (h[j + 1] or "").strip() in DESC_HEAD and (h[j + 2] or "").startswith("Material")]
+                for r in t[hdr + 1:]:
+                    for j in groups:
+                        if len(r) <= j + 2 or not POSNUM.match((r[j] or "").strip()):
+                            continue
+                        nums = [x.strip() for x in (r[j + 2] or "").split("\n") if x.strip()]
+                        if len(nums) != 2 or not MAT.match(nums[0]) or not sach(nums[1]):
+                            continue
+                        dl = [x for x in (r[j + 1] or "").split("\n")]
+                        out.append({"page": pi + 1, "pos": _pos(r[j].strip()), "description": _norm(dl[0]),
+                                    "extra": _norm(" ".join(dl[1:])), "material_number": nums[0],
+                                    "bpw_fzt_number": sach(nums[1]), "sach_printed": nums[1]})
     return out
 
 
-def read(path):
-    a, b = pass_a(path), pass_b(path)
+def read(path, held=None):
+    a, b = pass_a(path, held), pass_b(path)
     ka = {(r["page"], r["pos"]): r for r in a}
     kb = {(r["page"], r["pos"]): r for r in b}
     agreed, disagree = [], []
-    for k in sorted(set(ka) | set(kb)):
+    for k in sorted(set(ka) | set(kb), key=lambda k: (k[0], str(k[1]).zfill(6))):
         ra, rb = ka.get(k), kb.get(k)
-        if ra and rb and all(ra[f] == rb[f] for f in ("material_number", "bpw_fzt_number", "description", "extra")):
+        if ra and rb and all(ra[f] == rb[f] for f in ("material_number", "bpw_fzt_number", "sach_printed", "description", "extra")):
             r = dict(ra)
             m = REPL.search(r["description"])
             if m:
@@ -111,12 +147,15 @@ def read(path):
 
 
 if __name__ == "__main__":
-    agreed, disagree = read(sys.argv[1])
+    held = []
+    agreed, disagree = read(sys.argv[1], held)
     if "--json" in sys.argv:
-        print(json.dumps({"rows": agreed, "disagree": disagree}, ensure_ascii=False, indent=1))
+        print(json.dumps({"rows": agreed, "disagree": disagree, "held": held}, ensure_ascii=False, indent=1))
     else:
         for r in agreed:
             print(r)
         print("agreed", len(agreed), "disagree", len(disagree))
         for d in disagree:
             print("DISAGREE", d)
+        for h in held:
+            print("HELD", h)
