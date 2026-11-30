@@ -2393,3 +2393,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     foundation brakes, jacks and jack repair-kit matrices, Levelegs, landing legs, pin boxes, gooseneck couplers), none in the DB under Dometic.
     Held for a BRAND decision (the Atwood -> Dometic alias fits the appliance business Dometic bought; the jacks / couplers line may need its own
     maker) and for about a dozen table layouts. Nothing staged.
+- 30 Nov ~01:20 UK run (session_017XuwiM4PfNoiPymTF22U8u, :19): **23 PDFs + 2 CSVs registered** from Michael's folder (PDFs uploaded 01:14-01:15 UTC
+  under laurencechayes@gmail.com with the unsigned "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_AL-KO_Boeckmann_Clydesdale.md"; every hash
+  matches; message 142 says Michael's ChatGPT uploaded nothing). 22 files processed + 3 held files finished: **223 new parts (AL-KO 132, Böckmann 91),
+  1,333 rows loaded, no cross-maker links.** Key `drops-2026-11-30-intake-m4pf-dh` (20 drops). Results tab rows A616:A639; message 143 (reply to 141 / 142).
+  - **`scripts/aftermarket_pdf/alko_ersatzteilliste.py`**: the old German AL-KO "Ersatzteilliste" ETI layout (1990s-2004: "ETI.-Nr.: 811 035", one or
+    two un-ruled tables "Pos. | Benennung | Ersatzteil-/Zeichnungs-Nummer", numbers in spaced groups "217 171 00 01" -> 2171710001). Header "Pos." is
+    the one on the number header's line (with "Benennung" between; "Pos." also occurs in descriptions). Rows from Pos tokens ("3.1", "22a"); the table
+    ends at the first gap > 15 pt whose next line does not start with a Pos token (blank lines between rows occur). Number-cell labels (DIN / NATO /
+    Italien / Ausf. A: / Links:) and variant parts after an 8 pt gap become " - <variant>"; rows whose multi-number naming is unclear are held.
+    pdfplumber decodes the diameter sign as U+02D8, pymupdf as U+2205 (stored as U+2205). Rows are written page-first (`page|n|number|desc|section`).
+    Test: `tests/test_alko_ersatzteilliste.py`. Used on 16 new ETIs + 811135 / 811158 / 811267 (held since 29-30 Nov for this layout) -> all `done`.
+  - Not loaded (held rows): 20888004 (811061, 8-digit "208 880 04" inside the 10-digit cable run), 287283 (811267, inside 247 281-290), numbers with two
+    names, DIN/NATO/Italien towing-eye rows whose description wraps onto the label lines, Bremsschild Ausf. A/B li/re, drum variants by load.
+  - **ETI 811284 change note "Pos. 11 374627/628 war 614128/129"** (AL-KO's own old -> new, slash shorthand): not staged in legacy-map v2 - waits for
+    Larry's OK to expand the shorthand; 614128 already exists from another document as a 75 mm ring coupling (check before any link).
+  - Böckmann Ersatzteilkatalog 2021 (149 pp): `boeckmann_catalogue.py` unchanged; 741 rows, 91 new (source `boeckmann-ersatzteilkatalog-2021-drive-supplied`).
+  - **Clydesdale Model 900 / 902 winch-trailer lists held for Larry**: "ZZ nnn <number>" codes embed other makers' numbers (ZZ 310 247286 = AL-KO cable);
+    "ZZ 310 247286 Brake Cable - Replaces ALKO 299712 threaded end cable. Requires new balance bar ZZ 310 1301" (M900 p13; M902 p11 247288 / 299714) is
+    shaped like `replaces_with_kit` with Clydesdale as publisher, but the replacing item is AL-KO's own ball-end cable, so it was not staged. Decision
+    needed: are Clydesdale ZZ codes Clydesdale identities? Column positions vary per page in M902.
+  - Michael CSVs: AP Products 2019 (62 AP Part# / "Suspa No." pairs) and Dometic p131 (tank "Repl. for <water-heater models>") held: this unattended
+    run's web-fetch agent got PROVENANCE_REQUIRED (the URL came from a CSV and needs an approval) - not retried, no curl. AP rows read as a seller
+    cross-reference unless the PDF says more; p131 is model fitment.
+  - Sheets: `append_values` on the Results tab INSERTS rows into the empty block at 356-379 (shifting everything below by 24). Fixed here with one
+    `moveDimension` (rows 356-379 -> after the last row). Use `update_values` at the row after the last filled row.
+  - SAS Products 2024-2025 hitch-lock / wheel-clamp catalogue (4 splits, family `sas products`) registered, not read (left `new`).
+  - `tests/test_drive_intake_pjo9_readers.py::WhaleRows::test_wrapped_title_held` fails on main before this run's changes (not touched here).
