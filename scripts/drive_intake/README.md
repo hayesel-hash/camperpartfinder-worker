@@ -3225,4 +3225,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     070841, 161112, 232319 (OCR misreads) and 121699 (row 53 prints 121669 under SW6PE and 121699 under SW6PER / SW6D / SW6DE with the same
     name - possible misprint, not resolved). Still held: 11 numbers whose passes disagree or whose names differ in the document (list in
     the register note). No cross-maker statements.
+  - **Dometic Electrolux CAL61 / CAL136 list re-examined, still held - HUMAN DECISION NEEDED (brand)**: the cover prints only "Electrolux"
+    (form 3100355.027, 5/89); no Electrolux manufacturer or alias exists, so nothing is attributed to Dometic by inference. pdf p5 (clean
+    150 dpi scan, two two-line columns) now reads with `dometic_ocr_number_matrix.py` (optional column-name argument; description start
+    learned from the word after the index): 40 rows confirmed on the page image, 9 already Dometic parts, 31 would be new. pdf pp 3 / 6 / 7
+    are Paper Capture "formatted text" pages (the displayed page is the recognised text, errors included) and stay held.
 

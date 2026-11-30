@@ -15,11 +15,17 @@ within 30 % of the column spacing of a column centre. A number whose centre lies
 a SPANNING cell (printed across two columns): the row is held, never assigned by guesswork. "See NOTE n" cells and
 dash runs carry no part number. A trailing "*" (footnote mark) is kept as "(marked *)" in the description.
 A row without its own index (e.g. the Tecumseh compressor line under 11) keeps the index above it.
+Also reads the Electrolux CAL 61 / CAL 136 list (5/89, pdf p5): the header model words are "61.005" / "136.005" (the line
+beside "Index#"; "CAL 61.001" etc. are on the line above), so the column names are given as an optional last argument and
+each must contain the model OCR found; descriptions there start under the end of "Index#", so the description column's
+left edge is learned from the word after each row's index number.
 
 Output rows (one per distinct number in a row): number, description, models the number is printed under. A number
 printed in every model column has no model note; otherwise "[applies to: <models>]". Only rows on which both passes give the
 same (index, description, cells) are kept; every kept row must still be checked on the rendered page image.
-usage: python3 -I dometic_ocr_number_matrix.py <pdf> <page> <out.json> "<section label>"
+usage: python3 -I dometic_ocr_number_matrix.py <pdf> <page> <out.json> "<section label>" ["<column 1 name>|<column 2 name>..."]
+       (column names for two-line headers, e.g. Dometic Electrolux CAL list pdf p5:
+        "CAL 61.001 / CAL 61.005|CAL 136.001 / CAL 136.005"; each must contain the header model OCR found)
        python3 -I dometic_ocr_number_matrix.py --labelled <pdf> <out.json> "<label>" <first n> <page>:<x0>,<y0>,<x1>,<y1> ...
        (note blocks / option boxes: "<text> <number>" lines; 59516 list: 5:30,688,330,756 5:330,688,600,756 4:325,650,602,760)
 """
@@ -36,7 +42,7 @@ import pymupdf  # noqa: E402
 from dometic_render_ocr_list import _render, _tsv, _clean  # noqa: E402
 
 NUM = re.compile(r"^\d{6,7}\.\d{3}\*?$")
-MODEL = re.compile(r"^\d{5}\.\d{3}$")
+MODEL = re.compile(r"^\d{2,5}\.\d{3}$")   # 59516.501; CAL 61.005 / CAL 136.005 (the header line beside "Index#")
 IDX = re.compile(r"^\d{1,2}$")
 DASHY = re.compile(r"^[-–—_~=]+$")
 
@@ -68,13 +74,23 @@ def read_page(page: pymupdf.Page, dpi: int, thresh: int | None, psm: int) -> dic
         return {"error": "no index header"}
     idx_x1 = max(w["x1"] for w in hidx) + 4 * s
     first_col_left = cols[0][0] - sp / 2
+    # where the description column starts, learned from the word right after each row's index number; on the
+    # Electrolux CAL list the descriptions start under the end of "Index#" and the fixed cut dropped their first word
+    starts = []
+    for r in rows[hi + 1:]:
+        for k, w in enumerate(r[:-1]):
+            if w["x1"] <= idx_x1 and IDX.match(w["t"]) and (r[k + 1]["x0"] + r[k + 1]["x1"]) / 2 < first_col_left:
+                starts.append(r[k + 1]["x0"])
+                break
+    starts.sort()
+    desc_cut = min(idx_x1, starts[len(starts) // 10] - 6 * s) if starts else idx_x1
     out, held, last_idx = [], [], None
     for r in rows[hi + 1:]:
         text = " ".join(w["t"] for w in r)
         if text.startswith("Customer") or text.startswith("NOTE"):
             break
         idx = [w for w in r if w["x1"] <= idx_x1 and IDX.match(w["t"])]
-        dw = [w for w in r if w["x0"] > idx_x1 and (w["x0"] + w["x1"]) / 2 < first_col_left]
+        dw = [w for w in r if w not in idx and w["x0"] > desc_cut and (w["x0"] + w["x1"]) / 2 < first_col_left]
         cw = [w for w in r if (w["x0"] + w["x1"]) / 2 >= first_col_left]
         if not dw and not cw:
             continue
@@ -153,7 +169,7 @@ def labelled_numbers(page: pymupdf.Page, clip: tuple, dpi: int, thresh: int | No
     return out
 
 
-def main(pdf: str, page: str, outp: str, label: str) -> None:
+def main(pdf: str, page: str, outp: str, label: str, labels: str = "") -> None:
     sha = hashlib.sha256(open(pdf, "rb").read()).hexdigest()
     pg = pymupdf.open(pdf)[int(page) - 1]
     a = read_page(pg, 300, None, 6)
@@ -165,6 +181,13 @@ def main(pdf: str, page: str, outp: str, label: str) -> None:
     diffs = [{"only_a": r} for r in a.get("rows", []) if key(r) not in kb] + \
             [{"only_b": r} for r in b.get("rows", []) if key(r) not in ka]
     models = a.get("models")
+    if labels and models == b.get("models"):
+        # column names as printed when the header is two lines ("CAL 61.001" over "CAL 61.005"): given on the command
+        # line, one per header model found, and checked against the found models (each label must contain it)
+        names = labels.split("|")
+        if len(names) != len(models) or any(m not in n for m, n in zip(models, names)):
+            raise SystemExit(f"labels {names} do not match the header models {models}")
+        a["models"] = b["models"] = models = names
     parts = to_parts(models, agree) if models == b.get("models") else []
     names: dict[str, set] = {}
     for p in parts:
