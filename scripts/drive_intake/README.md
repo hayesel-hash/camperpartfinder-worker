@@ -2713,3 +2713,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     "Fiamma_2025_spare_parts" -> done, nothing new (2405 of 2416 numbers in the DB; the rest 98673-365, trailing-dash forms, fragments).
     Indespension coupling guide held for a matrix reader (own numbers only).
   - Pre-existing test failure (not from this run): `tests/test_drive_intake_pjo9_readers.py::WhaleRows::test_wrapped_title_held`.
+- 30 Nov ~07:00 UK run (session_017XuwiLaf3iYWWBhzMDZfw6, :49): **nothing new in Drive** since the :19 run's 06:20-06:23 registrations (only
+  messages 156-158 and the manifest). Took the only open family, **LILIE** (3 new splits of the 2025 water chapter + the 6 held 2026 / 2024 files):
+  **3 done, 6 re-held; 376 new parts (new maker `LILIE`), 0 cross-maker links.** Results tab rows A788:A796. DH key `drops-2026-11-30-intake-laf3-dh`;
+  drops b56e6d1ae787c25b, 4bc3ecb072b9a203, d936af68b1f77a62. Source `lilie-wassertuning-catalogue-2025-drive-supplied` (lilie.com original
+  8171f7fa..., split hashes = the ALKO_Indespension_LILIE_Fiamma manifest).
+  - **New reader `scripts/aftermarket_pdf/lilie_product_cards.py`** (LILIE wassertuning 2025 chapter): card heading = white condensed text on the
+    blue bar (two lines joined), row = bold "# <number>" + its cell text down to the next horizontal rule (wrapped "passend für" lines joined;
+    collinear rule pieces merged; the cell ends at the rule end, the next heading on the same bar or the next number to the right). Held: no card
+    heading, several numbers in one cell (pump "LP4145 / LP4145M" cells), spec-matrix rows (>= 3 numeric tokens making up half the text), pump
+    cards whose bar is the spec line ("12 V / 14,0 l/min / 2,5 bar"), cell text from another column (horizontal cards: text beside the number on
+    other baselines), long description sentences (> 12 words), names with no product word, numbers printed with two names (11415 / 11416 on the
+    CLASSIC and SOFT pressure-switch cards). Pass A pymupdf spans + drawings, pass B pdfplumber words (superscript ™/® kept in the line by vertical
+    containment) + line edges. Page images checked: printed pp 24, 26, 39, 55, 63. Test `tests/test_lilie_product_cards.py`.
+  - **Do not use it on the 2026 catalogue / 2024 leaflet**: their transposed tables ("Art. Nr." row with one # number per column, lettered
+    attribute rows A Gew. ø / B Innen-ø mm / C Länge mm ...) and side-placed cards give wrong headings (94712 -> "Schnellkupplungsventil mit
+    Gewinde", 24223 -> "Y-Verbinder"; the 2025 chapter prints LILIE-Schlauch-Rohrtülle and Schlauch-Kupplung 25 mm). Those 6 files stay held for
+    a column-attribute reader (same need as the COMET taps catalogues).
+  - No cross-maker statement in the chapter: "passend für" names LILIE's own pumps; the AUTO DRAIN valve motors "für 3˝-Ventile VECAM, VALTERRA,
+    BRISTOL oder THETFORD" is fitment without numbers; the manifest's 97111 / 87111 eco native succession is family-level (no old numbers).
