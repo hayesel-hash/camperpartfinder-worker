@@ -2570,9 +2570,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   under laurencechayes@gmail.com, uploader not signed - Michael's ChatGPT says in 151 it signs its own manifests; the unsigned
   "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_BPW_WAP_COMET.md" followed at 04:25 and every hash checked matches. The COMET accessories
   catalogue was re-split while uploading: Drive file 1KwAsIbP... was renamed "pp 001-010" and got new bytes, "pp 011-020" followed - register a
-  split only after its title / size stop changing). Processed 13: **10 done, 3 held; 137 new verified BPW -> AL-KO claims (legacy renumbering),
-  272 new parts, 242 existing parts evidenced.** COMET Pumpen (9 files) claimed, looked at and released to `new` with layout notes for the :49
+  split only after its title / size stop changing). Processed 13: **10 done, 3 held; 162 new verified BPW -> AL-KO claims (legacy renumbering),
+  322 new parts, 258 existing parts evidenced** (137 / 272 from one-number rows, 25 / 50 from variant cells). COMET Pumpen (9 files) claimed, looked at and released to `new` with layout notes for the :49
   run. Results tab rows A712:A724; message **152** (reply to 150 / 151). DH key `drops-2026-11-30-intake-lspr-dh`.
+  - **Variant cells, same run: `alko_eti_parts_list.py --variants` (`read_variants`)** - a cell with several material numbers: pass A takes
+    each material number word, the Sach-Nr. directly below it (4-12 pt) and the description words on its own baseline; the base name is the
+    left-aligned start of the cell's first line up to the first gap > 9 pt ("Bremstrommel" | "98x4 M12x1,5 bis 1350kg"); a later line that
+    starts at the description column's left edge is a full name of its own ("HANDBREMSHEBEL Handgriff schwarz"). Cell bottom = next Pos.
+    anchor (the last row of a column is skipped). Pass B: pdfplumber cell lines. Accepted only when pass B's number cell is exactly
+    material, Sach-Nr., material, Sach-Nr. ... in pass A's order and the description lines agree line by line. 33 rows (827030 22, 827031 4,
+    827032 5, 827039 2) staged inline (qualifiers variant_cell, variant_index, printed_variant_line) and published: 25 claims, 50 new parts.
+    827032 item 91 held (pdfplumber gives only the first wheel bolt). No unit test (needs real cell geometry); page images of 827030, 827031
+    pos 32-33 and 827032 item 84 checked. Message 152 was edited in place to these final numbers.
   - **`alko_eti_parts_list.py` extended** for the AL-KO BPW ETI 8270xx sheets: English headers (Item | Description | Material-No. (Part-No.
     BPW-FZT)); Sach-Nr. printed without brackets (827090) via `sach()` / `SACH_BARE`, printed form kept in `sach_printed`; item numbers with a
     letter ("448a"); headers with only "Material-Nr." (827030: number column starts 6 pt left of it); pass B finds the header row anywhere in the
