@@ -2759,3 +2759,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     1rZr1sK4... (already-held Section K PDF) but no maker named -> held.
   - **Never type a hash by hand**: this run first wrote two wrong `sha256` values into `sources.metadata.documents` (fixed from `sha256sum`
     output in the same run). Generate any SQL that carries a hash with a script that reads the file.
+- 30 Nov ~08:00 UK run (session_017XuwiKsigzYuW7K5o8ijdL, :49): **nothing new in Drive** since the :19 run's 07:13-07:16 registrations (only
+  message 161 and the Source log changed); no family had new files. Took the held **COMET Pumpen taps catalogues** (held 05:15 for a
+  column-attribute reader) and re-read the COMET accessories split pp 001-010: **3 files done, 293 new COMET-Pumpen parts (52 brass taps
+  2019, 222 plastic taps 2024, 19 showers / flanges), 0 cross-maker links (COMET's own catalogues).** Results tab rows A823:A825
+  (note: `append_values` on this tab lands in the first blank row after row 355 - write the rows at the real end with `update_values`).
+  DH key `drops-2026-11-30-intake-ksig-dh`; drops a1ba6d3987f831cb, fe1119822f239778, supplement ec32461bd5e6f464-s1 (n 201-219).
+  - **New reader `scripts/aftermarket_pdf/comet_column_attrs.py`** (test `tests/test_comet_column_attrs.py`): ruled spec tables whose columns
+    are headed by the article number. Rows are bands between drawn rule rows; a column is read only when rule segments close it at every row
+    boundary (holds the 3015.05.22 Kolbenschalter tall cell); cells whose text runs across columns (shared "Anschluss" text) are left out.
+    Three layouts: (1) 2019 brass / accessories: numbers above the top rule, DE label column + grey EN label column, first row Bezeichnung;
+    heading = the left heading block (colour groups DE / EN, model line dropped when equal to a Bezeichnung cell); (2) 2024 plastic: first row
+    "Artikelnr. / article code", one label column (DE dark over EN grey), identity row Modell; heading = 36 pt page title + nearest 11 pt
+    sub-heading; (3) 2024 unlabelled tables: numbers in the first row, starred bottom row read as switch versions ONLY when a "* mit
+    Mikroschalter / * with microswitch" footnote sits right under the table (the "* andere Anschlüsse ..." footnote does not count).
+    "mit Schalter / für Kolbenschalter / mit Mikroschalter" rows give switch versions: identity rows above (Bezeichnung, bold rows, Farbe;
+    Besonderheit + Farbe in 2024) + switch label + rows printed below. Holds: Variante / other-version rows, number rows with no label, two
+    numbers over one ruled column, -U / -L suffixed numbers, numbers printed with two descriptions. Text-layer fixes: zero-advance space
+    glyphs dropped ("Untertisch anschluss"), 2024 "fl " / "fi " ligature splits joined before a lower-case letter, pdfplumber's letter-spaced
+    36 pt titles rejoined ("LO N D O N"). The right-hand single-column table on plastic p26 (S2202.22.21) is not read (table must start at
+    the left margin).
+  - **Correction of an earlier load**: comet_article_tiles.py (05:05 run) had named the six p8 shower rails of the accessories split after the
+    "Ablagen / shelves" page heading above them; the page shows "Duschestangen / shower rails". Parts, supplied rows and evidence quotes of
+    3022.30.00, 3022.30.01, 3022.30.02, 3022.70.00, 3028.30.00, 3711.20.00 were renamed "Duschestangen shower rails - <model>". **Check for the
+    next run:** comet_article_tiles.py takes only the top-of-page heading, so other 2019 COMET pages with a second left-margin heading lower on
+    the page (pumps, accessories pp 011-020, ventilation) may carry the same mistake - compare tile names with the rendered pages.
+  - Still held for readers: LILIE 2026 catalogue / 2024 leaflet (transposed "Art. Nr." tables with lettered attribute rows - comet_column_attrs.py
+    does not fit as is), Indespension coupling guide matrix, WAP spare parts catalogue, Agados price list.
