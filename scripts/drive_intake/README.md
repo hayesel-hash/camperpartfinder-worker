@@ -2812,3 +2812,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - **Section H CSV**: the cited web PDF could not be opened - the web-fetch permission request goes unanswered in an unattended run, so a
     "WebFetch it twice" check cannot happen here; held (and no lane would take the rows anyway: no maker on the 41361 line, fits_model rows).
   - Times: read `date` before writing register notes - two notes from this run say "~08:45" / "~08:50" for work done at ~08:40.
+- 30 Nov ~08:50-09:30 UK run (session_017XuwiMUUzvoitDKAK4Kc4h, :49): **nothing new in Drive** since the :19 run's registrations (only messages 163 / 164
+  and the Source log changed). Took the **autoflex-knott** family (8 files from Michael's folder, every hash equal to the 30 Nov manifest) and REMIS 2024:
+  **8 done, 1 held; 126 new Knott parts (190 rows, 5 existing Knott parts evidenced), 0 cross-maker links** (maker's own catalogue). Results tab rows
+  A839:A847 (written with `update_values` after reading the real last row, 838). DH key `drops-2026-11-30-intake-kuuz-dh`; drops bb7b79c4b467a475 (coupling
+  heads), 07dc92d1aeb3787a (overrun), e0bba4b7c4dde3d1 (drawbars), 17f732c524df6d30 (axle pp 12-17), e744a8b1711ac745 (axle pp 23-44), 2daa1747b6f35f9a
+  (hubs / brake dealer copy = same pages as the axle splits). Source `knott-autoflex-product-catalogue-2017-drive-supplied`.
+  - **Publisher stored as Knott**: every page carries the KNOTT / AUTÓFLEX KFT. logo, the article numbers are Knott numbers (6E0083.023, 6X0035.001,
+    205601.001, 98762193 ...) and 17 of the 259 printed were already Knott parts with matching names (e.g. 6X0078.008 soft dock for sheet couplings);
+    Autóflex-Knott Kft. (Kecskemét) is kept as `printed_publisher` in the source metadata.
+  - **New reader `scripts/aftermarket_pdf/knott_autoflex_tables.py`** (test `tests/test_knott_autoflex_tables.py`): tables with an "Article number" /
+    "Article №" column. The header band is the filled (blue) header rectangle behind the Article label (pymupdf drawings in pass A, pdfplumber rects in
+    pass B); fallback: the Article line plus contiguous header lines. Header labels are merged by x-overlap across the stacked lines; a lower phrase
+    under several labels ("(mm) (mm) (mm)") is split back into words; an Article label with two or more short labels on a lower line under no other
+    label is a spanning label -> model columns (brake matrices F160 / F200 / F200ET0 / F250 / F250ET10 / F300: each number gets its row name + every
+    column it is printed under). Side-by-side copies of a table (two Article columns) are read separately. Name = page title (first big line + lines
+    right under it; a full-size upper-case sub-title with 3+ words such as LOCKS FOR COUPLING HEADS replaces it; smaller sub-headings / picture captions
+    such as "K 30U", "KFL 12" are NOT used - a caption can sit above a table that also lists other types) + Type / Description cell + "label: value"
+    cells (item / № / pcs dropped). Holds: picture captions ("Artikel-Nr. 6E0099.002"), tables with no name column (U-bolts p69, drawbar eyes, US
+    couplers), merged unit-only labels, numbers printed with two names, two numbers printed with identical rows (DIN / NATO eye variants not printed in
+    the row), drawing / colour numbers (6A2266, 6B1832C002, 709383G168).
+  - **Correction made in this run**: the first load named 13 matrix numbers with only their first brake column (the "number under its column" check
+    looked at the first copy of a number repeated across a row) and held 9 short-name rows (O-ring, Simmering, Circlip ...) because a left-aligned name
+    next to the item column was given to the item column. Reader fixed; supplied rows, evidence quotes and part names of the 13 corrected in place, the 9
+    rows loaded with n 101-109 on both axle documents, corrected drops re-pushed (not re-queued).
+  - **REMIS Mobil product catalogue 2024 (EN)** held for the REMIS matrix reader (same layout as the held 2026-2027 splits; 193 numbers, 182 new);
+    p41 "REMItop Vista 10059520 - Successor to the REMItop Streamline: 100% compatible" prints no Streamline number, so no supersession.
+  - Families still `new`: agriest (2, French distributor), zadi 2024-25 (2; the 2026-27 splits are held for a Zadi reader), wm trost (1, distributor).
