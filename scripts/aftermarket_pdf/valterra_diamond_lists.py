@@ -31,6 +31,11 @@ import pymupdf
 NUM = re.compile(r"^DG[A-Z0-9]{2,}$")
 NUM_ANY = re.compile(r"\bDG[A-Z0-9]{2,}\b")
 BLUE_RGB = (0.0, 0.325, 0.608)
+# RV Aftermarket Catalogue 2021 (Diamond pages, catalogue pp 112-127): the same layout with the heading blue set as
+# CMYK (pdfplumber) / sRGB 0x01558A (pymupdf) and rich-black (0x231F20) sub-headings instead of pure black.
+BLUE_CMYK_2021 = (1.0, 0.707, 0.223, 0.054)
+HEAD_COLOURS = (0x00539B, 0x01558A)
+SUB_COLOURS = (0x000000, 0x231F20)
 
 
 def norm(s: str) -> str:
@@ -107,27 +112,40 @@ def assemble(items: list[dict], cols: list[float], page: int) -> dict:
     return out
 
 
+TOUCH = 1.2   # pt: a fragment starting this close to a heading's right edge on its baseline is part of the heading
+
+
 def pass_a(page, pno: int) -> dict:
     items, heads = [], []
     lines: dict = {}
-    for b in page.get_text("dict")["blocks"]:
-        for l in b.get("lines", []):
-            for s in l["spans"]:
-                t = s["text"]
-                if not t.strip():
-                    continue
-                y = round(s["origin"][1], 1)
-                x = s["bbox"][0]
-                is_head = s["color"] == 0x00539B and "Heavy" in s["font"] and s["size"] >= 9.6
-                is_sub = s["color"] == 0 and sub_font(s["font"], s["size"]) and not NUM.match(t.strip())
-                if is_head:
-                    items.append({"kind": "head", "x": x, "y": y, "text": norm(t)})
-                    heads.append(x)
-                elif is_sub:
-                    items.append({"kind": "sub", "x": x, "y": y, "text": norm(t)})
-                else:
-                    key = next((k for k in lines if abs(k - y) <= 1.5), y)
-                    lines.setdefault(key, []).append((x, norm(t), bool(NUM.match(t.strip())), s["bbox"][2]))
+    spans = [s for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"]
+             if s["text"].strip()]
+    head_items: list[tuple[dict, list]] = []
+    for s in spans:
+        if s["color"] in HEAD_COLOURS and "Heavy" in s["font"] and s["size"] >= 9.6:
+            it = {"kind": "head", "x": s["bbox"][0], "y": round(s["origin"][1], 1), "text": norm(s["text"])}
+            head_items.append((it, [s["bbox"][2]]))
+    for s in spans:
+        t = s["text"]
+        y = round(s["origin"][1], 1)
+        x = s["bbox"][0]
+        is_head = s["color"] in HEAD_COLOURS and "Heavy" in s["font"] and s["size"] >= 9.6
+        if not is_head:
+            # a letter set in another font right against a heading ("CONTOUR ROCKER SPD" + "T", 2021 p120)
+            hit = next((h for h in head_items if abs(h[0]["y"] - y) <= 1.0 and abs(x - h[1][-1]) <= TOUCH), None)
+            if hit:
+                hit[0]["text"] = norm(hit[0]["text"] + t)
+                hit[1].append(s["bbox"][2])
+                continue
+        is_sub = s["color"] in SUB_COLOURS and sub_font(s["font"], s["size"]) and not NUM.match(t.strip())
+        if is_head:
+            items.append(next(h[0] for h in head_items if h[0]["x"] == x and h[0]["y"] == y))
+            heads.append(x)
+        elif is_sub:
+            items.append({"kind": "sub", "x": x, "y": y, "text": norm(t)})
+        else:
+            key = next((k for k in lines if abs(k - y) <= 1.5), y)
+            lines.setdefault(key, []).append((x, norm(t), bool(NUM.match(t.strip())), s["bbox"][2]))
     for y, ws in lines.items():
         ws.sort()
         # split each line at every number span and at every gap wider than 25 pt (possible column start) so that
@@ -144,7 +162,10 @@ def sub_font(font: str, size: float) -> bool:
 
 
 def is_blue(c) -> bool:
-    return isinstance(c, (tuple, list)) and len(c) == 3 and all(abs(a - b) < 0.02 for a, b in zip(c, BLUE_RGB))
+    if not isinstance(c, (tuple, list)):
+        return False
+    ref = BLUE_RGB if len(c) == 3 else BLUE_CMYK_2021 if len(c) == 4 else None
+    return ref is not None and all(abs(a - b) < 0.02 for a, b in zip(c, ref))
 
 
 def pass_b(ppage, pno: int) -> dict:
@@ -162,6 +183,11 @@ def pass_b(ppage, pno: int) -> dict:
             kind = "sub"
         else:
             kind = "line"
+        if kind != "head":
+            # a letter set in another font right against a heading word ("SPD" + "T", 2021 p120) joins the heading
+            if any(h["_kind"] == "head" and abs(h["_base"] - w["_base"]) <= 1.0 and abs(w["x0"] - h["x1"]) <= TOUCH
+                   for h in words if "_kind" in h):
+                kind, w["_glue"] = "head", True
         w["_kind"] = kind
         near = [r for r in rows if r[0]["_kind"] == kind and abs(r[0]["_base"] - w["_base"]) <= 1.0]
         if near:
@@ -183,7 +209,8 @@ def pass_b(ppage, pno: int) -> dict:
         groups.append(cur)
         for g in groups:
             if kind in ("head", "sub"):
-                items.append({"kind": kind, "x": g[0]["x0"], "y": y, "text": norm(" ".join(w["text"] for w in g))})
+                text = "".join(("" if w.get("_glue") else " ") * (k > 0) + w["text"] for k, w in enumerate(g))
+                items.append({"kind": kind, "x": g[0]["x0"], "y": y, "text": norm(text)})
                 if kind == "head":
                     heads.append(g[0]["x0"])
             else:

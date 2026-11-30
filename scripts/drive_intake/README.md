@@ -3036,3 +3036,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Careful: a hand-typed hash in `legacy_map_documents_v1` (390f88fd...e8f5 for e2f5) was caught and corrected at once - take hashes from
     `supplied_documents_v1` in SQL instead of typing them. A raw.githubusercontent.com re-push of a drop under the same name can be served stale for
     several minutes: compare the served bytes before queueing.
+- 30 Nov ~12:52-13:35 UK run (session_017XuwiL57YcBZcYpQeWeyEf, :49): **nothing new to register** (every PDF / CSV created since 10:30 UTC
+  and the newest 100 files in Michael's folder are in the register; no claims open). Re-checked held items: almost every held cross-maker
+  lead waits on a decision already put to Larry (base-vehicle / commercial-vehicle scope: Timken E0374, Bosch, UFI, Ashika, Errevi, HELLA
+  Pagid; sellers' own-brand "OE REF" products: Genfitt, Leo Livio, NB Parts, Tegeder; Robertshaw residential HVAC; Maypole "alternative
+  for") or on a PDF upload (Carefree Feb 2012 / Sep 2017 bulletins, SeaLand 2011, dealer Section H). Finished what a reader extension could:
+  - **Valterra RV Aftermarket Catalogue 2021 split pp 106-137** (`1dYRLMuitdLzJ3BYRgtJ4y4vHeNyfsPO4`), Diamond pages pdf 7-22:
+    `valterra_diamond_lists.py` and `valterra_diamond_tiles.py` extended for the 2021 edition's colours (heading blue sRGB 0x01558A /
+    CMYK 1/.707/.223/.054, rich-black 0x231F20 sub-headings, tile band CMYK .9/.45/0/0, red 0xE4173E / CMYK 0/1/.75/.04) and a new
+    **touching-letter rule in the lists reader**: a fragment that starts within 1.2 pt of a heading's right edge on its baseline is part of the
+    heading (catalogue p120 prints "CONTOUR ROCKER SPD" in the heading font + "T" in body Futura; both passes read "SPD" before). Test
+    `tests/test_valterra_diamond_lists.py` (6). 232 list rows + 26 bulb-tile rows agree -> supplement drop under f659d37237f45ba9 (n 101+,
+    key `drops-2026-11-30-intake-l57y-dh`): **17 new Valterra parts, 241 existing evidenced**, 0 cross-maker. The ingest overwrites
+    `supplied_drops_v1.result`; `previous_load` / `supplement_1` were written back by hand afterwards.
+  - Still waiting on that split: fixture / exterior-light tile pages pdf 8-14 (tiles without "n Pack" labels -> tile reader holds them; ~150
+    numbers, mostly new), A/V tiles pdf 22, 15 rows where the passes differ (pdfplumber splits soft-hyphen headings "T ERMINAL"), TM22110VP.
+  - The same SPDT rule may release the 7 held "CONTOUR ROCKER SPDT" rows of the 2020 electrical catalogue (`1d2Z9vM9dL2YuAVQ5bspf5KL3pRWd2ewl`)
+    if its "T" is in the text layer there (its note says it is missing - check before loading).

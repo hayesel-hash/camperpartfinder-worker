@@ -30,6 +30,7 @@ import pymupdf
 NUM = re.compile(r"^DG[A-Z0-9]{2,}$")
 PACK = re.compile(r"^\d+\s*Pack$")
 BAND_RGB = (0.0, 0.479, 0.756)
+BAND_CMYK_2021 = (0.9, 0.45, 0.0, 0.0)   # RV Aftermarket Catalogue 2021 Diamond pages: pdfplumber sees the band as CMYK
 
 
 def norm(s: str) -> str:
@@ -142,7 +143,7 @@ def pass_a(page, pno: int) -> dict:
                 if band is not None:
                     band.append((x0, norm(s["text"])))
                     continue
-                red = s["color"] == 0xED1D24
+                red = s["color"] in (0xED1D24, 0xE4173E)   # 2020 / 2021 red
                 ph.append({"x": x0, "x1": x1, "y": s["origin"][1], "text": norm(s["text"]),
                            "kind": kind_of(s["font"], s["size"], red, s["text"])})
     bt = [(b[0], b[1], b[2], b[3], norm(" ".join(t for _, t in sorted(b[4:])))) for b in bands]
@@ -152,7 +153,10 @@ def pass_a(page, pno: int) -> dict:
 def pass_b(ppage, pno: int) -> dict:
     bands = []
     for r in list(ppage.rects) + list(ppage.curves):     # some bands are drawn as closed paths (curves)
-        if r.get("fill") and near_rgb(r.get("non_stroking_color"), BAND_RGB) and 8 < r["height"] < 30 and r["width"] > 60:
+        c = r.get("non_stroking_color")
+        is_band = near_rgb(c, BAND_RGB) or (isinstance(c, (tuple, list)) and len(c) == 4 and
+                                            all(abs(a - b) <= 0.03 for a, b in zip(c, BAND_CMYK_2021)))
+        if r.get("fill") and is_band and 8 < r["height"] < 30 and r["width"] > 60:
             bands.append([r["x0"], r["top"], r["x1"], r["bottom"]])
     words = ppage.extract_words(extra_attrs=["fontname", "size", "non_stroking_color"], x_tolerance=1.5,
                                 return_chars=True)
@@ -178,7 +182,8 @@ def pass_b(ppage, pno: int) -> dict:
             band.append((x0, text))
             continue
         c = g[0]["non_stroking_color"]
-        red = near_rgb(c, (0.929, 0.114, 0.141), 0.05)
+        red = near_rgb(c, (0.929, 0.114, 0.141), 0.05) or (
+            isinstance(c, (tuple, list)) and len(c) == 4 and all(abs(a - b) <= 0.03 for a, b in zip(c, (0.0, 1.0, 0.75, 0.04))))
         ph.append({"x": x0, "x1": x1, "y": g[0]["_base"], "text": text,
                    "kind": kind_of(g[0]["fontname"], g[0]["size"], red, text)})
     bt = [(b[0], b[1], b[2], b[3], norm(" ".join(t for _, t in sorted(b[4:])))) for b in bands]

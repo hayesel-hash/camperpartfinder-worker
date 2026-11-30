@@ -69,3 +69,37 @@ def test_tiles_band_title_attrs_colour_pack():
         "LED Test Base Replacements - Overhead Use - 99 Lumen / .01 Amps - Daylight 5500K - 2 Pack"
     assert out["DG99002VP"] == {"hold": "no colour label straight above"}
     assert out["DG99003VP"] == {"hold": "no pack label straight above"}
+
+
+def test_2021_colours_accepted():
+    # RV Aftermarket Catalogue 2021 Diamond pages: heading blue as CMYK in pdfplumber, rich-black sub-headings
+    assert vdl.is_blue((1.0, 0.707, 0.223, 0.054))
+    assert vdl.is_blue((0.0, 0.325, 0.608))
+    assert not vdl.is_blue((0.0, 0.0, 0.0, 1.0))
+    assert 0x01558A in vdl.HEAD_COLOURS and 0x231F20 in vdl.SUB_COLOURS
+
+
+class _Page:
+    """Minimal pymupdf page stand-in: one heading span plus a touching letter in another font (invented text)."""
+
+    def __init__(self, spans):
+        self._spans = spans
+
+    def get_text(self, kind):
+        return {"blocks": [{"lines": [{"spans": self._spans}]}]}
+
+
+def _span(x0, x1, y, text, font, size, color):
+    return {"bbox": (x0, y - 9, x1, y + 2), "origin": (x0, y), "text": text, "font": font, "size": size, "color": color}
+
+
+def test_touching_letter_joins_heading():
+    spans = [
+        _span(400, 500, 505, "TEST ROCKER SPD", "Futura-Heavy", 10.0, 0x01558A),
+        _span(500.4, 506, 505, "T", "Futura", 10.0, 0x231F20),
+        _span(400, 450, 663, "DG9901VP", "Futura-Bold", 9.0, 0x231F20),
+        _span(472, 520, 663, "Ivory, On/On", "Futura", 9.0, 0x231F20),
+    ]
+    out = vdl.pass_a(_Page(spans), 1)
+    assert out["DG9901VP"]["section"] == "TEST ROCKER SPDT"
+    assert out["DG9901VP"]["description"] == "TEST ROCKER SPDT - Ivory, On/On"
