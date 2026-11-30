@@ -2917,3 +2917,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     b2d70c584c02e292(-reich, -al-ko), 925f87a40fa59c89(-fiamma), c01556ecb642860b, de71e424f81cf61d.
   - Reimo 2023 windows chapter (2 splits) held like the other Reimo catalogues (Reimo article numbers only; Dometic S3/S4/S5 replacement panes = fitment).
   - Careful with hand-typed hashes in source metadata: one Frankana split hash was mistyped (060a for 070a) and corrected; generate them from the files.
+- 30 Nov ~10:50-11:15 UK run (session_017XuwiP1rRTPifDxSWniAxB, :49): **no new PDFs** since the :19 run's 10:21 registrations; one new
+  **Lane B CSV** from Michael's Claude arrived at 11:06 (message 173) and was registered + processed. No family had `new` files and every
+  held cross-maker item is still decision-blocked, so three held OEM items that only needed a reader were worked: **5 files done, 1 CSV
+  held; 51 new parts (36 Progressive Dynamics, 4 Whale, 11 Thetford), 22 existing evidenced, 0 new cross-maker links.** Results tab rows
+  A887:A888. DH key `drops-2026-11-30-intake-p1rr-dh`.
+  - **New reader `scripts/aftermarket_pdf/pd_catalogue_models.py`** (test `tests/test_pd_catalogue_models.py`): Progressive Dynamics 2020
+    catalogue product pages (free-form). Only labelled model numbers are read (Retail / OEM / OEM-Retail Model, MODEL(S):, MODEL NO.:,
+    Model #, "<model> Converter" spec rows, "Retail Models:" over a number line, a bare model over its own "VDC, NN Amp" line); series
+    names in running text (PD1600, PD2100, PD9100L, PD4000 ... series) are not models. Name = the catalogue's PRODUCT INDEX wording (p3)
+    keyed by the page heading + role + output current; current from the same block's Output line (the label/value spec tables put the
+    value column ~150 pt right of the label, so the window is x-150..+200 of the label, closed by the next labelled model in the same
+    column), else ": NN AMP", else the "NN AMP" sub-heading above; CSV (replacement converter section) rows get no current. pymupdf lines
+    vs pdfplumber word segments agree on all 51 rows; drops 93cc98f6e89dd7fc / 071379072fa57814 / 256c9f58d5c74ed2, source
+    `progressive-dynamics-2020-catalogue-drive-supplied`. **Duplicate forms for Larry:** PowerMax's cross-reference created PD-52,
+    PD-5110010QV, PD-9145/-9160/-9180/-9245/-9260/-9280 with a hyphen; PD prints PD52, PD5110010QV, PD9145A ... - both forms now exist, not merged.
+  - **New reader `scripts/aftermarket_pdf/whale_plug_pump_sheet.py`**: Whale "Your Whale Watermaster with <plug> Plug includes: Premium
+    (EPnnnn) or High Flow Pump (EPnnnn)" blocks; pass B crops pdfplumber to each "Your Whale" column (side-by-side columns interleave in
+    extract_text) and strips the superscript TM pdfplumber glues to "Easi-Push". Drop e9f2b3d795c8ffa9 (source
+    `whale-watermaster-exterior-pump-range-sheet-drive-supplied`): EP1312, EP1612, EP1322, EP1642 new, EP1622 evidenced. "Compatible with
+    Truma Crystal II / Ultraflow housings" = fitment, not linked.
+  - **New reader `scripts/aftermarket_pdf/thetford_optional_extras.py`** (both small readers tested in `tests/test_small_sheet_readers.py`):
+    Thetford EU lists' "Optional Extra's (not shown on picture)" page (letter | description [+ italic production-date line] | number(s)
+    [+ size line]); grey numbers (span colour / pdfplumber non_stroking_color not black) get "not available anymore" per the list legend
+    (p2 "Xxxxxxx = not available anymore"). Bravura p3: 17/17 agree, supplement under drop ebf47bc02c79e18f (n 101-117): 11 new Thetford
+    parts. 08529 Nipple 203mm (grey, struck through) beside 08648 Nipple 254mm: no supersession inferred. Thetford prints 02620 Closet flange
+    (male thread) / 02621 (female thread); the DB name of 02620 from another source says "mit Innengewinde" - seen, not changed.
+  - Michael's CSV "Dometic (publisher not printed) - Mobile Living Made Easy Catalogue p131 Water Heater Repair Parts - xref.csv": all 7 rows
+    are fits_model with model designations as targets and no maker / brand on the line -> held, nothing stageable even if confirmed.
+  - Timestamps: this run also guessed two note times ahead of the clock (11:10 / 11:15 / Results 11:12) and corrected them from `date`
+    within minutes. Run `date` immediately before writing any time.
