@@ -3161,3 +3161,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Pop-Up T-Handle" under the page heading "020-0700 Flush Pull Handle"); 10330-35 / 11414-09 are printed in two tables (pp 10, 11) with
     different names. Not read: pp 17 / 34 (no title bar within 40 pt), image tables pp 6-7 / 9, key blanks p50. Same-maker notes: "060-0450 ...
     is being replaced by the 060-0460" (product codes), "Retrofits with most 030-0400". Results row A954 rewritten; message **185** corrects 184.
+- 30 Nov ~14:50-15:30 UK run (session_017XuwiMGRxpjh9m8oxav43M, :49): **nothing new in Drive** since the :19 run (Michael's folder: only
+  messages 183-185 and the files the :19 run registered; the Jabsco-Rule marine catalogue splits at 14:39 UTC are in the BoatPartMatch
+  folder - not registered). No family had new files, so the run worked on held items. None of the held CSV leads' awaited PDFs
+  (Carefree 2012 / 2017 bulletins, trailblazer Section H, SeaLand 2011 guide, AP Products 2019) has arrived. Valterra wholesale pp 210-239
+  p24 "Tempress" / "Nibco" cards re-read: the Brand cell names the faucet the cartridge fits and the "Old Phoenix Part No." is Phoenix's
+  own number (N1300-5-0), so they are fitment, not cross-maker pairs - nothing to stage.
+  - **New reader `scripts/aftermarket_pdf/dometic_ocr_number_matrix.py`** (test `tests/test_dometic_ocr_number_matrix.py`): private-font
+    Dometic / Duo-Therm roof A/C lists whose table is Index # | Description | one NUMBER column per model (59516.501 / .506 / .601 /
+    .606). Page rendered and OCRed twice (300 dpi grey psm 6 / 350 dpi thresholded at 200 psm 6 - psm 4 drops the right-aligned index
+    digits, 400 dpi thresholded misses a header model); columns from the model header words; a number whose centre lies more than 30 %
+    of the column spacing from every column centre is a spanning cell -> row held, never assigned. Per-model numbers get
+    "[applies to: <models>]". `--labelled` reads note blocks / option boxes ("<text> <number>" lines in given page regions; next
+    number-less line appended, nearest number-less line above in parentheses).
+  - **Dometic Duo-Therm 59516 Series Brisk Air list (held since 27 Nov) done**: drop 3ba16f82497f11c1 (key
+    `drops-2026-11-30-intake-49b-dh`, source `dometic-ac-parts-lists-drive-supplied`) 58 rows + supplement -s1 11 rows (notes + p4
+    Customer Options): **52 new Dometic A/C parts**, 17 existing evidenced; every number checked on rendered crops. Left out: 3103147.009
+    (both passes "PolarWhite"), 3103143.008 (passes differ), Index 11 / 38 spanning cells (3105610.004, 306342.004) and the Matsushita
+    compressor 3104616.002 printed touching its description, Index 58 3108087.004 (pass A splits it). No cross-maker statements.
+    Candidate for the same reader: the Suburban water-heater manual's six-model matrices (fax scans at 96 dpi - check OCR first).
