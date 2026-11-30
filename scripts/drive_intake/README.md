@@ -2865,3 +2865,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - **Times again:** this run first stamped register notes, the Results tab and the supplied-drops commit message ("~09:55 UK") 10-20 minutes ahead of
     the real time (guessed instead of read). Register notes and Results stamps were corrected from `date`; the supplied-drops commit message was left.
     Message 169's title time was corrected seconds after creation. Run `date` before every timestamp.
+- 30 Nov ~09:50-10:15 UK run (session_017XuwiKFfmAdYEE6StmnV9C, :49): **nothing new in Drive** since the :19 run's 09:21 registrations (only messages
+  166-169, the Source log and a marine BoatPartMatch file changed; no new folders). No family had `new` files, and every held cross-maker item is still
+  decision-blocked (Robertshaw residential HVAC scope, base-vehicle / commercial-vehicle scope, own-brand / distributor "OE REF", Dexter short forms,
+  Thetford suffix format), so the **held REMIS family** was worked: **3 done; 169 new REMIS parts (159 + 9 + 1), 154 existing evidenced, 0 cross-maker
+  links** (maker's own catalogues). Results tab rows A865:A867 (last real row was 864). DH key `drops-2026-11-30-intake-kffm-dh`; drops 0d4d32e1cb6e2f57
+  (2024/2025 EN, source `remis-mobil-product-catalogue-2024-en-drive-supplied`), bdd6e24115ed15d9 / 69a7a1afa1a0f247 (2026-2027 DE splits pp 1-22 /
+  23-44, source `remis-mobil-produktkatalog-2026-2027-de-drive-supplied`).
+  - **New reader `scripts/aftermarket_pdf/remis_matrix.py`** (test `tests/test_remis_matrix.py`): tables whose header is a dark filled rectangle with
+    white labels (pymupdf drawings + span colour in pass A, pdfplumber rects / curves + `non_stroking_color` in pass B; pdfplumber pages are
+    `dedupe_chars()`-ed because the side-tab headings are double-printed). Labels = white fragments stacked by centre (a fragment in another type size
+    is not stacked when a sibling on its line reaches under the label above - spanning parents stay separate). Parent labels = upper header row
+    (centre > 4 pt above the band middle); the lower-row labels are split into contiguous groups, one per parent, minimising |group centre - parent
+    centre| with a fixed cost for leaving a label parentless (full-height "Built" / "Product" columns). Column = lowest label over the number whose
+    centre is within 8 pt (numbers in wide merged cells are held). Row = smallest light cell / row rectangle holding the number (else +-10 pt); row
+    cells left of the number are phrases labelled by their column ("Built: 2006 - 2011 Model X250"). Heading = large text (>= 12.5 pt) up to 70 pt
+    above the band (starting inside the band's width, else to its left). A number printed in several rows keeps every row; a number on several pages
+    (Ducato and Boxer / Jumper, Sprinter and Crafter) is described from its first page only; two numbers with one description are held.
+  - Not read (held inside the done files): Ford Transit p15 (header band not detected), the German Ducato three-level header (Front / ohne Ablagefach
+    oben / Sensorpaket: passes disagree), REMIcare Van Ducato door pages where pdfplumber drops the first heading line, sun-visor adapter 10057562 and
+    lower sun screen 10036732 (merged cells). Candidate extension: three-level headers.
