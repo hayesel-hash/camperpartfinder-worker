@@ -2497,8 +2497,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Arretierhebel 385248 L/R, 581043 under two Achsstummel variants) used to collapse into one row named after the LAST line; such numbers are now
     held ("same number printed on two lines of the row") while the row's other numbers keep their names. The one earlier load affected among these
     27 sheets: 811237 n36 581043 "Achsstummel für - Stabilformhebel 900 bis 1500 kg SL" (the sheet also prints 581043 for "900 bis 1300 kg LL") -
-    incomplete name, left as is, noted on the register row for review. Other ETI sheets read with this reader before 30 Nov were not re-checked for
-    this case.
+    incomplete name, left as is, noted on the register row for review. The other 15 ETI sheets read with this reader (811568, 811258, 811269, 811270,
+    811211, 811529, 811567, 811217, 811206, 811212, 811589, 811172, 811158, 811891, 811584) were re-run too: no new rows and no earlier row affected,
+    so all 42 alko_eti_sheet.py sheets are now on the extended reader.
   - 26 more rows as supplements (7 drops re-keyed to `drops-2026-11-30-intake-0349-eti-dh`): 811200 +8 (all NEW: return springs, expander locks,
     adjusting wheels L/R), 811214 +2 (1 new, Verschlusskappe), 811213 +4, 811157 +4, 811231 +4, 811237 +2, 811204 +2. **Run total: 90 rows, 14 new AL-KO
     parts, 76 existing evidenced, no cross-maker links.** Results tab rows A668:A674. Tests in `tests/test_alko_eti_glued_base.py` (9 with the
