@@ -2504,3 +2504,46 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     adjusting wheels L/R), 811214 +2 (1 new, Verschlusskappe), 811213 +4, 811157 +4, 811231 +4, 811237 +2, 811204 +2. **Run total: 90 rows, 14 new AL-KO
     parts, 76 existing evidenced, no cross-maker links.** Results tab rows A668:A674. Tests in `tests/test_alko_eti_glued_base.py` (9 with the
     drawing-no test).
+- 30 Nov ~03:20 UK run (session_017XuwiPRBNc6D3MfKBZpeZd, :19): **33 PDFs registered** from Michael's folder (uploaded 03:19-03:22 UTC under
+  laurencechayes@gmail.com, uploader not signed; the unsigned "CamperPartMatch_UK_EU_Source_Manifest_2026-11-30_Frankana_AL-KO_La-Rose.md" followed
+  at 03:24 and every hash checked matches). 29 processed: 15 done, 14 held (12 Frankana splits partly published with Dometic / format holds, 2 ETK07 chapters). **18 AL-KO supersession claims
+  published; 211 new parts (AL-KO 68, Truma 65, Thetford 40, Reich 27, Fiamma 8, CAN 3), ~1,530 existing parts evidenced; no cross-maker links.**
+  La Rose Diffusion 2021 (4 splits) left `new` for the :49 run. Key `drops-2026-11-30-intake-prbn-dh` (DH-agreed, encrypted locally). Results tab
+  rows A675:A703; message 149 (reply to 147 / 148).
+  - **`scripts/aftermarket_pdf/alko_damper_table.py`** (new): AL-KO "Übersicht Stoßdämpfer Auflaufeinrichtung (sortiert nach AE-Typ)" (AL-KO logo,
+    erstellt 18.01.2016; manifest host helpo.be): Art.-Nr. | Auflaufeinrichtung | Bemerkung | [Typ |] Ersatz ist. Pass A pymupdf words in the
+    header columns (the header row is the line holding "Art.-Nr."; the page title also contains "Auflaufeinrichtung"), pass B pdfplumber
+    find_tables on the ruled grid; 79 rows agree cell by cell. "Ersatz ist" = AL-KO's own old -> new -> legacy-map v2 (document e51d901e...,
+    source `alko-overrun-damper-overview-2016-drive-supplied`, scope `manufacturer_supersession_chart`; qualifiers overrun_device / remark /
+    damper_type / condition, legacy_name and current_name for new identities). **18 claims**; 20774504 -> 359987 keeps "bei Ersatzstoßdämpfer
+    entfällt der Bolzen" as `condition`. Identities (75 rows, 58 new) through the supplied lane first (drop e51d901e5c16717e), so the legacy
+    publisher found every part. **Held: 4 L-prefixed Art.-Nr.** (L2063630 -> 276078, L2063620 -> 276079, L15043034 -> 564016, L15043033 -> 564015):
+    0 of 4,445 AL-KO parts have that shape and the replacements carry the remark "FTF" - not staged.
+  - **`scripts/aftermarket_pdf/truma_pos_art_sheet.py`** (new): Truma German parts-viewer print "Pos. | Art.-Nr. | Benennung | Information" with no
+    ruled grid (Ultraheat S 3002 / S 5002, 22-6-2012): header columns from page 1 reused on page 2; continuation lines without Pos join the cell;
+    Truma placeholders 00000-nnnnn skipped. 29 rows, 8 new (source `truma-parts-viewer-drive-supplied`, document added to its metadata).
+  - 8 old German ETIs (811007, 811056, 811058, 811083, 811085, 811086, 811096, 811254) with `alko_ersatzteilliste.py` unchanged: 164 rows, 10 new.
+    Header notes "Pos.3 geänd./Pos 24 neu" name no old number (nothing for the legacy lane).
+  - **`frankana_hersteller_tables.py` edition 2026** (`<pdf> <out.json> 2026`): MAKER_PAGES_2026 from the 2026 contents page (printed p1). Left out
+    on purpose: "Remis, PREMtec 68-70" and "Kupplungen AL-KO, Winterhoff 119" (two makers in one entry), "Trittstufen, Thule Trittstufen 126,
+    277-283" (does not say which pages are Thule's), Rollosysteme (no maker), printed p63 (EuroCarry 60-63 and Fiamma 63-67 overlap). Reich is now
+    a DB maker (115-117 read). The table layout is unchanged from 2023, the reader ran without other changes. Note: the split file names' page
+    ranges are original PDF pages and the offset to printed pages varies (split 119-141 starts at printed 115) - the reader uses the footer.
+    Sources `frankana-freiko-ersatzteilkatalog-2026-{fiamma,truma,reich,al-ko,thetford,can}-drive-supplied` (url = EKAT_2026_DE.pdf on
+    b2b.frankana.de, as in the existing `frankana-spares-2026` registry row). 13 v1 drops + 2 second-maker drops (`68c3ef1bcd035351-al-ko`,
+    `f7254ab59bff27b8-fiamma`).
+  - **Gate before review without pasting numbers into SQL:** the v1 drops were ingested with `review_state` "unreviewed" (rows land `staged`,
+    nothing published), the exact / punctuation-insensitive look-alike / shape gates were run in SQL on `supplied_document_rows_v1`, failing rows set
+    `held`, then `supplied_documents_v1.review_state = 'reviewed'` and `publish_supplied_document_v1(doc)` per document (it publishes only `staged`
+    rows). Second-maker drops: load, gate, then `publish_supplied_maker_rows_v1`.
+  - Gate results: Reich 227-1678k held (DB has Reich's own 227-1678K) and 227-1511k (lower-case suffix); Thetford SMAO3435.BK99X (shape unused);
+    11 Reich easydriver motor/gear-unit numbers (227-15009LBGG18 ...) failed only the shape check (Reich has 37 DB parts) and were accepted after
+    the p116 page image incl. drawing callouts; 4 Fiamma Bi-Pot rows held because the heading bracket lost a word ("[34 Bi-Pot 39" - the known
+    250-pt heading bucket gap). Thetford colour-suffixed numbers (2334362 = 23343 + colour 62; Frankana p158 prints the "Farbindex (Endziffern)"
+    62 weiß / 68 grauweiß / 111 signalweiß / 130 rubinrot) are distinct orderable variants, stored as printed - this edition prints them without
+    the dash. Still held as before: 554 Dometic numbers (9 vs 10 digits / Seitz), 50 Fiamma trailing-dash numbers.
+  - **ETK07 chapters "Gasversorgung" / "Rund ums Fahrzeug"** (InDesign "02_06_ETK07.indd", July 2006, hosted on superkaravany.cz per the manifest):
+    held - no company name or imprint is printed anywhere in the files, so no tier fits; the seller is not inferred from its 310/161-1 style
+    Art.-Nr. (looks like Frankana's numbering, not printed). 150 Truma-shaped numbers, 72 already Truma parts.
+  - Manifest leads not used: NB Parts / Valeryd web pages (own-brand class, Larry's decision), retailer / trade pages for Truma supersessions
+    (30030-98400 -> 30030-47100, 30630-07 -> 30630-01, 46030 -> 46031-01, 36022-53/54 -> 36023-53/54) - not in any uploaded PDF.

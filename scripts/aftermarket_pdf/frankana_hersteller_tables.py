@@ -20,7 +20,7 @@ from the horizontal rules drawn under each row of the description column.
 Only rows both passes give identically (number + description) are kept. A row is read only when its Hersteller-Nr. cell is
 one token of part-number shape on the closing line; empty / multi-token cells are counted as unread. Description =
 description cell + " [<label>: <value>; ...]" for the attribute columns + " [<product heading>]".
-usage: python3 -I frankana_hersteller_tables.py <pdf> <out.json> [2023|2021]
+usage: python3 -I frankana_hersteller_tables.py <pdf> <out.json> [2023|2021|2026]
 
 Edition 2021 (Ersatzteilkatalog 2021/2022, mf-campingwelt.de EKAT_2021 copy, ChatGPT splits "... 2021-2022 - pp NNN-MMM"): same
 table layout; some header rows print "Hersteller Nr." (no hyphen), read as "Hersteller-Nr."; maker pages from that edition's own
@@ -56,6 +56,22 @@ MAKER_PAGES_2021 = {
     "AL-KO": [(111, 111), (112, 112)],
     "Thetford": [(141, 165), (252, 261), (272, 277)],
     "CAN": [(278, 281)],
+}
+# Ersatzteilkatalog 2026 (b2b.frankana.de EKAT_2026_DE.pdf, 374 pp, ChatGPT splits "Complete Caravan and Motorhome Spare Parts
+# Catalogue 2026 - pp NNN-MMM"), contents page (Inhalt, printed p1 = pdf p3). Single-maker DB entries only. Left out: "Remis,
+# PREMtec 68-70" and "Kupplungen AL-KO, Winterhoff 119" (two makers in one entry), "Trittstufen, Thule Trittstufen 126, 277-283"
+# (the entry does not say which pages are Thule's), "Rollosysteme 96-98, 298-299" (no maker); printed p63 is listed under both
+# EuroCarry 60-63 and Fiamma Dachhauben 63-67, so Fiamma starts at 64.
+MAKER_PAGES_2026 = {
+    "Fiamma": [(3, 26), (27, 56), (59, 59), (64, 67), (153, 154)],
+    "Dometic": [(74, 87), (88, 92), (180, 181), (274, 276), (302, 302), (304, 325), (340, 354)],
+    "Thule": [(248, 267), (268, 273), (284, 296), (297, 297), (301, 301)],
+    "Maxxair": [(300, 300)],
+    "Truma": [(101, 111), (186, 187), (188, 231), (303, 303)],
+    "AL-KO": [(118, 118)],
+    "Reich": [(115, 117)],
+    "Thetford": [(155, 179), (326, 339), (358, 363)],
+    "CAN": [(355, 357)],
 }
 MAKER_PAGES_2023 = MAKER_PAGES
 EDITION = "2023"
@@ -348,7 +364,7 @@ def read_b(pl):
 def main(pdf, outp, edition="2023"):
     global MAKER_PAGES, EDITION
     EDITION = edition
-    MAKER_PAGES = MAKER_PAGES_2021 if edition == "2021" else MAKER_PAGES_2023
+    MAKER_PAGES = {"2021": MAKER_PAGES_2021, "2026": MAKER_PAGES_2026}.get(edition, MAKER_PAGES_2023)
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf); pl = pdfplumber.open(pdf)
     keep, diffs, other, unread, pages_of = collections.defaultdict(list), [], collections.Counter(), [], {}
