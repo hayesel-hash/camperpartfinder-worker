@@ -3209,3 +3209,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     710-201 / 110-504 / 110-509 and the tank rows are fitment - fourth time these rows were sent).
   - Message 187 (Michael's Claude asking Michael / his ChatGPT to upload Trailblazer Section G excerpts): answered in 188 - Section K is
     already here (1rZr1sK4...), dealer rows need both makers printed, a maker's own catalogue is worth more.
+- 30 Nov ~15:50-16:15 UK run (session_017XuwiLnwyjGpLwZt84yu9f, :49): **nothing new in Drive** since the :19 run (Michael's folder: only
+  message 189 from Michael's ChatGPT and the files the :19 run registered). No family had new files, so the run worked on a held item.
+  - **New reader `scripts/aftermarket_pdf/suburban_scan_matrix.py`** (test `tests/test_suburban_scan_matrix.py`): Suburban water-heater
+    parts lists on Acrobat Paper Capture scans (text layer ignored). Dotted leaders and "------" cells are runs of small connected
+    components on one baseline: erased from the rendered image and remembered, so a cell is a number (one six-digit word), "not used"
+    (no word, a run crosses the zone) or uncertain (row held). Three tesseract passes (300 dpi grey / 400 dpi thresholded / 350 dpi grey,
+    psm 6, tesseract's own lines as rows - y-banding split rows on these scans); a row is kept when two passes agree on item, description
+    and every cell. Header model names are bold and OCR loosely ("swep", "SW60M"), so they are given on the command line and only
+    checked for resemblance. A number printed with two names anywhere in the document is held; names lose "(N Required)".
+    Systematic misreads survive agreement ("Vaive" in all passes), so the 300 dpi crop check decides.
+  - **Suburban RV Water Heater Service Manual (held since 26 Nov) partly loaded**: drop ba5b980e5eb7742a (key
+    `drops-2026-11-30-intake-lnwy-dh`, source `suburban-literature-drive-supplied`), pdf p22 SW6P / SW6PR / SW6PE / SW6PER / SW6D / SW6DE
+    matrix ("[applies to: ...]") and p24 SW6DM: 69 rows, **37 new Suburban parts**, 12 existing evidenced. Left out after the image check:
+    070841, 161112, 232319 (OCR misreads) and 121699 (row 53 prints 121669 under SW6PE and 121699 under SW6PER / SW6D / SW6DE with the same
+    name - possible misprint, not resolved). Still held: 11 numbers whose passes disagree or whose names differ in the document (list in
+    the register note). No cross-maker statements.
+
