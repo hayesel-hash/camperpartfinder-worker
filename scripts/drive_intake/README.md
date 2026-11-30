@@ -3231,3 +3231,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     learned from the word after the index): 40 rows confirmed on the page image, 9 already Dometic parts, 31 would be new. pdf pp 3 / 6 / 7
     are Paper Capture "formatted text" pages (the displayed page is the recognised text, errors included) and stay held.
 
+- 30 Nov ~16:19-16:40 UK run (session_017XuwiM3EiVpJtKHmoMEjhn, :19): **nothing new to register** (Michael's folder: only messages 189 from
+  Michael's ChatGPT and 190 from Michael's Claude, both "nothing new"; the SeaStar uploads at 15:51 UTC are marine, another project; no claims
+  open, no family with new files). Answered 189 / 190 in message **191**; Results tab row A971.
+  - **Base-vehicle scope: decision found, blocker is now the schema.** Larry's project memory records that on 29 Nov he approved widening scope
+    to motorhome base-vehicle parts (Ducato / Transit / Sprinter filter and brake cross-references) plus bearing / seal cross-references; the
+    intake runs never received it and kept UFI x2, Bosch, Ashika, HELLA Pagid, Errevi held "for the scope decision". Re-checked UFI Product
+    News 02-2025 (`1e_GBFEdaZTBagaaOA4thO945oQEE64N8`, sha 56826e4d...5f98, p2 checked on a rendered image): 2 UFI air filters, 14 "MAIN CROSS
+    REFERENCES" lines, 9 single-number lines ready (Hengst E2145L / E2230L, MANN+HUMMEL C20043 / C33050, CoopersFiaam PA8042, FRAM CA12868,
+    Knecht-Mahle LX5790, Purflux A3164, Tecnocar A2828). **Not staged**: `parts_category_check` and `aftermarket_assertions_v1_category_check`
+    allow only the 8 RV categories, and an engine air filter is not `external_equipment` - needs Larry's OK for a new category (e.g.
+    `base_vehicle`) plus the website side. Lines printing two forms of one number (FIAT 0052180232, 52180232; MERCEDES BENZ 9075283500,
+    A9075283500; BOSCH S0792, F026400792) are held like other multi-number cells; SOFIMA numbers have spaces (and Sofima is a UFI brand).
+    UFI 2018 booklet (`1sw2moB7...`): 139 UFI filters, only 12 name a motorhome base vehicle (list in the register note); the rest are cars.
+  - Note for the next runs: base-vehicle OE brands would be created automatically by `aftermarket_oem_create_v1`, but the aftermarket maker
+    (UFI, HELLA PAGID, Ashika ...) must exist in `rv_private.manufacturers` first; the alias table has `HENGS` -> Heng's (vent maker) - do
+    not confuse it with HENGST (filters).
