@@ -2418,5 +2418,5 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     cross-reference unless the PDF says more; p131 is model fitment.
   - Sheets: `append_values` on the Results tab INSERTS rows into the empty block at 356-379 (shifting everything below by 24). Fixed here with one
     `moveDimension` (rows 356-379 -> after the last row). Use `update_values` at the row after the last filled row.
-  - SAS Products 2024-2025 hitch-lock / wheel-clamp catalogue (4 splits, family `sas products`) registered, not read (left `new`).
+  - SAS Products 2024-2025 hitch-lock / wheel-clamp catalogue (4 splits, family `sas products`) registered here; claimed by the 01:49 run at 01:50.
   - `tests/test_drive_intake_pjo9_readers.py::WhaleRows::test_wrapped_title_held` fails on main before this run's changes (not touched here).
