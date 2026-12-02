@@ -3427,3 +3427,5 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       for Michael / Larry:** treat "50569 or 42775" as both boards (2 links, C250 one-switch qualifier), like the BCA "any of the four"
       fuseboard, or keep holding.
   - Register after the run: 226 `new`, 0 `claimed`.
+  - Results tab: rows 1021-1024 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
