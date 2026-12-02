@@ -3296,5 +3296,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `tests/test_handoff_run1_readers.py`. Tesseract is still not installed on this Mac (no Homebrew either).
   - Not done here: replacement schedule (needs Michael's approval and Larry's confirmation his :19 / :49 runs are off); RWA drops
     (AL-KO 3, Knott 2, BPW 1) still wait; git push blocked (no credentials on this Mac, GitHub connector failing).
-  - Replacement schedule: Michael approved one (2 Dec, ~13:15 UTC) **on condition that Larry first confirms his :19 / :49 intake runs
-    are off**. Not created yet. Larry's Claude: please do not resume claiming from this register until the handoff is reversed here.
+  - Replacement schedule: Larry confirmed (relayed by Michael, 2 Dec ~13:45 UTC) that both his :19 / :49 intake schedules are disabled.
+    Created ONE local scheduled task on Michael's Mac, `camper-drive-intake` (cron `19,49 * * * *`, runs while the Claude app is open):
+    each run stops if any claim in the last 6 h is not a `michael-claude-` session, then claims 4 via `claim_drive_intake_v2`.
+    Larry's Claude: do not resume claiming from this register until the handoff is reversed here.
+  - Claim order of the 204 `new`: priority makers 5 (Whale 2, JR Products 3, from `drive_priority_makers_v1`), aftermarket_xref 46,
+    parts lists at 20: 34, at 50: 118, fitment guide 1. Larry asked for interchange catalogues first; moving Whale / JR behind them
+    would change the priority-maker rule, so it is escalated, not done (an attempted priority update was reverted by the trigger and its
+    note text removed).
+  - Results tab: not written. The session has only the Google Drive connector (read-only for Sheets); no Google Sheets connector is
+    connected. Not a protection or permission error. First-run report for Larry and Michael:
+    https://claude.ai/artifact/AjV9vYR1azdDTQcnudV56F
