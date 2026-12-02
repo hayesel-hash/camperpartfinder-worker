@@ -3429,3 +3429,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 226 `new`, 0 `claimed`.
   - Results tab: rows 1021-1024 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
     and read back.
+- 2 Dec ~20:00-20:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2000`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the 7 PDFs created in Michael's folder since 19:20 UTC were all
+  registered by the 19:30 run; nothing newer anywhere under the root.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 0 links staged, 0 published,
+    0 new parts.** None copy-restricted; no hash already registered. No new reader (no tests added).
+    - AE-FI-00016 Thetford loom 12358 splits pp 005-006 (sha 33ee9bf3...2fb05) and pp 007-008 (sha 1c788d35...38962):
+      **done, no codes** (fitting steps 3-7; text layer and tesseract OCR of 150 dpi renders agree). All three AE-FI-00016 splits are done.
+    - AE-D-00098 V2.0 Truma Ultraheat repair kit HEA-APU-010-NE (sha 4d2ba2b2...30bc): **done, no link**. Relay / transformer kit to repair
+      the original Truma PCB; no Truma part number printed (fitment).
+    - "Arleigh - Equipment Catalogue Issue 24 and Thetford Spinflo Replacement Kits - pp 001-201" (sha 11b00272...03820, 201 pp): **held with
+      the distributors**. It is the Midland Chandlers (Arleigh Group) inland-waterways / marine wholesale catalogue, not a Spinflo kit list
+      ("Spinflo" is printed nowhere). Stock numbers only; Thetford numbers in brackets on pp 160-165 and 194-195 could become Thetford
+      identities (kind `distributor_catalogue`) with a dedicated reader; "replaces" lines (p117 Jabsco impeller, p25 Fram filter) are marine
+      distributor statements.
+  - Register after the run: 222 `new`, 0 `claimed`.
+  - Results tab: rows 1025-1028 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
