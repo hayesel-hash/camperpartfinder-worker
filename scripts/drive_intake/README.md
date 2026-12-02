@@ -3427,6 +3427,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       for Michael / Larry:** treat "50569 or 42775" as both boards (2 links, C250 one-switch qualifier), like the BCA "any of the four"
       fuseboard, or keep holding.
   - Register after the run: 226 `new`, 0 `claimed`.
+  - Results tab: rows 1029-1032 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `append_values`.
   - Results tab: rows 1021-1024 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
     and read back.
 - 2 Dec ~20:00-20:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2000`). Checks: only
@@ -3445,3 +3446,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       distributor statements.
   - Register after the run: 222 `new`, 0 `claimed`.
   - Results tab: rows 1025-1028 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 2 Dec ~20:30-20:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2030`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 8** from Michael's folder (Drive created 2 Dec 20:16-20:17 UTC; no id / title / byte match): Thetford Sanitation Numbered
+    Spare Parts Compendium January 2014, and Truma Trumavent TN 3 (May 2012), Trumavent TEB T (1999-2003), Combi D6 legacy + serial breaks
+    (June 2012), Combi 4 / 4 E / 6 / 6 E legacy (March 2015) numbered spares. All `oem_parts_list` at priority 50 (family thetford / truma).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 0 links staged, 0 published,
+    31 new parts (+240 existing parts evidenced).** None copy-restricted; no hash already registered or in a supplied / aftermarket /
+    legacy-map table. No new reader (no tests added). All loads through the supplied lane called directly.
+    - Dometic installation sheet 4445102929 (11/2019) "Replacement Kit RML943x to RML10.4" (sha 927e6a87...d744, 2 pp): **done**. Kit
+      9600025974 loaded as a Dometic identity (passes agree, page 1 render-checked; 1 new part, category refrigeration), source
+      `dometic-rml943x-rml10-4-replacement-kit-drive-supplied`. No `replaces_with_kit` claim: the sheet names only the fridge models.
+    - Atwood hydro flame Furnace Service Manual 2004 (sha bc801a1a...c689, 58 pp): **done**. `atwood_part_reference.py` unchanged on pp 46-58:
+      410 agreeing rows, 267 distinct numbers (first printed row per number loaded), 58 single-pass rows held. Every number found in tesseract
+      OCR of a 200 dpi render of its page (267/267); pp 46 and 54 checked by eye. **27 new Dometic (Atwood) parts, 240 existing evidenced**,
+      source `atwood-2004-hydro-flame-furnace-service-manual-drive-supplied`. "Use NNNNN" / NLA notes stay in the descriptions (not staged as
+      legacy-map renumberings); rows continuing a table from the previous page get section "(continued from the previous page)".
+    - Camco Plumbing & Hardware Universal Replacement Parts 00303 (sha f9b507f4...2609, 40 pp, 2013): **done**. Mostly residential (water
+      heater elements / thermostats, household range elements listing Kenmore / GE / Hotpoint / Whirlpool / Chromalox numbers with no
+      "replaces" wording) -> out of Camper scope, no links. Loaded only the p18 RV & Marine anode rods 11533, 11553, 11563 (3 new Camco
+      parts, passes agree, render-checked), source `camco-universal-replacement-parts-00303-drive-supplied`.
+    - "Arleigh - Equipment Catalogue Issue 24 and Thetford Spinflo Replacement Kits - pp 202-402" (sha 46ff3147...25d9, 201 pp): **held with
+      the distributors**, like pp 001-201. Split pp 175-186 (printed 370-381) are Midland Chandlers "Appliance Spares - Thetford / Spinflo"
+      pages: Thetford kit / component numbers in brackets (SSPA0191, SPCC1399, SMAO0064 ...) against the distributor's stock codes
+      (NSA169/KIT ...). "Kit replaces: NSA169" replaces the distributor's own old stock code, so it is never a link. The bracketed Thetford
+      numbers are candidates for Thetford identities (kind `distributor_catalogue`) with a dedicated reader after the tier decision.
+  - Register after the run: 226 `new`, 0 `claimed`.
+  - Results tab: rows 1029-1032 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `append_values`.
