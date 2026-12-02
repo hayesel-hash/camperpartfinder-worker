@@ -31,3 +31,19 @@ def test_multiword_brand_is_held():
 
 def test_missing_product_code_is_held():
     assert ap.parse_text("Replaces ACME X1.")[3] == "no Product Code or no Replaces sentence"
+
+
+def test_replacement_for_title_line():
+    t = "Doc Ref: AE-UI-00001 V1.0\nAB12 Ultra\nReplacement for ACME PS1 and PS2  \n \nProduct Code: XYZ-APU-001-NE - Version 4.0\n"
+    code, brand, targets, held, ref = ap.parse_text(t)
+    assert (code, brand, targets, held, ref) == ("XYZ-APU-001-NE", "ACME", ["PS1", "PS2"], None, "AE-UI-00001 V1.0")
+
+
+def test_replacement_for_slash_shorthand_is_held():
+    _, _, targets, held, _ = ap.parse_text("Replacement for ACME PS1/6\nProduct Code: XYZ-1")
+    assert targets == [] and held.startswith("alternatives")
+
+
+def test_replacement_pcb_for_the_panel_does_not_match():
+    t = "Replacement PCB for the ACME 2B Control Panel\nProduct Code: XYZ-1\nis a direct replacement for the ACME 2B panel"
+    assert ap.parse_text(t)[3] == "no Product Code or no Replaces sentence"

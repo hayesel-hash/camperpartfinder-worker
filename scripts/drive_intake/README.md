@@ -3365,3 +3365,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 223 `new`, 0 `claimed`.
   - Results tab: rows 1009-1012 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
     and read back.
+- 2 Dec ~18:30-18:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1830`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 4** from Michael's folder (Drive created 2 Dec 18:08 UTC; no id / title / byte match): Aspoeck trailer lighting
+    connector service book 2023, HELLA Caraluna modular rear light components 2009, HELLA caravan and motorhome lighting catalogue 2019,
+    Webasto Thermo 90 / 90 S spare parts 70972F (all `oem_parts_list`, priority 20).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack AE-UI sheets (aftermarket_xref, 10): **1 done, 3 held, 0 skipped.
+    2 links staged, 0 published, 0 new parts.** None copy-restricted. `apuljack_replaces_line.py` now also reads the page-1 title line
+    "Replacement for <BRAND> <codes>" (same brand / alternatives / one-code rules; "Replacement PCB for the ..." does not match);
+    3 tests added to `tests/test_apuljack_replaces_line.py` (8 pass).
+    - AE-UI-00003 V2.1 PS276 / PS277 charger (sha 2a5002b1...36d9): **done**. "Replacement for BCA PS276 and PS277", Product Code
+      CHR-APU-001-NE; passes agree, page 1 render-checked (unit label in the photo agrees). 2/2 rows staged, source
+      `apuljack-ae-ui-00003-bca-ps276-ps277-charger-drive-supplied`. Publish when BCA PS276 / PS277 exist.
+    - AE-UI-00004 V2.1 PS301/306 charger (sha 53bc692c...0965): **held**, "PS301/306" slash shorthand (not expanded to PS306).
+    - AE-UI-00008 V2.2 27B panel PCB (sha f1352477...0fbf) and AE-UI-00021 V2.2 27S panel PCB (sha c4c2c7ba...936d): **held**. Both
+      print Product Code CTP-APU-008-NE although each says it is not suitable for the other panel; the 27S photo shows a board marked
+      "AE 27B CONTROL PANEL CTP-APU-007 V2.2". One code, two incompatible targets: waits for Apuljack to confirm the codes.
+  - Register after the run: 223 `new`, 0 `claimed`.

@@ -5,6 +5,10 @@ This is the maker's own explicit replacement statement with the replaced brand n
 (aftermarket_xref lane). Two independent passes over the first page:
   A  pymupdf plain text (lines joined, whitespace normalised);
   B  pdfplumber extract_text.
+Some sheets (AE-UI charger / panel series) print the statement as a title line instead:
+"Replacement for <BRAND> <code> and <code>" (a line of its own on page 1). That line is read the same way
+(same brand / alternatives / one-printed-code rules); "Replacement PCB for the ..." lines do not match.
+
 Each pass yields (product_code, brand, [targets as printed]); the sheet is accepted only when both
 passes agree exactly. Targets are kept as printed (no case or letter/digit changes). A sentence that
 names no brand-like word before the first code, or a list with "or" / "/" alternatives, is reported
@@ -18,6 +22,7 @@ import sys
 
 PRODUCT = re.compile(r"Product\s+Code:\s*([A-Z0-9][A-Z0-9-]{3,39})")
 REPLACES = re.compile(r"\bReplaces\s+(.+?)\.(?:\s|$)", re.S)
+REPLACEMENT_FOR = re.compile(r"^[ \t]*Replacement for[ \t]+(\S.*?)[ \t.]*$", re.M)
 CODE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$")
 DOCREF = re.compile(r"Doc\W*Ref:\W*(AE-[A-Z]+-\d+)\W*(V[\d.]+|Issue\s*\d+)?")
 
@@ -34,9 +39,13 @@ def parse_text(text):
     rm = REPLACES.search(t)
     dm = DOCREF.search(t)
     doc_ref = (dm.group(1) + (" " + dm.group(2) if dm.group(2) else "")) if dm else None
-    if not pm or not rm:
+    if rm:
+        body = rm.group(1).strip()
+    else:
+        fm = REPLACEMENT_FOR.search(text.replace("\u00ca", " "))
+        body = _norm(fm.group(1)) if fm else None
+    if not pm or not body:
         return None, None, [], "no Product Code or no Replaces sentence", doc_ref
-    body = rm.group(1).strip()
     if re.search(r"\bor\b|/", body):
         return pm.group(1), None, [], "alternatives in the Replaces sentence: " + body, doc_ref
     parts = [p.strip() for p in re.split(r",|&|\band\b", body) if p.strip()]
