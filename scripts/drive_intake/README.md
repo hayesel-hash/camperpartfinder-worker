@@ -3304,6 +3304,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     parts lists at 20: 34, at 50: 118, fitment guide 1. Larry asked for interchange catalogues first; moving Whale / JR behind them
     would change the priority-maker rule, so it is escalated, not done (an attempted priority update was reverted by the trigger and its
     note text removed).
-  - Results tab: not written. The session has only the Google Drive connector (read-only for Sheets); no Google Sheets connector is
-    connected. Not a protection or permission error. First-run report for Larry and Michael:
+  - Results tab: Michael connected the Google Sheets connector (his account) at ~17:00 UK; run 1 written as one row per file, 33 rows
+    (972-1004 of "Results (Larry’s Claude)", 182 checked / 111 published / 71 held), read back and checked. The tab has no protected
+    ranges. **How scheduled runs add rows:** columns A-I = file title, Drive file ID, status (done / held / skipped / covered), rows
+    checked, rows published, rows held, trust tier, note (start it with "Michael's Claude, <session>."), updated (UK time,
+    `YYYY-MM-DD HH:MM`). The column has blank stretches higher up, so do not rely on append: read column C near the bottom
+    (e.g. C1000:C1100) to find the last filled row and write below it with `update_values`, then read the rows back.
+    First-run report for Larry and Michael:
     https://claude.ai/artifact/AjV9vYR1azdDTQcnudV56F
