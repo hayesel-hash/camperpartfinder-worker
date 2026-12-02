@@ -3340,3 +3340,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (27-30 Nov), not this run's.
   - Results tab: rows 1005-1008 of "Results (Larry’s Claude)" (one per claimed file, columns A-I as above), written with `update_values`
     and read back.
+- 2 Dec ~18:00-18:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1800`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: no PDFs created in Michael's folder or under the RV Parts Finder
+  root since the 17:30 run (the 5 newest, 17:10 UTC, are already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **3 done, 1 held, 0 skipped. 4 links staged, 0 published, 0 new parts** (manufacturer
+    `Apuljack` added).
+    - Apuljack AE-FI-00010 V6.2 BCA fuseboard (sha 9b2d4883...a256, 4 pp): **done**. New reader
+      `scripts/aftermarket_pdf/apuljack_replaces_line.py` (test `tests/test_apuljack_replaces_line.py`): "Product Code:" + the page-1
+      "Replaces <BRAND> <codes>." sentence; pass A pymupdf text, pass B pdfplumber text, agree; page 1 checked on a 150 dpi render.
+      4/4 rows staged (FSB-APU-001-NE replaces BCA PCB-134-MD / PCB-147-MD / PCB-164-MD / PCB-184-MD; the sheet says one board replaces
+      any of the four, so this is not an ambiguous one-code-two-targets cell; rewiring / link conditions in qualifiers), source
+      `apuljack-ae-fi-00010-bca-fuseboard-drive-supplied`, category external_equipment. BCA is not a manufacturer and none of the four
+      boards are parts yet, so nothing publishes until they exist. The reader holds "or" / "/" alternatives and multi-word brands; about
+      15 more Apuljack sheets are queued (some name the replaced part only in tables, check each).
+    - AL-KO ETI 827007 ZAF 1.0-3 (sha 42b5b42c...e42a): **done, nothing new**. A second copy (different bytes) of the sheet already
+      loaded from 1o2DivGP...; `alko_eti_parts_list.py` 32/32 agree, render checked, all 32 pairs equal the loaded legacy map
+      (31 published, pos. 20 held). Not re-staged under a second hash.
+    - JR Products Hardware (year unknown) (sha b34d271b...b505): **done as duplicate** of 1XjvCVzJ... "20 RV Designer - Dealer Hardware
+      Catalogue Excerpt" (held). Nothing loaded.
+    - JR Products Hardware 2 (sha b272f4f8...5d8e, 14 pp): **held**. Same distributor section-G layout (order no. + "#Mfr", makers only
+      in block headings). It waits, with Hardware 3 and the RV Designer excerpt, for a heading-geometry reader or Larry's choice of publisher.
+  - Not done: a manual `publish_aftermarket_pdf_v1()` call was refused by this Mac's auto-mode permission check. The cron publishes
+    staged rows anyway, and these 4 cannot publish yet.
+  - Register after the run: 223 `new`, 0 `claimed`.
