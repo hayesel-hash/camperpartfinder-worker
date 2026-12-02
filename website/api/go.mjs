@@ -38,7 +38,9 @@ export default async function handler(request, response) {
   try { data = await rpc('cpf_go_v1', {p_token: token, p_store: store, p_part_id: part, p_agent: v.agent, p_origin: v.origin, p_country: v.country}); }
   catch { return send(response, 503, 'text/plain; charset=utf-8', 'no-store', 'Unavailable', noindex); }
   const target = data?.url ? withAffiliate(data.url, process.env) : null;
-  if (!target) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
+  const amazonStore = /^amazon(?:-|$)/.test(store);
+  const exactAmazonProduct = /^https:\/\/(?:www\.)?amazon\.(?:com|co\.uk)\/(?:dp|gp\/product)\/[A-Z0-9]{10}(?:[/?#]|$)/;
+  if (!target || (amazonStore && !exactAmazonProduct.test(target))) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
   response.setHeader('Location', target);
   response.setHeader('Cache-Control', 'private, no-store');
   response.setHeader('X-Robots-Tag', 'noindex, nofollow');

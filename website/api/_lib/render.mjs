@@ -8,7 +8,7 @@
 //    standard-designation equivalents are shown separately, each with its source and stated restrictions;
 //  * fitment to a vehicle is never asserted: the database holds no verified vehicle fitment yet.
 // Layout follows BoatPartMatch (owner, 27 Nov 2026: "as close as possible ... we've done all the thinking there"):
-// light theme, answer first, replacements grouped by brand with 3 shown per brand (the rest in the full search),
+// light theme, exact original offers first, and all direct replacements grouped by brand,
 // buy buttons only for listings matched to the exact part (eBay exact-product validation, 20261129190000), and
 // copy-detection tells seeded per page by the database (tells.mjs).
 import {orderBrands, itemRank, citationTell, leadWord, tellSpaces} from './tells.mjs';
@@ -145,8 +145,8 @@ export function money(price, currency) {
   if (!(n > 0) || !/^[A-Z]{3}$/.test(String(currency || ''))) return '';
   return CURRENCY[currency] ? CURRENCY[currency] + n.toFixed(2) : n.toFixed(2) + ' ' + currency;
 }
-const usable = (partId, listings) => UUID.test(String(partId || '')) && Array.isArray(listings)
-  ? listings.filter((l) => l && SLUG.test(String(l.store || ''))).sort((x, y) => (y.marketplace === true) - (x.marketplace === true)).slice(0, 5) : [];
+const usable = (partId, listings, limit = 5) => UUID.test(String(partId || '')) && Array.isArray(listings)
+  ? listings.filter((l) => l && SLUG.test(String(l.store || ''))).sort((x, y) => (y.marketplace === true) - (x.marketplace === true)).slice(0, limit) : [];
 const goHref = (l, partId) => '/go/' + esc(l.store) + '/' + esc(partId) + '/';
 const goRel = (l) => l.marketplace === true ? 'nofollow sponsored noopener' : 'nofollow noopener';
 export function listingButtons(partId, listings) {
@@ -156,6 +156,24 @@ export function listingButtons(partId, listings) {
     return '<a class="btn ' + (l.marketplace === true ? 'primary' : 'ghost') + ' shop" href="' + goHref(l, partId) + '" rel="' + goRel(l) + '" target="_blank">' + esc(label) + '</a>';
   }).join('');
 }
+const ebayImage = (l) => /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || ''));
+const isAmazon = (l) => /^amazon(?:-|$)/.test(l.store) && /^(www\.)?amazon\.(com|co\.uk)$/.test(String(l.host || ''));
+function compactOffers(partId, listings, original = false) {
+  const ls = usable(partId, listings, Infinity);
+  const ebay = ls.find((l) => l.marketplace === true && ebayImage(l)) || ls.find((l) => l.marketplace === true);
+  const amazon = ls.find(isAmazon);
+  const other = ls.filter((l) => l.marketplace !== true && !/^amazon(?:-|$)/.test(l.store));
+  const amazonLink = amazon ? '<a class="btn ghost" href="' + goHref(amazon, partId)
+    + '" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon</a>' : '';
+  const price = ebay ? money(ebay.price, ebay.currency) : '';
+  const ebayLink = ebay ? '<a class="' + (original ? 'btn primary' : 'mini-ebay') + '" href="' + goHref(ebay, partId)
+    + '" rel="' + goRel(ebay) + '" target="_blank">'
+    + (!original && ebayImage(ebay) ? '<img src="' + esc(ebay.image_url) + '" alt="" width="44" height="44" loading="lazy">' : '')
+    + '<span><span>Buy on ' + esc(ebay.seller || 'eBay') + '</span>' + (price ? ' <b>' + esc(price) + '</b>' : '')
+    + (ebay.condition ? '<small>' + esc(ebay.condition) + '</small>' : '') + '</span></a>' : '';
+  const links = (original ? amazonLink + ebayLink : ebayLink + amazonLink) + listingButtons(partId, other);
+  return {ebay, html: links ? '<div class="part-offers">' + links + '</div>' : ''};
+}
 export const LISTING_NOTE = 'Seller links open that seller’s product page for exactly this part number. We have not checked price or stock.';
 export const EBAY_NOTE = 'eBay listings are matched to this exact brand and part number. Price and condition were checked when shown and can change. eBay links are affiliate links: we may earn a commission, at no extra cost to you.';
 export function listingNote(listings) {
@@ -163,6 +181,7 @@ export function listingNote(listings) {
   const notes = [];
   if (ls.some((l) => l && l.marketplace === true)) notes.push(EBAY_NOTE);
   if (ls.some((l) => l && l.marketplace !== true)) notes.push(LISTING_NOTE);
+  if (ls.some((l) => l && isAmazon(l))) notes.push('As an Amazon Associate we earn from qualifying purchases.');
   return notes.join(' ');
 }
 // The cheapest exact eBay listing for a part (for the price column on a card).
@@ -178,35 +197,37 @@ function altNumber(a) {
   return /^\/parts\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(String(a.page_url || '')) ? '<a href="' + esc(a.page_url) + '">' + label + '</a>' : label;
 }
 
-function altCard(self, a, seed = null) {
+function altCard(self, a, seed = null, compact = false) {
   const notes = restrictionNotes(a);
-  const buy = listingButtons(a.part_id, a.listings);
-  const price = bestPrice(a.listings);
-  return '<article class="alt' + (isSeller(a) ? ' seller' : '') + '"><div class="alt-head"><span class="tier">' + esc(tierLabel(a)) + '</span>'
-    + '<h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div>'
-    + (price ? '<div class="price"><b>' + esc(price.text) + '</b><span class="muted small">' + esc(price.seller + (price.condition ? ' · ' + price.condition : '')) + '</span></div>' : '')
-    + '<p class="src">' + esc(sentence(self, a)) + ' · ' + citationTell(sourceLink(a), seed, a) + '</p>'
+  const buy = compact ? compactOffers(a.part_id, a.listings).html : listingButtons(a.part_id, a.listings);
+  const price = compact ? null : bestPrice(a.listings);
+  const heading = '<div class="alt-head"><span class="tier">' + esc(tierLabel(a)) + '</span>'
+    + '<h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div>';
+  const evidence = '<p class="src">' + esc(sentence(self, a)) + ' · ' + citationTell(sourceLink(a), seed, a) + '</p>'
     + (notes.length ? '<ul class="notes">' + notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '')
     + (a.statement ? '<details><summary>Printed statement in the source</summary><p class="quote">' + esc(a.statement) + '</p>'
-      + (a.publisher_caveat ? '<p class="muted small">Publisher’s caveat: ' + esc(a.publisher_caveat) + '</p>' : '') + '</details>' : '')
-    + (buy ? '<div class="buy">' + buy + '</div>' : '')
-    + '</article>';
+      + (a.publisher_caveat ? '<p class="muted small">Publisher’s caveat: ' + esc(a.publisher_caveat) + '</p>' : '') + '</details>' : '');
+  return '<article class="alt' + (isSeller(a) ? ' seller' : '') + (compact ? ' part-row' : '') + '">'
+    + (compact ? '<div>' + heading + evidence + '</div>' + buy : heading
+      + (price ? '<div class="price"><b>' + esc(price.text) + '</b><span class="muted small">' + esc(price.seller + (price.condition ? ' · ' + price.condition : '')) + '</span></div>' : '')
+      + evidence + (buy ? '<div class="buy">' + buy + '</div>' : '')) + '</article>';
 }
 
 const hasBuy = (a) => (Array.isArray(a.listings) && a.listings.length ? 1 : 0);
 function section(title, intro, self, alts, opts = {}) {
   if (!alts.length) return '';
-  const {seed = null, fullSearch = null, perBrand = PER_BRAND} = opts;
+  const {seed = null, fullSearch = null, perBrand = PER_BRAND, compact = false, showCount = true} = opts;
   const groups = new Map();
   for (const a of alts) { if (!groups.has(a.brand)) groups.set(a.brand, []); groups.get(a.brand).push(a); }
   const entries = orderBrands([...groups.entries()].sort((x, y) => String(x[0]).localeCompare(String(y[0]))), seed);
-  let html = '<section class="alts"><div class="section-title"><h2>' + esc(title) + '</h2><small>' + esc(plural(alts.length, 'part', 'parts')
-    + (groups.size > 1 ? ' · ' + plural(groups.size, 'brand', 'brands') : '')) + '</small></div>'
+  let html = '<section class="alts"><div class="section-title"><h2>' + esc(title) + '</h2>'
+    + (showCount ? '<small>' + esc(plural(alts.length, 'part', 'parts')
+      + (groups.size > 1 ? ' · ' + plural(groups.size, 'brand', 'brands') : '')) + '</small>' : '') + '</div>'
     + (intro ? '<p class="muted small">' + esc(intro) + '</p>' : '');
   for (const [brand, list] of entries) {
     const sorted = [...list].sort((x, y) => hasBuy(y) - hasBuy(x) || itemRank(seed, x) - itemRank(seed, y) || String(x.number).localeCompare(String(y.number)));
     const shown = perBrand ? sorted.slice(0, perBrand) : sorted;
-    html += shown.map((a) => altCard(self, a, seed)).join('');
+    html += shown.map((a) => altCard(self, a, seed, compact)).join('');
     const more = sorted.length - shown.length;
     if (more > 0) html += '<p class="more muted small">' + (fullSearch ? '<a href="' + esc(fullSearch) + '">' : '')
       + esc(plural(more, 'more ' + brand + ' reference', 'more ' + brand + ' references')) + (fullSearch ? '</a>' : '') + ' in the full search.</p>';
@@ -289,6 +310,16 @@ export function sisterLine(p) {
 }
 
 // --- Part page -------------------------------------------------------------------------------------------
+function directReplacements(alts) {
+  const direct = new Map();
+  for (const a of alts || []) {
+    if (!isOemForward(a) && !isAftermarketForward(a)) continue;
+    const key = a.part_id || a.brand + '|' + a.number;
+    if (!direct.has(key) || (isOemForward(a) && !isOemForward(direct.get(key)))) direct.set(key, a);
+  }
+  return [...direct.values()];
+}
+
 export function renderPartPage(data, brandSlug, numberSlug) {
   const origin = data.origin || ORIGIN;
   const parts = (data.parts || []).filter(Boolean);
@@ -311,41 +342,36 @@ export function renderPartPage(data, brandSlug, numberSlug) {
 
   let body = crumbs([['/parts/', 'Manufacturers'], ['/parts/' + brandSlug + '/', first.manufacturer], [null, first.number]]);
   const nameLine = first.name ? esc(first.name) : (described ? 'Described in the cited sources as: ' + esc(described.name) + ' (' + esc(described.brand) + ')' : '');
-  const own = usable(first.part_id, first.listings);
-  const photo = own.find((l) => l.marketplace === true && /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || '')));
+  const own = compactOffers(first.part_id, first.listings, true);
+  const photo = own.ebay && ebayImage(own.ebay) ? own.ebay : null;
+  const nDirect = directReplacements(first.alternatives).length;
   const thumb = photo
     ? '<a class="thumb photo" href="' + goHref(photo, first.part_id) + '" rel="' + goRel(photo) + '" target="_blank"><img src="' + esc(photo.image_url) + '" alt="' + esc(label) + '" width="96" height="96" loading="lazy"><span class="cap">Photo: ' + esc(photo.seller || 'eBay') + ' listing</span></a>'
     : '<div class="thumb" aria-hidden="true">' + PART_ICON + '</div>';
   body += '<section class="hero">' + thumb + '<div><h1>' + esc(label) + '</h1>' + (nameLine ? '<p class="name">' + nameLine + '</p>' : '')
-    + '<p class="count"><b>' + esc(fmt(new Set(allAlts.map((a) => a.brand + '|' + a.number)).size)) + '</b> documented cross-reference' + (new Set(allAlts.map((a) => a.brand + '|' + a.number)).size === 1 ? '' : 's') + '</p>'
+    + (nDirect ? '<p class="count">' + esc(plural(nDirect, 'direct replacement', 'direct replacements')) + '</p>' : '')
     + identityLine(first) + sisterLine(first) + '</div></section>';
-  body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
-  if (own.length) {
-    body += '<section class="buy-box listings"><h2>Buy ' + esc(label) + '</h2><div class="listing-grid">'
-      + own.map((l) => {
-        const price = l.marketplace === true ? money(l.price, l.currency) : '';
-        return '<a class="listing" href="' + goHref(l, first.part_id) + '" rel="' + goRel(l) + '" target="_blank">'
-          + (l.marketplace === true && /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || '')) ? '<img src="' + esc(l.image_url) + '" alt="" width="160" height="160" loading="lazy">' : '')
-          + '<span class="lt">' + esc(l.title || label) + '</span><span class="lm">' + esc((l.seller || l.store) + (l.condition ? ' · ' + l.condition : '')) + '</span>'
-          + '<span class="lp">' + (price ? '<b>' + esc(price) + '</b>' : '') + '<span class="btn ' + (l.marketplace === true ? 'primary' : 'ghost') + '">' + (l.marketplace === true ? 'View on eBay' : 'View at ' + esc(l.seller || l.store)) + '</span></span></a>';
-      }).join('') + '</div><p class="muted small">' + esc(listingNote(own)) + '</p></section>';
+  if (own.html) {
+    body += '<section class="buy-box original-shop"><h2>Buy ' + esc(label) + '</h2>' + own.html
+      + '<p class="muted small">' + esc(listingNote(first.listings)) + '</p></section>';
   }
+  body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
 
   for (const p of parts) {
     const self = p.manufacturer + ' ' + p.number;
     const alts = p.alternatives || [];
-    const opts = {seed, fullSearch};
+    const opts = {seed, fullSearch, compact: true};
+    const direct = directReplacements(alts);
     if (parts.length > 1) body += '<h2 class="sub-part">' + esc(self) + (p.name ? ' · ' + esc(p.name) : '') + '</h2>';
-    body += section('Manufacturer replacements and supersessions', 'Stated by the part’s own manufacturer or by the maker of the replacement, in the cited document.', self, alts.filter(isOemForward), opts);
-    body += section('Aftermarket alternatives', 'From the aftermarket maker’s own interchange or cross-reference table. The original manufacturer does not endorse these.', self, alts.filter(isAftermarketForward), opts);
+    body += section(plural(direct.length, 'direct replacement', 'direct replacements'), null, self, direct, {...opts, perBrand: 0, showCount: false});
     body += section('Conversion kits (not a direct swap)', 'These replace the original only with the kit and conditions shown.', self, alts.filter(isKitForward), opts);
     body += section('Same standard designation', 'Parts both makers catalogue under the same industry-standard designation. Brand quality is not asserted to be equal.', self, alts.filter(isEquivalent), opts);
     body += reverseList(self, alts.filter(isReverse));
     body += section('Seller-stated alternatives', 'Stated by a retailer or distributor. Not verified by either manufacturer: confirm with the cited source.', self, alts.filter(isSeller), opts);
   }
-  if (allAlts.some((a) => Array.isArray(a.listings) && a.listings.some((l) => l && l.marketplace === true))) {
-    body += '<p class="paid">' + esc(EBAY_NOTE) + '</p>';
-  }
+  const replacementListings = allAlts.flatMap((a) => a.listings || []);
+  const replacementNotes = listingNote(replacementListings.filter((l) => l && (l.marketplace === true || isAmazon(l))));
+  if (replacementNotes) body += '<p class="paid">' + esc(replacementNotes) + '</p>';
 
   const cat = first.category_slug && SLUG.test(first.category_slug) && first.category_label
     ? 'More <a href="/categories/' + esc(first.category_slug) + '/">' + esc(first.category_label.toLowerCase()) + '</a> · ' : '';
