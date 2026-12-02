@@ -3404,3 +3404,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 219 `new`, 0 `claimed`.
   - Results tab: rows 1017-1020 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
     and read back.
+- 2 Dec ~19:30-19:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1930`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 11** from Michael's folder (Drive created 2 Dec 19:17-19:24 UTC; no id / title / byte match): MPK rooflight files
+    (Numbered Rooflights Frames and Adapters Product Catalogue 2025-2026 splits pp 001-008, 009-016, 017-024, 025-032, 033-038;
+    VisionStar L and VisionStar L LED rooflight / numbered seals Nov 2026; Model 29 accessories Mar 2026; VisionStar L opening mechanism
+    750.23 service sheet; VisionStar M model 49 conversion instructions) and "PLS - MPK VisionStar M 48P and 48PL Numbered Parts July 2025"
+    (family `pls` from the title prefix). All `oem_parts_list` at priority 50, like the earlier MPK rows.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack (aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 1 link staged,
+    0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - AE-UI-00009 V2.0 Nordelettronica NE183-T56 control panel, split pp 001-004 (sha 2353f0c9...5d92): **done**. New reader
+      `scripts/aftermarket_pdf/apuljack_replacement_pcb_for.py` (test `tests/test_apuljack_replacement_pcb_for.py`, 5 pass; 18 with the
+      other Apuljack tests) for the page-1 title "Replacement <item> for <Brand> <MODEL> (<number>)". Pass A pymupdf, pass B pdfplumber,
+      agree; page 1 checked on a 150 dpi render. Row 7886 staged: CTP-APU-002-NE replaces Nordelettronica NE183-T56 (source
+      `apuljack-ae-ui-00009-nordelettronica-ne183-t56-panel-drive-supplied`, category external_equipment). The bracketed "1432.183.02"
+      is unlabelled on the page (could be a Swift number), so it is a qualifier only; "found in many Swift Caravans" is fitment.
+    - AE-UI-00009 split pp 005-008 (sha 9e7b8d06...d212): **done, no codes** (screens / functions; NE189 named only as the comms partner).
+    - AE-FI-00016 Thetford fridge wiring loom 12358, split pp 001-004 (sha 3b5ac22c...0a60): **done, no link**. Replaces "the internal
+      loom in LCD Thetford fridges: N90 ... N175": fridge models only, no Thetford part number (fitment). Splits 005-006 / 007-008 still `new`.
+    - AE-FI-00003 V2 Thetford C250 one-switch reed sensor SEN-APU-001-NE (sha 7ea1fd2d...5bdf): **held**. "This replaces the Thetford
+      boards with the part number 50569 or 42775." Brand named and explicit, but the Apuljack readers hold "or" alternatives. **Decision
+      for Michael / Larry:** treat "50569 or 42775" as both boards (2 links, C250 one-switch qualifier), like the BCA "any of the four"
+      fuseboard, or keep holding.
+  - Register after the run: 226 `new`, 0 `claimed`.
