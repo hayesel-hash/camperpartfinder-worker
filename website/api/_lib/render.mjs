@@ -158,13 +158,33 @@ export function listingButtons(partId, listings) {
 }
 const ebayImage = (l) => /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || ''));
 const isAmazon = (l) => /^amazon(?:-|$)/.test(l.store) && /^(www\.)?amazon\.(com|co\.uk)$/.test(String(l.host || ''));
+// Product IDs cross-checked against the exact maker and part number on 2 Dec 2026.
+const AMAZON_US_ASINS = new Map([
+  ['ccd1a46e-84c2-4a1b-9912-70ea2544765a', 'B0043G8J4Q'], // Dometic 3108706.916, Brisk Air I motor kit
+  ['07e6b351-90cf-4c5c-9e37-32ab4ff368c5', 'B019COT1HC'], // Dometic/Atwood 91365, water heater control board
+  ['0086cec7-1330-4f0d-a02e-0c0a08f613e3', 'B077YR29HL'], // Dometic/Atwood 93866, thermal cutoff kit
+  ['080ca89e-6598-42f5-b261-0ede62da5766', 'B008KWORZE'], // Norcold 630811, 120 V / 300 W heater
+  ['2f9bc9eb-c231-4c2d-bfe5-51fb3560e24a', 'B07KXKC45V'], // Norcold 638374, replacement heater kit
+]);
+
+function withAmazonOffer(part) {
+  const asin = AMAZON_US_ASINS.get(part.part_id);
+  const listings = part.listings || [];
+  if (!asin || listings.some((l) => l && isAmazon(l))) return part;
+  const offer = {store: 'amazon-us', host: 'www.amazon.com', asin};
+  return {...part, listings: [...listings, offer]};
+}
+
 function compactOffers(partId, listings, original = false) {
   const ls = usable(partId, listings, Infinity);
   const ebay = ls.find((l) => l.marketplace === true && ebayImage(l)) || ls.find((l) => l.marketplace === true);
   const amazon = ls.find(isAmazon);
   const other = ls.filter((l) => l.marketplace !== true && !/^amazon(?:-|$)/.test(l.store));
-  const amazonLink = amazon ? '<a class="btn ghost" href="' + goHref(amazon, partId)
-    + '" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon</a>' : '';
+  const amazonUrl = amazon?.asin
+    ? 'https://www.amazon.com/dp/' + esc(amazon.asin) + '?tag=boatpartmatch-20'
+    : amazon && goHref(amazon, partId);
+  const amazonLink = amazonUrl ? '<a class="btn ghost" href="' + amazonUrl
+    + '" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon' + (amazon.asin ? ' US' : '') + '</a>' : '';
   const price = ebay ? money(ebay.price, ebay.currency) : '';
   const ebayLink = ebay ? '<a class="' + (original ? 'btn primary' : 'mini-ebay') + '" href="' + goHref(ebay, partId)
     + '" rel="' + goRel(ebay) + '" target="_blank">'
@@ -322,7 +342,10 @@ function directReplacements(alts) {
 
 export function renderPartPage(data, brandSlug, numberSlug) {
   const origin = data.origin || ORIGIN;
-  const parts = (data.parts || []).filter(Boolean);
+  const parts = (data.parts || []).filter(Boolean).map((part) => ({
+    ...withAmazonOffer(part),
+    alternatives: (part.alternatives || []).map(withAmazonOffer),
+  }));
   const first = parts[0];
   const canonical = origin + '/parts/' + brandSlug + '/' + numberSlug + '/';
   const label = first.manufacturer + ' ' + first.number;
