@@ -3473,3 +3473,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       numbers are candidates for Thetford identities (kind `distributor_catalogue`) with a dedicated reader after the tier decision.
   - Register after the run: 226 `new`, 0 `claimed`.
   - Results tab: rows 1029-1032 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `append_values`.
+- 2 Dec ~21:00-21:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2100`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the 8 Thetford / Truma PDFs created 20:16-20:17 UTC were registered
+  by the 20:30 run; nothing newer in Michael's folder or under the root.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **1 done, 3 held, 0 skipped. 0 links staged, 0 published,
+    3 new parts (+1 existing evidenced).** None copy-restricted; no hash already registered. No new reader (no tests added).
+    - Fiamma Technical Service Bulletin R_03_2025 (sha f3e3bb30...4c60, 1 p): **done**. Kits 98655Z156 (Kit VW T5 / T6 Multirail Reimo)
+      and 98655Z147 (Kit Combi Rail Bracket) for F45s / F43van awnings, with spare-part items 98673-378 / 98673-379 (4/4 rows: pymupdf
+      and pdfplumber agree, page checked on a 110 dpi render). 98673-379 already existed; 3 new Fiamma parts. Source
+      `fiamma-bulletin-r03-2025-f45s-f43van-bracket-kits-drive-supplied`, supplied lane called directly. The spare parts repair faulty
+      welded nuts in the kits: no supersession, no cross-maker link; VW / Reimo are fitment.
+    - Ellebi Brenderup trailer spare parts "Old and New Codes" 2025 (sha 0170eb8e...81c9f, 70 pp) and 2017 rev. April 2018
+      (sha d9b4974d...4dfe, 74 pp): **held**. Italian price lists Codice / Codice Vecchio / Descrizione / Prezzo; single-pass first look
+      ~1,014 / ~1,261 code lines, ~655 / ~1,162 with an old code. Both codes are Ellebi catalogue codes for parts of many makers (items
+      tagged AK = AL-KO, KN = Knott; dampers, brake cables, brake parts), 2017 also has 5 "(sost. NNN)" notes. **Decision for Michael /
+      Larry:** are Ellebi codes maker part numbers (manufacturer `Ellebi` + legacy-map v2 renumberings, brake items still held) or
+      distributor stock codes (no parts, like RWA / Lagerhaus)?
+    - Heil und Sohn trailer and caravan parts catalogue with OEM-EDV references, March 2013 (sha a823fc5b...0880, 232 pp): **held with the
+      distributors**, like Heil und Sohn 2019. Tables print Artikelnummer with the maker ("267 311 ALKO", "207 389 021 0 ALKO") against
+      Heil's own EDV-Nr. (37800.04094): candidate AL-KO / Knott / BPW identities (kind `distributor_catalogue`) after the tier decision,
+      with a rule for space-separated AL-KO numbers; overrun brake / brake pages stay under the standing brakes hold.
+  - Register after the run: 222 `new`, 0 `claimed`.
+  - Note: the 19:30 entry above carries a stray "Results tab: rows 1029-1032 ... append_values" line that belongs to the 20:30 run.
