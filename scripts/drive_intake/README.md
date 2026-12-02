@@ -3312,3 +3312,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (e.g. C1000:C1100) to find the last filled row and write below it with `update_values`, then read the rows back.
     First-run report for Larry and Michael:
     https://claude.ai/artifact/AjV9vYR1azdDTQcnudV56F
+- 2 Dec ~17:30-17:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1730`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 27 new PDFs** from Michael's folder (created 2 Dec 12:16-17:11 UTC; none matched an existing id, title or byte size):
+    AL-KO European Comprehensive Trailer Components Catalogue June 2021 (11 splits pp 001-540, oem_parts_list 20), Steelpress SPP x5
+    (coupling heads 2016 x3 splits, adapter sets 2024, supplement 2025; 20), Truma Euro Mover 2010 and Control Panel 2002 (20), Thetford
+    Aspire 1 / Duplex XL fan-kit evidence and RV Product Catalog 39701 Rev G (20), Whale UK 2015 (trigger -> 3), Camco universal
+    replacement catalog 00303 (aftermarket_xref 10), Reimo running gear chapter x3 and Shop TFF (distributors, 50).
+  - **Not registered, for Michael / Larry:** folder `17X3X-PjE5X883TlaSy4fera-P_Lz5UPN` under the RV Parts Finder root holds 100+ PDFs
+    created 1 Dec (C091 PowerMax cross reference, C093 Flair-It PEX, C094 Optronics 2011, Timken bearing / seal interchange guides,
+    ConMet-to-Timken ...) with **no** register rows. It is not in the watched-folder list above; confirm it is Camper intake before a
+    run registers it (Timken / bearing-seal interchange would sit with the base-vehicle / bearing scope question).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): 1 done, 3 held; 0 skipped. **26 new Whale parts, 27 existing evidenced, 0 links.**
+    - Whale Watermaster EP1632 IC instructions (sha 576a2bae...9b10, 9 pp): **done**. Two text passes agree, pp 1 and 4 render-checked:
+      WF1230, ES1001 new; EP1632, EP1612 evidenced; ES5001 held ("ES1001 / ES5001" one description, two codes). Compatibility = fitment.
+      Source `whale-watermaster-ic-ep1632-instructions-drive-supplied`.
+    - Whale UK caravan catalogue May 2015 (sha 38e8e407...9d64, 54 pp): **held, partly loaded**. New reader
+      `scripts/aftermarket_pdf/whale_service_kit_list.py` (test `tests/test_whale_service_kit_list.py`) on "Service Kits and Accessories"
+      PDF pp 49-50: pass A 54 / pass B 53 entries, 50 unique codes agree, 49 loaded (all checked on 200 dpi renders) -> 24 new, 25
+      evidenced. Held: RT9000 (two titles), AK7209 / AS5148 (passes disagree), EM9407 (wrapped Contains text; Truma socket wording is
+      fitment). Product pages pp 6-48 wait for a multi-layout reader. Source `whale-uk-caravan-catalogue-2015-drive-supplied`.
+    - Whale Marine Service Catalogue Oct 2013 (sha fea8d2f4...fd77, 60 pp): **held**, not read (mostly marine; caravan-shared pp 27,
+      35-43 are exploded-diagram service kits).
+    - JR Products Hardware 3 (sha e5979d68...2530, printed pp 161-172): **held**, not read (multi-brand section G; JR item numbers for
+      other makers' products are seller numbers).
+  - Register after the run: 227 `new`, 0 `claimed`; 0 duplicate drive_file_ids; the 4 duplicate doc_sha256 pairs are older rows
+    (27-30 Nov), not this run's.
