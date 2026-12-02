@@ -3445,6 +3445,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       identities (kind `distributor_catalogue`) with a dedicated reader; "replaces" lines (p117 Jabsco impeller, p25 Fram filter) are marine
       distributor statements.
   - Register after the run: 222 `new`, 0 `claimed`.
+  - Results tab: rows 1033-1036 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Results tab: rows 1025-1028 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
 - 2 Dec ~20:30-20:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2030`). Checks: only
   `michael-claude-` claims in the last 6 h, none open.
@@ -3494,4 +3495,5 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       Heil's own EDV-Nr. (37800.04094): candidate AL-KO / Knott / BPW identities (kind `distributor_catalogue`) after the tier decision,
       with a rule for space-separated AL-KO numbers; overrun brake / brake pages stay under the standing brakes hold.
   - Register after the run: 222 `new`, 0 `claimed`.
+  - Results tab: rows 1033-1036 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Note: the 19:30 entry above carries a stray "Results tab: rows 1029-1032 ... append_values" line that belongs to the 20:30 run.
