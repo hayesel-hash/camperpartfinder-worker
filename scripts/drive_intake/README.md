@@ -3270,3 +3270,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Baseline (unchanged by this run): site_parts_v1 104,669 rows, 12,057 with a page, 5,680 named with a page; verified_replacements_v1
     1,772 `verified` supersessions touching 3,421 distinct parts (3,389 named with a page); aftermarket_assertions_v1 7,009 staged rows.
   - Local tooling: no tesseract on this Mac yet (OCR readers need it); Python libs in `~/.venvs/camper` (binary wheels only).
+- 2 Dec ~12:20-13:05 UK (same batch): **Bradley, AL-KO overrun and Gwaza.** All 239 new PDFs registered (33 processed in this run,
+  2 `needs_split`, 204 still `new` for the next cycle).
+  - **AL-KO "Bradley and Dixon-Bate" towing hitches chapter** (sha b2119c84...): new reader
+    `scripts/aftermarket_pdf/alko_bradley_bracket_refs.py` ("185007815 (Bradley V352L)"; private-use font decoded by `decode_pua`).
+    67 rows / 50 distinct pairs, both passes agree, 50/50 checked on the page image. **KIT172 and KIT173 held** (manufacturer sources
+    conflict, per handoff). 48 renumberings published through the legacy-map v2 lane (`legacy_number` must be upper case: printed case
+    kept in `qualifiers.legacy_number_as_printed`); 96 new parts, manufacturer **Bradley** added; verified_replacements_v1 1,772 -> 1,820.
+    Replay: 0 new.
+  - **AL-KO overrun-device catalogues** (cast 499673 pp 008-014 sha 83f59236..., new generation 499717b sha d467b8c1...): new reader
+    `scripts/aftermarket_pdf/alko_overrun_order_tables.py` ("Order no." tables; thin spaces normalised, drawing dimensions between rows
+    skipped, value -> nearest header at or left). Cast 34/34, new generation 29/29 rows agree and image-checked; 63 new AL-KO parts
+    through the supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`),
+    source `alko-overrun-device-catalogues-drive-supplied`. Each variant kept distinct; "Can be combined with wheel brake" stays as printed
+    fitment in the name, never a link. Cast pp 001-007: no numbers (done). Loaded 12:43 UTC, after the 12:41 site refresh.
+  - **Gwaza Farmpower ed22 trailer chapter** (28 splits, PDF pp 22-109, reassembled by page range): new reader
+    `scripts/aftermarket_pdf/gwaza_pop_refs.py` (Pop Ref notes, POP. REF / OEM columns; row bands from horizontal rules; pdfplumber pass
+    clipped to the page box and `use_text_flow`). 56 code cells agree in both passes, 56/56 image-checked, all on PDF pp 54-72.
+    Source `gwaza-farmpower-trailer-catalogue-ed22-drive-supplied` (distributor) + 4 reviewed `aftermarket_source_pages_v1` rows.
+    **58 assertion rows, all `held`** (never staged, so the publish cron cannot pick them up): 55 audited Pop Ref / OE rows (51 attributed
+    candidates; AS0558 x2 held for two targets 10929 / 10925; KS0825 / **826** / **827** members held as incomplete, oem_number NULL)
+    + 3 explicit "OEM:" labels outside the audited set (AS8214 p66; PO0036 p60 and KX0206 p72 brand not named). Letter O kept as printed
+    (PO140 ...); no correction to zero without separate Ifor Williams evidence. Register: 4 splits `held` (054-059, 060-063, 064-067,
+    068-072), 24 `done` with no codes.
+  - Tests: `tests/test_handoff_run1_readers.py`. Tesseract is still not installed on this Mac (no Homebrew either).
+  - Not done here: replacement schedule (needs Michael's approval and Larry's confirmation his :19 / :49 runs are off); RWA drops
+    (AL-KO 3, Knott 2, BPW 1) still wait; git push blocked (no credentials on this Mac, GitHub connector failing).
