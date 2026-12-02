@@ -3247,3 +3247,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Note for the next runs: base-vehicle OE brands would be created automatically by `aftermarket_oem_create_v1`, but the aftermarket maker
     (UFI, HELLA PAGID, Ashika ...) must exist in `rv_private.manufacturers` first; the alias table has `HENGS` -> Heng's (vent maker) - do
     not confuse it with HENGST (filters).
+
+## Handoff to Michael's Claude (2 Dec 2026)
+- 2 Dec ~11:55-12:20 UK (Michael's Claude, local desktop session, batch `michael-claude-2026-12-02-handoff-run1`): **intake had stopped.**
+  Last registration 30 Nov 15:22:04 UTC, last register update 30 Nov 16:26 UTC (the 16:19 :19 run). The :19 / :49 intake runs were
+  Larry-side Claude sessions; nothing on Michael's account consumes the register (Michael's only enabled cloud task is the hourly :21
+  source finder `trig_016P2E2c...`, which uploads to Drive and never registers). No `new` or `claimed` rows, so no stale claims to recover.
+  Registration is still a plain insert by the run (no cron job); `claim_drive_intake_v2` is the claim call the v2 runs use.
+  - **Drive vs register:** Michael's folder `12ol5Lq...` lists 1,079 PDFs over 11 pages (`orderBy modifiedTime desc`, 100 a page). All 840
+    created before 30 Nov 15:20 UTC are registered (checked by 7-char md5 of the id); the **239 created since are not** (RWA, Bradley,
+    Thule 2013, Gwaza x28, Reimo windows, Dometic RML, AP Products, Abyss / Leisure Spares / Arleigh Spinflo, JR Products, Heil und Sohn,
+    Whale, RV Designer / TriMark ...).
+  - **RWA Lagerhaus March 2017** (`16BWWyaj2rZSGg6y0Q3Xp5aL08WIbk_n1`, 1,827,089 bytes, sha256 e40ad1f8...0904, equal to Drive at
+    registration): registered `new` (aftermarket_xref, priority 10, family `rwa lagerhaus`) -> claimed -> **held**. New reader
+    `scripts/aftermarket_pdf/rwa_vergleich_rows.py` (test `tests/test_rwa_vergleich_rows.py`): pass A pymupdf text, pass B pdfplumber
+    words per column with the price badges dropped; 11/11 rows agree, 11/11 checked on a 220 dpi render. pp 2-4: Lagerhaus stock items only.
+    No links staged: the Art. Nr. is the retailer's ordering number (same rule as Lagerhaus 2026, 29 Nov). Identity: 5 OE numbers are
+    existing exact parts; BPW 05.434.84.10.0 (Bremstrommel 200x50, passend zu S 2005-7 RASK) is the only new number passing the gates and
+    waits for a supplied drop; Knott 402611001 (exists as 402611.001), BPW 0980103630 and Schlegl 16.12.054 (shape gate), Peitz
+    02.3722.27.01 (exists under BPW) and Westfalia 16.12.051 (no manufacturer) held. Duplicate replay (same id and bytes through the insert
+    and `claim_drive_intake_v2`): 0 inserted, 0 claimed, 1 row per id and per hash, 0 parts / links created.
+  - Baseline (unchanged by this run): site_parts_v1 104,669 rows, 12,057 with a page, 5,680 named with a page; verified_replacements_v1
+    1,772 `verified` supersessions touching 3,421 distinct parts (3,389 named with a page); aftermarket_assertions_v1 7,009 staged rows.
+  - Local tooling: no tesseract on this Mac yet (OCR readers need it); Python libs in `~/.venvs/camper` (binary wheels only).
