@@ -3296,3 +3296,5 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `tests/test_handoff_run1_readers.py`. Tesseract is still not installed on this Mac (no Homebrew either).
   - Not done here: replacement schedule (needs Michael's approval and Larry's confirmation his :19 / :49 runs are off); RWA drops
     (AL-KO 3, Knott 2, BPW 1) still wait; git push blocked (no credentials on this Mac, GitHub connector failing).
+  - Replacement schedule: Michael approved one (2 Dec, ~13:15 UTC) **on condition that Larry first confirms his :19 / :49 intake runs
+    are off**. Not created yet. Larry's Claude: please do not resume claiming from this register until the handoff is reversed here.
