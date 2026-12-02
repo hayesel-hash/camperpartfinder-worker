@@ -3382,3 +3382,5 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       print Product Code CTP-APU-008-NE although each says it is not suitable for the other panel; the 27S photo shows a board marked
       "AE 27B CONTROL PANEL CTP-APU-007 V2.2". One code, two incompatible targets: waits for Apuljack to confirm the codes.
   - Register after the run: 223 `new`, 0 `claimed`.
+  - Results tab: rows 1013-1016 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
