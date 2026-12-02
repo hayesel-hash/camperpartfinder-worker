@@ -1,7 +1,7 @@
 // BoatPartMatch layout, eBay exact-product buttons, private-copy citations and copy-detection tells (29 Nov 2026).
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {renderPartPage, renderSearchPage, listingButtons, money, bestPrice, EBAY_NOTE, PER_BRAND} from '../api/_lib/render.mjs';
+import {renderPartPage, renderSearchPage, listingButtons, money, bestPrice, EBAY_NOTE} from '../api/_lib/render.mjs';
 import {tellSpaces, leadWord} from '../api/_lib/tells.mjs';
 
 const ID = (n) => '00000000-0000-4000-8000-' + String(n).padStart(12, '0');
@@ -26,19 +26,20 @@ test('part page: own exact eBay listing gives the photo and a buy box; alternati
   assert.match(html, /<body class="light">/);
   assert.match(html, /<a class="hsearch" href="\/">Search a part number<\/a>/);
   assert.match(html, /class="thumb photo" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"/);
-  assert.match(html, /<section class="buy-box listings"><h2>Buy Grote 41160<\/h2>/);
-  assert.match(html, /<div class="price"><b>\$17\.00<\/b>/);
+  assert.match(html, /<section class="buy-box original-shop"><h2>Buy Grote 41160<\/h2>/);
+  assert.match(html, /class="mini-ebay"[^>]*><img [^>]*>.*?<b>\$17\.00<\/b>/s);
   assert.ok(html.includes(EBAY_NOTE.replace(/’/g, '’')));
   assert.match(html, /As an eBay Partner, CamperPartFinder may be compensated/);
   assert.ok(!html.includes('"@type":"Product"'));
 });
 
-test('replacements are grouped by brand, ' + PER_BRAND + ' shown per brand, the rest in the full search', () => {
+test('all direct replacements appear on the part page with the actual count', () => {
   const alts = [1, 2, 3, 4, 5].map((n) => alt(10 + n, 'Truck-Lite')).concat([alt(20, 'Optronics')]);
   const html = renderPartPage(page(alts), 'grote', '41160');
   const shown = alts.filter((a) => html.includes('<h3>' + a.brand + ' ' + a.number + '</h3>'));
-  assert.equal(shown.length, PER_BRAND + 1);
-  assert.match(html, /<a href="\/search\/\?part=41160">2 more Truck-Lite references<\/a> in the full search\./);
+  assert.equal(shown.length, 6);
+  assert.match(html, /<h2>6 direct replacements<\/h2>/);
+  assert.doesNotMatch(html, /2 more Truck-Lite references/);
   assert.match(html, /Grote 41160 has 6 documented alternatives from 2 brands\./);
   const search = renderSearchPage({parts: page(alts).parts}, '41160');
   for (const a of alts) assert.ok(search.includes('<h3>' + a.brand + ' ' + a.number + '</h3>'), 'full search shows ' + a.number);
@@ -81,4 +82,25 @@ test('sister site: footer link, marine brands on the manufacturer index, same-pa
   const {toLookup} = await import('../api/lookup.mjs');
   const j = toLookup({parts: [{manufacturer: 'Dometic', number: '9600000535', alternatives: [], listings: [], sister: {url: 'https://boatpartmatch.com/?part=9600000535'}}]});
   assert.deepEqual(j.parts[0].also_on, [{site: 'BoatPartMatch (marine parts)', url: 'https://boatpartmatch.com/?part=9600000535', same_part: true}]);
+});
+
+
+test('original offers lead and each replacement row has at most one eBay listing with its matching thumbnail and price', () => {
+  const amazon = {store: 'amazon-uk', host: 'www.amazon.co.uk', seller: 'Amazon UK'};
+  const secondEbay = {...ebay(3, '8.00'), store: 'ebay-uk', seller: 'eBay UK', currency: 'GBP', image_url: 'https://i.ebayimg.com/uk.jpg'};
+  const a = alt(3, 'Truck-Lite', {listings: [ebay(3, '17.00'), secondEbay, amazon]});
+  const duplicate = {...a, kind: 'supersession'};
+  const kit = alt(5, 'Dometic', {kind: 'conversion_kit_replacement'});
+  const html = renderPartPage(page([a, duplicate, alt(4), kit], {listings: [ebay(1), amazon]}), 'grote', '41160');
+  const original = html.match(/<section class="buy-box original-shop">.*?<\/section>/s)[0];
+  assert.ok(original.indexOf('/go/amazon-uk/') < original.indexOf('/go/ebay-us/'));
+  assert.ok(html.indexOf(original) < html.indexOf('<h2>2 direct replacements</h2>'));
+  const priced = html.match(/<article class="alt part-row"><div><div class="alt-head"><span class="tier">Manufacturer supersession<\/span>.*?<\/article>/s)[0];
+  assert.match(priced, /\/go\/ebay-us\/00000000-0000-4000-8000-000000000003\/[^>]*><img src="https:\/\/i\.ebayimg\.com\/images\/g\/x\/s-l225\.jpg"/);
+  assert.match(priced, /<b>\$17\.00<\/b>/);
+  assert.ok(priced.indexOf('/go/ebay-us/') < priced.indexOf('/go/amazon-uk/'));
+  assert.doesNotMatch(priced, /\/go\/ebay-uk\/|£8\.00/);
+  assert.equal((html.match(/<h3>Truck-Lite TL3<\/h3>/g) || []).length, 1);
+  assert.match(html, /<h3>Truck-Lite TL4<\/h3>/);
+  assert.match(html, /Conversion kits \(not a direct swap\)/);
 });

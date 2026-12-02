@@ -147,6 +147,22 @@ test('brand, category and sitemap handlers', () => withEnv(env, async () => {
   } finally { s.restore(); }
 }));
 
+test('an Amazon click-out opens the exact product and preserves the stored affiliate tag', () => withEnv(env, async () => {
+  for (const [url, status] of [
+    ['https://www.amazon.co.uk/dp/B000XBGTTC?tag=verified-21', 302],
+    ['https://www.amazon.co.uk/s?k=9600000535', 404],
+    ['https://elsewhere.example/dp/B000XBGTTC', 404],
+  ]) {
+    const stub = stubRpc({cpf_go_v1: {url}});
+    try {
+      const res = fakeResponse();
+      await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}), res);
+      assert.equal(res.statusCode, status);
+      if (status === 302) assert.equal(res.headers.location, url);
+    } finally { stub.restore(); }
+  }
+}));
+
 test('click-out: destination comes from the database, is counted, and gets EPN parameters only when configured', () => withEnv(env, async () => {
   const s = stubRpc({cpf_go_v1: {url: 'https://recpro.com/product/'}});
   try {
