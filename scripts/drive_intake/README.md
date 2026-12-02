@@ -3384,3 +3384,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 223 `new`, 0 `claimed`.
   - Results tab: rows 1013-1016 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
     and read back.
+- 2 Dec ~19:00-19:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1900`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the only PDFs created in Michael's folder since 18:00 UTC are the
+  4 registered by the 18:30 run (Aspoeck, HELLA x2, Webasto).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack (aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 2 links staged,
+    0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - AE-FI-00006 V1.4 Dometic AES 2-door display (sha 76364536...e611) and AE-FI-00009 V1.2 Dometic MES 2-door display
+      (sha 157e6794...4955): **done**, 1 row staged each. New reader `scripts/aftermarket_pdf/apuljack_equivalent_line.py`
+      (test `tests/test_apuljack_equivalent_line.py`, 5 pass; 13 with the replaces-line tests) for the page-1 sentence
+      "... Dometic ... (Equivalent to part number <code> or EAN <ean>)" with "Product Code:" or "Part Number:". Pass A pymupdf,
+      pass B pdfplumber, agree; page 1 checked on 150 dpi renders. FRG-APU-002-NE replaces Dometic 241397712; FRG-APU-005-NE replaces
+      Dometic 241397702 (category refrigeration). EAN (printed 12 digits on the AES sheet) and the fridge models (MES sheet prints
+      "RM8551" / "RMDT855", kept as printed) are qualifiers only. Neither Dometic number exists as a part yet.
+    - AE-D-00020 Issue 2 Carver Fanmaster coiled elements (sha 3931f50d...3b43, 12 pp): **done, no codes** (fitting procedure; no
+      product code or Carver number printed).
+    - AE-UI-00026 V1.1 AE189 fuse board (sha 9a3d37e8...8c13): **held**. Product Code PN12351, "Replaces NE189 Fuse Board", but
+      Nordelettronica is not printed on any of the 4 pages (only in the Drive title). Needs a decision: is the "NE" prefix enough to
+      name the brand, or wait for a page that names Nordelettronica.
+  - Register after the run: 219 `new`, 0 `claimed`.
+  - Results tab: rows 1017-1020 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
