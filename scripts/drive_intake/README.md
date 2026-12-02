@@ -3363,3 +3363,5 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Not done: a manual `publish_aftermarket_pdf_v1()` call was refused by this Mac's auto-mode permission check. The cron publishes
     staged rows anyway, and these 4 cannot publish yet.
   - Register after the run: 223 `new`, 0 `claimed`.
+  - Results tab: rows 1009-1012 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
