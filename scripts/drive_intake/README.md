@@ -3497,3 +3497,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 222 `new`, 0 `claimed`.
   - Results tab: rows 1033-1036 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Note: the 19:30 entry above carries a stray "Results tab: rows 1029-1032 ... append_values" line that belongs to the 20:30 run.
+- 2 Dec ~21:30-21:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2130`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 15** from Michael's folder (Drive created 21:19-21:22 UTC): 8 AL-KO ETI
+  sheets (811256, 811266, 811272, 811277, 811278 A/B, 811282, 811283; oem_parts_list 50), 6 ProLux Abschleppideen Austria 2024-2025 splits
+  (distributor, priority 70), CBS Remorques 2010 numbered spares (50).
+  - Claimed 4: **1 done, 3 held, 0 skipped. 0 links, 31 new Thule parts (+836 existing evidenced).** None copy-restricted, no hash registered.
+    No new reader (no tests added).
+    - Movera Ersatzteile 2023/24 split pp 001-105 (sha 4f926431...0fc2): **done**. `movera_hersteller_tables.py` unchanged; 869 Thule numbers
+      agree in both passes, 869/869 found in tesseract OCR of thresholded 300 dpi renders (blue-on-peach rows need the threshold), p9 by eye.
+      867 loaded (2 glued descriptions held), source `movera-spare-parts-catalogue-2023-thule-drive-supplied`, supplied lane called directly
+      (rows md5-checked per chunk). Fiamma 541 / Dometic 215 agreeing rows wait (one publisher per document; Dometic number format).
+    - Leisure Spares Thetford N3000 LED/LCD display bulletin (sha 0c71c634...58fb): **held**. Decision for Michael / Larry: Thetford-logo slide
+      supplied by a retailer, footer 2016 vs timing April 2024; candidate renumberings 691126->692233, 691138->692234, 691103->692233.
+    - Kama Fritid Primus lists with Primus / KAMA columns (sha 021dd44c...654b): **held** - no Primus manufacturer in the DB (~53 numbers).
+    - Kama Fritid Primus 08003 (sha 2184dbed...aa3f): **held** with the distributors (Kama dealer codes only).
+  - Register after the run: 233 `new`, 0 `claimed`. Results tab not written (usage limit reached before the Sheets step).
