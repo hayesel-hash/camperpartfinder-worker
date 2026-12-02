@@ -3338,3 +3338,5 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       other makers' products are seller numbers).
   - Register after the run: 227 `new`, 0 `claimed`; 0 duplicate drive_file_ids; the 4 duplicate doc_sha256 pairs are older rows
     (27-30 Nov), not this run's.
+  - Results tab: rows 1005-1008 of "Results (Larry’s Claude)" (one per claimed file, columns A-I as above), written with `update_values`
+    and read back.
