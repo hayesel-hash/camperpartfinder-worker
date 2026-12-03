@@ -64,6 +64,32 @@ def title_of(items):
     return None
 
 
+def hdr_canon(t):
+    """'Movera - Nr.' (2023/24 edition, some pages) -> 'Movera-Nr.'."""
+    return re.sub(r"\s*-\s*", "-", sp(t))
+
+
+def merge_header_words(its):
+    """Join 2-3 neighbouring items that spell a spaced header ('Movera', '-', 'Nr.' in pdfplumber words, or the single
+    pymupdf span 'Movera - Nr.') into one item carrying the canonical header text; other items are left alone."""
+    its = sorted(its, key=lambda i: i[0])
+    out, k = [], 0
+    while k < len(its):
+        for n in (3, 2, 1):
+            grp = its[k:k + n]
+            if len(grp) == n and hdr_canon(" ".join(i[4] for i in grp)) in HDR and (n == 1 or grp[-1][0] - grp[0][2] < 40):
+                if n > 1 or sp(grp[0][4]) != hdr_canon(grp[0][4]):
+                    g0 = grp[0]
+                    out.append((g0[0], min(i[1] for i in grp), grp[-1][2], max(i[3] for i in grp),
+                                hdr_canon(" ".join(i[4] for i in grp)), g0[5], g0[6]))
+                    k += n
+                    break
+        else:
+            out.append(its[k]); k += 1
+            continue
+    return out
+
+
 def read(items):
     lines = []
     for it in sorted(items, key=lambda i: (round(i[3]), i[0])):
@@ -73,6 +99,7 @@ def read(items):
             lines.append([it[3], [it]])
     rows, unread = [], []
     groups = []  # header groups: (bottom, x positions)
+    lines = [[b, merge_header_words(its)] for b, its in lines]
     for b, its in lines:
         txt = [sp(i[4]) for i in sorted(its, key=lambda i: i[0])]
         joined = " ".join(txt)

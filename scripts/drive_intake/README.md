@@ -3512,3 +3512,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - Kama Fritid Primus lists with Primus / KAMA columns (sha 021dd44c...654b): **held** - no Primus manufacturer in the DB (~53 numbers).
     - Kama Fritid Primus 08003 (sha 2184dbed...aa3f): **held** with the distributors (Kama dealer codes only).
   - Register after the run: 233 `new`, 0 `claimed`. Results tab not written (usage limit reached before the Sheets step).
+- 2 Dec ~22:29 UK - 3 Dec ~07:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2229`; the Mac
+  slept mid-run, so the run spans the night; the claims stayed with this session and were finished, no other consumer appeared). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 3** from Michael's folder (Drive created 22:19 UTC): Thetford EU C2/C3/C4 and
+  C250 (2015) cassette toilet numbered repair compendiums (oem_parts_list 20, family thetford eu), Indespension Knott cast and pressed coupling
+  numbered parts guide 2020 (oem_parts_list 50, family indespension).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): the four "Movera ... Dometic Old and New Manufacturer Numbers" splits
+    pp 106-158. Despite ChatGPT's title they are ordinary Movera Ersatzteile 2023/24 Pos | Movera-Nr. | Hersteller-Nr. tables (no old/new
+    pairs, so nothing for legacy-map v2 and no links). **0 done, 4 held (2 partly loaded), 0 skipped. 0 links, 9 new Thetford parts, 169
+    existing evidenced.** None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - `movera_hersteller_tables.py` extended: the 2023/24 edition prints some headers spaced ("Movera - Nr.", "Hersteller - Nr.",
+      "Artikel - Bezeichnung"); `merge_header_words` joins them (one pymupdf span or three pdfplumber words). Test added to
+      `tests/test_dexter_v124_movera_readers.py`.
+    - pp 133-145 (sha a6d9df86...e1d1): Thetford 76 agreeing rows, 75/76 in tesseract OCR of thresholded 300 dpi renders, 69233227SP checked by
+      eye (OCR read S as $). 75 loaded (3 new, 72 existing); 692886 held (next row's text glued into its description). Gates: 0 near-duplicates,
+      every new number of a shape Thetford uses. Truma 69 agreeing rows wait (one publisher per document). Held, partly loaded.
+    - pp 106-132 (sha ec1ca650...e270): Thetford 192 agreeing, 192/192 in OCR, p20 by eye. 103 loaded from split pp 8-27 (6 new, 97 existing).
+      Held: 85 rows on split pp 6-7 (N3000/N4000 fridge spares with an Ausfuehrung model-list column whose vertically centred cells interleave
+      across rows - descriptions are scrambled, reader fix needed), 691345 (glued), 962751 and 92447908 (prefix out of sequence among 6927xx /
+      6244xx: possible misprints - also 64697427 on p7), 69082808 ("N41047"). Dometic 76 agreeing rows held. Held, partly loaded.
+    - pp 146-152 (sha 15465b60...5b21: Dometic FreshJet etc., 82 agreeing) and pp 153-158 (sha 5d20390c...93a: Outdoorchef 24, Dometic 40):
+      **held**. Dometic stays under Larry's 9-vs-10-digit number-format decision; Outdoorchef rows not loaded (no time to check the manufacturer
+      and gates). Source `movera-spare-parts-catalogue-2023-thetford-drive-supplied` (publisher Thetford, kind distributor_catalogue), supplied
+      lane called directly.
+  - Register after the run: 232 `new`, 0 `claimed`.
+  - Results tab: rows 1037-1040 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
