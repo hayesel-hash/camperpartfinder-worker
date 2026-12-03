@@ -3638,3 +3638,4 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       the Trigano X-reference question (every Référence an X-code, no maker number column). The "Remplacement des anciens réfrigérateurs
       Dometic / Electrolux" list on split p2 is Trigano's statement about Dometic's own successor models -> distributor tier.
   - Register after the run: 292 `new`, 0 `claimed`.
+  - Results tab: rows 1053-1056 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
