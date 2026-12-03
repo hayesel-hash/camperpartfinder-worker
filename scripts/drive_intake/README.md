@@ -3586,3 +3586,4 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - pp 225-237 (sha 0d59242e...1fd1): Reich 86 / AL-KO 80 agreeing (movers), 40 cells unread. **Held, nothing loaded (time limit).**
     - The 9 MB split's first Drive download timed out; the retry worked.
   - Register after the run: 300 `new`, 0 `claimed`.
+  - Results tab: rows 1045-1048 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
