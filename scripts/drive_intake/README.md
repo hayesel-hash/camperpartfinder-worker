@@ -3822,3 +3822,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - Overrun-device / drawbar compatibility on these pages is fitment only: no links.
   - Register after the run: 318 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1078-1081 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~22:30-22:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2230`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:45 ... 22:00 runs), none open.
+  - **Registered 20** from Michael's folder (Drive created 3 Dec 22:10 UTC, owner Larry; no id, bytes or title match), all oem_parts_list 50:
+    AL-KO ETI 811609 Rev B, 811493 Rev B, 811337 Rev B (BRA 1800 lowering axles), 811607 / 811431 (AKS 3004 stabiliser couplings), 811484 Rev C,
+    811323, 811412, 811302 (hubs), and wheel brake / brake plate sheets 811620, 811309, 811305, 811306, 811304, 811308, 811303, 811688, 811301
+    (brakes-hold note); "Alde - Compact 3000 92x to 94x Service Handbook Part 2 and Numbered Parts" (not the registered Service Manual splits:
+    different bytes / title; compare hashes at claim); "Leisure Spares - Dometic RM7605L Numbered Parts List - 2008".
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20): **1 done, 3 held (2 partly loaded), 0 skipped. 31 rows loaded, 9 new
+    parts, 22 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register.
+    - Thetford Argent SHB140XX & SHB141XX hob (0723; sha 4a581e05...23ca, 3 pp): **held, partly loaded**. `thetford_cooker_lines.py` both
+      passes agree on 17 numbers; page 2 compared row by row with a render, tesseract 400 dpi (O/Q-for-zero misreads only). 15 loaded, 8 new
+      (SSPA0009, 0073, 0221, 0312, 0322, 0607, 0973, 0974 "not available anymore"). Held: SSPA0220 (struck "smoked black"), SSPA0675 / 0676
+      (reader conflict), SSPA0680 / 0682 (**reader fault**: the "Knobs on the right side" block's positions are merged under the left-side
+      heading), p3 knob table (SSPA0935, 1200, 1202, 1205; not read by the reader).
+    - Thetford Argent SHB142XX hob (0923; sha e3233eef...ae32, 3 pp): **held, partly loaded**. 20 agree; 16 loaded, 1 new (SSPA0975).
+      Held as above plus SSPA0102 (grey) / SSPA0811: **reader fault**, a description-only sub-heading row ("Burner assy small") under an item
+      is chained onto the previous one ("Burner assy medium: Burner assy small: ..."). Fix both faults in `thetford_cooker_lines.py` before
+      re-reading these two sheets. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called directly; stored rows md5 =
+      reader output.
+    - Steelpress "Overrun Device Coupling Heads and Adapter Sets" May 2024 (sha 5d62623b...4660, 4 pp): **held**, nothing loaded. Codes are
+      model-type prefixes (BC-3000C, ZSK-1700D ...) of the 2016 index numbers already loaded; BC-3500E-04, ZZ-02A / 03A / 04A off-scheme;
+      adapter SET 2 / SET 3 uncoded; dedicated heads on overrun devices = fitment. Waits with the 2025 supplement for a full-code source.
+    - Suburban Aftermarket Catalog 2025 SUB-401.02 (sha b2ef7c00...5421): **done as duplicate** of `1CszyxSN...` (same bytes, already done).
+  - Register after the run: 334 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1082-1085 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
