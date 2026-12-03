@@ -3755,3 +3755,38 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       both "V-roller type RP-335" and "Set of stern rollers large type RP-335"; 360722 "Bow buffer" one pass only. pp 510-540 notes, no numbers.
   - Register after the run: 326 `new`, 0 `claimed`.
   - Results tab: rows 1070-1073 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~21:30-21:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2130`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 16:45, 17:55, 18:20, 20:43 and 20:57 runs), none open.
+  - **Registered 0**: no PDF created since 20:40 UTC in Michael's folder or under the root that is not already registered (Solera 2017 and
+    TriMark are the 20:57 run's `needs_split` rows).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20): **2 done, 2 held (1 partly loaded), 0 skipped. 489 rows loaded,
+    470 new parts, 19 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in `supplied_documents_v1`;
+    bytes equal to the register.
+    - New reader `scripts/aftermarket_pdf/number_desc_lines.py` ("<number> <description>" rows; pass A pymupdf text lines, pass B
+      pdfplumber word segments split at column gaps, a first description line just above the number's baseline joined; fi / fl ligatures
+      mapped; `render_check()` re-reads each number by tesseract from a 400 dpi crop) and `scripts/aftermarket_pdf/hella_catalogue.py`
+      (HELLA product title = the Medium-weight line alone on its line over the block whose next line is Light text, so spec labels and
+      wrapped labels are skipped; "Spare parts..." sub-headings and variant sub-headings over the description column kept; both passes
+      must give the same title). Test `tests/test_number_desc_lines.py` (4 pass). HELLA numbers stored without the printed spaces
+      (2VP 343 520-017 -> 2VP343520-017, Alde / AL-KO precedent); there were no HELLA-shaped numbers anywhere in the DB before.
+    - Dometic "Mobile Living Made Easy" catalogue p131 (Atwood water heater parts; sha 546c33b4...fab0, 1 p): **done**. 20/20 agree,
+      20/20 tesseract-identical, render viewed. Supplied lane under Dometic (the Atwood alias): 1 new (90362 conversion kit), 19 existing
+      evidenced. "Repl. for G6A-..." tanks and the Suburban-replacement conversion kit are fitment: names only, no links.
+    - HELLA Caraluna Modular brief information 2009 (sha 36c9ebfd...0259, 4 pp): **done**. 6/6 agree and render-checked; **manufacturer
+      `HELLA` added**; 6 new parts. -017/-057 and -027/-067 have identical printed text (only the pictured lens differs), kept as printed.
+      Brochure number 9Z2 999 127-668 not loaded.
+    - HELLA Product overview caravans and motorhomes 2019 (sha 33a14883...82b9, 116 pp): **held, partly loaded.** 653 number rows in pass A,
+      621 agree on number + variant text, 502 also on title; 502/502 checked by tesseract crops (493 identical; 9 misreads of "1" / "M" in
+      1LL 012 758-111, 1ML 010 820-011, 1ML 015 050-011/-111, 1ML 247 042-027/-187, 1NL 008 090-821/-031, 9MK 179 472-007 confirmed on a
+      render); pdf p60 compared row by row with its render. **463 distinct numbers loaded, 463 new HELLA parts** (stored rows md5 = reader
+      output, loaded in two `load_supplied_rows_v1` calls). Accessories printed under several products (seals, end caps, bulbs, connector
+      sets) are named by their printed text alone; 5 descriptions cut at a printed line break end in "…". **Held:** 2XS 964 295-031
+      (printed as both "Clearance light, 12 V" and "Side marker light, red SMLR"); 119 rows on pdf pp 18, 28, 30, 65, 107-113 (module sets,
+      rocker switches, battery isolators, SUPERSEAL / DEUTSCH connectors) where the title rule finds no title, and 34 rows only one pass
+      read in full. Sources `dometic-mobile-living-made-easy-p131-drive-supplied`, `hella-caraluna-modular-2009-drive-supplied`,
+      `hella-caravan-motorhome-catalogue-2019-drive-supplied` (manufacturer, PUBLIC_FACTS); supplied lane called directly.
+    - Leisure Spares Caravan Appliance and Seitz Trade Spares 2015 (sha 001b8682...0634, 88 pp): **held** with the distributors (KEY /
+      DESCRIPTION / PART NUMBER tables mixing Leisure Spares stock numbers such as TR10422A / IC10369 with unnamed maker numbers; no maker
+      column) for the third-party tier decision.
+  - Register after the run: 322 `new`, 0 `claimed`.
+  - Results tab: rows 1074-1077 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
