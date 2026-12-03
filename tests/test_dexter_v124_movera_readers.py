@@ -44,3 +44,20 @@ def test_movera_rows_subheading_auf_anfrage_and_labels():
     assert rows == [{"number": "1500600009", "desc": "Montageschiene 300 cm [Thule Omnistor 2000]"},
                     {"number": "1500600742", "desc": "Gehäuse 190 cm [Thule Omnistor 2000]"}]
     assert len(unread) == 1
+
+
+def test_movera_spaced_headers_2023_edition():
+    # pymupdf gives one span "Movera - Nr."; pdfplumber gives the words "Movera", "-", "Nr."
+    rows_tpl = [_it(78, 111, "7"), _it(102, 111, "auf Anfrage", True), _it(158, 111, "123456"), _it(215, 111, "Aufkleber")]
+    span_items = [_it(75, 100, "Pos.", True), _it(98, 100, "Movera - Nr.", True), _it(152, 100, "Hersteller - Nr.", True),
+                  _it(215, 100, "Artikel - Bezeichnung", True)] + rows_tpl
+    word_items = [_it(75, 100, "Pos.", True), _it(98, 100, "Movera", True), _it(136, 100, "-", True), _it(140, 100, "Nr.", True),
+                  _it(152, 100, "Hersteller", True), _it(214, 100, "-", True), _it(218, 100, "Nr.", True),
+                  _it(240, 100, "Artikel", True), _it(284, 100, "-", True), _it(288, 100, "Bezeichnung", True)] + \
+                 [_it(78, 111, "7"), _it(102, 111, "auf Anfrage", True), _it(158, 111, "123456"), _it(240, 111, "Aufkleber")]
+    for items in (span_items, word_items):
+        rows, unread = mv.read(items)
+        assert rows == [{"number": "123456", "desc": "Aufkleber"}], items
+        assert unread == []
+    # a lone hyphen elsewhere on a line is not swallowed
+    assert [i[4] for i in mv.merge_header_words([_it(10, 50, "A"), _it(30, 50, "-"), _it(40, 50, "B")])] == ["A", "-", "B"]

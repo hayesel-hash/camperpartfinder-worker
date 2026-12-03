@@ -187,6 +187,10 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   checked by "every number on the page is a row, inside a Notes cell or in a footnote sentence" + page image. No unit test
   (needs real table geometry).
 
+- `scripts/aftermarket_pdf/comet_pump_summary.py` — COMET-Pumpen 2011 catalogue pump overview table (last page, Pumpentyp |
+  Artikelnummer, two-up page): water-pump sections only; pass A text lines, pass B words left of the "Seite" column; wrapped "GEO-DUPLO-" names
+  joined (test: `tests/test_comet_pump_summary.py`).
+
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
 - `supplied_drops_v1.url` must be the `.../supplied-drops/<name>.b64` branch URL; when re-pushing a corrected drop
@@ -3247,3 +3251,482 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Note for the next runs: base-vehicle OE brands would be created automatically by `aftermarket_oem_create_v1`, but the aftermarket maker
     (UFI, HELLA PAGID, Ashika ...) must exist in `rv_private.manufacturers` first; the alias table has `HENGS` -> Heng's (vent maker) - do
     not confuse it with HENGST (filters).
+
+## Handoff to Michael's Claude (2 Dec 2026)
+- 2 Dec ~11:55-12:20 UK (Michael's Claude, local desktop session, batch `michael-claude-2026-12-02-handoff-run1`): **intake had stopped.**
+  Last registration 30 Nov 15:22:04 UTC, last register update 30 Nov 16:26 UTC (the 16:19 :19 run). The :19 / :49 intake runs were
+  Larry-side Claude sessions; nothing on Michael's account consumes the register (Michael's only enabled cloud task is the hourly :21
+  source finder `trig_016P2E2c...`, which uploads to Drive and never registers). No `new` or `claimed` rows, so no stale claims to recover.
+  Registration is still a plain insert by the run (no cron job); `claim_drive_intake_v2` is the claim call the v2 runs use.
+  - **Drive vs register:** Michael's folder `12ol5Lq...` lists 1,079 PDFs over 11 pages (`orderBy modifiedTime desc`, 100 a page). All 840
+    created before 30 Nov 15:20 UTC are registered (checked by 7-char md5 of the id); the **239 created since are not** (RWA, Bradley,
+    Thule 2013, Gwaza x28, Reimo windows, Dometic RML, AP Products, Abyss / Leisure Spares / Arleigh Spinflo, JR Products, Heil und Sohn,
+    Whale, RV Designer / TriMark ...).
+  - **RWA Lagerhaus March 2017** (`16BWWyaj2rZSGg6y0Q3Xp5aL08WIbk_n1`, 1,827,089 bytes, sha256 e40ad1f8...0904, equal to Drive at
+    registration): registered `new` (aftermarket_xref, priority 10, family `rwa lagerhaus`) -> claimed -> **held**. New reader
+    `scripts/aftermarket_pdf/rwa_vergleich_rows.py` (test `tests/test_rwa_vergleich_rows.py`): pass A pymupdf text, pass B pdfplumber
+    words per column with the price badges dropped; 11/11 rows agree, 11/11 checked on a 220 dpi render. pp 2-4: Lagerhaus stock items only.
+    No links staged: the Art. Nr. is the retailer's ordering number (same rule as Lagerhaus 2026, 29 Nov). Identity: 5 OE numbers are
+    existing exact parts; BPW 05.434.84.10.0 (Bremstrommel 200x50, passend zu S 2005-7 RASK) is the only new number passing the gates and
+    waits for a supplied drop; Knott 402611001 (exists as 402611.001), BPW 0980103630 and Schlegl 16.12.054 (shape gate), Peitz
+    02.3722.27.01 (exists under BPW) and Westfalia 16.12.051 (no manufacturer) held. Duplicate replay (same id and bytes through the insert
+    and `claim_drive_intake_v2`): 0 inserted, 0 claimed, 1 row per id and per hash, 0 parts / links created.
+  - Baseline (unchanged by this run): site_parts_v1 104,669 rows, 12,057 with a page, 5,680 named with a page; verified_replacements_v1
+    1,772 `verified` supersessions touching 3,421 distinct parts (3,389 named with a page); aftermarket_assertions_v1 7,009 staged rows.
+  - Local tooling: no tesseract on this Mac yet (OCR readers need it); Python libs in `~/.venvs/camper` (binary wheels only).
+- 2 Dec ~12:20-13:05 UK (same batch): **Bradley, AL-KO overrun and Gwaza.** All 239 new PDFs registered (33 processed in this run,
+  2 `needs_split`, 204 still `new` for the next cycle).
+  - **AL-KO "Bradley and Dixon-Bate" towing hitches chapter** (sha b2119c84...): new reader
+    `scripts/aftermarket_pdf/alko_bradley_bracket_refs.py` ("185007815 (Bradley V352L)"; private-use font decoded by `decode_pua`).
+    67 rows / 50 distinct pairs, both passes agree, 50/50 checked on the page image. **KIT172 and KIT173 held** (manufacturer sources
+    conflict, per handoff). 48 renumberings published through the legacy-map v2 lane (`legacy_number` must be upper case: printed case
+    kept in `qualifiers.legacy_number_as_printed`); 96 new parts, manufacturer **Bradley** added; verified_replacements_v1 1,772 -> 1,820.
+    Replay: 0 new.
+  - **AL-KO overrun-device catalogues** (cast 499673 pp 008-014 sha 83f59236..., new generation 499717b sha d467b8c1...): new reader
+    `scripts/aftermarket_pdf/alko_overrun_order_tables.py` ("Order no." tables; thin spaces normalised, drawing dimensions between rows
+    skipped, value -> nearest header at or left). Cast 34/34, new generation 29/29 rows agree and image-checked; 63 new AL-KO parts
+    through the supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`),
+    source `alko-overrun-device-catalogues-drive-supplied`. Each variant kept distinct; "Can be combined with wheel brake" stays as printed
+    fitment in the name, never a link. Cast pp 001-007: no numbers (done). Loaded 12:43 UTC, after the 12:41 site refresh.
+  - **Gwaza Farmpower ed22 trailer chapter** (28 splits, PDF pp 22-109, reassembled by page range): new reader
+    `scripts/aftermarket_pdf/gwaza_pop_refs.py` (Pop Ref notes, POP. REF / OEM columns; row bands from horizontal rules; pdfplumber pass
+    clipped to the page box and `use_text_flow`). 56 code cells agree in both passes, 56/56 image-checked, all on PDF pp 54-72.
+    Source `gwaza-farmpower-trailer-catalogue-ed22-drive-supplied` (distributor) + 4 reviewed `aftermarket_source_pages_v1` rows.
+    **58 assertion rows, all `held`** (never staged, so the publish cron cannot pick them up): 55 audited Pop Ref / OE rows (51 attributed
+    candidates; AS0558 x2 held for two targets 10929 / 10925; KS0825 / **826** / **827** members held as incomplete, oem_number NULL)
+    + 3 explicit "OEM:" labels outside the audited set (AS8214 p66; PO0036 p60 and KX0206 p72 brand not named). Letter O kept as printed
+    (PO140 ...); no correction to zero without separate Ifor Williams evidence. Register: 4 splits `held` (054-059, 060-063, 064-067,
+    068-072), 24 `done` with no codes.
+  - Tests: `tests/test_handoff_run1_readers.py`. Tesseract is still not installed on this Mac (no Homebrew either).
+  - Not done here: replacement schedule (needs Michael's approval and Larry's confirmation his :19 / :49 runs are off); RWA drops
+    (AL-KO 3, Knott 2, BPW 1) still wait; git push blocked (no credentials on this Mac, GitHub connector failing).
+  - Replacement schedule: Larry confirmed (relayed by Michael, 2 Dec ~13:45 UTC) that both his :19 / :49 intake schedules are disabled.
+    Created ONE local scheduled task on Michael's Mac, `camper-drive-intake` (cron `19,49 * * * *`, runs while the Claude app is open):
+    each run stops if any claim in the last 6 h is not a `michael-claude-` session, then claims 4 via `claim_drive_intake_v2`.
+    Larry's Claude: do not resume claiming from this register until the handoff is reversed here.
+  - Claim order of the 204 `new`: priority makers 5 (Whale 2, JR Products 3, from `drive_priority_makers_v1`), aftermarket_xref 46,
+    parts lists at 20: 34, at 50: 118, fitment guide 1. Larry asked for interchange catalogues first; moving Whale / JR behind them
+    would change the priority-maker rule, so it is escalated, not done (an attempted priority update was reverted by the trigger and its
+    note text removed).
+  - Results tab: Michael connected the Google Sheets connector (his account) at ~17:00 UK; run 1 written as one row per file, 33 rows
+    (972-1004 of "Results (Larry’s Claude)", 182 checked / 111 published / 71 held), read back and checked. The tab has no protected
+    ranges. **How scheduled runs add rows:** columns A-I = file title, Drive file ID, status (done / held / skipped / covered), rows
+    checked, rows published, rows held, trust tier, note (start it with "Michael's Claude, <session>."), updated (UK time,
+    `YYYY-MM-DD HH:MM`). The column has blank stretches higher up, so do not rely on append: read column C near the bottom
+    (e.g. C1000:C1100) to find the last filled row and write below it with `update_values`, then read the rows back.
+    First-run report for Larry and Michael:
+    https://claude.ai/artifact/AjV9vYR1azdDTQcnudV56F
+- 2 Dec ~17:30-17:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1730`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 27 new PDFs** from Michael's folder (created 2 Dec 12:16-17:11 UTC; none matched an existing id, title or byte size):
+    AL-KO European Comprehensive Trailer Components Catalogue June 2021 (11 splits pp 001-540, oem_parts_list 20), Steelpress SPP x5
+    (coupling heads 2016 x3 splits, adapter sets 2024, supplement 2025; 20), Truma Euro Mover 2010 and Control Panel 2002 (20), Thetford
+    Aspire 1 / Duplex XL fan-kit evidence and RV Product Catalog 39701 Rev G (20), Whale UK 2015 (trigger -> 3), Camco universal
+    replacement catalog 00303 (aftermarket_xref 10), Reimo running gear chapter x3 and Shop TFF (distributors, 50).
+  - **Not registered, for Michael / Larry:** folder `17X3X-PjE5X883TlaSy4fera-P_Lz5UPN` under the RV Parts Finder root holds 100+ PDFs
+    created 1 Dec (C091 PowerMax cross reference, C093 Flair-It PEX, C094 Optronics 2011, Timken bearing / seal interchange guides,
+    ConMet-to-Timken ...) with **no** register rows. It is not in the watched-folder list above; confirm it is Camper intake before a
+    run registers it (Timken / bearing-seal interchange would sit with the base-vehicle / bearing scope question).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): 1 done, 3 held; 0 skipped. **26 new Whale parts, 27 existing evidenced, 0 links.**
+    - Whale Watermaster EP1632 IC instructions (sha 576a2bae...9b10, 9 pp): **done**. Two text passes agree, pp 1 and 4 render-checked:
+      WF1230, ES1001 new; EP1632, EP1612 evidenced; ES5001 held ("ES1001 / ES5001" one description, two codes). Compatibility = fitment.
+      Source `whale-watermaster-ic-ep1632-instructions-drive-supplied`.
+    - Whale UK caravan catalogue May 2015 (sha 38e8e407...9d64, 54 pp): **held, partly loaded**. New reader
+      `scripts/aftermarket_pdf/whale_service_kit_list.py` (test `tests/test_whale_service_kit_list.py`) on "Service Kits and Accessories"
+      PDF pp 49-50: pass A 54 / pass B 53 entries, 50 unique codes agree, 49 loaded (all checked on 200 dpi renders) -> 24 new, 25
+      evidenced. Held: RT9000 (two titles), AK7209 / AS5148 (passes disagree), EM9407 (wrapped Contains text; Truma socket wording is
+      fitment). Product pages pp 6-48 wait for a multi-layout reader. Source `whale-uk-caravan-catalogue-2015-drive-supplied`.
+    - Whale Marine Service Catalogue Oct 2013 (sha fea8d2f4...fd77, 60 pp): **held**, not read (mostly marine; caravan-shared pp 27,
+      35-43 are exploded-diagram service kits).
+    - JR Products Hardware 3 (sha e5979d68...2530, printed pp 161-172): **held**, not read (multi-brand section G; JR item numbers for
+      other makers' products are seller numbers).
+  - Register after the run: 227 `new`, 0 `claimed`; 0 duplicate drive_file_ids; the 4 duplicate doc_sha256 pairs are older rows
+    (27-30 Nov), not this run's.
+  - Results tab: rows 1005-1008 of "Results (Larry’s Claude)" (one per claimed file, columns A-I as above), written with `update_values`
+    and read back.
+- 2 Dec ~18:00-18:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1800`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: no PDFs created in Michael's folder or under the RV Parts Finder
+  root since the 17:30 run (the 5 newest, 17:10 UTC, are already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **3 done, 1 held, 0 skipped. 4 links staged, 0 published, 0 new parts** (manufacturer
+    `Apuljack` added).
+    - Apuljack AE-FI-00010 V6.2 BCA fuseboard (sha 9b2d4883...a256, 4 pp): **done**. New reader
+      `scripts/aftermarket_pdf/apuljack_replaces_line.py` (test `tests/test_apuljack_replaces_line.py`): "Product Code:" + the page-1
+      "Replaces <BRAND> <codes>." sentence; pass A pymupdf text, pass B pdfplumber text, agree; page 1 checked on a 150 dpi render.
+      4/4 rows staged (FSB-APU-001-NE replaces BCA PCB-134-MD / PCB-147-MD / PCB-164-MD / PCB-184-MD; the sheet says one board replaces
+      any of the four, so this is not an ambiguous one-code-two-targets cell; rewiring / link conditions in qualifiers), source
+      `apuljack-ae-fi-00010-bca-fuseboard-drive-supplied`, category external_equipment. BCA is not a manufacturer and none of the four
+      boards are parts yet, so nothing publishes until they exist. The reader holds "or" / "/" alternatives and multi-word brands; about
+      15 more Apuljack sheets are queued (some name the replaced part only in tables, check each).
+    - AL-KO ETI 827007 ZAF 1.0-3 (sha 42b5b42c...e42a): **done, nothing new**. A second copy (different bytes) of the sheet already
+      loaded from 1o2DivGP...; `alko_eti_parts_list.py` 32/32 agree, render checked, all 32 pairs equal the loaded legacy map
+      (31 published, pos. 20 held). Not re-staged under a second hash.
+    - JR Products Hardware (year unknown) (sha b34d271b...b505): **done as duplicate** of 1XjvCVzJ... "20 RV Designer - Dealer Hardware
+      Catalogue Excerpt" (held). Nothing loaded.
+    - JR Products Hardware 2 (sha b272f4f8...5d8e, 14 pp): **held**. Same distributor section-G layout (order no. + "#Mfr", makers only
+      in block headings). It waits, with Hardware 3 and the RV Designer excerpt, for a heading-geometry reader or Larry's choice of publisher.
+  - Not done: a manual `publish_aftermarket_pdf_v1()` call was refused by this Mac's auto-mode permission check. The cron publishes
+    staged rows anyway, and these 4 cannot publish yet.
+  - Register after the run: 223 `new`, 0 `claimed`.
+  - Results tab: rows 1009-1012 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~18:30-18:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1830`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 4** from Michael's folder (Drive created 2 Dec 18:08 UTC; no id / title / byte match): Aspoeck trailer lighting
+    connector service book 2023, HELLA Caraluna modular rear light components 2009, HELLA caravan and motorhome lighting catalogue 2019,
+    Webasto Thermo 90 / 90 S spare parts 70972F (all `oem_parts_list`, priority 20).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack AE-UI sheets (aftermarket_xref, 10): **1 done, 3 held, 0 skipped.
+    2 links staged, 0 published, 0 new parts.** None copy-restricted. `apuljack_replaces_line.py` now also reads the page-1 title line
+    "Replacement for <BRAND> <codes>" (same brand / alternatives / one-code rules; "Replacement PCB for the ..." does not match);
+    3 tests added to `tests/test_apuljack_replaces_line.py` (8 pass).
+    - AE-UI-00003 V2.1 PS276 / PS277 charger (sha 2a5002b1...36d9): **done**. "Replacement for BCA PS276 and PS277", Product Code
+      CHR-APU-001-NE; passes agree, page 1 render-checked (unit label in the photo agrees). 2/2 rows staged, source
+      `apuljack-ae-ui-00003-bca-ps276-ps277-charger-drive-supplied`. Publish when BCA PS276 / PS277 exist.
+    - AE-UI-00004 V2.1 PS301/306 charger (sha 53bc692c...0965): **held**, "PS301/306" slash shorthand (not expanded to PS306).
+    - AE-UI-00008 V2.2 27B panel PCB (sha f1352477...0fbf) and AE-UI-00021 V2.2 27S panel PCB (sha c4c2c7ba...936d): **held**. Both
+      print Product Code CTP-APU-008-NE although each says it is not suitable for the other panel; the 27S photo shows a board marked
+      "AE 27B CONTROL PANEL CTP-APU-007 V2.2". One code, two incompatible targets: waits for Apuljack to confirm the codes.
+  - Register after the run: 223 `new`, 0 `claimed`.
+  - Results tab: rows 1013-1016 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~19:00-19:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1900`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the only PDFs created in Michael's folder since 18:00 UTC are the
+  4 registered by the 18:30 run (Aspoeck, HELLA x2, Webasto).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack (aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 2 links staged,
+    0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - AE-FI-00006 V1.4 Dometic AES 2-door display (sha 76364536...e611) and AE-FI-00009 V1.2 Dometic MES 2-door display
+      (sha 157e6794...4955): **done**, 1 row staged each. New reader `scripts/aftermarket_pdf/apuljack_equivalent_line.py`
+      (test `tests/test_apuljack_equivalent_line.py`, 5 pass; 13 with the replaces-line tests) for the page-1 sentence
+      "... Dometic ... (Equivalent to part number <code> or EAN <ean>)" with "Product Code:" or "Part Number:". Pass A pymupdf,
+      pass B pdfplumber, agree; page 1 checked on 150 dpi renders. FRG-APU-002-NE replaces Dometic 241397712; FRG-APU-005-NE replaces
+      Dometic 241397702 (category refrigeration). EAN (printed 12 digits on the AES sheet) and the fridge models (MES sheet prints
+      "RM8551" / "RMDT855", kept as printed) are qualifiers only. Neither Dometic number exists as a part yet.
+    - AE-D-00020 Issue 2 Carver Fanmaster coiled elements (sha 3931f50d...3b43, 12 pp): **done, no codes** (fitting procedure; no
+      product code or Carver number printed).
+    - AE-UI-00026 V1.1 AE189 fuse board (sha 9a3d37e8...8c13): **held**. Product Code PN12351, "Replaces NE189 Fuse Board", but
+      Nordelettronica is not printed on any of the 4 pages (only in the Drive title). Needs a decision: is the "NE" prefix enough to
+      name the brand, or wait for a page that names Nordelettronica.
+  - Register after the run: 219 `new`, 0 `claimed`.
+  - Results tab: rows 1017-1020 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~19:30-19:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1930`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 11** from Michael's folder (Drive created 2 Dec 19:17-19:24 UTC; no id / title / byte match): MPK rooflight files
+    (Numbered Rooflights Frames and Adapters Product Catalogue 2025-2026 splits pp 001-008, 009-016, 017-024, 025-032, 033-038;
+    VisionStar L and VisionStar L LED rooflight / numbered seals Nov 2026; Model 29 accessories Mar 2026; VisionStar L opening mechanism
+    750.23 service sheet; VisionStar M model 49 conversion instructions) and "PLS - MPK VisionStar M 48P and 48PL Numbered Parts July 2025"
+    (family `pls` from the title prefix). All `oem_parts_list` at priority 50, like the earlier MPK rows.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack (aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 1 link staged,
+    0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - AE-UI-00009 V2.0 Nordelettronica NE183-T56 control panel, split pp 001-004 (sha 2353f0c9...5d92): **done**. New reader
+      `scripts/aftermarket_pdf/apuljack_replacement_pcb_for.py` (test `tests/test_apuljack_replacement_pcb_for.py`, 5 pass; 18 with the
+      other Apuljack tests) for the page-1 title "Replacement <item> for <Brand> <MODEL> (<number>)". Pass A pymupdf, pass B pdfplumber,
+      agree; page 1 checked on a 150 dpi render. Row 7886 staged: CTP-APU-002-NE replaces Nordelettronica NE183-T56 (source
+      `apuljack-ae-ui-00009-nordelettronica-ne183-t56-panel-drive-supplied`, category external_equipment). The bracketed "1432.183.02"
+      is unlabelled on the page (could be a Swift number), so it is a qualifier only; "found in many Swift Caravans" is fitment.
+    - AE-UI-00009 split pp 005-008 (sha 9e7b8d06...d212): **done, no codes** (screens / functions; NE189 named only as the comms partner).
+    - AE-FI-00016 Thetford fridge wiring loom 12358, split pp 001-004 (sha 3b5ac22c...0a60): **done, no link**. Replaces "the internal
+      loom in LCD Thetford fridges: N90 ... N175": fridge models only, no Thetford part number (fitment). Splits 005-006 / 007-008 still `new`.
+    - AE-FI-00003 V2 Thetford C250 one-switch reed sensor SEN-APU-001-NE (sha 7ea1fd2d...5bdf): **held**. "This replaces the Thetford
+      boards with the part number 50569 or 42775." Brand named and explicit, but the Apuljack readers hold "or" alternatives. **Decision
+      for Michael / Larry:** treat "50569 or 42775" as both boards (2 links, C250 one-switch qualifier), like the BCA "any of the four"
+      fuseboard, or keep holding.
+  - Register after the run: 226 `new`, 0 `claimed`.
+  - Results tab: rows 1029-1032 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `append_values`.
+  - Results tab: rows 1021-1024 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~20:00-20:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2000`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the 7 PDFs created in Michael's folder since 19:20 UTC were all
+  registered by the 19:30 run; nothing newer anywhere under the root.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 0 links staged, 0 published,
+    0 new parts.** None copy-restricted; no hash already registered. No new reader (no tests added).
+    - AE-FI-00016 Thetford loom 12358 splits pp 005-006 (sha 33ee9bf3...2fb05) and pp 007-008 (sha 1c788d35...38962):
+      **done, no codes** (fitting steps 3-7; text layer and tesseract OCR of 150 dpi renders agree). All three AE-FI-00016 splits are done.
+    - AE-D-00098 V2.0 Truma Ultraheat repair kit HEA-APU-010-NE (sha 4d2ba2b2...30bc): **done, no link**. Relay / transformer kit to repair
+      the original Truma PCB; no Truma part number printed (fitment).
+    - "Arleigh - Equipment Catalogue Issue 24 and Thetford Spinflo Replacement Kits - pp 001-201" (sha 11b00272...03820, 201 pp): **held with
+      the distributors**. It is the Midland Chandlers (Arleigh Group) inland-waterways / marine wholesale catalogue, not a Spinflo kit list
+      ("Spinflo" is printed nowhere). Stock numbers only; Thetford numbers in brackets on pp 160-165 and 194-195 could become Thetford
+      identities (kind `distributor_catalogue`) with a dedicated reader; "replaces" lines (p117 Jabsco impeller, p25 Fram filter) are marine
+      distributor statements.
+  - Register after the run: 222 `new`, 0 `claimed`.
+  - Results tab: rows 1033-1036 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Results tab: rows 1025-1028 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 2 Dec ~20:30-20:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2030`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 8** from Michael's folder (Drive created 2 Dec 20:16-20:17 UTC; no id / title / byte match): Thetford Sanitation Numbered
+    Spare Parts Compendium January 2014, and Truma Trumavent TN 3 (May 2012), Trumavent TEB T (1999-2003), Combi D6 legacy + serial breaks
+    (June 2012), Combi 4 / 4 E / 6 / 6 E legacy (March 2015) numbered spares. All `oem_parts_list` at priority 50 (family thetford / truma).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 0 links staged, 0 published,
+    31 new parts (+240 existing parts evidenced).** None copy-restricted; no hash already registered or in a supplied / aftermarket /
+    legacy-map table. No new reader (no tests added). All loads through the supplied lane called directly.
+    - Dometic installation sheet 4445102929 (11/2019) "Replacement Kit RML943x to RML10.4" (sha 927e6a87...d744, 2 pp): **done**. Kit
+      9600025974 loaded as a Dometic identity (passes agree, page 1 render-checked; 1 new part, category refrigeration), source
+      `dometic-rml943x-rml10-4-replacement-kit-drive-supplied`. No `replaces_with_kit` claim: the sheet names only the fridge models.
+    - Atwood hydro flame Furnace Service Manual 2004 (sha bc801a1a...c689, 58 pp): **done**. `atwood_part_reference.py` unchanged on pp 46-58:
+      410 agreeing rows, 267 distinct numbers (first printed row per number loaded), 58 single-pass rows held. Every number found in tesseract
+      OCR of a 200 dpi render of its page (267/267); pp 46 and 54 checked by eye. **27 new Dometic (Atwood) parts, 240 existing evidenced**,
+      source `atwood-2004-hydro-flame-furnace-service-manual-drive-supplied`. "Use NNNNN" / NLA notes stay in the descriptions (not staged as
+      legacy-map renumberings); rows continuing a table from the previous page get section "(continued from the previous page)".
+    - Camco Plumbing & Hardware Universal Replacement Parts 00303 (sha f9b507f4...2609, 40 pp, 2013): **done**. Mostly residential (water
+      heater elements / thermostats, household range elements listing Kenmore / GE / Hotpoint / Whirlpool / Chromalox numbers with no
+      "replaces" wording) -> out of Camper scope, no links. Loaded only the p18 RV & Marine anode rods 11533, 11553, 11563 (3 new Camco
+      parts, passes agree, render-checked), source `camco-universal-replacement-parts-00303-drive-supplied`.
+    - "Arleigh - Equipment Catalogue Issue 24 and Thetford Spinflo Replacement Kits - pp 202-402" (sha 46ff3147...25d9, 201 pp): **held with
+      the distributors**, like pp 001-201. Split pp 175-186 (printed 370-381) are Midland Chandlers "Appliance Spares - Thetford / Spinflo"
+      pages: Thetford kit / component numbers in brackets (SSPA0191, SPCC1399, SMAO0064 ...) against the distributor's stock codes
+      (NSA169/KIT ...). "Kit replaces: NSA169" replaces the distributor's own old stock code, so it is never a link. The bracketed Thetford
+      numbers are candidates for Thetford identities (kind `distributor_catalogue`) with a dedicated reader after the tier decision.
+  - Register after the run: 226 `new`, 0 `claimed`.
+  - Results tab: rows 1029-1032 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `append_values`.
+- 2 Dec ~21:00-21:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2100`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the 8 Thetford / Truma PDFs created 20:16-20:17 UTC were registered
+  by the 20:30 run; nothing newer in Michael's folder or under the root.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **1 done, 3 held, 0 skipped. 0 links staged, 0 published,
+    3 new parts (+1 existing evidenced).** None copy-restricted; no hash already registered. No new reader (no tests added).
+    - Fiamma Technical Service Bulletin R_03_2025 (sha f3e3bb30...4c60, 1 p): **done**. Kits 98655Z156 (Kit VW T5 / T6 Multirail Reimo)
+      and 98655Z147 (Kit Combi Rail Bracket) for F45s / F43van awnings, with spare-part items 98673-378 / 98673-379 (4/4 rows: pymupdf
+      and pdfplumber agree, page checked on a 110 dpi render). 98673-379 already existed; 3 new Fiamma parts. Source
+      `fiamma-bulletin-r03-2025-f45s-f43van-bracket-kits-drive-supplied`, supplied lane called directly. The spare parts repair faulty
+      welded nuts in the kits: no supersession, no cross-maker link; VW / Reimo are fitment.
+    - Ellebi Brenderup trailer spare parts "Old and New Codes" 2025 (sha 0170eb8e...81c9f, 70 pp) and 2017 rev. April 2018
+      (sha d9b4974d...4dfe, 74 pp): **held**. Italian price lists Codice / Codice Vecchio / Descrizione / Prezzo; single-pass first look
+      ~1,014 / ~1,261 code lines, ~655 / ~1,162 with an old code. Both codes are Ellebi catalogue codes for parts of many makers (items
+      tagged AK = AL-KO, KN = Knott; dampers, brake cables, brake parts), 2017 also has 5 "(sost. NNN)" notes. **Decision for Michael /
+      Larry:** are Ellebi codes maker part numbers (manufacturer `Ellebi` + legacy-map v2 renumberings, brake items still held) or
+      distributor stock codes (no parts, like RWA / Lagerhaus)?
+    - Heil und Sohn trailer and caravan parts catalogue with OEM-EDV references, March 2013 (sha a823fc5b...0880, 232 pp): **held with the
+      distributors**, like Heil und Sohn 2019. Tables print Artikelnummer with the maker ("267 311 ALKO", "207 389 021 0 ALKO") against
+      Heil's own EDV-Nr. (37800.04094): candidate AL-KO / Knott / BPW identities (kind `distributor_catalogue`) after the tier decision,
+      with a rule for space-separated AL-KO numbers; overrun brake / brake pages stay under the standing brakes hold.
+  - Register after the run: 222 `new`, 0 `claimed`.
+  - Results tab: rows 1033-1036 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Note: the 19:30 entry above carries a stray "Results tab: rows 1029-1032 ... append_values" line that belongs to the 20:30 run.
+- 2 Dec ~21:30-21:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2130`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 15** from Michael's folder (Drive created 21:19-21:22 UTC): 8 AL-KO ETI
+  sheets (811256, 811266, 811272, 811277, 811278 A/B, 811282, 811283; oem_parts_list 50), 6 ProLux Abschleppideen Austria 2024-2025 splits
+  (distributor, priority 70), CBS Remorques 2010 numbered spares (50).
+  - Claimed 4: **1 done, 3 held, 0 skipped. 0 links, 31 new Thule parts (+836 existing evidenced).** None copy-restricted, no hash registered.
+    No new reader (no tests added).
+    - Movera Ersatzteile 2023/24 split pp 001-105 (sha 4f926431...0fc2): **done**. `movera_hersteller_tables.py` unchanged; 869 Thule numbers
+      agree in both passes, 869/869 found in tesseract OCR of thresholded 300 dpi renders (blue-on-peach rows need the threshold), p9 by eye.
+      867 loaded (2 glued descriptions held), source `movera-spare-parts-catalogue-2023-thule-drive-supplied`, supplied lane called directly
+      (rows md5-checked per chunk). Fiamma 541 / Dometic 215 agreeing rows wait (one publisher per document; Dometic number format).
+    - Leisure Spares Thetford N3000 LED/LCD display bulletin (sha 0c71c634...58fb): **held**. Decision for Michael / Larry: Thetford-logo slide
+      supplied by a retailer, footer 2016 vs timing April 2024; candidate renumberings 691126->692233, 691138->692234, 691103->692233.
+    - Kama Fritid Primus lists with Primus / KAMA columns (sha 021dd44c...654b): **held** - no Primus manufacturer in the DB (~53 numbers).
+    - Kama Fritid Primus 08003 (sha 2184dbed...aa3f): **held** with the distributors (Kama dealer codes only).
+  - Register after the run: 233 `new`, 0 `claimed`. Results tab not written (usage limit reached before the Sheets step).
+- 2 Dec ~22:29 UK - 3 Dec ~07:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2229`; the Mac
+  slept mid-run, so the run spans the night; the claims stayed with this session and were finished, no other consumer appeared). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 3** from Michael's folder (Drive created 22:19 UTC): Thetford EU C2/C3/C4 and
+  C250 (2015) cassette toilet numbered repair compendiums (oem_parts_list 20, family thetford eu), Indespension Knott cast and pressed coupling
+  numbered parts guide 2020 (oem_parts_list 50, family indespension).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): the four "Movera ... Dometic Old and New Manufacturer Numbers" splits
+    pp 106-158. Despite ChatGPT's title they are ordinary Movera Ersatzteile 2023/24 Pos | Movera-Nr. | Hersteller-Nr. tables (no old/new
+    pairs, so nothing for legacy-map v2 and no links). **0 done, 4 held (2 partly loaded), 0 skipped. 0 links, 9 new Thetford parts, 169
+    existing evidenced.** None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - `movera_hersteller_tables.py` extended: the 2023/24 edition prints some headers spaced ("Movera - Nr.", "Hersteller - Nr.",
+      "Artikel - Bezeichnung"); `merge_header_words` joins them (one pymupdf span or three pdfplumber words). Test added to
+      `tests/test_dexter_v124_movera_readers.py`.
+    - pp 133-145 (sha a6d9df86...e1d1): Thetford 76 agreeing rows, 75/76 in tesseract OCR of thresholded 300 dpi renders, 69233227SP checked by
+      eye (OCR read S as $). 75 loaded (3 new, 72 existing); 692886 held (next row's text glued into its description). Gates: 0 near-duplicates,
+      every new number of a shape Thetford uses. Truma 69 agreeing rows wait (one publisher per document). Held, partly loaded.
+    - pp 106-132 (sha ec1ca650...e270): Thetford 192 agreeing, 192/192 in OCR, p20 by eye. 103 loaded from split pp 8-27 (6 new, 97 existing).
+      Held: 85 rows on split pp 6-7 (N3000/N4000 fridge spares with an Ausfuehrung model-list column whose vertically centred cells interleave
+      across rows - descriptions are scrambled, reader fix needed), 691345 (glued), 962751 and 92447908 (prefix out of sequence among 6927xx /
+      6244xx: possible misprints - also 64697427 on p7), 69082808 ("N41047"). Dometic 76 agreeing rows held. Held, partly loaded.
+    - pp 146-152 (sha 15465b60...5b21: Dometic FreshJet etc., 82 agreeing) and pp 153-158 (sha 5d20390c...93a: Outdoorchef 24, Dometic 40):
+      **held**. Dometic stays under Larry's 9-vs-10-digit number-format decision; Outdoorchef rows not loaded (no time to check the manufacturer
+      and gates). Source `movera-spare-parts-catalogue-2023-thetford-drive-supplied` (publisher Thetford, kind distributor_catalogue), supplied
+      lane called directly.
+  - Register after the run: 232 `new`, 0 `claimed`.
+  - Results tab: rows 1037-1040 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~10:40-11:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1040`). Checks: no claims
+  by anyone in the last 6 h, none open. **Registered 61** from Michael's folder (Drive created 2 Dec 23:17 - 3 Dec 10:32 UTC; the 3 created
+  22:19 were already registered): 18 AL-KO ETIs / AL-KO African catalogue, Reimo x8, Truma x5, Osculati x4, PLS x4, Clydesdale x3, LILIE x2,
+  Thetford x2, REMIS, MPK, Dometic Service, Dometic Seitz, COMET, Whale, Thule, Lippert, Winterhoff, Knott Avonride, Mecanorem, IRMI
+  Fischbacher (brakes: standing hold when claimed); Codex and Sandus bearing cross references as `aftermarket_xref` 10. `family` is a generated
+  column (do not insert it).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **2 done, 2 held, 0 skipped. 0 links, 7 new parts (COMET-Pumpen 5, Whale 2), 16 existing
+    evidenced.** None copy-restricted; no hash already registered.
+    - COMET Pumpen 2011 catalogue (sha 8670bdce...9497, 24 pp): **done**. New reader `scripts/aftermarket_pdf/comet_pump_summary.py`
+      (test `tests/test_comet_pump_summary.py`): p24 "Pumpentyp | Artikelnummer" overview, two-up page (pass B keeps only the table half);
+      21/21 rows agree, 21/21 on a 150 dpi render, every kept number also on its product page with the same type. 18 loaded (new 1009.05.00
+      Bi-COMET, 1025.05.00 FOR-COMET, 1250.79.00 GIRO, 1850.77.00 GEO-DUPLO-INLINE-PLUS, 1950.78.00 AQUATRI; 13 existing). Held 1530.78.00
+      ("LUX-PLUS / AURO", two names) and COMET_IN 1600.00.00 / .24 (heating-oil pumps). Source `comet-pumpen-catalogues-2019-drive-supplied`
+      (document appended). Variant numbers on pp 2-13 and accessory tiles pp 10-22 not read yet.
+    - Whale Watermaster Automatic Pressure Pump manual sr_766.50_v2 (sha 01185639...370f, 44 pp): **done**. AK1316-AK1320 service kits (p6,
+      pymupdf + pdfplumber agree, repeated in every language section, render-checked): 2 new (AK1316, AK1319), 3 existing. New source
+      `whale-watermaster-automatic-pressure-pump-manual-766-50-drive-supplied`. p1 FW / FT / FP model codes ("(B)" bulk suffix) left for later.
+    - Codex Sales Catalogue 2010 (sha fc42de0e...53ff, 144 pp): **held**. Slovenian bearing trader; comparison tables of Codex codes against
+      Koyo / SKF / SNR / FAG / INA; automotive part = car wheel-hub bearings (base-vehicle hold) and a trader's table is not a maker statement.
+    - Movera 2023/24 split pp 159-210 (sha c2d7e7c7...f4b0): **held, nothing loaded (time limit)**. Ordinary Hersteller-Nr. tables again (no
+      old/new pairs). `movera_hersteller_tables.py` unchanged: agreeing Truma 445, Thetford 71, Alde 47, Dometic 16. Next: Truma after the
+      OCR check; Alde 30209039 (8 digits) and odd Dometic 4071442786 / 4499000124 need a look; Dometic waits for the number-format decision.
+  - Register after the run: 289 `new`, 0 `claimed`.
+  - Results tab: rows 1041-1044 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~13:33-14:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1333`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40 run, last update 13:09 UTC), none open. **Registered 15** from Michael's folder (Drive
+  created 3 Dec 11:10-12:36 UTC), all oem_parts_list 50: 10 AL-KO ETIs (8 wheel brakes 811003 / 811156 / 811285 / 811307 / 811310 / 811709 /
+  811731 / 811962 -> standing brakes hold when claimed; axles 811537, 811661), BPW Hofstad Light Trailer Parts Catalogue 2026 (4 splits: check
+  whether Hofstad prints BPW numbers or its own codes), Lippert Kwikee Step Identification and Replacement CCD-0001828 (possible legacy-map v2).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): the Movera 2023/24 "Dometic Old and New Manufacturer Numbers" splits
+    pp 211-315. Again ordinary Pos | Movera-Nr. | Hersteller-Nr. tables (no old/new pairs, no links). **0 done, 4 held (2 partly loaded),
+    0 skipped. 0 links, 12 new Thule parts, 337 existing evidenced.** None copy-restricted; no hash already registered. No new reader (no
+    tests added); `movera_hersteller_tables.py` unchanged. Source `movera-spare-parts-catalogue-2023-thule-drive-supplied` (2 documents
+    appended), supplied lane called directly, staged rows md5-checked against the local body.
+    - pp 264-315 (sha c950bb6a...c83f, 52 pp): Thule 313 agreeing (43 two-description numbers dropped), 313/313 in tesseract OCR (deu psm 6,
+      300 dpi thresholded + plain), split p25 by eye. 310 loaded (12 new, 298 existing, 0 near-duplicates, 0 clashes with other makers).
+      Held rows: 1500002XXX (placeholder key number), 302523 / 302528 (next row glued into the description). REMIS 92, Dometic 12 wait.
+    - pp 238-263 (sha b3d5ebf6...1ae0, 26 pp): Thule 40 agreeing, 40/40 in OCR; 39 loaded (all existing). 30982 held: printed "30982" with
+      "8 Befestigungsschiene oben" in the description cell (probably 309828, which exists - ambiguous). AL-KO 79 (check for brake rows),
+      Fiamma 71, Winterhoff 10 wait (one publisher per document).
+    - pp 211-224 (sha c7405e71...95d6): Truma movers only, 189 agreeing / 26 two-description; pdfplumber appends a neighbouring length
+      column to descriptions on 7 pages. **Held, nothing loaded (time limit).**
+    - pp 225-237 (sha 0d59242e...1fd1): Reich 86 / AL-KO 80 agreeing (movers), 40 cells unread. **Held, nothing loaded (time limit).**
+    - The 9 MB split's first Drive download timed out; the retry worked.
+  - Register after the run: 300 `new`, 0 `claimed`.
+  - Results tab: rows 1045-1048 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~15:25-16:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1525`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40 and 13:33 runs), none open. **Registered 0**: the only PDF created since the last
+  registration (Lippert Kwikee CCD-0001828, Drive 12:36 UTC) was already registered; nothing new under the RV Parts Finder root since 10:00 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): **0 done, 4 held (1 partly loaded), 0 skipped. 0 links, 38 new Thetford
+    parts, 224 existing evidenced.** None copy-restricted; no hash already registered or in `supplied_documents_v1`. No new reader (no tests
+    added); `movera_hersteller_tables.py` unchanged.
+    - Movera 2023/24 split pp 369-420 (sha 161f1ec5...abad, 52 pp): Thetford 278 agreeing (49 two-description numbers dropped), 278/278 in
+      tesseract OCR (deu psm 6, 300 dpi thresholded + plain), split pp 46-47 by eye. 271 rows loaded (md5 of stored rows = local body), 262
+      published (38 new, 224 existing). Held rows: 016195 / 0752478 / 0752492 (leading-zero forms of existing 16195 / 752478 / 752492), 19289
+      (also an Airstream and a CURT number), 30673DE / 30674DE / 30675DE / 30680DE / 30691AK (iNDUS; suffix shape unused by Thetford). Not loaded:
+      7 EU-100xxxxx rows on split p47 under a second title "CLESANA: Toilette Clesana" - **reader gap: `title_of` takes only the first title of a
+      page; two-title pages need per-table titles.** Truma 66, Dometic 50, Fiamma 25 wait. Source
+      `movera-spare-parts-catalogue-2023-thetford-drive-supplied` (document appended), supplied lane called directly. Held, partly loaded.
+    - Movera 2023/24 split pp 316-368 (sha b30f8d6e...8bf4, 53 pp): **held, nothing loaded (time limit).** Agreeing REMIS 108, Fiamma 48,
+      Thetford 33, Maxxair 24, Dometic 16, Thule 16; 12 pages where pdfplumber appends drawing callout numbers to descriptions.
+    - Sandus wheel bearing cross reference 2017 (sha 5feae125...c3ef, 18 pp): **held.** Chinese trader's car wheel-hub bearing table (Sandus /
+      DAC codes vs KOYO / FAG / SKF / NSK / SNR / IRB / BCA and car OE numbers; Nissan, Renault, Toyota ...): base-vehicle hold + trader table,
+      as Codex 2010.
+    - RV Designer - TriMark Correspondence Chart 10/2016 (sha 940b0c0f...ebad, 2 pp): **held.** RVD pre-packed TriMark lock kits T500-T750,
+      "Corresponds to..." TriMark (marketing partnership, RVD repackaging - not a "replaces" statement, and not TriMark's own). 12 rows read and
+      checked on the page render; all 12 RVD numbers already exist with the TriMark number in the name. T505 / T507 point to an Old and a New
+      Style TriMark number each; T511 / T513 share 60-460. **DB name discrepancies for Michael:** T651 says TriMark 16269-20 (sheet: 16169-20);
+      T505 / T507 say 060-1625 / 060-1650 (sheet: 60-1625 / 60-1650).
+  - Register after the run: 296 `new`, 0 `claimed`.
+  - Results tab: rows 1049-1052 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~16:43-17:35 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1645`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33 and 15:25 runs), none open. **Registered 0**: nothing created under Michael's
+  folder or the RV Parts Finder root since 12:30 UTC except Lippert Kwikee CCD-0001828 (already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all aftermarket_xref 10): **0 done, 4 held, 0 skipped. 0 links, 0 new parts.** None
+    copy-restricted; no hash already registered. Ran over the time budget (Supabase connector stopped responding for a few minutes).
+    - Thetford European Absorption Refrigerator Model Conversion Guide 09/20 (sha 42cf1ca6...51ad, 3 pp): **held, read but not loaded (time
+      limit)**. Older edition of the chart published as `thetford-fridge-conversion-chart-2024`, different layout (grey "current" box with
+      Thetford / Dometic / "Dometic *" sections -> blue "Thetford N4xxx" box). New reader
+      `scripts/aftermarket_pdf/thetford_conversion_guide_2020.py` (test `tests/test_thetford_conversion_guide_2020.py`): 143/143 rows agree,
+      every Dometic pair checked on 110 dpi renders. 125 Dometic pairs: **56 ready to stage** (-A and T-series replacements; RMD 8555 / RMDX 25
+      -> N4175-A carry market "Australia"), 66 held for the +/brackets format decision, 2 "Dometic *" (footnote: not a one to one replacement),
+      1 "RM 401" (probably RM 7401; not corrected). **Next run:** re-open this row (set it `new` or handle it directly), create source
+      `thetford-fridge-conversion-guide-2020` (aftermarket_manufacturer_pdf, publisher Thetford) + reviewed page rows, stage the 56 with the
+      "dimensions only" caveat in qualifiers exactly as the 01/24 rows, then `publish_aftermarket_pdf_v1()`. Many pairs duplicate published
+      01/24 pairs (extra evidence); new ones include RM 6290/6291/7290/7291/7295 -> N4090-A, RM 6400/6401/6405/7400/7405 and RM 10.5T ->
+      N4100-A, RMS 8500/8501/8505 -> N4097-A, RM 7540 L/7541 L/7545 L -> N4108-A, RM 8500/8501/8505 -> N4104-A, RMS 8550/8551/8555 and
+      RM 7551 L -> N4112-A, RMDX 25 -> N4175-A.
+    - Ultra-Fab Professional Catalogue May 2025 cross-reference tables (sha 128e8c67...1da, 68 pp): **held**. Both cross-reference tables are
+      images: p45 bug screens (UF vs Legacy / Camco / Valterra / JR Products / Ventmate / JCJ, "to best of our knowledge. Some models vary
+      slightly" - hedged, aftermarket-to-aftermarket, "Legacy" brand not named) and p50 Brake Application Chart (Dexter / Lippert / Redneck /
+      Axle Technology / TRP: standing brakes hold). Needs an OCR reader and Larry's call on hedged cross references; UF# identities on the
+      product pages not read.
+    - Trigano Service 2020 fridge / cooking chapter, splits pp 001-016 (sha 95ac9037...1960) and pp 017-032 (sha b4fc203a...a40b): **held** with
+      the Trigano X-reference question (every Référence an X-code, no maker number column). The "Remplacement des anciens réfrigérateurs
+      Dometic / Electrolux" list on split p2 is Trigano's statement about Dometic's own successor models -> distributor tier.
+  - Register after the run: 292 `new`, 0 `claimed`.
+  - Results tab: rows 1053-1056 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~17:55-18:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1755`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33, 15:25 and 16:45 runs), none open.
+  - **Registered 11** from Michael's folder (Drive created 3 Dec 17:17-17:39 UTC), all oem_parts_list 50: Truma International Dealer
+    Catalogue 2025 35300400 (3 splits pp 001-112), Knott Trailer Lowering Systems Numbered Parts Catalogue (2 splits), Thetford numbered spare
+    parts Topline 980 SHB980XX 10/2021, Triplex SOH70XXX 03/2026, Duplex XL 495 SOV10XXX 01/2026, Duplex Mk3-4 SOG7XXXX 04/2026, Midi Prima 3
+    SOP7XXXX 09/2026, Thule Sport G2 Short 307127 instructions. **Not registered:** "Thetford - Aspire 1 SCK12XXX All-Gas Numbered Spare Parts
+    February 2026.pdf" (`1L1uvXyWW7wizI0E6hIcdnmMEx9I-qs2k`): same bytes and same sha256 (c15d2d5a...3244) as the registered "Aspire 1 SCK12XXX
+    Spare Parts July 2025 - Cooling Fan Kit Evidence" (`17fO5lgq...`, `new`) - one row per doc_sha256. (The two titles give different dates.)
+  - **Thetford 09/20 conversion guide follow-up** (`1ZHBtlgX...`, sha 42cf1ca6...51ad, the 16:45 run's held row, claimed by hand): source
+    `thetford-fridge-conversion-guide-2020` (aftermarket_manufacturer_pdf, publisher Thetford, PUBLIC_FACTS) + one reviewed
+    `aftermarket_source_pages_v1` row created; **56 Dometic -> Thetford pairs staged** in `aftermarket_assertions_v1` (reader re-run on the same
+    hash: 143/143 agree; md5 of the stored row_key / model / replacement / printed cells = the reader output), each with the 09/20 page's own
+    dimensions-only caveat ("that comparison" as printed) and market "Australia" on the two AUSTRALIA-column rows. 66 +/brackets pairs,
+    2 "Dometic *", RM 401 and Thetford -> Thetford rows not staged (listed in the page row's review_note). Row now `done`.
+    **Not published by this run:** the direct `select rv_private.publish_aftermarket_pdf_v1();` was refused by this session's permission
+    classifier; the 56 rows sit `staged` for the publish cron. Check `status` for this source next run.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held, 0 skipped. 0 links, 0 new parts.** None copy-restricted; no hash already
+    registered or in `supplied_documents_v1`. No new reader (no tests added).
+    - WoMoServ Dometic Seitz S3 brown-to-grey replacement panes (sha 34d782bf...cd3f, 1 p, aftermarket_xref 10): retailer's own Art-Nr. on both
+      sides (grey 207/5xx vs brown 207/4xx; 45 size rows, 22 pairs, 3 brown-only), no Seitz / Dometic number -> **held** (distributor tier).
+    - AL-KO European Comprehensive Trailer Components Catalogue June 2021, pp 001-030 (sha 05dbfcaf...242d) and pp 031-060 (sha 9deef186...1c11):
+      **held** for a dedicated reader. pp 1-25 brochure / index; then drawbar and overrun-device matrices headed "SAP: <short text>" with
+      8-digit 2005xxxx / 2006xxxx and 7-digit 1251xxx / 1730xxx numbers by length / weight columns. `alko_part_no_cards.py` (2014 single cards)
+      does not fit. One "AL-KO 2021 SAP-matrix" reader would serve all 11 splits; overrun devices are trailer couplings (not the brakes hold).
+    - Abyss Thetford Spinflo Enigma / Cocina / Caprice legacy cooker parts (sha 977316b1...7c48, 44 pp): **held**. Retailer compilation of
+      Thetford's own SCK16 / SOH46 / SOH72-74 / SOH44 / SCK17 sheets (Thetford's own copies are registered separately - load from those) plus
+      legacy Spinflo exploded-drawing lists (Enigma OH96000, Caprice 2020 / 2040 / 6000: G900, PCC0681.EN, MCC2051, GL6060 ...) with no
+      maker printed on the pages.
+  - Register after the run: 299 `new`, 0 `claimed`.
+  - Results tab: rows 1057-1061 of "Results (Larry’s Claude)" (Thetford follow-up + one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~18:20-19:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1820`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33, 15:25, 16:45 and 17:55 runs), none open.
+  - **Thetford 09/20 follow-up:** the 56 rows staged by the 17:55 run under `thetford-fridge-conversion-guide-2020` are now `published`
+    (publish cron); nothing left staged for that source.
+  - **Registered 18** from Michael's folder (Drive created 3 Dec 18:17-18:18 UTC, owner Larry; no id, bytes or title match), all
+    oem_parts_list 50: Dometic Seitz SK3 DOK 1002 / SK4 DOK 1022 / SK5 DOK 1149 service hatches, SkyView DOK 1130, C2 / C2Z frameless window
+    DOK 1103; AL-KO ETI 811539 Rev A (BRA1800 2361 lowerable axle), ETI 811521 Rev A (161S VKT 70 AK160 TOTP), ETI 811273 Rev C (Euro 150V
+    first generation overrun); **HRB Heinemann** sections 01 (3 splits), 03, 09, 10, 11, 12 (2 splits), 13. HRB Heinemann is a trailer-parts
+    wholesaler: its rows carry a note to check distributor-tier handling, and sections 10-13 (brake linkage, general brake, overrun brake,
+    wheel brake spares) fall under the standing brakes hold.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all AL-KO European Comprehensive Trailer Components Catalogue June 2021, oem_parts_list 20):
+    **0 done, 4 held, 0 skipped. 0 rows loaded, 0 parts, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`. No new reader (no tests added).
+    - pp 061-090 (sha deeae56e...b724, 30 pp), pp 091-120 (sha 48d6598b...8f1c, 30 pp), pp 121-180 (sha 1d5d6280...f5f1, 60 pp),
+      pp 181-240 (sha c581e006...bfc, 60 pp): overrun devices square / V / height-adjustable VB, drawbar-spring matrices, accessory cards,
+      then chapter 4 axles (unbraked and braked matrices, up to ~200 numbers a page). **Reader gap:** every matrix is captioned
+      "SAP: <short text>" and its 7/8-digit AL-KO numbers are printed as a separate column-ordered list, one per dimension row of up to four
+      sub-tables (e.g. printed p67: 44 numbers = 4 sub-tables x 11 C / A rows, "With coupling head AK 270 for wheel brake 1637 / 2051
+      (90/27)"). Neither `alko_axle_matrix.py` nor `alko_overrun_matrix.py` (2014 layout, numbers in the cells) fits. One "AL-KO 2021
+      SAP-matrix" reader (zip the number list to the sub-table rows by position; pass B by y-order of the number spans against row bands;
+      render check) would serve all 11 splits. Braked-axle pages (pp 184-219, 230-235) need a scope check against the brakes hold before
+      loading.
+  - Register after the run: 313 `new`, 0 `claimed`.
+  - Results tab: rows 1062-1065 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~20:50 UK (Michael's Claude, handoff session): **GitHub write access granted** to rnmjgv6dbt-code (Larry's invite accepted).
+  Branch `claude/handoff-intake-rwa-2026-12-02` pushed (30 commits incl. the scheduled runs'). **RWA Lagerhaus 2017 drops loaded**: pushed
+  `e40ad1f872976a35.b64` / `-knott.b64` / `-bpw.b64` to supplied-drops (raw bytes md5-checked), key `drops-2026-12-02-michael-run1-dh`
+  (DH-agreed 2 Dec, md5 matches). Sources `rwa-lagerhaus-2017-{al-ko,knott,bpw}-drive-supplied` (distributor_catalogue). v1 drop (AL-KO
+  355338 / 1213888 / 357708: 3 evidenced) via fetch + ingest; maker drops via `load_supplied_maker_drop_v1` + `publish_supplied_maker_rows_v1`
+  (Knott 87000713 / 28745B02: 2 evidenced; **BPW 05.434.84.10.0: 1 new part**). Gates re-run first (exact match / punctuation-insensitive
+  look-alike: unchanged). Register row stays `held` for Knott 402611001, BPW 0980103630, Schlegl 16.12.054, Peitz 02.3722.27.01, Westfalia 16.12.051.
+  From now on scheduled runs can `git push` their branch commits and drops (gh credential helper on this Mac).
+- 3 Dec ~20:43-21:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2043`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 15:25, 16:45, 17:55 and 18:20 runs), none open.
+  - **Registered 21** from Michael's folder (Drive created 3 Dec 19:13-19:14 UTC, owner Larry; no id, bytes or title match), all
+    oem_parts_list 50: Thetford Legacy Refrigerator Spare Parts and LE439 Gas Valve Conversion Catalogue (2 splits pp 001-053 / 054-071),
+    Porta Potti 145/165/335/345/365 12/2022, C250 12/2025; Nieper (07F 2026) Fixed Axle, Original Axle and Brake Spare Parts, Braked and
+    Unbraked Axle (2 splits), Numbered Wheel Brake Technical Documentation; AL-KO ETI 811275, 811274 Rev C, 811286 Rev B, 811753, 811265,
+    811298 Rev B, 811260, 811460 Rev B, 811482 Rev A, 811005 Rev A, 811528 Rev B, 811575 Rev A. Brake documents (Nieper wheel brake,
+    Nieper axle-and-brake spares, AL-KO ETI 811753 / 811528) carry a brakes-hold note; Nieper braked-axle splits a scope-check note.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, the last four AL-KO European Comprehensive Trailer Components Catalogue June 2021 splits,
+    oem_parts_list 20): **0 done, 4 held (3 partly loaded), 0 skipped. 73 rows loaded, 29 new AL-KO parts, 43 existing evidenced, 0 links.**
+    None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - The 2014 card reader `alko_part_no_cards.py` also fits the 2021 single-product "Part No." cards (bold card name above, number on the
+      label's baseline). pytesseract is not installed in `~/.venvs/camper`, so a tesseract command-line stand-in was added:
+      `scripts/aftermarket_pdf/tess_cli.py` (`load()` gives pytesseract if installed, else the CLI; test `tests/test_tess_cli.py`, 2 pass).
+      `alko_part_no_cards.py` now uses it (and puts its own folder on sys.path, since `-I` drops it). Pages with repeated card names
+      (printed pp 350, 470) viewed: names are printed identically for variants that differ only in their attribute rows; kept as printed.
+    - New source `alko-comprehensive-catalogue-2021-drive-supplied` (manufacturer, publisher AL-KO, PUBLIC_FACTS); supplied lane called
+      directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`).
+    - pp 241-300 (sha 4550f3f6...de95): 4 cards, all AAA retrofit sets for wheel brakes 2361 / 2051 (p293) -> brakes hold, not loaded.
+    - pp 301-360 (sha 74017221...4cb9513): 31/31 loaded (chassis, AK 7 coupling heads, Soft-Dock 693394, lock 1730411): 16 new, 15
+      evidenced. Not loaded: 1227717 (p335, tesseract read 12271717), 1225801 (p353, one pass only).
+    - pp 361-420 (sha cd234129...f8d1): 41/41 loaded (jockey wheels, clamps, steadies, cranks; 249804 printed twice): 12 new, 28 evidenced.
+    - pp 421-480 (sha 8e21d3ea...65c): 26 cards agree; **1 loaded** (1730824 winch weather protection, new). **25 lighting cards (pp
+      470-477) held for the distributor / third-party tier decision**: AL-KO prints them as a JOKON contractual partner (JOKON lights under
+      AL-KO numbers). 1221151, 1656866, 1656860 one pass only.
+    - Still unread in all 11 June 2021 splits: the SAP-matrix pages (number lists by dimension row), "Part No. (Units)" / "(PU)" anti-theft
+      cards, winch / mover / ATC pages. The splits stay `held` until the SAP-matrix reader exists.
+  - Register after the run: 330 `new`, 0 `claimed`.
+  - Results tab: rows 1066-1069 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.

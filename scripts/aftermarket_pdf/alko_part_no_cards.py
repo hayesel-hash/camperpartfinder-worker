@@ -171,8 +171,11 @@ def ocr_check(page, row, tess):
 def main():
     import pdfplumber
     import pymupdf
-    import pytesseract
     import hashlib
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I drops the script dir
+    import tess_cli
+    pytesseract = tess_cli.load()
     pdf, out_path = sys.argv[1], sys.argv[2]
     first = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     sha = hashlib.sha256(open(pdf, "rb").read()).hexdigest()
