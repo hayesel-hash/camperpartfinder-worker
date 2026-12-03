@@ -106,13 +106,16 @@ test('original offers lead and each replacement row has at most one eBay listing
 });
 
 test('database Amazon offers render exact US links and use only the configured Camper tag', () => {
-  const listing = {store: 'amazon-us', host: 'www.amazon.com', asin: 'B000000001'};
+  const listing = {store: 'amazon-us', host: 'www.amazon.com', asin: 'B000000001', checked_at: '2026-12-03T17:00:00Z'};
   const replacement = alt(3, 'Truck-Lite', {listings: [{...listing, asin: 'B000000002'}]});
-  const data = page([replacement], {listings: [ebay(1), listing]});
+  const sellerClaim = alt(4, 'Truck-Lite', {trust: 'seller_stated', listings: [{...listing, asin: 'B000000003'}]});
+  const data = page([replacement, sellerClaim], {listings: [ebay(1), listing]});
   const tracked = renderPartPage(data, 'grote', '41160', 'example-camper-20');
   assert.match(tracked, /www\.amazon\.com\/dp\/B000000001\?tag=example-camper-20/);
   assert.match(tracked, /www\.amazon\.com\/dp\/B000000002\?tag=example-camper-20/);
   assert.match(tracked, /As an Amazon Associate/);
+  assert.match(tracked, /"@type":"Product".*"mpn":"41160"/);
+  assert.doesNotMatch(tracked, /B000000003/);
   const direct = renderPartPage(data, 'grote', '41160', 'boatpartmatch-20');
   assert.match(direct, /www\.amazon\.com\/dp\/B000000001"/);
   assert.doesNotMatch(direct, /boatpartmatch-20|As an Amazon Associate/);

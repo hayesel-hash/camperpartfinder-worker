@@ -204,7 +204,8 @@ function altNumber(a) {
 
 function altCard(self, a, seed = null, compact = false, amazonUsTag = '') {
   const notes = restrictionNotes(a);
-  const buy = compact ? compactOffers(a.part_id, a.listings, false, amazonUsTag).html : listingButtons(a.part_id, a.listings);
+  const listings = isSeller(a) ? (a.listings || []).filter((l) => l && !isAmazon(l)) : a.listings;
+  const buy = compact ? compactOffers(a.part_id, listings, false, amazonUsTag).html : listingButtons(a.part_id, listings);
   const price = compact ? null : bestPrice(a.listings);
   const heading = '<div class="alt-head"><span class="tier">' + esc(tierLabel(a)) + '</span>'
     + '<h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div>';
@@ -376,7 +377,7 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
     body += reverseList(self, alts.filter(isReverse));
     body += section('Seller-stated alternatives', 'Stated by a retailer or distributor. Not verified by either manufacturer: confirm with the cited source.', self, alts.filter(isSeller), opts);
   }
-  const replacementListings = allAlts.flatMap((a) => a.listings || []);
+  const replacementListings = allAlts.flatMap((a) => (a.listings || []).filter((l) => l && (!isSeller(a) || !isAmazon(l))));
   const replacementNotes = listingNote(
     replacementListings.filter((l) => l && (l.marketplace === true || isAmazon(l))), amazonUsTag);
   if (replacementNotes) body += '<p class="paid">' + esc(replacementNotes) + '</p>';
@@ -390,10 +391,14 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
   if (updated) body += '<p class="muted small updated">Cross-references on this page last changed <time datetime="' + esc(isoDate(data.last_changed)) + '">' + esc(updated) + '</time>.</p>';
 
   const iso = isoDate(data.last_changed);
+  const verifiedAmazon = (first.listings || []).some((l) => l && isAmazon(l) && l.checked_at);
   const jsonld = [
     {'@context': 'https://schema.org', '@type': 'ItemPage', '@id': canonical + '#page', name: label + ' replacement & cross-reference', description, url: canonical,
       ...(iso ? {dateModified: iso} : {}), inLanguage: 'en', isPartOf: {'@type': 'WebSite', name: SITE, url: origin + '/'},
-      about: {'@type': 'Thing', name: label + (first.name ? ' ' + first.name : ''), identifier: first.number,
+      about: {'@type': verifiedAmazon ? 'Product' : 'Thing',
+        name: label + (first.name ? ' ' + first.name : ''), identifier: first.number,
+        ...(verifiedAmazon
+          ? {mpn: first.number, brand: {'@type': 'Brand', name: first.manufacturer}} : {}),
         additionalProperty: [{'@type': 'PropertyValue', name: 'manufacturer', value: first.manufacturer}]}},
     {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       {'@type': 'ListItem', position: 1, name: 'Manufacturers', item: origin + '/parts/'},
