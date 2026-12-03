@@ -41,7 +41,7 @@ async function provider(path: string, params: Record<string, string>, timeout: n
 }
 
 async function account() {
-  const response = await provider("/account", {}, 5000);
+  const response = await provider("/account", {}, 3000);
   const data = response.data;
   if (!data) return { status: response.status, reason: response.reason ?? "account_unavailable" };
   const integer = (value: unknown): number =>
@@ -54,8 +54,10 @@ async function account() {
   if (![used, limit, active, concurrency].every(Number.isSafeInteger) ||
       used < 0 || limit < used || active < 0 || concurrency < 2) {
     return { status: 503, reason: "account_limits_unconfirmed",
-      has_usage: Number.isSafeInteger(used), has_limit: Number.isSafeInteger(limit),
-      has_active: Number.isSafeInteger(active), has_concurrency: Number.isSafeInteger(concurrency),
+      used: Number.isSafeInteger(used) ? used : null,
+      limit: Number.isSafeInteger(limit) ? limit : null,
+      active: Number.isSafeInteger(active) ? active : null,
+      concurrency: Number.isSafeInteger(concurrency) ? concurrency : null,
       provider_status: response.status };
   }
   return { status: 200, used, limit, active, concurrency, remaining: limit - used };
@@ -80,7 +82,11 @@ Deno.serve(async (request: Request) => {
       job.reserve_floor < 40000) {
     return Response.json({ status: 400, reason: "invalid_job", skipped: true });
   }
-  const before = await account();
+  let before = await account();
+  if (before.active === -1) {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    before = await account();
+  }
   if (before.status !== 200 || before.remaining <= job.reserve_floor ||
       before.active >= before.concurrency - 2) {
     return Response.json({ status: before.status, account: before, skipped: true,
