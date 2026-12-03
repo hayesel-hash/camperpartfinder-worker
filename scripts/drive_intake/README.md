@@ -3657,7 +3657,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     classifier; the 56 rows sit `staged` for the publish cron. Check `status` for this source next run.
   - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held, 0 skipped. 0 links, 0 new parts.** None copy-restricted; no hash already
     registered or in `supplied_documents_v1`. No new reader (no tests added).
-    - WoMoServ Dometic Seitz S3 brown-to-grey replacement panes (sha 34d782bf...7c48, 1 p, aftermarket_xref 10): retailer's own Art-Nr. on both
+    - WoMoServ Dometic Seitz S3 brown-to-grey replacement panes (sha 34d782bf...cd3f, 1 p, aftermarket_xref 10): retailer's own Art-Nr. on both
       sides (grey 207/5xx vs brown 207/4xx; 45 size rows, 22 pairs, 3 brown-only), no Seitz / Dometic number -> **held** (distributor tier).
     - AL-KO European Comprehensive Trailer Components Catalogue June 2021, pp 001-030 (sha 05dbfcaf...242d) and pp 031-060 (sha 9deef186...1c11):
       **held** for a dedicated reader. pp 1-25 brochure / index; then drawbar and overrun-device matrices headed "SAP: <short text>" with
