@@ -3612,3 +3612,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       T505 / T507 say 060-1625 / 060-1650 (sheet: 60-1625 / 60-1650).
   - Register after the run: 296 `new`, 0 `claimed`.
   - Results tab: rows 1049-1052 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~16:43-17:35 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1645`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33 and 15:25 runs), none open. **Registered 0**: nothing created under Michael's
+  folder or the RV Parts Finder root since 12:30 UTC except Lippert Kwikee CCD-0001828 (already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all aftermarket_xref 10): **0 done, 4 held, 0 skipped. 0 links, 0 new parts.** None
+    copy-restricted; no hash already registered. Ran over the time budget (Supabase connector stopped responding for a few minutes).
+    - Thetford European Absorption Refrigerator Model Conversion Guide 09/20 (sha 42cf1ca6...51ad, 3 pp): **held, read but not loaded (time
+      limit)**. Older edition of the chart published as `thetford-fridge-conversion-chart-2024`, different layout (grey "current" box with
+      Thetford / Dometic / "Dometic *" sections -> blue "Thetford N4xxx" box). New reader
+      `scripts/aftermarket_pdf/thetford_conversion_guide_2020.py` (test `tests/test_thetford_conversion_guide_2020.py`): 143/143 rows agree,
+      every Dometic pair checked on 110 dpi renders. 125 Dometic pairs: **56 ready to stage** (-A and T-series replacements; RMD 8555 / RMDX 25
+      -> N4175-A carry market "Australia"), 66 held for the +/brackets format decision, 2 "Dometic *" (footnote: not a one to one replacement),
+      1 "RM 401" (probably RM 7401; not corrected). **Next run:** re-open this row (set it `new` or handle it directly), create source
+      `thetford-fridge-conversion-guide-2020` (aftermarket_manufacturer_pdf, publisher Thetford) + reviewed page rows, stage the 56 with the
+      "dimensions only" caveat in qualifiers exactly as the 01/24 rows, then `publish_aftermarket_pdf_v1()`. Many pairs duplicate published
+      01/24 pairs (extra evidence); new ones include RM 6290/6291/7290/7291/7295 -> N4090-A, RM 6400/6401/6405/7400/7405 and RM 10.5T ->
+      N4100-A, RMS 8500/8501/8505 -> N4097-A, RM 7540 L/7541 L/7545 L -> N4108-A, RM 8500/8501/8505 -> N4104-A, RMS 8550/8551/8555 and
+      RM 7551 L -> N4112-A, RMDX 25 -> N4175-A.
+    - Ultra-Fab Professional Catalogue May 2025 cross-reference tables (sha 128e8c67...1da, 68 pp): **held**. Both cross-reference tables are
+      images: p45 bug screens (UF vs Legacy / Camco / Valterra / JR Products / Ventmate / JCJ, "to best of our knowledge. Some models vary
+      slightly" - hedged, aftermarket-to-aftermarket, "Legacy" brand not named) and p50 Brake Application Chart (Dexter / Lippert / Redneck /
+      Axle Technology / TRP: standing brakes hold). Needs an OCR reader and Larry's call on hedged cross references; UF# identities on the
+      product pages not read.
+    - Trigano Service 2020 fridge / cooking chapter, splits pp 001-016 (sha 95ac9037...1960) and pp 017-032 (sha b4fc203a...a40b): **held** with
+      the Trigano X-reference question (every Référence an X-code, no maker number column). The "Remplacement des anciens réfrigérateurs
+      Dometic / Electrolux" list on split p2 is Trigano's statement about Dometic's own successor models -> distributor tier.
+  - Register after the run: 292 `new`, 0 `claimed`.
