@@ -191,6 +191,14 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   Artikelnummer, two-up page): water-pump sections only; pass A text lines, pass B words left of the "Seite" column; wrapped "GEO-DUPLO-" names
   joined (test: `tests/test_comet_pump_summary.py`).
 
+- `scripts/aftermarket_pdf/steelpress_index_tables.py` — Steelpress (SPP) coupling-head catalogue 2016 INDEX tables (one index
+  number per lever column: "dźwignia stalowa" / "... z wbudowanym zamkiem" / "dźwignia odlewana z nakładką"; dimensions A / B / ØD1 /
+  ØD2 / C / L read from the cell band between the rules above and below the row, so merged cells work; rotated D / S / DMC and
+  STAL / ODLEW housing). Pass A pymupdf rawdict words + drawing rules, pass B pdfplumber words (rotated words reversed back) + lines /
+  rects; a drawn square-slash glyph in the A cell is written "□". Codes printed twice on a page (once "+ AD-01") must agree in every
+  occurrence; inch tables (ZSK-CL) are held. `render_check()` re-reads numbers by tesseract (test
+  `tests/test_steelpress_index_tables.py`, source `steelpress-coupling-heads-catalogue-2016-drive-supplied`, manufacturer `Steelpress`).
+
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
 - `supplied_drops_v1.url` must be the `.../supplied-drops/<name>.b64` branch URL; when re-pushing a corrected drop
@@ -3790,3 +3798,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       column) for the third-party tier decision.
   - Register after the run: 322 `new`, 0 `claimed`.
   - Results tab: rows 1074-1077 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~22:00-23:05 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2200`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:45 ... 21:30 runs), none open. Ran over the 40-minute guide (~65 min) to finish the loads.
+  - **Registered 1** from Michael's folder: "TriMark - Product Catalog Rev4 - pp 125-149 - year unknown" (Drive created 21:36 UTC, 16.6 MB,
+    oem_parts_list 50, family trimark) straight to **`needs_split`**: the split itself is still over the 10 MB connector limit (needs
+    ~10-12-page splits or a compressed copy). No other unregistered PDF since 20:30 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Steelpress SPP): **1 done, 3 held (2 partly loaded), 0 skipped.
+    122 rows loaded, 122 new parts, 0 existing, 0 links.** None copy-restricted; no hash already registered or in `supplied_documents_v1`;
+    bytes equal to the register. **Manufacturer `Steelpress` added**; source `steelpress-coupling-heads-catalogue-2016-drive-supplied`
+    (manufacturer, PUBLIC_FACTS); supplied lane called directly; stored rows md5 = reader output for both documents.
+    - Coupling Heads Catalogue 2016 pp 001-016 (sha ad109c59...680b): **done**, contents / company / technical pages, no index numbers.
+    - pp 017-032 (sha acc9283c...a782): **held, partly loaded**. New reader `steelpress_index_tables.py`: pass A 117 / pass B 113 rows,
+      109 agree; **101 loaded** (ZSK-0750, ZSK-1300, ZSK-1700, ZSK-2000, BC-1000, BC-1200, BC-2300, BC-3000.1, BC-3000), tesseract crops
+      97/101 identical (ZSK-0750I / ZSK-1300I -00-00/-01: tesseract read I as 1; letter I confirmed on renders), pdf pp 6, 10, 12 and 16
+      viewed. Held: ZSK-1300C-00-00/-01 and ZSK-1700B-00-00/-01 (printed twice, once "+ AD-01" with other A dimensions; pass B misses the
+      AD-01 rows), ZSK-CL2H / CL2M / CL3H -00-00/-01 (US 2-inch coupler table, inch units). pp 1-5 (UW-04, LK / ZZ anti-theft pages) unread.
+      Index codes ending -02 under the "with built-in lock" column (BC-3000.1B-02-02, BC-3000.1C-02-02) kept as printed.
+    - pp 033-048 (sha b1208c5a...ff14): **held, partly loaded**. BC-3500 table 21/21 agree, 21/21 tesseract-identical, render compared
+      row by row; 21 loaded. DV / DR connector-drawbar sets, AD-01/02 adapters, ZZ / LK anti-theft, KM-01, ST-01A, O-01, WD-04, SD, UW-04
+      pages need their own reader.
+    - Supplement May 2025 (sha 6cf537f8...f301, 9 pp): **held**. ~13 new codes in a free image layout whose printed forms do not follow the
+      2016 index scheme ("ZK- CL2-M-00" with a space, "BC 3000M", BC-3000A..E without lever suffix); waits for a second Steelpress source.
+    - Overrun-device / drawbar compatibility on these pages is fitment only: no links.
+  - Register after the run: 318 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1078-1081 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
