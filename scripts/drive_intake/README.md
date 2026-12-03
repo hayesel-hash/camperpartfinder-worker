@@ -3875,3 +3875,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - No new reader, so no new tests; existing Thetford tests run.
   - Register after the run: 330 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1086-1089 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~23:30-23:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2330`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:55 ... 22:57 runs), none open.
+  - **Registered 0**: no PDF created in Michael's folder since 22:10 UTC; the 20 created then were registered by the 22:30 run.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Thetford cookers): **0 done, 4 held (all partly loaded), 0 skipped.
+    119 rows loaded, 31 new parts, 88 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`; bytes equal to the register. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called
+    directly; stored rows md5 = reader output for all four. Every loaded page compared row by row with a render; every loaded number
+    re-read by tesseract from a 400 dpi crop (differences only O/Q-for-zero, a doubled "0O" glyph, or grey struck numbers, each confirmed).
+    - Cocina SCK17XXX (0226; sha c91d0519...ef26, 5 pp): 29 agree, **29 loaded, 14 new**. Held: SSPA0237 (struck), SSPA2500 / 0633 / 0647
+      (merged / shaded cells), SSPA0380 / 0526 / 0502 / 0605 (one pass only), SSPA0383. p3 conversion kits, knob / door / handle tables unread.
+    - Cocina SCK16XXX (0826; sha 2fadce68...947d, 5 pp): 41 agree, **39 loaded, 8 new**. Held: SSPA0473 (**reader fault**: an "N/A" sub-row
+      is not recognised as empty - the regex only knows "n.a." - so it is chained as a sub-heading and the description carries both
+      production dates), SSPA0673 (printed for Front right / Rear Left and again for Rear Right under struck SSPA0672), SSPA0237, merged /
+      shaded cells (SSPA0672, 0632, 0633, 0181, 0634, 0308), SSPA2500.
+    - Caprice SOH73XXX (0324; sha 67845568...8972, 5 pp): 35 agree, **35 loaded, 0 new**. Held: SSPA0234 (struck), SSPA0321 (printed as
+      Electrode oven item 30 and Electrode grill item 33).
+    - "Duplex XL SOG10XXX Fan Modification Kit Evidence" (sheet SOG10XXX 0126; sha 1ba1328d...97ee, 2 pp): 19 agree, **16 loaded, 9 new**.
+      Held: **SSPA0520** - the fan "Modification kit" this file was uploaded for: the words are printed in the Colours column, which the
+      reader does not carry into the description (**reader gap**); SSPA0628 / SSPA0693 (one shaded cell spanning items 12-13, which the reader
+      splits by line - same shape as the merged cells it already holds, but here the cell has two numbers); SSPA0455 / 0460 / 0629 (merged);
+      SSPA0522 / 0560 (pass B reads hidden overlapping text "(E290M...)" on those lines). No kit or replacement link made.
+  - Reader follow-ups for `thetford_cooker_lines.py` (not changed this run): treat "N/A" like "n.a." in the sub-row test; carry Colours-
+    column remarks ("Modification kit") as a tag; hold every number inside a shaded multi-item cell; plus the 22:30 / 22:57 faults
+    (description-only sub-heading chaining, left / right knob thermocouple merge). Re-read the held rows after the fix.
+  - No new reader, so no new tests; existing Thetford tests run.
+  - Register after the run: 326 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1090-1093 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
