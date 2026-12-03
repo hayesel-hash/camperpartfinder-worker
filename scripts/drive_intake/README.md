@@ -3639,3 +3639,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       Dometic / Electrolux" list on split p2 is Trigano's statement about Dometic's own successor models -> distributor tier.
   - Register after the run: 292 `new`, 0 `claimed`.
   - Results tab: rows 1053-1056 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~17:55-18:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1755`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33, 15:25 and 16:45 runs), none open.
+  - **Registered 11** from Michael's folder (Drive created 3 Dec 17:17-17:39 UTC), all oem_parts_list 50: Truma International Dealer
+    Catalogue 2025 35300400 (3 splits pp 001-112), Knott Trailer Lowering Systems Numbered Parts Catalogue (2 splits), Thetford numbered spare
+    parts Topline 980 SHB980XX 10/2021, Triplex SOH70XXX 03/2026, Duplex XL 495 SOV10XXX 01/2026, Duplex Mk3-4 SOG7XXXX 04/2026, Midi Prima 3
+    SOP7XXXX 09/2026, Thule Sport G2 Short 307127 instructions. **Not registered:** "Thetford - Aspire 1 SCK12XXX All-Gas Numbered Spare Parts
+    February 2026.pdf" (`1L1uvXyWW7wizI0E6hIcdnmMEx9I-qs2k`): same bytes and same sha256 (c15d2d5a...3244) as the registered "Aspire 1 SCK12XXX
+    Spare Parts July 2025 - Cooling Fan Kit Evidence" (`17fO5lgq...`, `new`) - one row per doc_sha256. (The two titles give different dates.)
+  - **Thetford 09/20 conversion guide follow-up** (`1ZHBtlgX...`, sha 42cf1ca6...51ad, the 16:45 run's held row, claimed by hand): source
+    `thetford-fridge-conversion-guide-2020` (aftermarket_manufacturer_pdf, publisher Thetford, PUBLIC_FACTS) + one reviewed
+    `aftermarket_source_pages_v1` row created; **56 Dometic -> Thetford pairs staged** in `aftermarket_assertions_v1` (reader re-run on the same
+    hash: 143/143 agree; md5 of the stored row_key / model / replacement / printed cells = the reader output), each with the 09/20 page's own
+    dimensions-only caveat ("that comparison" as printed) and market "Australia" on the two AUSTRALIA-column rows. 66 +/brackets pairs,
+    2 "Dometic *", RM 401 and Thetford -> Thetford rows not staged (listed in the page row's review_note). Row now `done`.
+    **Not published by this run:** the direct `select rv_private.publish_aftermarket_pdf_v1();` was refused by this session's permission
+    classifier; the 56 rows sit `staged` for the publish cron. Check `status` for this source next run.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held, 0 skipped. 0 links, 0 new parts.** None copy-restricted; no hash already
+    registered or in `supplied_documents_v1`. No new reader (no tests added).
+    - WoMoServ Dometic Seitz S3 brown-to-grey replacement panes (sha 34d782bf...7c48, 1 p, aftermarket_xref 10): retailer's own Art-Nr. on both
+      sides (grey 207/5xx vs brown 207/4xx; 45 size rows, 22 pairs, 3 brown-only), no Seitz / Dometic number -> **held** (distributor tier).
+    - AL-KO European Comprehensive Trailer Components Catalogue June 2021, pp 001-030 (sha 05dbfcaf...242d) and pp 031-060 (sha 9deef186...1c11):
+      **held** for a dedicated reader. pp 1-25 brochure / index; then drawbar and overrun-device matrices headed "SAP: <short text>" with
+      8-digit 2005xxxx / 2006xxxx and 7-digit 1251xxx / 1730xxx numbers by length / weight columns. `alko_part_no_cards.py` (2014 single cards)
+      does not fit. One "AL-KO 2021 SAP-matrix" reader would serve all 11 splits; overrun devices are trailer couplings (not the brakes hold).
+    - Abyss Thetford Spinflo Enigma / Cocina / Caprice legacy cooker parts (sha 977316b1...7c48, 44 pp): **held**. Retailer compilation of
+      Thetford's own SCK16 / SOH46 / SOH72-74 / SOH44 / SCK17 sheets (Thetford's own copies are registered separately - load from those) plus
+      legacy Spinflo exploded-drawing lists (Enigma OH96000, Caprice 2020 / 2040 / 6000: G900, PCC0681.EN, MCC2051, GL6060 ...) with no
+      maker printed on the pages.
+  - Register after the run: 299 `new`, 0 `claimed`.
+  - Results tab: rows 1057-1061 of "Results (Larry’s Claude)" (Thetford follow-up + one per claimed file, columns A-I), written with `update_values`.
