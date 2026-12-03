@@ -3693,3 +3693,39 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       loading.
   - Register after the run: 313 `new`, 0 `claimed`.
   - Results tab: rows 1062-1065 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~20:50 UK (Michael's Claude, handoff session): **GitHub write access granted** to rnmjgv6dbt-code (Larry's invite accepted).
+  Branch `claude/handoff-intake-rwa-2026-12-02` pushed (30 commits incl. the scheduled runs'). **RWA Lagerhaus 2017 drops loaded**: pushed
+  `e40ad1f872976a35.b64` / `-knott.b64` / `-bpw.b64` to supplied-drops (raw bytes md5-checked), key `drops-2026-12-02-michael-run1-dh`
+  (DH-agreed 2 Dec, md5 matches). Sources `rwa-lagerhaus-2017-{al-ko,knott,bpw}-drive-supplied` (distributor_catalogue). v1 drop (AL-KO
+  355338 / 1213888 / 357708: 3 evidenced) via fetch + ingest; maker drops via `load_supplied_maker_drop_v1` + `publish_supplied_maker_rows_v1`
+  (Knott 87000713 / 28745B02: 2 evidenced; **BPW 05.434.84.10.0: 1 new part**). Gates re-run first (exact match / punctuation-insensitive
+  look-alike: unchanged). Register row stays `held` for Knott 402611001, BPW 0980103630, Schlegl 16.12.054, Peitz 02.3722.27.01, Westfalia 16.12.051.
+  From now on scheduled runs can `git push` their branch commits and drops (gh credential helper on this Mac).
+- 3 Dec ~20:43-21:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2043`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 15:25, 16:45, 17:55 and 18:20 runs), none open.
+  - **Registered 21** from Michael's folder (Drive created 3 Dec 19:13-19:14 UTC, owner Larry; no id, bytes or title match), all
+    oem_parts_list 50: Thetford Legacy Refrigerator Spare Parts and LE439 Gas Valve Conversion Catalogue (2 splits pp 001-053 / 054-071),
+    Porta Potti 145/165/335/345/365 12/2022, C250 12/2025; Nieper (07F 2026) Fixed Axle, Original Axle and Brake Spare Parts, Braked and
+    Unbraked Axle (2 splits), Numbered Wheel Brake Technical Documentation; AL-KO ETI 811275, 811274 Rev C, 811286 Rev B, 811753, 811265,
+    811298 Rev B, 811260, 811460 Rev B, 811482 Rev A, 811005 Rev A, 811528 Rev B, 811575 Rev A. Brake documents (Nieper wheel brake,
+    Nieper axle-and-brake spares, AL-KO ETI 811753 / 811528) carry a brakes-hold note; Nieper braked-axle splits a scope-check note.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, the last four AL-KO European Comprehensive Trailer Components Catalogue June 2021 splits,
+    oem_parts_list 20): **0 done, 4 held (3 partly loaded), 0 skipped. 73 rows loaded, 29 new AL-KO parts, 43 existing evidenced, 0 links.**
+    None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - The 2014 card reader `alko_part_no_cards.py` also fits the 2021 single-product "Part No." cards (bold card name above, number on the
+      label's baseline). pytesseract is not installed in `~/.venvs/camper`, so a tesseract command-line stand-in was added:
+      `scripts/aftermarket_pdf/tess_cli.py` (`load()` gives pytesseract if installed, else the CLI; test `tests/test_tess_cli.py`, 2 pass).
+      `alko_part_no_cards.py` now uses it (and puts its own folder on sys.path, since `-I` drops it). Pages with repeated card names
+      (printed pp 350, 470) viewed: names are printed identically for variants that differ only in their attribute rows; kept as printed.
+    - New source `alko-comprehensive-catalogue-2021-drive-supplied` (manufacturer, publisher AL-KO, PUBLIC_FACTS); supplied lane called
+      directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`).
+    - pp 241-300 (sha 4550f3f6...de95): 4 cards, all AAA retrofit sets for wheel brakes 2361 / 2051 (p293) -> brakes hold, not loaded.
+    - pp 301-360 (sha 74017221...4cb9513): 31/31 loaded (chassis, AK 7 coupling heads, Soft-Dock 693394, lock 1730411): 16 new, 15
+      evidenced. Not loaded: 1227717 (p335, tesseract read 12271717), 1225801 (p353, one pass only).
+    - pp 361-420 (sha cd234129...f8d1): 41/41 loaded (jockey wheels, clamps, steadies, cranks; 249804 printed twice): 12 new, 28 evidenced.
+    - pp 421-480 (sha 8e21d3ea...65c): 26 cards agree; **1 loaded** (1730824 winch weather protection, new). **25 lighting cards (pp
+      470-477) held for the distributor / third-party tier decision**: AL-KO prints them as a JOKON contractual partner (JOKON lights under
+      AL-KO numbers). 1221151, 1656866, 1656860 one pass only.
+    - Still unread in all 11 June 2021 splits: the SAP-matrix pages (number lists by dimension row), "Part No. (Units)" / "(PU)" anti-theft
+      cards, winch / mover / ATC pages. The splits stay `held` until the SAP-matrix reader exists.
+  - Register after the run: 330 `new`, 0 `claimed`.
