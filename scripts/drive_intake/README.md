@@ -3730,3 +3730,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       cards, winch / mover / ATC pages. The splits stay `held` until the SAP-matrix reader exists.
   - Register after the run: 330 `new`, 0 `claimed`.
   - Results tab: rows 1066-1069 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~20:57-21:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2057`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 15:25, 16:45, 17:55, 18:20 and 20:43 runs), none open.
+  - **Registered 2** from Michael's folder (Drive created 3 Dec 20:49 UTC, owner Michael; no id, bytes or title match), both oem_parts_list 50
+    and straight to **`needs_split`** (over the 10 MB connector limit): "Solera - Awnings and Accessories Product Catalog - 2017." (29.0 MB,
+    family solera) and "TriMark - Product Catalog - year unknown" (26.8 MB, family trimark). Need "pp NNN-MMM" splits or compressed copies.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20): **1 done, 3 held, 0 skipped. 50 rows loaded, 50 new parts, 0 links.**
+    None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - Aspöck Systems connector SERVICE BOOK 01/2023 (AAW 120.01; sha ac1b579c...5664, 47 pp): **done**. New reader
+      `scripts/aftermarket_pdf/aspoeck_service_book.py` (pass A pymupdf text dict, pass B pdfplumber words, tesseract re-read of each number and
+      name at 400 dpi; `--viewed=page:number` for rows confirmed on a page view; test `tests/test_aspoeck_service_book.py`, 2 pass). 50/50 agree:
+      34 "SPARE PART NO." numbers named from the "Mounting instruction <connector>" header (Bayonet / ASS / AMP / SuperSeal / DEUTSCH) and 16
+      ISO 1185 / 3731 / 12098 / 1724 / 11446, DIN 9680, VBG plug + socket numbers named from the side tab (plug vs socket is only pictorial, so
+      not stated). 4 tesseract crop misreads (13-3128-024, 13-3040-004, 13-3140-004, 15-7002-114 glued to "NO.:") confirmed on page views.
+      pdf p20's left header says "ASS1, ASS2, ASS2.1 7 pin male", the mounting header "ASS1, ASS2 7 pin male" (kept). Back-cover book number
+      10-0350-027 not loaded. **Manufacturer `Aspöck` added**; source `aspoeck-connector-service-book-2023-drive-supplied`; supplied lane called
+      directly; stored rows md5 = reader output.
+    - Dometic RMS8400 (sha a64df9bd...4f654) and RMS8401 (sha 9da4d4fa...ea290) numbered parts lists, 8 pp each: **held** for the Dometic
+      9-vs-10-digit decision. Parts Web exports (65 / 69 numbers, all 9 digits, plus "pnc n0 reqd" rows); of 85 distinct numbers none is a
+      9-digit Dometic part in the DB and 42 are the first 9 digits of a 10-digit one.
+    - AL-KO June 2021 pp 481-540 (sha 80b64ea3...25a8): **held**, nothing loaded. pp 482-501 accessories (wheel chocks, towball, storage box,
+      spare-wheel carrier, jack, ramps) are SAP-matrix pages (reader still missing). pp 502-509 BOAT ROLLERS: `alko_part_no_cards.py` agrees on
+      29 cards (360710-360720, 1224415-1225124) - **held for a scope decision (are boat-trailer rollers Camper parts?)**; 1224432 is printed as
+      both "V-roller type RP-335" and "Set of stern rollers large type RP-335"; 360722 "Bow buffer" one pass only. pp 510-540 notes, no numbers.
+  - Register after the run: 326 `new`, 0 `claimed`.
+  - Results tab: rows 1070-1073 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
