@@ -3669,3 +3669,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       maker printed on the pages.
   - Register after the run: 299 `new`, 0 `claimed`.
   - Results tab: rows 1057-1061 of "Results (Larry’s Claude)" (Thetford follow-up + one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~18:20-19:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1820`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33, 15:25, 16:45 and 17:55 runs), none open.
+  - **Thetford 09/20 follow-up:** the 56 rows staged by the 17:55 run under `thetford-fridge-conversion-guide-2020` are now `published`
+    (publish cron); nothing left staged for that source.
+  - **Registered 18** from Michael's folder (Drive created 3 Dec 18:17-18:18 UTC, owner Larry; no id, bytes or title match), all
+    oem_parts_list 50: Dometic Seitz SK3 DOK 1002 / SK4 DOK 1022 / SK5 DOK 1149 service hatches, SkyView DOK 1130, C2 / C2Z frameless window
+    DOK 1103; AL-KO ETI 811539 Rev A (BRA1800 2361 lowerable axle), ETI 811521 Rev A (161S VKT 70 AK160 TOTP), ETI 811273 Rev C (Euro 150V
+    first generation overrun); **HRB Heinemann** sections 01 (3 splits), 03, 09, 10, 11, 12 (2 splits), 13. HRB Heinemann is a trailer-parts
+    wholesaler: its rows carry a note to check distributor-tier handling, and sections 10-13 (brake linkage, general brake, overrun brake,
+    wheel brake spares) fall under the standing brakes hold.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all AL-KO European Comprehensive Trailer Components Catalogue June 2021, oem_parts_list 20):
+    **0 done, 4 held, 0 skipped. 0 rows loaded, 0 parts, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`. No new reader (no tests added).
+    - pp 061-090 (sha deeae56e...b724, 30 pp), pp 091-120 (sha 48d6598b...8f1c, 30 pp), pp 121-180 (sha 1d5d6280...f5f1, 60 pp),
+      pp 181-240 (sha c581e006...bfc, 60 pp): overrun devices square / V / height-adjustable VB, drawbar-spring matrices, accessory cards,
+      then chapter 4 axles (unbraked and braked matrices, up to ~200 numbers a page). **Reader gap:** every matrix is captioned
+      "SAP: <short text>" and its 7/8-digit AL-KO numbers are printed as a separate column-ordered list, one per dimension row of up to four
+      sub-tables (e.g. printed p67: 44 numbers = 4 sub-tables x 11 C / A rows, "With coupling head AK 270 for wheel brake 1637 / 2051
+      (90/27)"). Neither `alko_axle_matrix.py` nor `alko_overrun_matrix.py` (2014 layout, numbers in the cells) fits. One "AL-KO 2021
+      SAP-matrix" reader (zip the number list to the sub-table rows by position; pass B by y-order of the number spans against row bands;
+      render check) would serve all 11 splits. Braked-axle pages (pp 184-219, 230-235) need a scope check against the brakes hold before
+      loading.
+  - Register after the run: 313 `new`, 0 `claimed`.
+  - Results tab: rows 1062-1065 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
