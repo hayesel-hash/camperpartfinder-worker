@@ -3587,3 +3587,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - The 9 MB split's first Drive download timed out; the retry worked.
   - Register after the run: 300 `new`, 0 `claimed`.
   - Results tab: rows 1045-1048 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~15:25-16:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1525`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40 and 13:33 runs), none open. **Registered 0**: the only PDF created since the last
+  registration (Lippert Kwikee CCD-0001828, Drive 12:36 UTC) was already registered; nothing new under the RV Parts Finder root since 10:00 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): **0 done, 4 held (1 partly loaded), 0 skipped. 0 links, 38 new Thetford
+    parts, 224 existing evidenced.** None copy-restricted; no hash already registered or in `supplied_documents_v1`. No new reader (no tests
+    added); `movera_hersteller_tables.py` unchanged.
+    - Movera 2023/24 split pp 369-420 (sha 161f1ec5...abad, 52 pp): Thetford 278 agreeing (49 two-description numbers dropped), 278/278 in
+      tesseract OCR (deu psm 6, 300 dpi thresholded + plain), split pp 46-47 by eye. 271 rows loaded (md5 of stored rows = local body), 262
+      published (38 new, 224 existing). Held rows: 016195 / 0752478 / 0752492 (leading-zero forms of existing 16195 / 752478 / 752492), 19289
+      (also an Airstream and a CURT number), 30673DE / 30674DE / 30675DE / 30680DE / 30691AK (iNDUS; suffix shape unused by Thetford). Not loaded:
+      7 EU-100xxxxx rows on split p47 under a second title "CLESANA: Toilette Clesana" - **reader gap: `title_of` takes only the first title of a
+      page; two-title pages need per-table titles.** Truma 66, Dometic 50, Fiamma 25 wait. Source
+      `movera-spare-parts-catalogue-2023-thetford-drive-supplied` (document appended), supplied lane called directly. Held, partly loaded.
+    - Movera 2023/24 split pp 316-368 (sha b30f8d6e...8bf4, 53 pp): **held, nothing loaded (time limit).** Agreeing REMIS 108, Fiamma 48,
+      Thetford 33, Maxxair 24, Dometic 16, Thule 16; 12 pages where pdfplumber appends drawing callout numbers to descriptions.
+    - Sandus wheel bearing cross reference 2017 (sha 5feae125...c3ef, 18 pp): **held.** Chinese trader's car wheel-hub bearing table (Sandus /
+      DAC codes vs KOYO / FAG / SKF / NSK / SNR / IRB / BCA and car OE numbers; Nissan, Renault, Toyota ...): base-vehicle hold + trader table,
+      as Codex 2010.
+    - RV Designer - TriMark Correspondence Chart 10/2016 (sha 940b0c0f...ebad, 2 pp): **held.** RVD pre-packed TriMark lock kits T500-T750,
+      "Corresponds to..." TriMark (marketing partnership, RVD repackaging - not a "replaces" statement, and not TriMark's own). 12 rows read and
+      checked on the page render; all 12 RVD numbers already exist with the TriMark number in the name. T505 / T507 point to an Old and a New
+      Style TriMark number each; T511 / T513 share 60-460. **DB name discrepancies for Michael:** T651 says TriMark 16269-20 (sheet: 16169-20);
+      T505 / T507 say 060-1625 / 060-1650 (sheet: 60-1625 / 60-1650).
+  - Register after the run: 296 `new`, 0 `claimed`.
