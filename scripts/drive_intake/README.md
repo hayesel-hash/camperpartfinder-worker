@@ -3587,7 +3587,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - The 9 MB split's first Drive download timed out; the retry worked.
   - Register after the run: 300 `new`, 0 `claimed`.
   - Results tab: rows 1045-1048 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
-- 3 Dec ~15:25-16:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1525`). Checks: only
+- 3 Dec ~15:25-16:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1525`). Checks: only
   `michael-claude-` claims in the last 6 h (the 10:40 and 13:33 runs), none open. **Registered 0**: the only PDF created since the last
   registration (Lippert Kwikee CCD-0001828, Drive 12:36 UTC) was already registered; nothing new under the RV Parts Finder root since 10:00 UTC.
   - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): **0 done, 4 held (1 partly loaded), 0 skipped. 0 links, 38 new Thetford
@@ -3611,3 +3611,4 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       Style TriMark number each; T511 / T513 share 60-460. **DB name discrepancies for Michael:** T651 says TriMark 16269-20 (sheet: 16169-20);
       T505 / T507 say 060-1625 / 060-1650 (sheet: 60-1625 / 60-1650).
   - Register after the run: 296 `new`, 0 `claimed`.
+  - Results tab: rows 1049-1052 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
