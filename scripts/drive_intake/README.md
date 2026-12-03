@@ -187,6 +187,10 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   checked by "every number on the page is a row, inside a Notes cell or in a footnote sentence" + page image. No unit test
   (needs real table geometry).
 
+- `scripts/aftermarket_pdf/comet_pump_summary.py` — COMET-Pumpen 2011 catalogue pump overview table (last page, Pumpentyp |
+  Artikelnummer, two-up page): water-pump sections only; pass A text lines, pass B words left of the "Seite" column; wrapped "GEO-DUPLO-" names
+  joined (test: `tests/test_comet_pump_summary.py`).
+
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
 - `supplied_drops_v1.url` must be the `.../supplied-drops/<name>.b64` branch URL; when re-pushing a corrected drop
@@ -3537,3 +3541,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       lane called directly.
   - Register after the run: 232 `new`, 0 `claimed`.
   - Results tab: rows 1037-1040 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~10:40-11:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1040`). Checks: no claims
+  by anyone in the last 6 h, none open. **Registered 61** from Michael's folder (Drive created 2 Dec 23:17 - 3 Dec 10:32 UTC; the 3 created
+  22:19 were already registered): 18 AL-KO ETIs / AL-KO African catalogue, Reimo x8, Truma x5, Osculati x4, PLS x4, Clydesdale x3, LILIE x2,
+  Thetford x2, REMIS, MPK, Dometic Service, Dometic Seitz, COMET, Whale, Thule, Lippert, Winterhoff, Knott Avonride, Mecanorem, IRMI
+  Fischbacher (brakes: standing hold when claimed); Codex and Sandus bearing cross references as `aftermarket_xref` 10. `family` is a generated
+  column (do not insert it).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **2 done, 2 held, 0 skipped. 0 links, 7 new parts (COMET-Pumpen 5, Whale 2), 16 existing
+    evidenced.** None copy-restricted; no hash already registered.
+    - COMET Pumpen 2011 catalogue (sha 8670bdce...9497, 24 pp): **done**. New reader `scripts/aftermarket_pdf/comet_pump_summary.py`
+      (test `tests/test_comet_pump_summary.py`): p24 "Pumpentyp | Artikelnummer" overview, two-up page (pass B keeps only the table half);
+      21/21 rows agree, 21/21 on a 150 dpi render, every kept number also on its product page with the same type. 18 loaded (new 1009.05.00
+      Bi-COMET, 1025.05.00 FOR-COMET, 1250.79.00 GIRO, 1850.77.00 GEO-DUPLO-INLINE-PLUS, 1950.78.00 AQUATRI; 13 existing). Held 1530.78.00
+      ("LUX-PLUS / AURO", two names) and COMET_IN 1600.00.00 / .24 (heating-oil pumps). Source `comet-pumpen-catalogues-2019-drive-supplied`
+      (document appended). Variant numbers on pp 2-13 and accessory tiles pp 10-22 not read yet.
+    - Whale Watermaster Automatic Pressure Pump manual sr_766.50_v2 (sha 01185639...370f, 44 pp): **done**. AK1316-AK1320 service kits (p6,
+      pymupdf + pdfplumber agree, repeated in every language section, render-checked): 2 new (AK1316, AK1319), 3 existing. New source
+      `whale-watermaster-automatic-pressure-pump-manual-766-50-drive-supplied`. p1 FW / FT / FP model codes ("(B)" bulk suffix) left for later.
+    - Codex Sales Catalogue 2010 (sha fc42de0e...53ff, 144 pp): **held**. Slovenian bearing trader; comparison tables of Codex codes against
+      Koyo / SKF / SNR / FAG / INA; automotive part = car wheel-hub bearings (base-vehicle hold) and a trader's table is not a maker statement.
+    - Movera 2023/24 split pp 159-210 (sha c2d7e7c7...f4b0): **held, nothing loaded (time limit)**. Ordinary Hersteller-Nr. tables again (no
+      old/new pairs). `movera_hersteller_tables.py` unchanged: agreeing Truma 445, Thetford 71, Alde 47, Dometic 16. Next: Truma after the
+      OCR check; Alde 30209039 (8 digits) and odd Dometic 4071442786 / 4499000124 need a look; Dometic waits for the number-format decision.
+  - Register after the run: 289 `new`, 0 `claimed`.
+  - Results tab: rows 1041-1044 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
