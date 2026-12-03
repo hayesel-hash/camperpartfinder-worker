@@ -3729,3 +3729,4 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - Still unread in all 11 June 2021 splits: the SAP-matrix pages (number lists by dimension row), "Part No. (Units)" / "(PU)" anti-theft
       cards, winch / mover / ATC pages. The splits stay `held` until the SAP-matrix reader exists.
   - Register after the run: 330 `new`, 0 `claimed`.
+  - Results tab: rows 1066-1069 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
