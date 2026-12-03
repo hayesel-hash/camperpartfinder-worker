@@ -22,6 +22,8 @@ async function provider(path: string, params: Record<string, string>, timeout: n
         status === 429 ? "rate_limited" :
         /captcha|blocked|robot/i.test(body) ? "upstream_block" :
         /invalid|required parameter|malformed/i.test(body) ? "invalid_parameters" :
+        status === 400 && /something went wrong|could not (retrieve|fetch|scrape)|upstream/i.test(body)
+          ? "provider_retrieval_400" :
         status >= 500 ? "provider_failure" : "unclassified_http_error";
       const retryAfter = response.headers.get("retry-after") ?? "";
       const seconds = /^\d+$/.test(retryAfter)
@@ -93,12 +95,14 @@ Deno.serve(async (request: Request) => {
       reason: before.reason ?? (before.remaining <= job.reserve_floor ? "account_reserve" : "account_concurrency") });
   }
   const params = isSearch ? { domain: "com", page: "1", query: job.query } :
-    { domain: "com", country: "us", postal_code: "10001", asin: job.asin };
+    { domain: "com", country: "us", asin: job.asin,
+      ...(job.retry === true ? {} : {postal_code: "10001"}) };
   const response = await provider(isSearch ? "/amazon/search" : "/amazon/product",
     params as Record<string, string>, 65000);
   const after = await account();
   const metadata = { status: response.status, reason: response.reason,
-    retry_after: response.retry_after, account: after, account_before: before };
+    retry_after: response.retry_after, account: after, account_before: before,
+    diagnostic_arm: isSearch ? null : job.retry === true ? "no_postal_code" : "10001" };
   if (!response.data) return Response.json(metadata);
   const raw = response.data;
   if (isSearch) {
