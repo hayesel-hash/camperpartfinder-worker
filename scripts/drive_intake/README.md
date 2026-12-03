@@ -3847,3 +3847,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - Suburban Aftermarket Catalog 2025 SUB-401.02 (sha b2ef7c00...5421): **done as duplicate** of `1CszyxSN...` (same bytes, already done).
   - Register after the run: 334 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1082-1085 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~22:57-23:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2257`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:55 ... 22:30 runs), none open.
+  - **Registered 0**: the 20 PDFs created in Michael's folder since 22:00 UTC are all already registered (22:30 run); nothing newer.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Thetford): **0 done, 4 held (all partly loaded), 0 skipped.
+    135 rows loaded, 17 new parts, 118 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`; bytes equal to the register. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called
+    directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`); stored bodies = reader output rows.
+    Every loaded page compared row by row with a render; every loaded number re-read by tesseract from a 400 dpi crop (all differences are
+    O/Q-for-zero misreads or grey struck numbers tesseract cannot read, each confirmed on the render).
+    - Aspire 2 SCK23XXX (0226; sha fee7df8c...e9b5b, 5 pp): `thetford_cooker_lines.py` 30 agree, **27 loaded, 7 new**. Held: SSPA0230 (struck),
+      SSPA0043 / 0158 / 0182 (merged cells), SSPA0190 / 0902 (second column, no sub-heading), SSPA0433 (passes disagree on item 8 / 10A),
+      SSPA0250 / 0251 / 0901 (**reader fault**: p3 "Production date" sub-rows chained, ≥ and < dates both in the description; SSPA0901 takes
+      "Spare part: SSPA0900" from the knob table). Knob / grill-door tables not read.
+    - Aspire 1 SCK12XXX all-gas "Cooling Fan Kit Evidence" (0226; sha c15d2d5a...3244, 5 pp): 43 agree, **42 loaded, 8 new** (SSPA0521
+      Cooling fan kit = identity only). Held: SSPA0230, SSPA0622 / 0623 (qualifier in cell), SSPA0624 / 0625 / 0630 / 0631 (grill
+      thermocouple production-date table), SSPA0673 (printed for Front left / Front right / Rear Left and again under Rear Right below struck
+      SSPA0672; reader names three positions). Knob table SSPA0901 / 0904 not read.
+    - Argent SHB145XX hob (0425; sha 9051cb57...fcfed, 3 pp): 22 agree, **21 loaded, 2 new**. Held: SSPA0028 ("Spares kit – Argent Hob
+      Fixings", a description-only row the reader chains onto "Spark generator": the same sub-heading fault as SSPA0811 at 22:30),
+      SSPA0220, SSPA0607 / 0675 / 0676 / 0685 / 0687 (left- / right-knob thermocouple sections merged: the 22:30 fault again). Fix
+      `thetford_cooker_lines.py` for both faults, then re-read SHB140/141/142/145.
+    - C263CS cassette toilet (0117) + C250 - C260 waste-holding tank (0317) (sha 54f139e4...d9436, 7 pp): `thetford_eu_spare_list.py` 56/56
+      agree, `thetford_eu_cell_guard.py` holds 11; **45 loaded, 0 new** (all 45 already Thetford parts). Held: 90717 / 23709 (serial / date
+      sub-rows), 93408 / 93409, 93426 / 93416, 50709 / 50711 / 93405 (several numbers per item cell), 50700 / 50701 (wrapped description).
+      Tank p6 "Pump out system ... Only for S-models" is not carried into the descriptions (kept on the page).
+  - No new reader, so no new tests; existing Thetford tests run.
+  - Register after the run: 330 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1086-1089 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
