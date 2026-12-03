@@ -3565,3 +3565,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       OCR check; Alde 30209039 (8 digits) and odd Dometic 4071442786 / 4499000124 need a look; Dometic waits for the number-format decision.
   - Register after the run: 289 `new`, 0 `claimed`.
   - Results tab: rows 1041-1044 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~13:33-14:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1333`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40 run, last update 13:09 UTC), none open. **Registered 15** from Michael's folder (Drive
+  created 3 Dec 11:10-12:36 UTC), all oem_parts_list 50: 10 AL-KO ETIs (8 wheel brakes 811003 / 811156 / 811285 / 811307 / 811310 / 811709 /
+  811731 / 811962 -> standing brakes hold when claimed; axles 811537, 811661), BPW Hofstad Light Trailer Parts Catalogue 2026 (4 splits: check
+  whether Hofstad prints BPW numbers or its own codes), Lippert Kwikee Step Identification and Replacement CCD-0001828 (possible legacy-map v2).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): the Movera 2023/24 "Dometic Old and New Manufacturer Numbers" splits
+    pp 211-315. Again ordinary Pos | Movera-Nr. | Hersteller-Nr. tables (no old/new pairs, no links). **0 done, 4 held (2 partly loaded),
+    0 skipped. 0 links, 12 new Thule parts, 337 existing evidenced.** None copy-restricted; no hash already registered. No new reader (no
+    tests added); `movera_hersteller_tables.py` unchanged. Source `movera-spare-parts-catalogue-2023-thule-drive-supplied` (2 documents
+    appended), supplied lane called directly, staged rows md5-checked against the local body.
+    - pp 264-315 (sha c950bb6a...c83f, 52 pp): Thule 313 agreeing (43 two-description numbers dropped), 313/313 in tesseract OCR (deu psm 6,
+      300 dpi thresholded + plain), split p25 by eye. 310 loaded (12 new, 298 existing, 0 near-duplicates, 0 clashes with other makers).
+      Held rows: 1500002XXX (placeholder key number), 302523 / 302528 (next row glued into the description). REMIS 92, Dometic 12 wait.
+    - pp 238-263 (sha b3d5ebf6...1ae0, 26 pp): Thule 40 agreeing, 40/40 in OCR; 39 loaded (all existing). 30982 held: printed "30982" with
+      "8 Befestigungsschiene oben" in the description cell (probably 309828, which exists - ambiguous). AL-KO 79 (check for brake rows),
+      Fiamma 71, Winterhoff 10 wait (one publisher per document).
+    - pp 211-224 (sha c7405e71...95d6): Truma movers only, 189 agreeing / 26 two-description; pdfplumber appends a neighbouring length
+      column to descriptions on 7 pages. **Held, nothing loaded (time limit).**
+    - pp 225-237 (sha 0d59242e...1fd1): Reich 86 / AL-KO 80 agreeing (movers), 40 cells unread. **Held, nothing loaded (time limit).**
+    - The 9 MB split's first Drive download timed out; the retry worked.
+  - Register after the run: 300 `new`, 0 `claimed`.
