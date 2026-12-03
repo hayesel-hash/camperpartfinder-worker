@@ -27,5 +27,5 @@ export default async function handler(request, response) {
   if (!data || data.error || !Array.isArray(data.parts) || !data.parts.length) {
     return html(response, 404, MISS_CACHE, renderNotFound(n.toUpperCase(), data?.known_part === true));
   }
-  return html(response, 200, PAGE_CACHE, renderPartPage(data, b, n));
+  return html(response, 200, PAGE_CACHE, renderPartPage(data, b, n, process.env.CAMPER_AMAZON_US_ASSOCIATE_TAG));
 }

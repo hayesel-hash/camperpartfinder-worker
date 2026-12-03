@@ -104,3 +104,16 @@ test('original offers lead and each replacement row has at most one eBay listing
   assert.match(html, /<h3>Truck-Lite TL4<\/h3>/);
   assert.match(html, /Conversion kits \(not a direct swap\)/);
 });
+
+test('database Amazon offers render exact US links and use only the configured Camper tag', () => {
+  const listing = {store: 'amazon-us', host: 'www.amazon.com', asin: 'B000000001'};
+  const replacement = alt(3, 'Truck-Lite', {listings: [{...listing, asin: 'B000000002'}]});
+  const data = page([replacement], {listings: [ebay(1), listing]});
+  const tracked = renderPartPage(data, 'grote', '41160', 'example-camper-20');
+  assert.match(tracked, /www\.amazon\.com\/dp\/B000000001\?tag=example-camper-20/);
+  assert.match(tracked, /www\.amazon\.com\/dp\/B000000002\?tag=example-camper-20/);
+  assert.match(tracked, /As an Amazon Associate/);
+  const direct = renderPartPage(data, 'grote', '41160', 'boatpartmatch-20');
+  assert.match(direct, /www\.amazon\.com\/dp\/B000000001"/);
+  assert.doesNotMatch(direct, /boatpartmatch-20|As an Amazon Associate/);
+});

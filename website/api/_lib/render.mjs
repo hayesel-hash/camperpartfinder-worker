@@ -150,7 +150,7 @@ const usable = (partId, listings, limit = 5) => UUID.test(String(partId || '')) 
 const goHref = (l, partId) => '/go/' + esc(l.store) + '/' + esc(partId) + '/';
 const goRel = (l) => l.marketplace === true ? 'nofollow sponsored noopener' : 'nofollow noopener';
 export function listingButtons(partId, listings) {
-  return usable(partId, listings).map((l) => {
+  return usable(partId, listings).filter((l) => !isAmazon(l)).map((l) => {
     const price = l.marketplace === true ? money(l.price, l.currency) : '';
     const label = l.marketplace === true ? 'Buy on ' + (l.seller || 'eBay') + (price ? ' · ' + price : '') : 'View at ' + (l.seller || l.store);
     return '<a class="btn ' + (l.marketplace === true ? 'primary' : 'ghost') + ' shop" href="' + goHref(l, partId) + '" rel="' + goRel(l) + '" target="_blank">' + esc(label) + '</a>';
@@ -158,35 +158,20 @@ export function listingButtons(partId, listings) {
 }
 const ebayImage = (l) => /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || ''));
 const isAmazon = (l) => /^amazon(?:-|$)/.test(l.store) && /^(www\.)?amazon\.(com|co\.uk)$/.test(String(l.host || ''));
-// Product IDs cross-checked against the exact maker and part number on 2 Dec 2026.
-const AMAZON_US_ASINS = new Map([
-  ['ccd1a46e-84c2-4a1b-9912-70ea2544765a', 'B0043G8J4Q'], // Dometic 3108706.916, Brisk Air I motor kit
-  ['07e6b351-90cf-4c5c-9e37-32ab4ff368c5', 'B019COT1HC'], // Dometic/Atwood 91365, water heater control board
-  ['0086cec7-1330-4f0d-a02e-0c0a08f613e3', 'B077YR29HL'], // Dometic/Atwood 93866, thermal cutoff kit
-  ['080ca89e-6598-42f5-b261-0ede62da5766', 'B008KWORZE'], // Norcold 630811, 120 V / 300 W heater
-  ['2f9bc9eb-c231-4c2d-bfe5-51fb3560e24a', 'B07KXKC45V'], // Norcold 638374, replacement heater kit
-]);
-
-function withAmazonOffer(part) {
-  const asin = AMAZON_US_ASINS.get(part.part_id);
-  const listings = part.listings || [];
-  if (!asin || listings.some((l) => l && isAmazon(l))) return part;
-  const offer = {store: 'amazon-us', host: 'www.amazon.com', asin};
-  return {...part, listings: [...listings, offer]};
-}
-
-function compactOffers(partId, listings, original = false) {
+function compactOffers(partId, listings, original = false, amazonUsTag = '') {
   const ls = usable(partId, listings, Infinity);
   const ebay = ls.find((l) => l.marketplace === true && ebayImage(l)) || ls.find((l) => l.marketplace === true);
   const amazon = ls.find(isAmazon);
   const other = ls.filter((l) => l.marketplace !== true && !/^amazon(?:-|$)/.test(l.store));
-  const amazonUrl = amazon?.asin
-    ? 'https://www.amazon.com/dp/' + esc(amazon.asin) + '?tag=boatpartmatch-20'
-    : amazon && goHref(amazon, partId);
-  const amazonLink = amazonUrl ? '<a class="btn ghost" href="' + amazonUrl
-    + '" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon' + (amazon.asin ? ' US' : '') + '</a>' : '';
+  const directUs = amazon?.store === 'amazon-us' && /^[A-Z0-9]{10}$/.test(amazon?.asin || '');
+  const amazonUrl = directUs
+    ? 'https://www.amazon.com/dp/' + amazon.asin + (amazonUsTag ? '?tag=' + encodeURIComponent(amazonUsTag) : '')
+    : amazon && !amazon.asin && goHref(amazon, partId);
+  const amazonLink = amazonUrl ? '<a class="btn ' + (original && directUs ? 'primary' : 'ghost')
+    + '" href="' + esc(amazonUrl) + '" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon'
+    + (directUs ? ' US' : '') + '</a>' : '';
   const price = ebay ? money(ebay.price, ebay.currency) : '';
-  const ebayLink = ebay ? '<a class="' + (original ? 'btn primary' : 'mini-ebay') + '" href="' + goHref(ebay, partId)
+  const ebayLink = ebay ? '<a class="' + (original ? (directUs ? 'btn ghost' : 'btn primary') : 'mini-ebay') + '" href="' + goHref(ebay, partId)
     + '" rel="' + goRel(ebay) + '" target="_blank">'
     + (!original && ebayImage(ebay) ? '<img src="' + esc(ebay.image_url) + '" alt="" width="44" height="44" loading="lazy">' : '')
     + '<span><span>Buy on ' + esc(ebay.seller || 'eBay') + '</span>' + (price ? ' <b>' + esc(price) + '</b>' : '')
@@ -196,12 +181,12 @@ function compactOffers(partId, listings, original = false) {
 }
 export const LISTING_NOTE = 'Seller links open that seller’s product page for exactly this part number. We have not checked price or stock.';
 export const EBAY_NOTE = 'eBay listings are matched to this exact brand and part number. Price and condition were checked when shown and can change. eBay links are affiliate links: we may earn a commission, at no extra cost to you.';
-export function listingNote(listings) {
+export function listingNote(listings, amazonUsTag = '') {
   const ls = Array.isArray(listings) ? listings : [];
   const notes = [];
   if (ls.some((l) => l && l.marketplace === true)) notes.push(EBAY_NOTE);
-  if (ls.some((l) => l && l.marketplace !== true)) notes.push(LISTING_NOTE);
-  if (ls.some((l) => l && isAmazon(l))) notes.push('As an Amazon Associate we earn from qualifying purchases.');
+  if (ls.some((l) => l && l.marketplace !== true && !isAmazon(l))) notes.push(LISTING_NOTE);
+  if (ls.some((l) => l && isAmazon(l) && (!l.asin || amazonUsTag))) notes.push('As an Amazon Associate we earn from qualifying purchases.');
   return notes.join(' ');
 }
 // The cheapest exact eBay listing for a part (for the price column on a card).
@@ -217,9 +202,9 @@ function altNumber(a) {
   return /^\/parts\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(String(a.page_url || '')) ? '<a href="' + esc(a.page_url) + '">' + label + '</a>' : label;
 }
 
-function altCard(self, a, seed = null, compact = false) {
+function altCard(self, a, seed = null, compact = false, amazonUsTag = '') {
   const notes = restrictionNotes(a);
-  const buy = compact ? compactOffers(a.part_id, a.listings).html : listingButtons(a.part_id, a.listings);
+  const buy = compact ? compactOffers(a.part_id, a.listings, false, amazonUsTag).html : listingButtons(a.part_id, a.listings);
   const price = compact ? null : bestPrice(a.listings);
   const heading = '<div class="alt-head"><span class="tier">' + esc(tierLabel(a)) + '</span>'
     + '<h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div>';
@@ -236,7 +221,7 @@ function altCard(self, a, seed = null, compact = false) {
 const hasBuy = (a) => (Array.isArray(a.listings) && a.listings.length ? 1 : 0);
 function section(title, intro, self, alts, opts = {}) {
   if (!alts.length) return '';
-  const {seed = null, fullSearch = null, perBrand = PER_BRAND, compact = false, showCount = true} = opts;
+  const {seed = null, fullSearch = null, perBrand = PER_BRAND, compact = false, showCount = true, amazonUsTag = ''} = opts;
   const groups = new Map();
   for (const a of alts) { if (!groups.has(a.brand)) groups.set(a.brand, []); groups.get(a.brand).push(a); }
   const entries = orderBrands([...groups.entries()].sort((x, y) => String(x[0]).localeCompare(String(y[0]))), seed);
@@ -247,7 +232,7 @@ function section(title, intro, self, alts, opts = {}) {
   for (const [brand, list] of entries) {
     const sorted = [...list].sort((x, y) => hasBuy(y) - hasBuy(x) || itemRank(seed, x) - itemRank(seed, y) || String(x.number).localeCompare(String(y.number)));
     const shown = perBrand ? sorted.slice(0, perBrand) : sorted;
-    html += shown.map((a) => altCard(self, a, seed, compact)).join('');
+    html += shown.map((a) => altCard(self, a, seed, compact, amazonUsTag)).join('');
     const more = sorted.length - shown.length;
     if (more > 0) html += '<p class="more muted small">' + (fullSearch ? '<a href="' + esc(fullSearch) + '">' : '')
       + esc(plural(more, 'more ' + brand + ' reference', 'more ' + brand + ' references')) + (fullSearch ? '</a>' : '') + ' in the full search.</p>';
@@ -340,12 +325,11 @@ function directReplacements(alts) {
   return [...direct.values()];
 }
 
-export function renderPartPage(data, brandSlug, numberSlug) {
+export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') {
+  const amazonUsTag = /^[a-z0-9][a-z0-9-]{1,60}-20$/i.test(configuredTag)
+    && !/^boatpartmatch-20$/i.test(configuredTag) ? configuredTag : '';
   const origin = data.origin || ORIGIN;
-  const parts = (data.parts || []).filter(Boolean).map((part) => ({
-    ...withAmazonOffer(part),
-    alternatives: (part.alternatives || []).map(withAmazonOffer),
-  }));
+  const parts = (data.parts || []).filter(Boolean);
   const first = parts[0];
   const canonical = origin + '/parts/' + brandSlug + '/' + numberSlug + '/';
   const label = first.manufacturer + ' ' + first.number;
@@ -365,7 +349,7 @@ export function renderPartPage(data, brandSlug, numberSlug) {
 
   let body = crumbs([['/parts/', 'Manufacturers'], ['/parts/' + brandSlug + '/', first.manufacturer], [null, first.number]]);
   const nameLine = first.name ? esc(first.name) : (described ? 'Described in the cited sources as: ' + esc(described.name) + ' (' + esc(described.brand) + ')' : '');
-  const own = compactOffers(first.part_id, first.listings, true);
+  const own = compactOffers(first.part_id, first.listings, true, amazonUsTag);
   const photo = own.ebay && ebayImage(own.ebay) ? own.ebay : null;
   const nDirect = directReplacements(first.alternatives).length;
   const thumb = photo
@@ -376,14 +360,14 @@ export function renderPartPage(data, brandSlug, numberSlug) {
     + identityLine(first) + sisterLine(first) + '</div></section>';
   if (own.html) {
     body += '<section class="buy-box original-shop"><h2>Buy ' + esc(label) + '</h2>' + own.html
-      + '<p class="muted small">' + esc(listingNote(first.listings)) + '</p></section>';
+      + '<p class="muted small">' + esc(listingNote(first.listings, amazonUsTag)) + '</p></section>';
   }
   body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
 
   for (const p of parts) {
     const self = p.manufacturer + ' ' + p.number;
     const alts = p.alternatives || [];
-    const opts = {seed, fullSearch, compact: true};
+    const opts = {seed, fullSearch, compact: true, amazonUsTag};
     const direct = directReplacements(alts);
     if (parts.length > 1) body += '<h2 class="sub-part">' + esc(self) + (p.name ? ' · ' + esc(p.name) : '') + '</h2>';
     body += section(plural(direct.length, 'direct replacement', 'direct replacements'), null, self, direct, {...opts, perBrand: 0, showCount: false});
@@ -393,7 +377,8 @@ export function renderPartPage(data, brandSlug, numberSlug) {
     body += section('Seller-stated alternatives', 'Stated by a retailer or distributor. Not verified by either manufacturer: confirm with the cited source.', self, alts.filter(isSeller), opts);
   }
   const replacementListings = allAlts.flatMap((a) => a.listings || []);
-  const replacementNotes = listingNote(replacementListings.filter((l) => l && (l.marketplace === true || isAmazon(l))));
+  const replacementNotes = listingNote(
+    replacementListings.filter((l) => l && (l.marketplace === true || isAmazon(l))), amazonUsTag);
   if (replacementNotes) body += '<p class="paid">' + esc(replacementNotes) + '</p>';
 
   const cat = first.category_slug && SLUG.test(first.category_slug) && first.category_label
