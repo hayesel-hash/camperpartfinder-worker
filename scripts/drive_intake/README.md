@@ -3872,7 +3872,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       agree, `thetford_eu_cell_guard.py` holds 11; **45 loaded, 0 new** (all 45 already Thetford parts). Held: 90717 / 23709 (serial / date
       sub-rows), 93408 / 93409, 93426 / 93416, 50709 / 50711 / 93405 (several numbers per item cell), 50700 / 50701 (wrapped description).
       Tank p6 "Pump out system ... Only for S-models" is not carried into the descriptions (kept on the page).
-  - No new reader, so no new tests; existing Thetford tests run.
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`; under `-I`, test_thetford_explicit_table_v7.py cannot import the repo module `experimental`).
   - Register after the run: 330 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1086-1089 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
 - 3 Dec ~23:30-23:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2330`). Checks: only
@@ -3899,6 +3899,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Reader follow-ups for `thetford_cooker_lines.py` (not changed this run): treat "N/A" like "n.a." in the sub-row test; carry Colours-
     column remarks ("Modification kit") as a tag; hold every number inside a shaded multi-item cell; plus the 22:30 / 22:57 faults
     (description-only sub-heading chaining, left / right knob thermocouple merge). Re-read the held rows after the fix.
-  - No new reader, so no new tests; existing Thetford tests run.
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`; under `-I`, test_thetford_explicit_table_v7.py cannot import the repo module `experimental`).
   - Register after the run: 326 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1090-1093 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 4 Dec ~00:00-00:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-04-0000`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:55 ... 23:30 runs), none open.
+  - **Registered 0**: no PDF created in Michael's folder since 22:10 UTC on 3 Dec (the 20 created then are registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Thetford): **0 done, 4 held (3 partly loaded), 0 skipped.
+    85 rows loaded, 24 new parts, 61 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`; bytes equal to the register. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called
+    directly; stored rows md5 = reader output rows for all three. Loaded pages compared row by row with a render; loaded numbers re-read by
+    tesseract from 400 dpi page renders (misses only in shaded kit cells or a Q-for-zero glyph, each confirmed on the render).
+    - The two K1520 sheets use the "Spare part number | Spare part number (kit)" header: `thetford_cooker_lines.py` reads 0 numbers there,
+      so `thetford_eu_spare_list.py` + `thetford_eu_cell_guard.py` were used (both passes agree, item spans for shaded kit cells correct).
+    - K1520-K1540 V2 SCK4X1XX(Z)-SHG4X1XX(Z) (0725; sha a124cd3c...9be8, 6 pp): 43 agree, **25 loaded, 18 new**. Held: hob thermocouple
+      position sub-rows SSPA0688 / 0690 / 0689 / 0687 (description "Front right" etc. without "Hob thermocouples" - the same sub-row naming
+      gap that `thetford_cooker_lines.py` was written for), SSPA0044 (printed as lid bump stops item 4 and grill door bump stops item 17),
+      SSPA0581 (word order "*if fitted Hotplate control switch"), p3 glass lid / p5 door / p6 handle tables (colour or finish words only).
+      Passes disagree (not loaded): SSPA0300 / SSPA0301 spark generator (K1540 with hotplate / K1520-K1540 gas only), SMAO5060.BK99X,
+      SSPA1068, SSPA1071.
+    - K1520 SCK421XX (0120; sha 20d6b755...0078, 5 pp): 47 agree, **33 loaded, 6 new**. Held: SSPA0688 / 0690 / 0689 (sub-rows),
+      SSPA0044 (items 9 and 18A), oven door tables SMAO5080 / SMAO5081 (colour word only). Passes disagree: SMAO5060.BK01X-BK05X.
+    - N3115 refrigerator (0716; sha f02b83d1...fc84, 6 pp): 35 agree, cell guard holds 8; **27 loaded, 0 new**. Held: 690806 / 690835
+      (superscript "1" read into "flat1"), 691138 / 691126 / 691101 / 691139 (production-date sub-rows, LED / LCD version kits),
+      690855 / 690853 (wrapped "power board side").
+    - Thetford RV Product Catalog 39701 Rev G 2017 (US; sha c1fd7fd7...62a8, 36 pp): **held for a dedicated reader**, nothing loaded.
+      37 SKU tables in several layouts (SKU / Color / Description / carton weight / volume / volts ...), some rows with two SKUs for two
+      colours (38099 / 38100 White / Bone); ~207 five-digit SKU candidates, none an exact Thetford part yet. Source id written:
+      `thetford-us-parts-sheets-drive-supplied`.
+  - Reader follow-up for `thetford_eu_spare_list.py` on cooker sheets: prefix position sub-rows ("Front right") with the item line's
+    description, as `thetford_cooker_lines.py` does; then re-read the held thermocouple rows here.
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`; under `-I`, test_thetford_explicit_table_v7.py cannot import the repo module `experimental`).
+  - Register after the run: 322 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1094-1097 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
