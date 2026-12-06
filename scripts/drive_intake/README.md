@@ -4860,3 +4860,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1234-1237 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 647 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~22:00-22:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2200`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:00 ... 21:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 21:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (text regex and word list) agree once a trailing full
+    stop is stripped (X812504. on p23 of 2020 pp 030-058, X820628. on p8 of 2022 pp 030-053). All held with the Trigano X-reference
+    question:
+    - Caravan Electrical Parts and CEE Conversion 2020 pp 030-058 (printed pp 278-306; sha 37d73339...9438): 524 references (438 X + 6
+      digits, 86 suffixed).
+    - Same chapter 2020 pp 059-068 (printed pp 307-316; sha f9cfb140...d876): 92 references (83 + 9 suffixed); p10 "remplacement de
+      l'ampoule de recul d'origine" names no number.
+    - Same chapter 2022 pp 001-029 (printed pp 247-275; sha 48cf3ddf...0ca9): 334 references (329 + 4 suffixed + X81468). The 2020
+      edition's "remplace le NE143 et le N186" (p26) and "remplacement des chargeurs A-915" (p27) recur: distributor-stated, not staged.
+    - Same chapter 2022 pp 030-053 (printed pp 276-299; sha 42d14d82...6390): 554 references (390 + 164 suffixed). p8 CEE kit "permet de
+      remplacer les boitiers réf. X803333 et X803334": Trigano's own codes, one code two targets, not staged.
+  - For Michael / Larry: (unchanged) **54 `new` Trigano Service rows remain at priority 3** and will fill the next ~14 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); 79 brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` : 30 passed (no new reader, no new test).
+  - Results tab: rows 1238-1241 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 643 `new`, 0 `claimed`, 6 `needs_split`.
