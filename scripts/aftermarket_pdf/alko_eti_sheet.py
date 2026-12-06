@@ -269,6 +269,8 @@ def _column_groups(rows, words):
     each half starting at a header cell that holds a Pos header word; a 3-cell table is returned unchanged.  Rows whose
     3 cells of a half are all None (the half's merged / empty part) are dropped; a row whose Pos cell is None but whose
     other cells exist stays a continuation row.  Added 30 Nov 2026."""
+    if rows and len(rows[0].cells) == 4:
+        rows = _drop_spacer(rows, words)
     if not rows or len(rows[0].cells) == 3:
         return [rows]
     hdr = rows[0].cells
@@ -287,6 +289,32 @@ def _column_groups(rows, words):
                 continue
             sub.append(_Row(cells))
         out.append(sub)
+    return out
+
+
+SPACER_MAX = 8.0
+
+
+def _drop_spacer(rows, words):
+    """ETI 811069 (1993 sheet, Rev A 2009): find_tables returns each half as 4 cells, Pos | spacer | Bezeichnung |
+    Material-Nr., where the spacer is a ~4 pt column between a double vertical rule and the header's description cell
+    spans spacer + Bezeichnung (cell 2 is None in the header row).  When the header looks like that, every body row's
+    cell 1 is narrower than SPACER_MAX or None, and no word's centre lies in any spacer cell, cells 1 and 2 are merged
+    into one description cell; otherwise the rows are returned unchanged (and the 4-cell table is skipped as before).
+    Added 6 Dec 2026."""
+    hdr = rows[0].cells
+    if hdr[1] is None or hdr[2] is not None or hdr[0] is None or hdr[3] is None:
+        return rows
+    out = [_Row([hdr[0], hdr[1], hdr[3]])]
+    for r in rows[1:]:
+        c0, c1, c2, c3 = r.cells
+        if c1 is not None:
+            if c1[2] - c1[0] >= SPACER_MAX or any(_inside(w, c1) for w in words):
+                return rows
+        live = [c for c in (c1, c2) if c is not None]
+        desc = (min(c[0] for c in live), min(c[1] for c in live), max(c[2] for c in live), max(c[3] for c in live)) \
+            if live else None
+        out.append(_Row([c0, desc, c3]))
     return out
 
 

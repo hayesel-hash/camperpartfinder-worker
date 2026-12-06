@@ -186,6 +186,12 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   2000 STC): find_tables cells mapped to header columns by x (find_tables splits columns oddly under rotated headers);
   checked by "every number on the page is a row, inside a Notes cell or in a footnote sentence" + page image. No unit test
   (needs real table geometry).
+- `scripts/aftermarket_pdf/webasto_five_language_list.py` — Webasto 2012 five-language "Ersatzteilliste / Spare Parts List"
+  (Thermo 90 / 90 S 70972F): Pos | Stück | Benzin / Diesel marks | Bestell_nr. | Benennung | Description over Denominazione |
+  Désignation over Benämning | Bemerkungen. Columns from each page's header words; English = lines from the number's line
+  until a gap >= 10 pt (Italian below). Pass A pymupdf words, pass B pdfplumber words; rows with remarks or another number
+  in a description cell are held. Petrol / Diesel marks are vector glyphs, not read. Test
+  `tests/test_run_2026_12_06_0900_readers.py`.
 
 - `scripts/aftermarket_pdf/comet_pump_summary.py` — COMET-Pumpen 2011 catalogue pump overview table (last page, Pumpentyp |
   Artikelnummer, two-up page): water-pump sections only; pass A text lines, pass B words left of the "Seite" column; wrapped "GEO-DUPLO-" names
@@ -4168,3 +4174,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_truma_accessory_table.py tests/test_thetford_*.py tests/test_drive_intake_ltwy_readers.py`: 47 passed.
   - Register after the run: 750 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1130-1133 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~09:00-09:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0900`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 08:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; oem_parts_list 20 / 50): **1 done, 3 held (2 partly loaded), 0 skipped. 183 rows loaded,
+    155 new parts, 28 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash already registered or in
+    `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`); stored rows md5 = loaded body for all three loaded files.
+    - AL-KO ETI 811380 Rev A, Zugdeichsel 120 SR / 121 SR (sha b11481ef...2962, 1 p): `alko_eti_sheet.py`, 9 of 9 agree, **done: 9 loaded,
+      4 new**. Render checked row by row; 9/9 numbers exact by tesseract from 400 dpi crops.
+    - AL-KO ETI 811069 Rev A, overrun device 100S Swedish / gas spring / coupling on top (sha ae8e1ce0...d5bf, 1 p; a trailer coupling, not the
+      brakes hold): **`alko_eti_sheet.py` pass B extended** (`_drop_spacer`): pdfplumber gives each half as Pos | 4 pt spacer | Bezeichnung |
+      Material-Nr. with the header's description cell over spacer + Bezeichnung, so pass B found 0 rows; the spacer is now merged into the
+      description cell when it is < 8 pt wide and holds no word (anything else: table unchanged, i.e. still skipped). 25 agree, **22 loaded,
+      4 new**; held: 354248 / 20531703 (Pos 24.2 Feststellknebel, V- / Vkt.-Ausf. without a base line, 354248 printed twice), 700645 (two
+      spellings). 22/22 numbers exact by OCR; render checked.
+    - Webasto Thermo 90 / 90 S spare parts list 70972F 07/2012, ButlerTechnik-hosted copy (sha fbcedb4e...c5, 29 pp): **new reader
+      `webasto_five_language_list.py`**. 182 numbered rows in both passes, 153 agree without remark, **152 loaded, 147 new** (English as
+      printed; 15 chapter sections). Every number re-read by tesseract from a 400 dpi crop (3 trailing "B" read as "8": crops viewed, B) and
+      every English cell OCR-compared (all >= 0.85). Held: 105365 (English cell prints "Main lock valve with water filter ..." beside
+      Zentralstecker / Fiche centrale / spina centrale - a printing error, render viewed), 18 rows with remarks (kit contents, Meterware,
+      "zu beziehen bei RT / DC", RVI only, fuse colours), 24376E ("expires and will be replaced with 24376E (prototype)" - points at itself),
+      35283B, 82413B (no English), 6 rows on pp 25-27 where pymupdf / pdfplumber differ on ligatures and spacing. **Legacy-map v2 lead, not
+      loaded:** p24 "70939C ... replaces blocked 70939A" (Brenner Ersa Thermo 90 Volvo).
+    - WoMoServ "Ersatzteilliste: Seitz-Fenster S3 + S4" Stand 06.04.2017 (sha 5e8a2a93...0ce8, 5 pp): **held with the distributors**. All 249
+      numbers are WoMoServ Art-Nr. (209/604, 208/052-L ...); "VAM 300 ... 700" = window height in mm; no Seitz / Dometic number.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_webasto_readers.py`: 22 passed.
+  - Register after the run: 746 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1134-1137 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
