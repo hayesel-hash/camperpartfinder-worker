@@ -4662,3 +4662,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
   - Register after the run: 683 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1198-1201 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~17:30-17:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1730`). Checks: only
+  `michael-claude-` claims in the last 6 h (11:30 ... 17:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 16:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 1637 wheel-brake ETI sheets): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** All 1 page, not copy-restricted, bytes equal to the register, hash
+    not registered or in `supplied_documents_v1`; doc_sha256 written. Held, nothing read or loaded: standing brakes hold (message 191).
+    - ETI 811307 Rev B Wheel Brake 1637 AR Euro Compact till 500 kg (sha 2c1aeb1a...6c28)
+    - ETI 811407 Rev A Radbremse 1637 Bausatz (sha d6afe2fe...ed74)
+    - ETI 811156 Rev B Wheel Brake Comp 1637 500 kg Unit (sha 348c20c7...16a9)
+    - ETI 811306 Rev B Radbremse 1637 AR EURO1 (45°) bis 500 kg (sha 46aaaf14...7589)
+  - For Michael / Larry: 97 `new` register rows have "brake" / "bremse" in the title; the claim order keeps handing them to runs that can only
+    hold them. Consider lowering their priority (a rule change, so not made by a run) or lifting the brakes hold. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1202-1205 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 679 `new`, 0 `claimed`, 6 `needs_split`.
