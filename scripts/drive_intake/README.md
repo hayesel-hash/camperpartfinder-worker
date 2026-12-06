@@ -4783,3 +4783,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1218-1221 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 663 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~20:00-20:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2000`). Checks: only
+  `michael-claude-` claims in the last 6 h (14:00 ... 19:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 19:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 2051 wheel-brake ETI sheets): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written. Opening words checked to confirm each is a wheel-brake sheet; nothing else
+    read or loaded: standing brakes hold (message 191).
+    - ETI 811709 Wheel Brake Euro-Compact 2051Aa AAA 500/675 kg bearing unit, 1 p (sha e21e71d6...041e)
+    - ETI 811309 Rev B Radbremse 2051 AR/EURO1 (45°) Ausf. A / B bis 750 kg, 2 p (sha 2404a0a8...d1af)
+    - ETI 811310 Rev B Euro-Compact 2051 AR Type A/B till 750 kg, 1 p (sha a1b2af32...ff86)
+    - ETI 811408 Wheel Brake 2051 Assembly Kit, 1 p (sha 55f4b751...01e7)
+  - For Michael / Larry: 85 `new` register rows still have "brake" / "bremse" in the title; the last two runs held 8 of 8 claimed. Lowering
+    their priority or lifting the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1222-1225 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 659 `new`, 0 `claimed`, 6 `needs_split`.
