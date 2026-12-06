@@ -48,9 +48,27 @@ def lines_of(words, tol=2.5):
     return [(yc, sorted(ws, key=lambda w: w[0])) for yc, ws in out]
 
 
+GROUP = re.compile(r"^\d{2,3}$")
+
+
+def join_spaced(num_words, gap=8.0):
+    """Number cells printed in spaced digit groups ("370 558", ETI 811440 of 2004/2009; added 6 Dec 2026): a number-cell
+    line made only of digit groups (first group 3 digits, then 2-3 digit groups, gaps < `gap` pt) becomes one word whose
+    text is the groups joined ("370558").  Any other line is left as it is."""
+    out = []
+    for _, ws in lines_of(num_words):
+        if (len(ws) > 1 and len(ws[0][4]) == 3 and all(GROUP.match(w[4]) for w in ws)
+                and all(b[0] - a[2] < gap for a, b in zip(ws, ws[1:])) and NUM.match("".join(w[4] for w in ws))):
+            out.append((ws[0][0], min(w[1] for w in ws), ws[-1][2], max(w[3] for w in ws), "".join(w[4] for w in ws)))
+        else:
+            out.extend(ws)
+    return out
+
+
 def name_row(desc_words, num_words):
     """-> (rows [(number, name)], held [(number|None, reason, text)])"""
-    nums = [w for w in num_words if NUM.match(w[4])]
+    num_words = join_spaced(num_words)
+    nums =[w for w in num_words if NUM.match(w[4])]
     other = [w for w in num_words if not NUM.match(w[4])]
     dl = lines_of(desc_words)
     dtext = clean(" ".join(" ".join(w[4] for w in ws) for _, ws in dl))
