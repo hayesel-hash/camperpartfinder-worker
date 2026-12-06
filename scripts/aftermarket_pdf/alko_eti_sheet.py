@@ -27,6 +27,8 @@ import hashlib, json, re, sys
 
 NUM = re.compile(r"^\d{5,10}$")
 MARK = re.compile(r"^(\*+|\++)$")
+# a marker glued to the end of a description word ("ABREISSEIL**", ETI 811040; added 6 Dec 2026)
+GLUED_MARK = re.compile(r"[^*]\*+$")
 HDR_NUM = {"Material-Nr.", "No."}
 HDR_POS = {"Pos.", "Item"}
 HDR_DESC = {"Bezeichnung", "Description"}
@@ -74,7 +76,7 @@ def name_row(desc_words, num_words):
     dtext = clean(" ".join(" ".join(w[4] for w in ws) for _, ws in dl))
     if not nums:
         return [], ([] if not other else [(None, "no number in the row", clean(" ".join(w[4] for w in other)) + " | " + dtext)])
-    if other or any(MARK.match(w[4]) for w in desc_words):
+    if other or any(MARK.match(w[4]) or GLUED_MARK.search(w[4]) for w in desc_words):
         return [], [(w[4], "footnote marker or text in the number cell", dtext) for w in nums]
     if not dl:
         return [], [(w[4], "no description printed", "") for w in nums]

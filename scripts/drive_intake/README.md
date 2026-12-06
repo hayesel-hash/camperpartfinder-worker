@@ -4515,3 +4515,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     new test).
   - Register after the run: 703 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1178-1181 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~15:00-15:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1500`). Checks: only
+  `michael-claude-` claims in the last 6 h (09:00 ... 14:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **1 done, 3 held
+    (partly loaded), 0 skipped. 78 rows loaded, 2 new parts, 76 existing evidenced, 0 links, 0 legacy-map rows (1 lead not staged).** None
+    copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = loaded body for all four. Every row checked on a 110 dpi render; every number occurrence (86) re-read by tesseract from a
+    400 dpi crop: 0 mismatches; every number compared with the existing AL-KO evidence (no name conflicts).
+    - **Reader fix:** `alko_eti_sheet.py` held footnote markers only as separate words; ETI 811040 prints "ABREISSEIL**" (marker glued to the
+      word), so 220096 came through as a loadable row. `GLUED_MARK` now holds a row whose description word ends in "*" after other text (test
+      `tests/test_alko_eti_glued_marker.py`). Re-run on the other three sheets: rows unchanged.
+    - ETI 811040 Rev B, AE V 161S GASFED ST KUG OBEN (sha 26a9c6c5...429c): 19 numbered lines, both passes agree, **18 loaded, 1 new** (1217333
+      STOSSDÄMPFER). **Held:** Pos 16 220096 "HANDBREMSHEBEL KPL MIT ABREISSEIL**" (** = "einschl. Gasfeder, Abreißseil und Abreißring").
+      **Legacy-map lead, not staged:** change 15320 (15.09.2008) "Stoßdämpfer 1217333 war 370557;" (text layer and OCR agree). AL-KO's own later
+      sheets 811084 and 811081 (geändert 15.12.2009) still print 370557 as the current Stoßdämpfer on the Swedish-steel 161S, so this may be a
+      device-specific change, not a general supersession; no existing map row for either number. Waits for Michael / Larry.
+    - ETI 811030 Rev A, AE V 161S FEDSP STAHL KUG OBEN (sha ca8a4be4...ff66): 20 of 20 agree, **18 loaded, 1 new** (294218 Handbremshebel kpl
+      mit Abreißseil). **Held:** Pos 15 Umlenkhebel kpl. 90:27 with three numbers and number-cell notes ("380265 jedoch U Bügel", "357742 anstatt
+      Lasche", 368822).
+    - ETI 811084 Rev A, AE V 161S SCHWED STAHL KUG OBEN (sha 84a5e72a...e977; overrun device with handbrake lever = trailer coupling, not the
+      brakes hold): 24 of 24 agree (702750 x3), **done: 22 loaded, 0 new**.
+    - ETI 811081 Rev A, AE V 161S SCHWED STAHL KUG UNTEN (sha 8550a359...d94b): 22 of 22 agree, **20 loaded, 0 new**. **Held:** Pos 21 Skt.-Schraube
+      M12x90 DIN 931 printed with number "312" only (sibling sheets print 700312; not completed by guess). "Nachrüst-satz" kept as in the text layer.
+    - Open for Michael / Larry: the 370557 -> 1217333 damper change note (general or device-specific?), plus the standing ones (footnote-row
+      rule, two-names-on-one-sheet, fastener sizes differing between sheets, one-digit-off / truncated numbers).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 40 passed (3 new).
+  - Register after the run: 699 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1182-1185 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
