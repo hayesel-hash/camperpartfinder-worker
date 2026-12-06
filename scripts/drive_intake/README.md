@@ -3991,3 +3991,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     `append_values` call first landed at rows 361-364 and inserted rows there, because a blank row splits the table. Those 4 rows were
     deleted again (`deleteDimension`) and the sheet read back to check its layout was restored. **Use `update_values` at the end row, not
     `append_values`.**
+- 6 Dec ~05:30-05:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0530`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 and 05:00 runs), none open.
+  - **Registered 0**: the only PDF created since 04:00 UTC (UES PCRG.1 2024) was registered by the 05:00 run; no other folder had new PDFs.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **3 done, 1 held, 0 skipped. 1 link staged, 0 published, 0 new parts.** None
+    copy-restricted; bytes equal to the register; no hash already registered, in `rv_private.sources` or in the assertions.
+    - Apuljack AE-UI-00011 V2.0 AE183-M8 control panel, split pp 001-002 (sha 2f0ce3d1...f78f9e): **done**. p1 "Replacement Control Panel
+      for Nordelettronica NE183-M8 (1432.183.03)" + "Product Code: CTP-APU-003-NE" (`apuljack_replacement_pcb_for.py`, passes agree; p1
+      checked on a render); p2 "Part number: CTP-APU-003, which is a superior replacement for the Nordelettronica NE183-M8 control panel
+      (1432.183.03)" (pymupdf / pdfplumber agree). Row 7945 staged: CTP-APU-003-NE replaces Nordelettronica NE183-M8 (source
+      `apuljack-ae-ui-00011-nordelettronica-ne183-m8-panel-drive-supplied`, category external_equipment). 1432.183.03 is unlabelled ->
+      qualifier only; "found in many Swift Motorhomes" is fitment. Publishes when both parts exist.
+    - Same document, splits pp 003-006 (sha fa7a2516...0314c) and pp 007-008 (sha 155d3caa...45c8d5645): **done, no codes** (screens,
+      functions; warnings, NE184 fuse-board comms link = fitment; contact page).
+    - Apuljack AE-UI-00016 "LT 150 Plus" (sha b251a62c...18951c, 4 pp): **held**, nothing loaded. p1 "Replacement for Schaudt LT 150
+      Control Panel" + "Product Code: CTP-APU-013-NE" (render-checked, both passes agree), but `apuljack_replaces_line.py` holds it
+      ("brand not a single word before the first code"): the Schaudt model is printed "LT 150" in the statement and "LT150" on the panel
+      photo and p2, and no Schaudt part number is printed. **Needs a decision on the Schaudt designation form (LT 150 vs LT150)**; it is
+      otherwise a maker's explicit statement with the brand named, so it can be staged once that is settled.
+  - No reader change, so no new tests. Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
+  - Register after the run: 773 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1106-1109 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
