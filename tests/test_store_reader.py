@@ -116,6 +116,13 @@ class Labels(unittest.TestCase):
 
 
 class Sitemaps(unittest.TestCase):
+    def test_alternate_aftermarket_version(self):
+        page = ("<html><body><h6>Dometic</h6><h1>Dometic Atwood 93866 OEM RV Water Heater Thermal Cut Off</h1>"
+                "<p>SKU: 93866</p><p>Alternate Aftermarket Version:</p><p><a href='/93866mc/'>MC Enterprise 93866MC</a></p>"
+                "</body></html>")
+        f = sr.extract(page, "https://pantherrvproducts.com/93866/")
+        self.assertIn("ALT|MC Enterprise|93866MC", f["compat"])
+
     def test_index_children_with_query_strings(self):
         pages = {
             "https://s.example/xmlsitemap.php": "<sitemapindex><sitemap><loc>https://s.example/xmlsitemap.php?type=products&amp;page=1</loc></sitemap>"

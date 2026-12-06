@@ -34,6 +34,9 @@ LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
 SKU_TEXT = re.compile(r"\bSKU\s*#?\s*:?\s*([A-Za-z0-9][A-Za-z0-9./-]{2,39})\b", re.I)
 BRAND_TEXT = re.compile(r"\bBrand\s*:\s*([A-Za-z][A-Za-z0-9 &'.-]{1,40}?)(?:\s*[®™]|\s{2,}|\s*\||$)", re.M)
 COMPAT = re.compile(r"[^.!?\n]*\b(?:compatible with|replaces|replacement for|direct replacement|fits)\b[^.!?\n]*[.!?]?", re.I)
+# A retailer's "Alternate Aftermarket Version: <maker> <number>" field on an OEM part's page (Panther RV).
+# Staged as 'ALT|<maker>|<number>'; the database decides what, if anything, it means.
+ALT_VERSION = re.compile(r"Alternate\s+Aftermarket\s+Version\s*:?\s*([A-Za-z][A-Za-z&'.-]*(?:\s+[A-Za-z][A-Za-z&'.-]*){0,3})\s+([A-Za-z0-9][A-Za-z0-9./-]{2,39})\b", re.I)
 
 
 class _Page(HTMLParser):
@@ -195,6 +198,10 @@ def extract(html_text, url, url_pattern=None):
         note = f"page SKU {sku} differs from URL SKU {url_sku}"
         sku = None
     compat = table_entries(p.tables)
+    for m in ALT_VERSION.finditer(text):
+        entry = f"ALT|{_clean(m.group(1))}|{_clean(m.group(2))}"
+        if entry not in compat:
+            compat.append(entry)
     for m in COMPAT.finditer(text):
         s = _clean(m.group(0))
         if 12 <= len(s) <= 300 and s not in compat:
