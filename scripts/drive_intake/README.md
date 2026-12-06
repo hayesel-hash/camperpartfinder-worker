@@ -4089,3 +4089,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 762 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_thetford_*.py`: 37 passed.
   - Results tab: rows 1118-1121 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~07:30-07:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0730`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 07:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L registered at 07:00).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, Thetford hob / combination-unit lists): **0 done, 4 held (3 partly
+    loaded), 0 skipped. 34 rows loaded, 9 new parts, 25 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register;
+    no hash already registered or in `supplied_documents_v1`. `thetford_cooker_lines.py`; source `thetford-eu-spare-parts-lists-drive-supplied`;
+    supplied lane called directly; stored rows md5 = loaded body for all three. p2 of each compared row by row with a 110 dpi render; every
+    loaded number re-read by tesseract at 400 dpi (all found except grey struck SSPA0326, confirmed on the render).
+    - Topline 900 SHB932XX (0319; sha 6db6f37d...312c, 2 pp): 10 agree, **10 loaded, 3 new**. Held SSPA0170 (printed twice: item 9 "Gasket
+      (including burner clamp)", item 11 "Burner clamp"), SSPA0812 (pass A only). Item 8 SHB93261 complete replacement hob not read (number pattern).
+    - Topline 900 SHB931XX (1118; sha be6ef24d...9198, 3 pp): 13 of 13 p2 numbers agree, **13 loaded, 2 new**. p3 knob table not read.
+    - Topline SCU111XX 111 Series (0326; sha 32052384...6933, 2 pp): 12 agree, **11 loaded, 4 new**. Held SSPA0911 (control knobs; ".BK" printed
+      in the Colours column, knob numbers wait for the knob-table rule), SSPA0327 (no-description sub-row under struck SSPA0326: same-maker
+      successor, legacy-map v2 candidate, not loaded), SSPA0209 / 0611 / 0620 (pass A only).
+    - Topline 900 SHB969XX (1123; sha 39bba386...6e86, 2 pp): **held, nothing loaded.** Looks like an unfinished draft: items 5 / 6 read "thing" /
+      "That other thing" (Not available), and the struck SSPA0427 / SSPA0428 rows have no "not available anymore" legend (reader refuses:
+      "grey numbers without a legend"). **For Michael:** a final copy, or say whether to load the black rows.
+  - No reader change, so no new tests; existing Thetford tests run (see below).
+  - Register after the run: 758 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_thetford_*.py`: 37 passed.
+  - Results tab: rows 1122-1125 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
