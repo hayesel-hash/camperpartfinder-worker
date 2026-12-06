@@ -4739,3 +4739,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1210-1213 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 671 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~19:00-19:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1900`). Checks: only
+  `michael-claude-` claims in the last 6 h (13:00 ... 18:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 18:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO mechanical 2.8 VB/1-C overrun-device ETIs,
+    coupling side as for 811612-811629): **2 done, 2 held (both partly loaded), 0 skipped. 144 rows loaded, 11 new parts, 133 existing
+    evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash already registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Read with `alko_eti_sheet.py` (no reader change); supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = loaded body for all four. Every loaded row checked on a 150 dpi render of both tables; every number in the number column
+    re-read by tesseract `--psm 11` from a 400 dpi crop (counts equal per number, 0 mismatches); every number compared with existing AL-KO evidence.
+    - ETI 811075 Rev A, AE V 2,8VB/1-C GAS/FED KUG BIS 09/95 (sha 36c59d7e...9203): 37 of 37 agree, **36 loaded, 3 new** (294286 Kugelkupplung
+      AK 35 Ausf. A, 354263 Zugstange, 220118 Handbremshebel(incl. Gasfeder und Abreißseil Pos.34,) as printed). **Held:** Pos 42 380843
+      "Abreißseil mit Abreißring (ersetzt Pos. 33 u. 34) ab 1/94": replacement note against Pos 33, which has no line on the sheet, and Pos 34
+      (209385) -> not a complete renumbering, no legacy-map row; 380843's identity is evidenced by 811099 / 811127.
+    - ETI 811099 Rev A, same title, variant (sha 13bb1b20...0713): 38 of 38 agree, **38 loaded, 2 new** (220142 Handbremshebel (incl. Gasfeder,
+      Abreißseil m. Abreißring), 700704 Skt.-Schraube M10x30 DIN 933). Done.
+    - ETI 811127 Rev A, AE V 2,8VB/1-C GAS/FED KUG OBEN/UNTEN (sha 73b1d7eb...80f8): 38 of 38 agree, **38 loaded, 2 new** (247619 Kugelkupplung
+      (ohne Befestigungsmaterial), 366900 Abreißring). Done.
+    - ETI 811129 Rev A, AE VKT120/180 2,8VB/1-C FEDSP KUG (sha e439ea96...d070): 37 agree, **32 loaded, 4 new** (380804 / 590130 Umlenkhebel
+      90:32 / 90:35,5, 625628 Distanzbuchse, 703406 Skt.-Mutter B10x1 DIN 439). **Held (name conflicts with existing AL-KO evidence):** 703340
+      printed "Skt.-Schraube 12x25 Din 933" (existing "6KT SCHRAUBE M12x25 DIN 912"); 700140 printed "Scheibe 12 DIN 1440" (existing, 50 docs,
+      "Scheibe A13 DIN 125"; the other sheets print Scheibe 12 DIN 1440 as 700215). 703339 held by the reader (printed "Federring B12 DIN7980"
+      and "Federring B12 DIN 7980"): a third AL-KO sheet saying Federring for the Ringfeder / Federring question.
+    - For Michael / Larry: (new) 700140 / 703340 name conflicts above; 380843 "ersetzt Pos. 33 u. 34" note (one code replacing two Pos, one
+      with no number). (unchanged) footnote-row rule, two-names-on-one-sheet, 703795 fastener size, 703339 Ringfeder / Federring (now 811129
+      adds a Federring reading), 370557 -> 1217333 damper note, hydraulic overrun scope (811535 / 811622), ~95 `new` brake-titled rows.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1214-1217 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 667 `new`, 0 `claimed`, 6 `needs_split`.
