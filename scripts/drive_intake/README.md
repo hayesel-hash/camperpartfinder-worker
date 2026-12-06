@@ -4575,3 +4575,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (4 new).
   - Register after the run: 695 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1186-1189 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~16:00-16:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1600`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:00 ... 15:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 15:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **3 done, 1 held
+    (partly loaded), 0 skipped. 82 rows loaded, 2 new parts, 80 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted;
+    bytes equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = reader body for all four. Every row checked on a 110 dpi render; every number occurrence (84) re-read by tesseract from a
+    400 dpi crop: 0 mismatches after one re-crop (811521 Pos 25 702750 first read 702730 / 202730 because the orange header rule touched the
+    crop; a crop inside the cell reads 702750, as does the render). Every number compared with the existing AL-KO evidence: no name conflicts.
+    No reader changes.
+    - ETI 811411 Rev A, AUFLAUFEINRICHTUNG 161S / VKT 100 (sha 5cc62405...8ec3; spaced digit groups "583 529"): 20 of 20 agree, **done: 20
+      loaded, 0 new**. Pos 1 Kugelkupplung (nach Typ) and Pos 10 Gehäuse "*": no number.
+    - ETI 811014 Rev A, AE VKT 161S GASFED KUG/AKS BIS 10/92 (sha 4fe327b4...6cfe): 21 of 21 agree (702750 x3), **done: 19 loaded, 0 new**.
+      Pos 1, Pos 10 Gehäuse, Pos 15 Umlenkhebel iH=90:X (Bestellung siehe Einprägung): no number.
+    - ETI 811521 Rev A, OVERRUN DEVICE 161S VKT 70 AK160 TOTP (English; sha 0ca73837...c943): 22 of 22 agree, **done: 22 loaded, 0 new**.
+      Item 1 Ball coupling and Item 10 Body cpl. "*": no number.
+    - ETI 811410 Rev A, AUFLAUFEINRICHTUNG VKT 70 / 161S MIT GASFEDER UND AKS (sha a65b5149...fb65; overrun device = trailer coupling, not
+      the brakes hold): 21 unmarked lines agree, **21 loaded, 2 new** (1224895 SICHERHEITSKUPPLUNG AKS 3504 INCL.(POS.3,4,5); 705826
+      SECHSKANTSCHRAUBE DIN 931-M14X100-10.9-A3C). **Held (footnote-row rule):** Pos 3 701568, Pos 8 702750, Pos 15 704065 ("** **" = self-locking
+      nuts, use once) and Pos 10 1210131 ET-SET GLEIT/BUND BUCHSEN ("**" = bushes to be reamed after fitting). Pos 18 Gehäuse "*": no number.
+    - Open for Michael / Larry (unchanged): footnote-row rule (811410 adds 4 rows), 370557 -> 1217333 damper change note (811040),
+      two-names-on-one-sheet, fastener specs differing between sheets, one-digit-off / truncated numbers.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
+  - Register after the run: 691 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1190-1193 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
