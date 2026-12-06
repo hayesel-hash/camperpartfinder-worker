@@ -4635,3 +4635,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
   - Register after the run: 687 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1194-1197 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~17:00-17:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1700`). Checks: only
+  `michael-claude-` claims in the last 6 h (11:00 ... 16:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 16:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held (1 partly loaded), 0 skipped.
+    46 rows loaded, 14 new parts, 32 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register;
+    no hash already registered or in `supplied_documents_v1`.
+    - ETI 811354, Ersatzteilliste Typ 162 VB-2 Zwischenstück mont. mit Handbremshebel (sha c8641f3b...6259; 2 pp, page 2 blank; drawbar
+      intermediate piece with handbrake lever = trailer coupling side, not the base-vehicle brakes hold, as for 811278 / 811335), read with
+      `alko_ersatzteilliste.py`: 48 of 48 number lines agree (702803 x3, one name), **held (partly loaded): 46 loaded, 14 new, 32 existing**.
+      Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+      `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader body. Every row checked on a 110 dpi render; every number
+      re-read by tesseract from 400 dpi crops of the two number columns: 0 mismatches (the first column crop caught digits from "10.9" /
+      "8.8 A3C" ahead of 4 numbers, a tighter crop read them correctly; the tighter crop cut the two 10-digit numbers, which the wider one read
+      whole). Names compared with existing AL-KO evidence: no conflicts (701968 Federscheibe B16 agrees with the other evidence; 1302470
+      Distanzbuchse vs an earlier "DISTANZROLLE" is the same spacer). **Held:** Pos 4 Steuerstange kpl. 400 / 600 / 700 lg. (1335502 /
+      1335501 / 1335490: several numbers in one cell without one clear name each, reader rule; Pos 30 Seilzug in the same layout loads as
+      "Seilzug - 400 lg" etc.). Pos 1, 9, 40: no number. Change note "Pos.46 geändert/Pos.50 neu" names no old number: no legacy-map row.
+    - ETI 811305 Rev A Radbremse 1636 G AR (sha be41dd22...5a18), ETI 811553 Rev A Radbremse 1636G Compactlager (sha 241beeee...702f),
+      ETI 811285 Rev A Wheel Brake 1636 G (sha 347ce6cf...72f0): **held, nothing read or loaded**: wheel brake spare parts, standing brakes
+      hold (message 191). All single-page ETI tables readable with the existing ETI readers when the hold lifts.
+    - Open for Michael / Larry (unchanged): footnote-row rule, two-names-on-one-sheet, two-parts / several-numbers-in-one-cell (811354 Pos 4
+      adds one), 370557 -> 1217333 damper change note (811040), fastener specs differing between sheets, one-digit-off / truncated numbers;
+      the brakes hold now covers a growing set of AL-KO wheel-brake ETIs.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
+  - Register after the run: 683 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1198-1201 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
