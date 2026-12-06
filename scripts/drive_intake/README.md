@@ -4485,3 +4485,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
   - Register after the run: 707 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1174-1177 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~14:30-14:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1430`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:30 ... 14:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 13:50 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **3 done, 1 held
+    (partly loaded), 0 skipped. 82 rows loaded, 0 new parts, 82 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted;
+    bytes equal to the register; no hash already registered or in `supplied_documents_v1`. All four read with `alko_eti_sheet.py`
+    unchanged. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every row checked on a 110 dpi render; every
+    number occurrence (87) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number compared with the existing AL-KO evidence.
+    - ETI 811012 Rev A, AE V 161S GASFED STAHL AKS BIS 10/92 (sha baecf369...2ff6): passes agree 20 of 21 lines (702750 x3, one name),
+      **18 loaded, 0 new**. Reader quirk: Pos 24 293020 (description on two lines at the top of a tall cell, number at the bottom) came out
+      as "wahlweise angebaut werden)" only; the full name "Klemmschelle für Rohr 48 (Nachrüstsatz kann wahlweise angebaut werden)" was
+      confirmed by pymupdf, pdfplumber and tesseract and loaded (same text as on 811095). Pos 1 AKS 2000, Pos 10, Pos 15: no number.
+    - ETI 811405 Rev A, AUFLAUFEINRICHTUNG 161S (Distiller, spaced groups "205 318 02"; sha c328f177...99e1): 21 of 21 agree, **21 loaded,
+      0 new**.
+    - ETI 811027 Rev A, AE V 161S GASFED ST KUG OBEN (sha ce6bd945...9747): 24 of 24 agree, **24 loaded, 0 new** (Pos 9 screw variants
+      "bei AK 160 / 300 / 350 / 301" glued to the base; "Nach¬rüstsatz" kept as in the text layer).
+    - ETI 811095 Rev A, AE V 161S GASFED ST KUP OBEN (sha dafffab2...a7ac): 22 of 22 agree, **19 loaded, 0 new**. **Held (partly loaded):**
+      700645 printed with two names (Pos 3 "Skt.-Mutter M12 DIN 6925-8", Pos 13 "Skt.-Mutter M12 DIN 6925 A3C"); **581698** (Pos 22
+      Anschlagplatte, OCR-confirmed) not loaded as a likely print error: every sibling 161S sheet prints 581699 Anschlagplatte and 581698 is
+      otherwise unknown.
+    - Open for Michael / Larry (unchanged): the two-names-on-one-sheet rule (700645 here), the footnote-row rule, fastener sizes that differ
+      between AL-KO sheets, and one-digit-off "likely print error" numbers (581698 joins 372372, 702417, 2076810609, ...).
+    - Reader note (not changed this run): `alko_eti_sheet.py` can drop the first description line when the number sits at the bottom of a
+      tall cell (811012 Pos 24); check single-line names of tall cells against the render until it is fixed.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 37 passed (no new reader, no
+    new test).
+  - Register after the run: 703 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1178-1181 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
