@@ -4423,3 +4423,37 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
   - Register after the run: 714 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1166-1169 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~13:30-14:05 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1330`). Checks: only
+  `michael-claude-` claims in the last 6 h (07:30 ... 13:00 runs), none open.
+  - **Registered 1**: "Trailblazer RV - Section H Vents and Trim pp 174-190 undated.pdf" (Drive 1rnbzl9z-gqKqI11AsKo0Y0CdO0AxIl09, Michael's
+    folder, created 13:28 UTC, 2,533,229 bytes): lane oem_parts_list, priority 50 (trigger), family trailblazer rv, like Sections I / K / L
+    (US distributor catalogue, held for the distributor multi-column reader). No other PDF created or modified since 06:37 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **2 done, 2 held (partly loaded), 0 skipped. 114 rows
+    loaded, 35 new parts, 79 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every row
+    checked on a page render; every number occurrence (136) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number compared with
+    the existing AL-KO evidence in `supplied_document_rows_v1`. No reader changes.
+    - ETI 811140, "Ersatzteilliste" Auflaufeinrichtung 161 S (1995 / 2002; sha ea686bf1...4087): `alko_eti_sheet.py` finds no grid (0 rows);
+      `alko_ersatzteilliste.py` reads it (spaced groups "702 750"): 22 of 22 agree, **20 loaded, 1 new** (245795 AKS 1300 ohne
+      Befestigungsmat.). Change note names positions only ("Pos 2 geändert", "Pos 17 entfällt"): nothing for legacy-map.
+    - ETI 811278 Rev A, Auflaufeinrichtung 161 VB (sha 83981dba...9e77): 22 of 22 agree, **21 loaded, 8 new**.
+    - ETI 811278 B Rev A, Zwischenstück mont. mit Handbremshebel (sha def93d6c...d2cb): 46 of 46 agree (43 numbers; Pos 1 / 29 length variants
+      400 / 600 / 750 lg.), **41 loaded, 23 new**. **Held (partly loaded):** 701696 "Scheibe 17x24x2 DIN 988" (the one other AL-KO document:
+      17X24X1,5) and 701968 "Federscheibe B17 DIN 137" (other evidence: B16): printed size differs and there is no third source to say which
+      is right.
+    - ETI 811049 Rev A, AE RHR88,9X5,6 161R/Q GASFED KUG (sha 20b0b7be...a82b): 23 of 23 single-number rows agree (21 loaded). The reader held
+      Pos 15 (six Umlenkhebel numbers under two printed headings, "UNI" 380487 / 380489 / 380490 and standard 384655 / 385651 / 387984, iH
+      90:27 / 90:30 / 90:33,5) and Pos 27 (Montagegruppe Feststellknebel 384267 + components 2025780004 / 2488350002 / 2020920004 / 701970):
+      confirmed by hand (pymupdf and pdfplumber give the same lines in the same order, tesseract, 130 dpi render) and loaded as heading - variant
+      and "Montagegruppe Feststellknebel, bestehend aus: - <component>" (the form already used for Montagegruppe Kronenmutter): **32 loaded, 3
+      new**. "iH = 90::33,5" kept as printed for 380490. Pos 24* / 25* / 26* ("* nicht bei drehbarer Ausführung") are applicability notes on
+      the Pos cell: loaded as identities. **Held (partly loaded):** 702750 printed with two names (Pos 6 "Skt.- Mutter M12 DIN 985-10 A3C",
+      Pos 13 "Skt.- Mutter AM12 ...").
+    - Open for Michael / Larry (unchanged + new): the two-names-on-one-sheet rule (702750 again); and what to do when a fastener's printed size
+      differs between two AL-KO sheets with no third source (701696, 701968 this run).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 37 passed (no new reader, no
+    new test).
+  - Register after the run: 711 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1170-1173 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
