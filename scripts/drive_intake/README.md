@@ -4037,3 +4037,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_apuljack_*.py`: 26 passed.
   - Register after the run: 769 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1110-1113 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~06:30-06:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 06:00 runs), none open.
+  - **Registered 0**: no PDF created since 04:35 UTC in any watched folder (UES PCRG.1 already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, the four Thetford Topline 160 hob lists released from the stale
+    4 Dec 00:30 claim): **0 done, 4 held (all partly loaded), 0 skipped. 35 rows loaded, 5 new parts, 30 existing evidenced, 0 links.**
+    None copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1`. Source
+    `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called directly; stored rows md5 = reader output for all four. p2 of each
+    compared row by row with a 110 dpi render; loaded numbers re-read by tesseract at 400 dpi (black numbers identical apart from O/Q-for-
+    zero glyphs; grey struck numbers confirmed on the render).
+    - SHB165XX vertical (0426; sha 872e1d77...bb1f, 3 pp): 5 agree, **5 loaded, 2 new**. 14 of 19 numbers not read (passes disagree on
+      the production-date sub-rows). The >= 16/03/15 thermocouple cells print struck SSPA0680 / SSPA0682 beside SSPA0683 / SSPA0687
+      (same-maker replacement in one cell; not read, no legacy-map row).
+    - SHB165XX horizontal (0426; sha 94d11bc1...2b92, 3 pp): 5 agree, **5 loaded, 0 new**. 14 not read; same SSPA0680 / 0682 cells.
+    - SHB162XX (0425; sha 143b6013...112c, 3 pp): 15 agree, **14 loaded, 3 new**. Held SSPA0680 (description chains the < 16/03/15
+      sub-heading into the >= row: the known sub-heading fault). 6 not read (passes disagree).
+    - SHB167XX (1123; sha 2c9f9b51...6e45, 3 pp): 13 agree, **11 loaded, 0 new**. Held SSPA0426 / SSPA0428: item 10 has two sub-headings
+      ("Gas tap burner 2x medium", "Gas tap burner 1x large, 1x medium") and the reader chains the first into the second group's rows.
+      7 not read (passes disagree).
+    - p3 glass-lid / control-knob tables not read in any of the four (reader scope).
+  - Reader follow-up for `thetford_cooker_lines.py` (not changed this run): on these Topline 160 sheets pass B misses most production-date
+    sub-rows (pdfplumber picks up hidden overlapping text, e.g. "ProdLuecftt ion" on SHB162 item 12); a second sub-heading inside one item
+    must reset the chain; struck-beside-current number pairs in one cell should go to the legacy-map v2 lane. Re-read these four after the fix.
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`).
+  - Register after the run: 765 `new`, 0 `claimed`, 6 `needs_split`.
