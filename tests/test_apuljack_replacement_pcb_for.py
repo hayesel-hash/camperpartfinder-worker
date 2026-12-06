@@ -35,3 +35,18 @@ def test_plain_replacement_for_and_for_the_do_not_match():
 def test_lowercase_replaces_sentence_not_read():
     t = ("Product Code: SEN-APU-001-NE\nThis replaces the Thetford boards with the part number 50569 or 42775.")
     assert m.parse_text(t)[5] is not None
+
+
+EM40 = """ \n©2024ÊApuljackÊElectronicsÊLtd \n \nDocÊRef:ÊAE-FI-00008ÊV2.1 \nAE EM40  \nFuse Board Module \n
+Replacement PCB for the original Sargent EM40 \n \nProduct Code: MOD-APU-005-NE \n \nREAD THE FITTING INSTRUCTIONS"""
+
+
+def test_for_the_original_brand_model():
+    code, brand, model, br, item, held, ref = m.parse_text(EM40)
+    assert (code, brand, model, br, item, held) == ("MOD-APU-005-NE", "Sargent", "EM40", None, "PCB", None)
+    assert ref == "AE-FI-00008 V2.1"
+
+
+def test_for_the_original_alternatives_still_held():
+    t = "Replacement PCB for the original Sargent EM40 / EM50\nProduct Code: MOD-APU-005-NE"
+    assert m.parse_text(t)[5].startswith("alternatives")

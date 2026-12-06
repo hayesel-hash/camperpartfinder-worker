@@ -3932,3 +3932,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`; under `-I`, test_thetford_explicit_table_v7.py cannot import the repo module `experimental`).
   - Register after the run: 322 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1094-1097 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~04:30-04:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0430`). Checks: no claims
+  in the last 6 h by anyone; **4 rows were still `claimed` by `michael-claude-2026-12-04-0030`** (claimed 4 Dec 00:30 UTC, 52 h stale, no
+  doc_sha256, no commit or run note: that run never finished, and no scheduled run happened between 4 Dec 00:30 and 6 Dec 04:30 UTC). Released
+  back to `new` with a note: Thetford Topline 160 SHB162XX (Apr 2025), SHB165XX Horizontal and Vertical (Apr 2026), SHB167XX (Nov 2023).
+  - **Registered 462** (of 482 PDFs created in Michael's folder 3 Dec 22:10 - 5 Dec 23:36 UTC; the other 20 were already registered). All
+    under 10 MB; checked by drive_file_id and by title + bytes; 0 duplicates. Mostly AL-KO ETI sheets (293), Trigano Service chapters (48),
+    Polar caravan parts catalogues 2020-2025 (19 splits), Truma (11), Apuljack (9), Knott, Movera, KAMA Fritid, Fiamma bulletins, Kampa,
+    Valeryd, Accesorios Quart, Reimo, Thule, Pennine, Arwinger, Maypole, Monroe / Lucas gas-spring OE cross references. Lanes:
+    `aftermarket_xref` priority 10 for Apuljack, Monroe and Lucas (the trigger lowered them further where a priority maker matches);
+    distributors / retailers (Movera, KAMA, Valeryd, Accesorios Quart, Pennine Leisure Supplies, Leisure Spares, Frankana Freiko) at 70 with
+    the third-party-tier note; everything else `oem_parts_list` 50. Titles containing "brake" carry a brakes-hold scope note; Monroe / Lucas
+    carry a Camper-scope note (gas springs are often base-vehicle parts). `family` is a generated column (do not insert it).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`: the trigger had put the three Maypole Issue 3 splits at priority 1): **1 done, 3 held,
+    0 skipped. 1 link staged, 0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - Apuljack AE-FI-00008 V2.1 Sargent EM40 fuse board module (sha 42f4cc36...73e3, 4 pp): **done**. Page 1 "Replacement PCB for the
+      original Sargent EM40" + "Product Code: MOD-APU-005-NE" (p2: "designed to replace the original Sargent EM40 unit").
+      `apuljack_replacement_pcb_for.py` now also accepts "for the original <Brand> <MODEL>" (plain "for the ..." still does not match; 2
+      tests added). Passes agree; page 1 checked on a 150 dpi render. Row 7943 staged: MOD-APU-005-NE replaces Sargent EM40 (source
+      `apuljack-ae-fi-00008-sargent-em40-pcb-drive-supplied`, category external_equipment; fascia / screws reused and Auto-Trail wire
+      colours kept as conditions). Publishes when both parts exist.
+    - Maypole "Accessories for Cars, Caravans & Motorhomes" Issue 3 (InDesign, Jan 2020), splits pp 001-070 (sha 4e26044c...8011),
+      071-140 (sha c34c0779...91d7), 141-162 (sha d76f2868...40a8): **held for a dedicated reader**, nothing loaded. ~205 / 203 / 7 Maypole
+      codes in many table layouts; no replacement, cross-reference or OE statement on any page (one generic "replacement for an existing
+      site electrics hook-up socket"; coupling locks "suitable for MP80/MP81", "Bradley ... MP2030 and D201" = fitment). Much of it is
+      motorist / vehicle accessories (chargers, jump leads, mirrors, roof bars, cycle carriers): Camper scope to be checked before an identity
+      reader. Same handling as the Maypole Security & Leisure 2016 catalogue.
+  - Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
+  - Register after the run: 780 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1098-1101 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.

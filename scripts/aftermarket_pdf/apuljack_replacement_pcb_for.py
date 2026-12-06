@@ -9,7 +9,8 @@ Two independent passes over page 1:
 Both must give the same (product_code, brand, model, bracketed number). The model designation is the
 replaced part's identity as printed; the bracketed number is unlabelled on the page and is returned only
 as a qualifier (it is not known to be the brand's own number). "Replacement for <Brand> ..." (no item
-words) belongs to apuljack_replaces_line.py and does not match here; "for the ..." does not match.
+words) belongs to apuljack_replaces_line.py and does not match here; "for the ..." does not match, except
+"for the original <Brand> <MODEL>" (AE-FI-00008 V2.1: "Replacement PCB for the original Sargent EM40", 6 Dec 2026).
 A title with "or" / "/" / "," / "&" / "and" after the brand is held (never split).
 
 Usage: python3 -I apuljack_replacement_pcb_for.py <pdf> [--json]
@@ -20,7 +21,7 @@ import sys
 
 PRODUCT = re.compile(r"Product\s+Code:\s*([A-Z0-9][A-Z0-9-]{3,39})")
 TITLE = re.compile(
-    r"\bReplacement((?:\s+[A-Z][A-Za-z]*){1,5})\s+for\s+([A-Z][a-z]{2,})\s+"
+    r"\bReplacement((?:\s+[A-Z][A-Za-z]*){1,5})\s+for\s+(?:the\s+original\s+)?([A-Z][a-z]{2,})\s+"
     r"([A-Z0-9][A-Za-z0-9./-]{1,39})(?:\s+\(([A-Za-z0-9./-]{2,40})\))?([^\n]{0,20})"
 )
 DOCREF = re.compile(r"Doc\W*Ref:\W*(AE-[A-Z]+-\d+)\W*(V[\d.]+|Issue\s*\d+)?")
