@@ -4882,3 +4882,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` : 30 passed (no new reader, no new test).
   - Results tab: rows 1238-1241 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 643 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~22:30-22:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2230`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:30 ... 22:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 21:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (text regex and word list) agree once trailing
+    punctuation (X821352). p19) and private-use icon glyphs glued in front of a code (p31 of water 001-036, pp 8 / 13 / 16 of water
+    037-054) are stripped. Page renders checked (locks p2, water 037-054 p1 = printed 347): the "Référence" column holds X codes only,
+    maker names appear as section headings. All held with the Trigano X-reference question:
+    - Caravan Electrical Parts and CEE Conversion 2022 pp 054-076 (printed pp 300-322; sha 9e720963...f062): 258 distinct references
+      (244 X + 6 digits, 14 suffixed). Zenec X-F270 / X-F280 / X-427 / Z-E3766 / Z-N956 are product names; p23 "remplacement de
+      l'ampoule de recul d'origine" names no number.
+    - Caravan Hardware Locks and Numbered Fittings 2022 (printed pp 137-158; sha db45c904...c079): 340 distinct (272 + 67 suffixed, S =
+      bag of 10, + X30479800).
+    - Caravan Water and Toilets 2019 pp 001-036 (printed pp 311-346; sha 6c523f0d...4192): 584 distinct (559 X + 5/6-digit incl. 24
+      suffixed, + 25 other X codes such as X4616031, X5618, XCH003). SMEV MO8322 / MO9222 / VA8005 / VA8006 are fitment in running text.
+    - Same chapter 2019 pp 037-054 (printed pp 347-364; sha 7566be9b...98e6): 318 distinct (317 + X5641). Dometic / Fiamma / Shurflo /
+      Reich / Comet / Thetford only as headings; Thetford C2-C4 / C402 as fitment.
+  - For Michael / Larry: (unchanged) **50 `new` Trigano Service rows remain at priority 3** and will fill the next ~13 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1242-1245 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 639 `new`, 0 `claimed`, 6 `needs_split`.
