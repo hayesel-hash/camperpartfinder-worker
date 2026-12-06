@@ -3961,3 +3961,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
   - Register after the run: 780 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1098-1101 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~05:00-05:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0500`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 04:30 run), none open.
+  - **Registered 1**: "UES Hardware - Parts Cross Reference Guide PCRG.1 - 2024" (Drive created 6 Dec 04:34 UTC, 502,579 bytes; no id /
+    title / byte match), lane `aftermarket_xref` priority 10, with a note to check whether UES states its own replacements or is a
+    distributor list. The Monroe Max-Lift pp 86-107 split (created 5 Dec 23:35) was already registered.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **3 done, 1 held, 0 skipped. 1 link staged, 0 published, 0 new parts.** None
+    copy-restricted; bytes equal to the register; no hash already registered or in `rv_private.sources`.
+    - Apuljack AE-UI-00015 V2.0 AE183 control panel, split pp 001-002 (sha eb544e82...9aca): **done**. p1 "Replacement Control Panel PCB
+      for Nord NE183 (1432.183.01)" + "Product Code: CTP-APU-004-NE" (`apuljack_replacement_pcb_for.py`, passes agree, brand read as
+      "Nord"); p2 "Part number: CTP-APU-004, which is a superior replacement for the Nordelettronica NE183 control panel (1432.183.01)"
+      (pymupdf / pdfplumber agree) names the brand in full, so the brand is Nordelettronica, named on the page. pp 1-2 checked on 150 dpi
+      renders. Row 7944 staged: CTP-APU-004-NE replaces Nordelettronica NE183 (source
+      `apuljack-ae-ui-00015-nordelettronica-ne183-panel-drive-supplied`, category external_equipment). The p1 product code is used, and
+      p2's shorter "CTP-APU-004" is kept as a qualifier. 1432.183.01 is unlabelled, so it is a qualifier only, as on the NE183-T56 sheet.
+      "found in many Swift Motorhomes" is fitment. Publishes when both parts exist.
+    - Same document, splits pp 003-006 (sha f8ab001a...a68e) and pp 007-008 (sha c84458d2...23a9): **done, no codes** (screens; operating
+      functions with NE184.1-NE184.4 fuse-board versions named as compatibility notes; contact page).
+    - Trigano Service 2015 "Exterior Equipment, Reich Movers and Running Gear" (chapter 06, printed pp 149-184; sha 8f34c8a1...4de1,
+      36 pp): **held**, nothing loaded. 589 of 623 references are Trigano X + 6-digit stock codes (held with the Trigano
+      X-reference question). AL-KO numbers appear only in 21 "Réf. Al-Ko" columns against X-codes, which is a distributor listing. Most of
+      those pages are overrun dampers or brake parts, so they also fall under the standing brakes hold. The Reich Move Control movers carry
+      X-codes only.
+  - Reader note: `apuljack_replacement_pcb_for.py` takes the brand word as printed in the p1 title ("Nord"), so when the title abbreviates
+    the brand, check the p2 "General Information" sentence (done by hand this run; no reader change, so no new tests).
+  - Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
+  - Register after the run: 777 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1102-1105 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`. An
+    `append_values` call first landed at rows 361-364 and inserted rows there, because a blank row splits the table. Those 4 rows were
+    deleted again (`deleteDimension`) and the sheet read back to check its layout was restored. **Use `update_values` at the end row, not
+    `append_values`.**
