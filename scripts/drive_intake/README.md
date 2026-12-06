@@ -4110,3 +4110,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 758 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_thetford_*.py`: 37 passed.
   - Results tab: rows 1122-1125 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~08:00-08:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0800`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 07:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L registered at 07:00).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, family thetford eu): the Thetford cassette-toilet "Numbered Repair
+    Compendium" files. They are Thetford "Repair instruction" slide sets (not lists), read with the existing
+    `thetford_repair_instruction_parts.py`. **0 done, 4 held (all partly loaded), 0 skipped. 46 rows loaded, 1 new part, 45 existing
+    evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1` (the
+    29 Nov sanitation compendium pp 1-179, sha 4fd8350a..., covers most of the same slides). Source `thetford-repair-instructions-drive-supplied`;
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`); stored rows md5 =
+    reader output for all four. Pass A / pass B differences: 0 in every file. Render check: every loaded number re-read by tesseract from a
+    400 dpi crop of the "Part number:" line (41 exact; 5 OCR spacing artefacts - "2i 766", "201 07", "1 6389", "163_74", "071 01" - checked by
+    eye); descriptions checked on the render (two crops caught the footer "Description: Leaflet ..." line instead, so those two pages were
+    viewed whole).
+    - C2 / C3 / C4 compendium (sha 4512279f...bffd1, 66 pp): 17 agree, **17 loaded, 0 new**. 13 cells held (colour-suffix forms 23722-74,
+      16171-62, 16379-74, 16381-74, 16378-62, 20291-62; multi-number cells 16169/16350-78, vent plug / button, flush-mechanism part lists,
+      "20103 10/62" x2, seat and cover / hinge pin).
+    - C250 2015 compendium (sha 9beae4c4...6d131, 69 pp; every other page is the slide-authoring template, no numbers): 16 agree, **16 loaded,
+      1 new (50759 "C250 CWE Additional Drain Tube")**. 8 cells held (50709/50710/50711, 50713/50714/50715, 5071992/3230606, 50723-06,
+      50727-06, 5073462, 50737-92, 5075062/5075162/5075262).
+    - C400 compendium (sha ded32107...b61a9, 50 pp): 11 agree, **11 loaded, 0 new**. 16 cells held (7-digit colour forms 3230016, 3230806,
+      3231506, 3232916, 5180362, 5180474; dashed / multi-number cells such as 32313-62/32320-62/32322-62, 32314/32321/32323, 3233106/3233206).
+    - Porta Potti Excellence 565 (sha bda353b5...0c871, 12 pp): 2 agree, **2 loaded (07101, 07102), 0 new**. 6 cells held: suffix lists
+      ("92405-111/60/130/135", "92909-.. / 92908-.. / 92410-..", "92401-66/111/130, 92901-66/111/130" ...).
+    - The held cells are the same Thetford colour-suffix / multi-number format question already open with Larry (compendia 2007 / 2012,
+      29 Nov sanitation compendium). Nothing else is left to read in these four once that is decided.
+  - No reader change, so no new tests; `python -m pytest tests/test_drive_intake_ltwy_readers.py`: 8 passed.
+  - Register after the run: 754 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1126-1129 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
