@@ -4012,3 +4012,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - No reader change, so no new tests. Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
   - Register after the run: 773 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1106-1109 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~06:00-06:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0600`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30, 05:00, 05:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 04:35 UTC in any watched folder (the UES PCRG.1 was registered at 05:00).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all `aftermarket_xref` 10): **1 done, 3 held, 0 skipped. 1 link staged, 0 published,
+    0 new parts.** None copy-restricted; bytes equal to the register; no hash already registered or in `rv_private.sources`.
+    - Apuljack AE-UI-00022 V3.0 "ZF0268 PLUS" (sha 17374aee...d7d1, 6 pp): **done**. p1 "Part Number: 12355"; p3 "The ZF0268 Plus is a
+      direct swap for the original Zonefollow ZF0268, the replacement product is the same size and connectors are the same as the
+      original." New reader `scripts/aftermarket_pdf/apuljack_direct_swap.py` (test `tests/test_apuljack_direct_swap.py`, 6 tests): one p1
+      Part Number, exactly one "direct swap for the original <Brand> <MODEL>" sentence, the model must equal the p1 "<MODEL> PLUS" title;
+      pymupdf / pdfplumber agree; pp 1 and 3 checked on 90 dpi renders. Row 7946 staged: Apuljack 12355 replaces Zonefollow ZF0268 (source
+      `apuljack-ae-ui-00022-zonefollow-zf0268-panel-drive-supplied`, category external_equipment; the p6 control-method setting (Engine
+      Run / Vehicle Moving, varies by original ZF0268 model) kept as a condition). Publishes when both parts exist.
+    - UES Hardware "Parts Cross Reference Guide PCRG.1" Jan 2024 (sha 3a274155...760b, 41 pp): **held**, nothing loaded. Not a brand cross
+      reference: UES maps "historic UES Hardware part numbers" to new ones (OLD / NEW PART NUMBER / DESCRIPTION, ~1,685 rows: hardware,
+      toolboxes & tanks, foam tape, rubber, gas struts) -> legacy-map v2 lane. Truck / ute / coach body hardware (Camper scope to check), and
+      some "old" numbers look like other makers' codes (9/01432/01, 3/09656, 7214120). Needs a dedicated reader and Michael's scope call.
+    - Monroe Max-Lift OE cross references 2017, split pp 86-107 (sha 8cc7d0ca...4627, 22 pp) and Lucas gas springs 2022 cross references,
+      split pp 78-91 (sha 7730b014...c0a4, 14 pp): **held (Camper scope)**, nothing loaded. Car OE number -> ML / LSG by car make (54 / 49
+      makes, no caravan or motorhome builder; Lucas includes Renault Trucks) plus competitor lists (Stabilus, Lesjofors, QH (LIP) -> ML;
+      Stabilus -> LSG). ~5,746 ML and ~6,076 LSG references; Lucas has 7 "#N/A" cells and many one-code-several-targets rows (would be held).
+      **Decision for Michael / Larry: are base-vehicle gas springs Camper scope?** If yes, the competitor lists are explicit maker
+      equivalences and could be read; the OE lists need the OE-reference rule (held unless staged rules change).
+  - Tests: `python -m pytest tests/test_apuljack_*.py`: 26 passed.
+  - Register after the run: 769 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1110-1113 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
