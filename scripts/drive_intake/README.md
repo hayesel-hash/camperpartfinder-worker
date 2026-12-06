@@ -4768,3 +4768,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1214-1217 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 667 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~19:30-19:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1930`). Checks: only
+  `michael-claude-` claims in the last 6 h (13:30 ... 19:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 18:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 2051 wheel-brake ETI sheets): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** All 1 page, not copy-restricted, bytes equal to the register, hash
+    not registered or in `supplied_documents_v1`; doc_sha256 written. Held, nothing read or loaded: standing brakes hold (message 191).
+    - ETI 811225 Wheel Brake 2051 Version A Standard (sha 888aeb49...2eab)
+    - ETI 811528 Rev B Wheel Brake 2051 Aa WD Flushing System (sha bb74d9d2...864b)
+    - ETI 811688 Rev A Radbremse 2051 Nachstellung AAA Bremsschild (sha 8b69edd2...8198)
+    - ETI 811527 Rev B Radbremse 2051 Aa für Spülsystem (sha bbb8598f...695c)
+  - For Michael / Larry: 89 `new` register rows still have "brake" / "bremse" in the title and keep reaching runs that can only hold them
+    (this run held 4 of 4). Lowering their priority or lifting the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1218-1221 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 663 `new`, 0 `claimed`, 6 `needs_split`.
