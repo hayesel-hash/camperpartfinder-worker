@@ -4061,3 +4061,4 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     must reset the chain; struck-beside-current number pairs in one cell should go to the legacy-map v2 lane. Re-read these four after the fix.
   - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`).
   - Register after the run: 765 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1114-1117 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
