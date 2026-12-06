@@ -199,6 +199,12 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   occurrence; inch tables (ZSK-CL) are held. `render_check()` re-reads numbers by tesseract (test
   `tests/test_steelpress_index_tables.py`, source `steelpress-coupling-heads-catalogue-2016-drive-supplied`, manufacturer `Steelpress`).
 
+- `scripts/aftermarket_pdf/truma_accessory_table.py` — Truma brochure "Übersicht Artikelnummern Zubehör" tables (Benennung | Art.-Nr. |
+  Menge der Verpackungseinheit; first use: "Die neue Bedienteilgeneration" 01/2002, printed p12). Pass A pymupdf dict lines with a bold
+  flag, pass B pdfplumber words (fontname) merged per baseline and header column. A bold line with no number is a group heading added to
+  the rows under it that share its first two words; packing quantity dropped; running-text numbers not read (test:
+  `tests/test_truma_accessory_table.py`, source `truma-control-panel-generation-2002-drive-supplied`).
+
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
 - `supplied_drops_v1.url` must be the `.../supplied-drops/<name>.b64` branch URL; when re-pushing a corrected drop
@@ -4138,3 +4144,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - No reader change, so no new tests; `python -m pytest tests/test_drive_intake_ltwy_readers.py`: 8 passed.
   - Register after the run: 754 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1126-1129 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~08:30-08:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0830`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 08:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, Thetford / Truma own sheets): **1 done, 3 held (all partly loaded),
+    0 skipped. 126 rows loaded, 76 new parts, 50 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly; stored rows md5 = loaded body for all four. Every
+    loaded number re-read by tesseract at 400 dpi (all found) and every loaded row compared with a page render.
+    - Truma Euro Mover spare parts and exchange units, parts-viewer print 8.4.2010 (sha 7e248b69...e62c, 3 pp): `truma_pos_art_sheet.py`,
+      70 of 70 rows agree, **done: 69 loaded, 57 new**. 60010-02600 not loaded (Benennung printed as "46.08"). 3 placeholders 00000-00001
+      skipped (pos 66 "Ersatz Art.-Nr. 60010-02700": the replaced bolt has no number, so no legacy-map row). Wrapped "AR2-" / "1" rejoined
+      as AR2-1 by hand. Source `truma-parts-viewer-drive-supplied`.
+    - Truma Ultrastore Rapid GE 05/2011-12/2014 + Control panel, TCPDF 12.03.2019 (sha 629bf150...1b46, 5 pp): `truma_tcpdf_spare_list.py`,
+      34 of 34 agree, **34 loaded, 2 new**. Held: assembly row 70020-72800 "CONT.PAN. BOILER 3S EL" has no item no. (reader skips such
+      rows). Source `truma-spare-parts-sheets-drive-supplied`.
+    - Truma "Die neue Bedienteilgeneration" brochure 01/2002 (sha 424758d8...7ca7, 14 pp): **new reader `truma_accessory_table.py`**, 21 of 21
+      table rows agree, **21 loaded, 17 new** (cover frames, side panels, clips, surface frame, templates). Held: running-text extension
+      cables 34300-01, 70000-53500, 40040-54400 not read; Trumatic C 3402 "alte 33311-01 / neue 33312-01" is a new appliance generation,
+      not a renumbering. New source `truma-control-panel-generation-2002-drive-supplied`.
+    - Thetford Porta Potti Qube and Excellence repair instructions 2012 (sha 9e325de8...306b, 6 pp): `thetford_repair_instruction_parts.py`,
+      **2 loaded (07101, 07102), 0 new**; 4 cells held for the Thetford colour-suffix / multi-number decision (92909-.. / 92908-.. /
+      92410-.., 92401-66/111/130 + 92901-66/111/130, 92907-.. / 92408-.., 92407-111). Same slides as the Porta Potti 565 compendium.
+  - Tests: `python -m pytest tests/test_truma_accessory_table.py tests/test_thetford_*.py tests/test_drive_intake_ltwy_readers.py`: 47 passed.
+  - Register after the run: 750 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1130-1133 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
