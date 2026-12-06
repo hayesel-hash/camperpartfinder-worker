@@ -4365,3 +4365,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
   - Register after the run: 722 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1158-1161 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~12:30-12:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1230`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:30 ... 12:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **4 done, 0 held, 0 skipped. 89 rows loaded, 1 new
+    part, 88 existing evidenced, 0 links; legacy-map v2: 2 rows (evidence only, 0 new claims).** None copy-restricted; bytes equal to the
+    register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded
+    body for all four. Every row checked on a 110 dpi page render; every number occurrence (96 + 3 change-note numbers) re-read by tesseract
+    from a 400 dpi crop: 11 first-pass mismatches, all crops that caught table rules or a neighbouring cell, all 0 mismatches at a tighter
+    500 dpi crop; every number compared with the existing AL-KO evidence in `supplied_document_rows_v1` (no name conflicts). No reader changes.
+    - ETI 811244 Rev A, Auflaufeinrichtung 161 S V-Ausführung mit Zugöse (sha 16293408...221f): 21 of 21 agree, **22 loaded, 0 new**. Pos 1
+      Zugöse prints three prefixed numbers in one cell (DIN 357419 / NATO 357420 / Italien 370999); the reader holds prefixed cells, so they were
+      confirmed from pymupdf and pdfplumber words (same cell, same order) + tesseract and loaded as "Zugöse (ohne Befestigungsmaterial) - DIN /
+      NATO / Italien", the names 2-6 earlier AL-KO documents already give these numbers. Names kept as printed ("Gelenkopf", "Nach-rüstsatz").
+    - ETI 811108 Rev A, AE V 161S GASFED ST AKS OBEN (sha ecfe41b5...0786): 23 of 23 agree, **21 loaded, 0 new**. The footer's ETI-Nummer
+      prints **811107_de** while the header says 811108 (kept in the document title).
+    - ETI 811453 Rev A, AUFLAUFEINRICHTUNG 161 S AUSF. C (sha 2529b372...4871): 17 of 17 agree, **17 loaded, 1 new** (647572 DISTANZBUCHSE).
+    - ETI 811147 Rev B, AE V 161S FEDSP STAHL AKS OBEN (sha 618935f0...19be): 31 of 31 agree, **29 loaded, 0 new**. 702750 was held by the
+      reader as "two names", but Pos 3/13 print "DIN 985-10 A3C" and Pos 6 "A3c" (case only): loaded once as A3C (35 AL-KO documents agree).
+      "Schmeirnippel" kept as printed. **Change note B 16151 "Pos 19 war 354259, Pos 25 war 702121, Pos 26 war 2076810609" -> legacy-map v2**:
+      354259 -> 204549 and 702121 -> 647287 were already published from 811011 (same change), evidence added (publish: 0 claims, 4 parts
+      evidenced). "Pos 26 war 2076810609" names the number Pos 26 still prints (Bolzen; 701935 -> 2076810609 is the published pair from
+      811174 / 811224 / 811087): not staged.
+    - Reader-rule candidates (unchanged, for Michael / Larry): prefixed variant cells ("DIN / NATO / Italien" + number) and case-only name
+      differences could be accepted by `alko_eti_sheet.py` instead of hand confirmation.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
+  - Register after the run: 718 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1162-1165 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
