@@ -4799,3 +4799,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1222-1225 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 659 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~20:30-20:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2030`). Checks: only
+  `michael-claude-` claims in the last 6 h (14:30 ... 20:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 19:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new
+    parts, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written.
+    - ETI 811731 Rev A Wheel Brake Euro1 2361 AAA bearing Ø42 (sha 64793231...89cc): standing brakes hold (message 191).
+    - ETI 811962 Wheel Brake Euro1 2051Aa AAA 675 kg bearing Ø39 M22 (sha 58563079...c9eb): standing brakes hold.
+    - ETI 811308 Rev B Radbremse 2361AR EURO1 (45°) (sha 29ec2cfc...abfa): standing brakes hold.
+    - ETI 811661 Rev B "Axle rigid braked automatic reverse 2361Ab single axle 1800 kg, top assembly" (sha f336b3e4...4ac8): **held as a
+      scope question**. A braked-axle sheet whose rows are mostly wheel-brake parts (Bowden cables 247281-247290, braking plates 690721 /
+      690722, auto-reverse levers 571386 / 571387, brake-shoe set 1213890, brake drum, springs, adjusting screw 21873708) with a few
+      axle-side rows (axle pipe with stub 1369193 / 1369194, wheel bolts 2081670018 / 2081670020, flange nut 582506, end cap 582505,
+      fasteners). Loading only the axle rows would be a scope split, so nothing was loaded. Two-column English ETI layout, readable with
+      `alko_eti_sheet.py` once decided.
+  - For Michael / Larry: (new) braked-axle ETIs (811661; 811537 still `new`): hold whole, or load the axle-side rows and hold the brake
+    rows? (unchanged) 82 `new` register rows still have "brake" / "bremse" in the title; the last three runs held 12 of 12 claimed.
+    Lowering their priority or lifting the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1226-1229 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 655 `new`, 0 `claimed`, 6 `needs_split`.
