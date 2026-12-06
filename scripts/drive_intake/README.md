@@ -4394,3 +4394,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
   - Register after the run: 718 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1162-1165 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~13:00-13:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1300`). Checks: only
+  `michael-claude-` claims in the last 6 h (07:00 ... 12:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **3 done, 1 held (partly loaded), 0 skipped. 111 rows
+    loaded, 2 new parts, 109 existing evidenced, 0 links; legacy-map v2: 4 rows (evidence only, 0 new claims).** None copy-restricted; bytes
+    equal to the register; no hash already registered or in `supplied_documents_v1`. All four read with `alko_eti_sheet.py` (two Ghostscript, one
+    Excel, one Distiller sheet with spaced number groups). Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every row
+    checked on a 120 dpi render of the table; every loaded number occurrence (114) re-read by tesseract from a 400 dpi crop: 0 mismatches;
+    every number compared with the existing AL-KO evidence in `supplied_document_rows_v1` (no name conflicts). No reader changes.
+    - ETI 811277 Rev A, Auflaufeinrichtung 161 S VKT 70 (sha ae1aa888...f1e4): 24 of 24 agree (704065 x3, one name), **22 loaded, 1 new**
+      (647114 Lagerschraube).
+    - ETI 811192 Rev B, AE VKT100 161S FEDSP KUG/AKS (sha ced0fc93...2947): 35 of 35 agree, **32 loaded, 1 new** (626664 Umlenkhebel mit
+      Gabelkopf und Schmiernippel (Pos. 16, 27, 30) montiert). **Held (partly loaded):** 704065 printed with two names - Pos 3/6 "6kt Mutter
+      M12 DIN 980-10 A3C", Pos 13 "6kt Mutter M12 din 980-8" (property class differs, not just case; the DB already carries ~20 names for
+      704065 across AL-KO sheets). Change note B 16151 "Pos 19 war 354259, Pos 25 war 702121" -> legacy-map v2 (both pairs already published
+      from 811011 / 811147; publish: 0 claims, 4 parts evidenced).
+    - ETI 811450 Rev A, AUFLAUFEINRICHTUNG 161 S VKT 70 DREHBAR (sha 91caf1b5...1273; spaced groups "581 699", `join_spaced`): 22 of 22 agree,
+      **22 loaded, 0 new**. "DÄMPFUNGSGUMMI" for 371372 (Profilring elsewhere) is already in the evidence.
+    - ETI 811020 Rev B, AE VKT 70 161S FEDSP KUG/AKS (sha 9eae80d2...98ca): 36 of 36 agree (702750 x2, one name), **35 loaded, 0 new**. Pos 21
+      701670 prints two description lines ("... DIN 931 VKT 70" / "... DIN 931 VKT 100") for one number; the reader joined them with a space,
+      loaded joined with " / ". Pos 13 prints 704065 as "6kt Mutter M12 DIN 6925-8" (loaded; already one of 704065's names). Change note B
+      16151 same as 811192 -> legacy-map v2 (0 claims, 4 parts evidenced).
+    - Open for Michael / Larry (unchanged): one rule for numbers printed with two names on one sheet (704065 here; 702750 in 811042) and for
+      the footnote-row backlog (702750 / 371932 / 1210131).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
+  - Register after the run: 714 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1166-1169 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
