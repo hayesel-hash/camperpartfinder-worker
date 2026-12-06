@@ -4677,3 +4677,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1202-1205 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 679 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~18:00-18:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1800`). Checks: only
+  `michael-claude-` claims in the last 6 h (12:00 ... 17:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 17:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held (3 partly loaded), 0 skipped.
+    113 rows loaded, 4 new parts, 109 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register;
+    no hash already registered or in `supplied_documents_v1`. Three AL-KO 2.8 VB/1-C overrun-device ETIs (trailer coupling side, not the
+    base-vehicle brakes hold, as for 811354) read with `alko_eti_sheet.py`; supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded
+    body for all three. Every row checked on a 200 dpi render of both tables; every number occurrence (45 / 46 / 46) re-read by tesseract
+    `--psm 11` from 400 dpi crops of the number columns: 0 mismatches (`--psm 6` stopped after the first merged Pos cell; use psm 11 on these
+    sheets). Every number compared with the existing AL-KO evidence. No reader changes.
+    - ETI 811612 Rev A, AE V 2,8 VB/1-C Handbremshebel gerade (sha 5cafbd77...f4e6): 43 lines agree, **38 loaded, 2 new** (1223716 AK 351 mit
+      Softdock, 1224571 AKS 3504 verpackt). **Held:** 704089 printed with two names ("6KT MUTTER M16 DIN 985" Pos 1.2 / 2.2, "... DIN 95"
+      Pos 3.2); 703795 "6KT SCHRAUBE M16x100 DIN 931" (the one other AL-KO document prints M16X110; no third source, same rule as 701696 /
+      701968); Pos 19 354264 Umlenkhebel kpl. * and Pos 28 220118 Handbremshebel kpl. *** (footnote rule: "incl." part lists). Pos 20 Gehäuse
+      "**": no number.
+    - ETI 811614 Rev A, AE VKT 2,8VB / 1-C (sha d839eae6...5c56): 43 lines agree, **37 loaded, 1 new** (590127 Lagerbolzen geschw). **Held:**
+      704089 and 703795 as above; 703339 printed "RINGFEDER 12" here and "FEDERRING 12" on 811615 (different words, new number, no other
+      evidence: held on both sheets); Pos 19 590130 (iH = 90:35,5) / 380804 (iH = 90:32) Umlenkhebel kpl. * and Pos 28 220297 Handbremshebel
+      kpl. *** (footnote rule).
+    - ETI 811615 Rev A, AE VKT 2,8VB / 1-C Zugrohr drehbar (sha 5290f8bf...0990): 44 lines agree, **38 loaded, 1 new** (1351242 Zugrohr
+      drehbar). **Held:** 704089, 703795, 703339 as above; Pos 19 649329 (iH = 100:35) Umlenkhebel kpl. * and Pos 28 220297 (footnote rule).
+      Pos 2.3 printed where 2.2 is expected (Pos label only; not loaded data).
+    - ETI 811301 Rev A, 1637 Wheel Brake (sha a97531ae...f689): **held, nothing read or loaded**: standing brakes hold (message 191).
+    - Open for Michael / Larry (unchanged + new): footnote-row rule, two-names-on-one-sheet (704089 adds one), fastener sizes that differ
+      between AL-KO sheets (703795 M16x100 here x3 vs M16X110), names that differ between two sheets for a new number (703339 Ringfeder /
+      Federring), 370557 -> 1217333 damper change note (811040), one-digit-off / truncated numbers; 95 `new` brake-titled rows still feed runs
+      that can only hold them.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1206-1209 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 675 `new`, 0 `claimed`, 6 `needs_split`.
