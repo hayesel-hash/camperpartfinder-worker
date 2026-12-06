@@ -4249,3 +4249,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     22 passed.
   - Register after the run: 738 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1142-1145 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~10:30-10:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1030`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 10:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **2 done, 2 held (partly loaded), 0 skipped. 80 rows
+    loaded, 10 new parts, 70 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 110 dpi page render; every loaded number occurrence (84) re-read by tesseract from a 400 dpi crop: 0 mismatches. No reader
+    changes (existing `alko_eti_sheet.py`). New this run: every loaded number was also compared with the existing AL-KO evidence in
+    `supplied_document_rows_v1`, which caught four likely print errors (below).
+    - ETI 811232 Rev A, Auflaufeinr. RHR 88,9x5,6 Typ 161 R/Ausf.Q (sha 5484fa4e...2cb4): 23 of 23 agree, **20 loaded, 1 new**. **Held (partly
+      loaded):** 704065 (three names, Pos 3/6/13); Pos 27 "Montagegruppe Feststellknebel, bestehend aus:" 387451 + its parts 2029530001 /
+      373020 / 2020920004 / 701970 / 2029090301 - assembly-plus-components cell, same reader-rule gap as ETI 811256 Pos 28.
+    - ETI 811150 Rev A, AE RHR88,9X5,6 161R/L GASFED KUG (sha f8e13bc1...712d): 21 of 21 agree, **19 loaded, 2 new**. Pos 3/6/13 print
+      "704065/702750" (alternatives, not loaded). Not loaded as likely print errors: **702417** printed "Scheibe A8,4 DIN 6798 A3C" (703466's
+      text; existing evidence: Zahnscheibe J8,4 DIN 6797), **703783** printed "M10x16 DIN 933" (all other sheets DIN 931).
+    - ETI 811125 Rev A, AE RHR88,9X5,6 161R SONDER GASFED OHNE (sha 2d2bdb27...a161): 21 of 21 agree, **20 loaded, 6 new**. Not loaded:
+      **704095** printed "Scheibe A10,5 DIN 125" (other sheets and existing evidence: DIN 6798).
+    - ETI 811110 Rev A, AE RHR88,9X5,6 161R/L GASFED OHNE KUP (sha 3444ebf1...6eec): 24 of 24 agree, **21 loaded, 1 new**. **Held (partly
+      loaded):** Pos 15 Umlenkhebel cell with two sub-headings (kpl.UNI 380487 / 380489 / 380490; kpl. 384655 / 385651 / 387984 for iH 90:27 /
+      90:30 / 90:33,5) - needs a reader rule for sub-heading cells; 700645 (two names, Pos 3/6); **372372 Profilring** - 59 AL-KO documents
+      give Profilring as 371372 and 372372 is otherwise unknown: likely print error, not loaded.
+    - Pos 24-26 "* nicht bei drehbarer Ausführung" on 811232 / 811150 / 811110 is fitment; kept out of the names (as on 811043 / 811103).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1000_readers.py tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`
+    (no new reader, no new test).
+  - Register after the run: 734 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1146-1149 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
