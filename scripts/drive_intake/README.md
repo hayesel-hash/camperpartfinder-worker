@@ -4708,3 +4708,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1206-1209 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 675 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~18:30-18:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1830`). Checks: only
+  `michael-claude-` claims in the last 6 h (12:30 ... 18:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 17:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 2.8 VB overrun-device ETIs): **0 done, 4 held
+    (2 partly loaded), 0 skipped. 43 rows loaded, 6 new parts, 37 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted;
+    bytes equal to the register; no hash already registered or in `supplied_documents_v1`; doc_sha256 written on all four. Mechanical overrun
+    sheets read with `alko_eti_sheet.py` (no reader change); supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1`
+    -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader body for both. Every
+    loaded row checked on a render of the table(s); every loaded number re-read by tesseract `--psm 11` from 400 dpi crops of the number
+    columns (25/25, 18/18, 0 mismatches); every number compared with existing AL-KO evidence (no name conflicts).
+    - ETI 811613 Rev A, AE V 2,8 VB/1-C "nur für Aufstecköse" (sha 13eae1b8...d897): pass A 43, pass B 36, 25 agree, **25 loaded, 0 new**.
+      **Held:** Pos 1 Zugöse rows 1224112-1224118 (seven eyes under one Pos cell), Pos 1.1-3.2 (703795, 704089, 703548, 1224571, 1223716),
+      Pos 7 1351222, 11 701854, 12 704067: pass B drops the first description word in the left table's sub-numbered rows ("SCHRAUBE M16x100"
+      for "6KT SCHRAUBE M16x100"), so the passes disagree (pass A matches the render). Not fixed this run; most of these numbers already
+      exist from 811612 / 811614 / 811615, the seven Zugöse numbers do not. Pos 19 354264 / Pos 28 220297 footnote rule; Pos 20 no number.
+    - ETI 811629 Rev A, Auflaufeinrichtung V 2,8 VB ohne Handbremshebel (sha 54564ac8...7904): 18 of 18 agree, **18 loaded, 6 new**
+      (247765 Zugöse DIN Ø40 incl. (Pos.2,3), 701778 Sechskantschraube DIN 931-M16X80-8.8-A3C, 1368788 Zugrohr, 1368790 Umlenkhebel (inkl.
+      Kegelschmiernippel), 1368791 Lagerbolzen, 704641 Gleitlagerbuchse; "(INKL. ...)" kept as printed in the name, as for 811040 Pos 17).
+      **Held (footnote-row rule):** 702801, 704067, 702750 ("** **" single-use self-locking fasteners), 2172660004 ("**" ream bushes after
+      fitting). Pos 23 Gehäuse "*": no number.
+    - ETI 811535 Rev A, AE V 2,8 VB Hydraulikzylinder / Kupplung (sha 7af55ef3...b2bd) and ETI 811622 Rev A, AE V 2,8 VB Hydraulikzylinder /
+      Scheibenbremse (sha 74ef6c33...fc05): **held, nothing loaded**. Hydraulic overrun devices built around the hydraulic brake cylinder
+      1311411 (811622 is for disc brakes); held under the standing brakes hold (message 191) as a scope question. Both single-page ETI
+      tables, readable with `alko_eti_sheet.py` if they are ruled coupling side.
+    - For Michael / Larry: (new) are hydraulic overrun devices (811535, 811622) brake scope or coupling side like the mechanical 2.8 VB sheets?
+      (unchanged) footnote-row rule (811629 adds 4 rows), two-names-on-one-sheet (704089 again on 811613), fastener sizes differing between
+      sheets (703795), 703339 Ringfeder / Federring, 370557 -> 1217333 damper change note (811040), one-digit-off / truncated numbers; ~95
+      `new` brake-titled rows still feed runs that can only hold them.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1210-1213 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 671 `new`, 0 `claimed`, 6 `needs_split`.
