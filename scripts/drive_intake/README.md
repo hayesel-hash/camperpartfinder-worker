@@ -4838,3 +4838,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1230-1233 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 651 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~21:30-21:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2130`). Checks: only
+  `michael-claude-` claims in the last 6 h (15:30 ... 21:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 20:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): this time **Trigano Service** chapters at priority 3 (family `trigano service`, note
+    "[priority maker: Trigano group]"), ahead of the priority-50 AL-KO rows the earlier runs got. **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. All held with the Trigano X-reference question (every "Référence" is a Trigano X stock
+    code; no column labelled as a maker's number; a distributor's own reference is never a part):
+    - Awnings and Bike Carriers 2020 pp 001-019 (printed pp 475-493; sha deacf45f...118b): 365 of 365 references X + 6 digits.
+    - Awnings and Bike Carriers 2020 pp 020-032 (printed pp 494-506; sha e7462137...a1cc): 220 references (203 X + 6 digits, 17 with a
+      letter suffix such as X818255S, plus X35022 / X35024 / X36864).
+    - Caravan Electrical Parts and CEE Conversion 2020 pp 001-029 (printed pp 249-277; sha a4d09e69...0bc3): 544 references (458 X + 6
+      digits, 86 suffixed such as X816353V). Trigano's "remplace le NE143 et le N186" (p18, one code two targets) and "pour le
+      remplacement des chargeurs A-915" (p19) are distributor-stated: not staged.
+    - Caravan Electrical Parts and CEE Conversion 2013 (printed pp 209-233; sha c29d0dc1...ecd): 650 references (464 X + 6 digits, 186
+      suffixed such as X812966C, plus XLG042), including the "Réf. Skin-Pack" columns.
+  - For Michael / Larry: (new) **58 `new` Trigano Service rows now sit at priority 3** and will fill the next ~15 runs, which can only
+    hold them with the X-reference question unless that question is answered (or their priority is lowered - a rule change, not made by
+    a run). (unchanged) braked-axle ETIs (811661, 811537); 79 brake-titled `new` rows under the brakes hold; other open items.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1234-1237 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 647 `new`, 0 `claimed`, 6 `needs_split`.
