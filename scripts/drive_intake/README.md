@@ -4602,3 +4602,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
   - Register after the run: 691 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1190-1193 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~16:30-16:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1630`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:30 ... 16:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 15:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO ETI sheets): **0 done, 4 held (all partly
+    loaded), 0 skipped. 109 rows loaded, 23 new parts, 86 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes
+    equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = reader body for all four. Every row checked on a 110 dpi render; every number occurrence in the tables (123) re-read
+    by tesseract from a 400 dpi crop: 0 mismatches. Every number compared with the existing AL-KO evidence: no new name conflicts (703551
+    already has one "Bolt m10x85" outlier elsewhere; this sheet prints M12x85 like the other sources). No reader changes.
+    - ETI 811639 Rev A, AE KPL 161VB-2 NA II (sha 5a4a1890...9047): 36 number lines agree, **33 loaded, 11 new** (1369058 / 059 / 064 / 067 /
+      160 / 161 / 165 / 176 / 177, 2182600004 Steckerhalter, 702017 Sechskantschraube DIN 931-M16X170). **Held (footnote-row rule):** Pos 9
+      702801, Pos 10 375724, Pos 11 371932 ("** **" = self-locking nuts / chemically locked screws, use once). Pos 1 Gehäuse "*": no number.
+    - ETI 811263 Rev A, Auflaufeinrichtung 162 S (sha 931f2f75...c577): 20 lines agree, **20 loaded, 3 new** (375841 Abdeckblech, 700797 /
+      702424 Zylinderschraube DIN 84). **Held:** Pos 18 357419 Zugöse (ohne Befestigungsmat.) and 247621 Kugelkupplung AK 350 in one Pos cell
+      with no shared base line (reader rule; the page reads as two separate parts, so a candidate for the two-names-in-one-cell decision).
+      "ich = 90:27" and "Abeißseil" kept as printed. Pos 1 Gehäuse (Bestellung siehe Einprägung): no number.
+    - ETI 811385 Rev A, Verstelldeichsel 162 VB mit Profilrohr (sha 8f883a01...5963; trailer drawbar with parking-brake lever, not the
+      base-vehicle brakes hold, same reading as the overrun devices): 36 lines agree (372770, 604103, 700108 printed twice under one name),
+      **31 loaded, 9 new** (622767 / 622768 Zwist li / re, 373167, 373507, 247124 / 1211669 / 249840 / 1211279 Kupplungsteile DIN Ø40 / NATO
+      Ø76 / Frankreich Ø68 / Italien Ø45, 247127 Kugelkupplung). **Held:** 702300 printed with two names ("Sprengring A14 DIN 7993" Pos 4,
+      "Sprengring" Pos 10). Pos 18 Deichselprofil / Pos 21 Zugstange (order by length): no number. Sheet note "Pos. 13-17 / 20-26 / 29-31 nur
+      für Standbremse" kept in the document's verification text, not in row names.
+    - ETI 811034 Rev A, AE VKT 161S GASFED KUG BIS 09/96 (sha f2c463d6...976a): 28 lines agree (702750 x2, one name), **25 loaded, 0 new**.
+      **Held:** 700140 printed with two names ("Scheibe" Pos 24, "Scheibe A13" Pos 25.3). Pos 1, Pos 10 Gehäuse, Pos 25 Anbaufall
+      Klemmschelle: no number.
+    - Open for Michael / Larry (unchanged): footnote-row rule (811639 adds 3 rows), two-names-on-one-sheet (811385, 811034 add one each),
+      two-parts-in-one-cell (811263 Pos 18), 370557 -> 1217333 damper change note (811040), fastener specs differing between sheets,
+      one-digit-off / truncated numbers.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
+  - Register after the run: 687 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1194-1197 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
