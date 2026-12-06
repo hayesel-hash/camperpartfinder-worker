@@ -4336,3 +4336,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`: 28 passed (no new reader, no new test).
   - Register after the run: 726 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1154-1157 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~12:00-12:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1200`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:00 ... 11:30 runs), none open.
+  - **Registered 0**: no PDF created since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **1 done, 3 held (partly loaded), 0 skipped. 72 rows
+    loaded, 4 new parts, 68 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 110 dpi page render; every number occurrence (75) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number
+    compared with the existing AL-KO evidence in `supplied_document_rows_v1`. No reader changes.
+    - ETI 811042 and 811574 are Ghostscript sheets titled "ETI- Nr. ... (Bitte bei Bestellung angeben)" with "Pos. | Bezeichnung |
+      Material-Nr." tables: `alko_ersatzteilliste.py` finds no header on them (0 rows) and `alko_eti_parts_list.py` expects a BPW Sach-Nr.,
+      but `alko_eti_sheet.py` reads them (ruled grid). Use `alko_eti_sheet.py` for this layout.
+    - ETI 811503 Rev A, AUFLAUFEINRICHTUNG VKT 161S MIT FEDERZYLINDER UND DIN-ZUGÖSE (sha cf1ce653...6c8f): 22 of 22 agree, **22 loaded,
+      2 new** (1540147 Faltenbalg Ø50, 2077050601 Federzylinder). **Held (partly loaded):** footnote rows 702750 (** **, single-use
+      self-locking nut) and 1210131 ET-Set Gleit/Bundbuchsen (**, bushes must be reamed).
+    - ETI 811470 Rev A, AUFLAUFEINRICHTUNG VKT 161S MIT GASFEDER UND DIN-ZUGÖSE (sha c4a266a2...5bf4): 17 of 17 agree, **17 loaded, 0 new**.
+      **Held (partly loaded):** footnote rows 702750, 371932 (** **) and 1210131 (**).
+    - ETI 811042 Rev A, AE VKT 161S GASFED ÖSE BIS 10/92 (sha 6ee4a4f9...42cc): 19 of 19 numbered lines agree, **15 loaded, 1 new** (299229
+      Handbremshebel kpl mit Abreißseil). Not loaded as a likely print error: **375900** printed "Schmiernippel AM 9x1 Keg." (30 AL-KO documents
+      give AM 8x1). **Held (partly loaded):** 702750 (two names: Pos 3/13 "... DIN 985-10 A3C", Pos 6 without A3C).
+    - ETI 811574 Rev A, AE KPL. V 161 GASFEDER OBEN AKS 1300 (sha cd035d9e...6c3b): 20 of 20 agree (702750 x3, one name), **18 loaded, 1 new**
+      (1540112 Zugrohr). Pos 6 / 12 bushes are "* nur im Set 1210131 bestellbar" (no own number). Pos 23 Klemmschelle "(Nachrüstsatz kann
+      wahlweise angebaut werden)" kept as printed in the name (fitment, never a link).
+    - The footnote-row backlog keeps returning the same existing parts (702750, 371932, 1210131): a reader rule that loads ** / ** ** rows
+      with the note in a qualifier (as legacy-map did on line ~2768) would let these Excel ETI sheets close as `done`. Michael / Larry to decide.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
+  - Register after the run: 722 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1158-1161 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
