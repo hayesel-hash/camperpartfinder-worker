@@ -4929,3 +4929,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1246-1249 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 635 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~23:30-23:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2330`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:30 ... 23:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 22:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (pymupdf text regex and pdfplumber word list,
+    private-use glyphs and trailing punctuation / footnote asterisk stripped) agree on every file. Page render checked (2016 p6 = printed
+    18): "Référence" and "Kit compas & fermetures" columns hold X codes only; Dethleffs / Fendt / CI appear as "Type" fitment. All held
+    with the Trigano X-reference question:
+    - Caravan Windows Polyplastic Parapress and Klein Parts 2016 (36 pp; sha 00d1d2a9...8e59): 967 distinct (916 X + 6 digits, 22
+      suffixed, 29 other such as X30511600 / X90018600 / XKL003 / XLG008 / XLP031). p5 "remplacement idéal pour les séries 9800 et 2005
+      et Polyplastic" names series, not numbers; p9 "accessoires gris seront remplacés par les marrons" names no number.
+    - Same chapter 2018 pp 001-010 (sha 590106d5...ca9a): 201 distinct (162 + 13 suffixed + 26 other). p3 "en remplacement d'anciennes
+      fenêtres" and p5 "produit de remplacement" name no number.
+    - Same chapter 2018 pp 011-019 (sha c21559dd...e3fc): 197 distinct (183 + 13 suffixed + X30791801); X819269* on p4 carries a
+      footnote asterisk ("livrée avec compas et fermetures montés").
+    - Same chapter 2018 pp 020-029 (sha 32337fda...5bb7): 293 distinct (289 + 4 suffixed). p6 "monté d'origine" is a fitting note.
+  - For Michael / Larry: (unchanged) **42 `new` Trigano Service rows remain at priority 3** and will fill the next ~11 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1250-1253 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 631 `new`, 0 `claimed`, 6 `needs_split`.
