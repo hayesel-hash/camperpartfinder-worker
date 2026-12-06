@@ -4309,3 +4309,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`: 28 passed.
   - Register after the run: 730 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1150-1153 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~11:30-11:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1130`). Checks: only
+  `michael-claude-` claims in the last 6 h (05:30 ... 11:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **4 done, 0 held, 0 skipped. 93 rows loaded, 3 new
+    parts, 90 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash already registered
+    or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 110 dpi page render; every number occurrence (96) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number
+    compared with the existing AL-KO evidence in `supplied_document_rows_v1`. No reader changes.
+    - ETI 811458 Rev A, AUFLAUFEINRICHTUNG 161 S (sha 9e586374...a041; `alko_eti_sheet.py`): 20 of 20 agree, **20 loaded, 1 new** (1250648
+      Handbremshebel kpl. incl. Pos. 20). The page carries a TRAILERPLUS footer logo but is AL-KO's own sheet (AL-KO Fahrzeugtechnik Kötz
+      printed as maker), so it stays in the AL-KO supplied lane; the logo is noted in the document title.
+    - ETI 811419 Rev A, AUFLAUFEINRICHTUNG 161 S - VKT 70 (sha 44c6c051...d390; spaced groups, `join_spaced`): 21 of 21 agree, **21 loaded,
+      1 new** (584992 Stoßdämpfer). "205 318 02" / "205 317 03" joined to 20531802 / 20531703 as in 18-19 AL-KO documents.
+    - ETI 811051, Auflaufeinr. 161 S Unteneinbau / Sonderausführung Fa.Harbeck (old Ersatzteilliste 20608-051, 04.07.95; sha 95aefc8a...79c7;
+      `alko_ersatzteilliste.py`): 22 of 22 numbered lines agree (702750 at Pos 3 and Pos 13 with the same name, loaded once), **21 loaded,
+      1 new** (220111 Handbremshebel kpl mit Abreißseil).
+    - ETI 811123, Auflaufeinrichtung 161 S mit Federspeicher mit AKS 2000 / AKS 2004 / AKS 3004 (old Ersatzteilliste, 09.03.04; sha
+      0467a6e4...fe2a): 33 of 33 agree, **31 loaded, 0 new**. Likely print errors, not loaded: **2076810609** printed "Niet Hbrd" (Pos 26;
+      8 AL-KO documents give Bolzen / Bolt; same Pos 25/26 rivet confusion as 811207) and **700625** printed "Scheibe(17,2x304x3) DIN 125"
+      (evidence 17,2x30x3). 371932 "MuSich-BIW M12 A3C" was loaded this time: it is a plain abbreviation of Sicherungsmutter BIW M12 A3C
+      (17 AL-KO documents), unlike 811187's "MUSICH-BIW M12 A3C-8" which the 11:00 run held as garbled - Michael / Larry may want one rule
+      for both. "für AKS 2000" / "für AKS 2004/3004" kept as printed in the names (fitment, never a link).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`: 28 passed (no new reader, no new test).
+  - Register after the run: 726 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1154-1157 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
