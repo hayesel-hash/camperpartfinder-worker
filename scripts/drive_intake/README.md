@@ -4062,3 +4062,30 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`).
   - Register after the run: 765 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1114-1117 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~07:00-07:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0700`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 06:30 runs), none open.
+  - **Registered 1**: "Trailblazer RV - Section L Plumbing Holding Tanks Valves Fittings pp 418-429 undated.pdf" (Drive
+    `1ZwFcHD7BLp2WnX7HJMH2FrJIbBScJwRm`, 2,273,566 bytes, created 06:37 UTC in Michael's folder): lane `oem_parts_list`, priority 50,
+    family `trailblazer rv` (US distributor catalogue section like Sections I / K, which wait for the distributor multi-column reader).
+    No other PDF created or modified since 04:35 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, Thetford hob lists): **0 done, 4 held (all partly loaded), 0 skipped.
+    55 rows loaded, 13 new parts, 42 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash already
+    registered or in `supplied_documents_v1`. `thetford_cooker_lines.py`; source `thetford-eu-spare-parts-lists-drive-supplied`; supplied
+    lane called directly; stored rows md5 = loaded body for all four. p2 of each compared row by row with a 110 dpi render; every loaded
+    black number re-read by tesseract at 400 dpi (all found); the grey struck numbers (SSPA0427, 0111, 0120, 0428) confirmed on the render.
+    - Topline 900 SHB922XX (1123; sha fceaa9da...3000, 3 pp): 12 of 12 p2 numbers agree, **12 loaded, 1 new**. p3 knob table (SSPA0911,
+      0920) not read.
+    - Topline 900 SHB910XX (0922; sha de24f801...2735, 3 pp): 7 agree, **7 loaded, 2 new**. SSPA0110 read by pass A only (held); p3 knob
+      table (SSPA0911, 0913, 0916) not read.
+    - Topline 260 SHB269XX (0424; sha c2bf1c31...d4a7, 2 pp): 20 agree, **16 loaded, 9 new**. Held by hand after the render check:
+      SSPA0248 / 0263 (items 1a / 1c "Left Hand" / "Full Lid" under "Glass lid") and SSPA0685 / 0687 (items 14a / 14b "Front Left/ Right" /
+      "Rear Left" under "Thermocouple (x1)"). Pass A only: SSPA0249, 0048, 0920.
+    - Topline 160 SHB168XX (0225; sha 6db206d1...5c00, 3 pp): 20 of 20 p2 numbers agree, **20 loaded, 1 new**. p3 glass-lid / knob tables
+      (SSPA0911, 0920, 1731) not read.
+  - Reader follow-up for `thetford_cooker_lines.py` (not changed this run): an item number with a lower-case letter ("1a", "14b") under a
+    numbered item line with no part number ("1 Glass lid", "14 Thermocouple (x1)") is a sub-item and should take the parent's description
+    as a prefix, like the production-date sub-rows do. Add the p3 knob / glass-lid tables. Then re-read SHB269 / SHB910 and the p3 tables.
+  - No new reader, so no new tests; existing Thetford tests run (see below).
+  - Register after the run: 762 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_thetford_*.py`: 37 passed.
+  - Results tab: rows 1118-1121 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
