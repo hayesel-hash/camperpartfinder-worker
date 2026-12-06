@@ -4820,3 +4820,21 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1226-1229 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 655 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~21:00-21:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2100`). Checks: only
+  `michael-claude-` claims in the last 6 h (15:00 ... 20:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 20:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new
+    parts, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written.
+    - ETI 811826 Wheel Brake Euro1 2361 AAA bearing Ø42 Seccure (sha a4ee8480...9ae6): standing brakes hold (message 191).
+    - ETI 811530 Rev A Radbremse 2361 EURO1 für Spülsystem (sha 6ad731c4...42f9): standing brakes hold. (Pos 13 printed "582506**".)
+    - ETI 811003 Rev B Wheel Brake Euro Plus 2361 900 kg till 10/94 (sha e822cc20...2dba): standing brakes hold.
+    - ETI 811537 Rev D "AXLE LOWERABLE BRA1800/2361 EA90GR" (sha 1422a447...8a5): **held as a scope question**, same as 811661: braked
+      lowerable axle, rows mostly wheel-brake parts (Bowden cables 247281-247287 / 1213129, brake drum 573194, spares set 1224805) with
+      axle-side rows (wheel bolts 2081670018 / 2081670020, end cap 582505, fasteners). Nothing loaded in part.
+  - For Michael / Larry: (unchanged) braked-axle ETIs (811661, 811537): hold whole, or load axle-side rows and hold brake rows? 79 `new`
+    register rows still have "brake" / "bremse" in the title; the last four runs held 16 of 16 claimed. Lowering their priority or lifting
+    the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1230-1233 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 651 `new`, 0 `claimed`, 6 `needs_split`.
