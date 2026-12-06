@@ -238,7 +238,10 @@ def pass_b(pdf_path):
         pg = pdf.pages[0]
         words = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in pg.extract_words(x_tolerance=1.5, y_tolerance=2)]
         for t0 in pg.find_tables():
-            for rows in _column_groups(t0.rows, words):
+            trows = t0.rows
+            if trows and len(trows[0].cells) == 2:
+                trows = _add_missing_num_col(trows, words, pg.edges)
+            for rows in _column_groups(trows, words):
                 if not rows or len(rows[0].cells) != 3:
                     continue
                 hdr = clean(" ".join(w[4] for w in words if rows[0].cells[0] and _inside(w, rows[0].bbox)))
@@ -342,6 +345,43 @@ def _drop_spacer(rows, words):
         desc = (min(c[0] for c in live), min(c[1] for c in live), max(c[2] for c in live), max(c[3] for c in live)) \
             if live else None
         out.append(_Row([c0, desc, c3]))
+    return out
+
+
+def _add_missing_num_col(rows, words, edges):
+    """ETI 811406 Rev B (2009): find_tables returns the left table as 2 cells, Pos | Bezeichnung, and drops the
+    Material-Nr. column although its rules are drawn.  When the header row holds a Pos and a Bezeichnung header word, a
+    number header word ("Material-Nr.") lies on the header line wholly right of the table, and pdfplumber has a vertical
+    edge right of that word spanning the header line and the last row, each row gets a number cell from the table's right
+    edge to the nearest such edge.  Anything else: rows returned unchanged (a 2-cell table is then skipped as before).
+    Added 6 Dec 2026 (michael-claude-2026-12-06-1530)."""
+    hdr = rows[0]
+    if hdr.bbox is None or hdr.cells[0] is None or hdr.cells[1] is None:
+        return rows
+    hb = hdr.bbox
+    hw = [w for w in words if _inside(w, hb)]
+    if not any(w[4] in HDR_POS for w in hw) or not any(w[4] in HDR_DESC for w in hw):
+        return rows
+    yh = (hb[1] + hb[3]) / 2
+    num = [w for w in words if w[4] in HDR_NUM and hb[1] <= (w[1] + w[3]) / 2 <= hb[3] and w[0] >= hb[2] - 0.5]
+    if not num:
+        return rows
+    n = min(num, key=lambda w: w[0])
+    ybot = max(r.bbox[3] for r in rows if r.bbox is not None)
+    right = [e["x0"] for e in edges if e["orientation"] == "v" and e["x0"] > n[2]
+             and e["top"] - 1 <= yh and e["bottom"] + 1 >= ybot]
+    # the only rules allowed between the table and the number header are its own (double) right rule, within 3 pt
+    if not right or any(e["orientation"] == "v" and hb[2] + 3 < e["x0"] < n[0] - 1 and e["top"] - 1 <= yh <= e["bottom"] + 1
+                        for e in edges):
+        return rows
+    xr = min(right)
+    out = []
+    for r in rows:
+        if r.bbox is None:
+            out.append(_Row(list(r.cells) + [None]))
+            continue
+        y0, y1 = r.bbox[1], r.bbox[3]
+        out.append(_Row(list(r.cells) + [(hb[2], y0, xr, y1)]))
     return out
 
 

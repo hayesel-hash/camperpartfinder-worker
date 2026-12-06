@@ -4545,3 +4545,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 40 passed (3 new).
   - Register after the run: 699 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1182-1185 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~15:30-15:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1530`). Checks: only
+  `michael-claude-` claims in the last 6 h (09:30 ... 15:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **4 done, 0 held,
+    0 skipped. 88 rows loaded, 4 new parts, 84 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the
+    register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded
+    body for all four. Every row checked on a 110 dpi render; every number occurrence (93) re-read by tesseract from a 400 dpi crop: 0
+    mismatches; every number compared with the existing AL-KO evidence (no name conflicts; 704065 is printed DIN 985 on 811406 and DIN 980 on
+    811404, both forms already in the evidence).
+    - **Reader fix:** on ETI 811406 pdfplumber `find_tables` returns the left table as 2 cells (Pos | Bezeichnung) and drops the Material-Nr.
+      column although its rules are drawn, so pass B read 5 of 25 rows. New `_add_missing_num_col` in `alko_eti_sheet.py`: a 2-cell table
+      whose header holds Pos + Bezeichnung, with a Material-Nr. header word wholly to its right, gets a number cell up to the nearest pdfplumber
+      vertical edge right of that word spanning the header and the last row; any other rule between the table and the header word (beyond
+      its own double rule, 3 pt) leaves the table unchanged (test `tests/test_alko_eti_missing_num_col.py`). Re-run on the other three
+      sheets: rows unchanged.
+    - ETI 811008 Rev A, AE V 161S GASFED STAHL KUG BIS 10/92 (sha 52240db1...3f5a): 20 of 20 agree (702750 x3), **18 loaded, 0 new**. Pos 1
+      Kugelkupplung, Pos 10 Gehäuse, Pos 15 Umlenkhebel iH=90:X: no number.
+    - ETI 811406 Rev B, AE 161 S OBENEINBAU 700-1350 KG (sha 25395f3c...9bfb): 25 of 25 agree with the fallback, **25 loaded, 1 new** (1220840
+      KUGELKUPPLUNG AKS 3004). Pos 1 Gehäuse "*" and Pos 22 Kugelkupplung (nach Typ): no number.
+    - ETI 811082 Rev A, AE V 161S SCHWED STAHL KUG OBEN (sha 6432810a...407c): 26 of 26 agree (702750 x3, 700312 x2), **23 loaded, 3 new**
+      (290749 / 294132 Kugelkupplung AL-KO AK 30 / AK 35, 357422 Buchse). Pos 10 Gehäuse: no number.
+    - ETI 811404 Rev B, AUFLAUFEINRICHTUNG 161S V MIT HBH-TOTPUNKT UND ÖSE (sha e7abbcdc...29f8; overrun device with handbrake lever =
+      trailer coupling, not the brakes hold, as for 811084): 22 of 22 agree, **22 loaded, 0 new**. Pos 24 Gehäuse "*": no number.
+    - Open for Michael / Larry (unchanged): 370557 -> 1217333 damper change note (811040), footnote-row rule, two-names-on-one-sheet,
+      fastener specs differing between sheets, one-digit-off / truncated numbers.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (4 new).
+  - Register after the run: 695 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1186-1189 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
