@@ -4202,3 +4202,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_webasto_readers.py`: 22 passed.
   - Register after the run: 746 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1134-1137 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~09:30-09:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0930`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 09:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **4 done, 0 held, 0 skipped. 90 rows loaded, 14 new
+    parts, 76 existing evidenced, 0 aftermarket links; legacy-map v2: 3 rows, 1 new claim, 1 new (legacy) part.** None copy-restricted; bytes
+    equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader
+    rows for all four. Every row checked on a 170-200 dpi table render; every number occurrence (94) re-read by tesseract from a 400 dpi crop,
+    0 mismatches. No reader changes (existing `alko_eti_sheet.py`).
+    - ETI 811272 Rev A, Auflaufeinr. Typ 131 R (sha 07c58850...4afb): 20 of 20 agree, **17 loaded, 2 new**. Held: 704065 (two names, Pos 3 / 13).
+    - ETI 811087 Rev B, AE V 120SR/1 FED KUG OBEN (sha 77dd53f4...bf8c): 36 of 36 agree, **34 loaded, 10 new**. Overrun device with handbrake
+      lever = trailer coupling, not the base-vehicle brakes hold. **Change note B 16151 (24.08.2010) "Pos 16 war 702121, Pos 19 war 701935,
+      Pos 29 war 354368, Pos 31 neu hinzugefügt" -> legacy-map v2** (Pos found from the words on each number's row, not the reader's running
+      count): 354368 -> 204549 Handbremshebel kpl. mit Abreißseil und Zahnsegment = **new claim**; 702121 -> 647287 and 701935 -> 2076810609 were
+      already published from 811174 / 811224 (same change 16151), evidence added. Pos 31 is an addition, not staged.
+    - ETI 811242 Rev A, Auflaufeinr. RHR 70x4/Typ 131 R Ausf. A (sha 4ed247cc...dc50): 25 of 25 agree, **20 loaded, 2 new**. Held: 704065 (two
+      names, Pos 3/6/24 vs Pos 13).
+    - ETI 811317 Rev A, Auflaufeinrichtung 131 R VKT 100 (sha 17a40b64...bf51): 19 of 19 agree, **19 loaded, 0 new**.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_0900_readers.py`: 19 passed (no new reader, no new test).
+  - Register after the run: 742 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1138-1141 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
