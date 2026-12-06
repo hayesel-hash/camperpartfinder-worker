@@ -4457,3 +4457,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     new test).
   - Register after the run: 711 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1170-1173 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~14:00-14:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1400`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:00 ... 13:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 13:20 UTC except Trailblazer Section H (registered by the 13:30 run).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets, Excel 2010 exports):
+    **0 done, 4 held (partly loaded), 0 skipped. 72 rows loaded, 3 new parts, 69 existing evidenced, 0 links, 0 legacy-map rows.** None
+    copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1`. All four read with
+    `alko_eti_sheet.py` unchanged. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 100-150 dpi render of the table; every loaded number occurrence (72) re-read by tesseract from a 400 dpi crop: 0
+    mismatches; every number compared with the existing AL-KO evidence in `supplied_document_rows_v1` (no name conflicts). All four hold
+    only the usual footnote rows **702750 (** **) and 1210131 (** / * *)**; Pos 12 Gehäuse "*" has no number.
+    - ETI 811536 Rev A, AUFLAUFEINRICHTUNG V 161S MIT GASFEDER UND AK 160/301 VERSTÄRKTER STOSSDÄMPFER (sha e0feb735...5e0e): 14 of 14
+      agree. Reader held Pos 1 (KUGELKUPPLUNG AK 160 247163, "AK 301" 1221746 on the line below) and Pos 3 (700061 / 703551, each centred
+      on its own two-line description "... M12X70 ... FÜR AK 160" / "... M12X85 ... FÜR AK 301"): confirmed by hand (pymupdf and pdfplumber
+      give the same lines in the same order, tesseract, 130 dpi render) and loaded as "KUGELKUPPLUNG AK 160" / "KUGELKUPPLUNG AK 301" (the
+      form another AL-KO sheet already prints for 1221746) and the two screw names as printed: **18 loaded, 1 new** (1217250 STOSSDÄMPFER).
+    - ETI 811633 Rev A, AUFLAUFEINRICHTUNG V 161 S GASFEDER AK 160 OBENEINBAU (sha 9a0b1f31...008c): 16 of 16 agree, **16 loaded, 1 new**
+      (584993 STOSSDÄMPFER). Pos 17 "HANDBREMSHEBEL (INKL. ABREISSEIL)" kept as printed (two S).
+    - ETI 811634 Rev A, AUFLAUFEINRICHTUNG V 161S DIN-ZUGÖSE UND FEDERZYLINDER OBENEINBAU (sha 9f80a3c7...88ca): 21 of 21 agree, **21
+      loaded, 1 new** (242379 HANDBREMSHEBEL INCL. ABREISSSEIL).
+    - ETI 811635 Rev A, AUFLAUFEINRICHTUNG V 161S MIT AK 160 UND GASFEDER UNTENEINBAU (sha 4aba56e3...3ccd): 17 of 17 agree, **17 loaded,
+      0 new**.
+    - Open for Michael / Larry (unchanged): the footnote-row rule (702750 / 1210131 again on all four sheets - every one of these Excel ETI
+      sheets closes as held only because of them), the two-names-on-one-sheet rule, and fastener sizes that differ between two AL-KO sheets.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Register after the run: 707 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1174-1177 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
