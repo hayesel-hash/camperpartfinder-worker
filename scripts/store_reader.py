@@ -36,6 +36,10 @@ BRAND_TEXT = re.compile(r"\bBrand\s*:\s*([A-Za-z][A-Za-z0-9 &'.-]{1,40}?)(?:\s*[
 COMPAT = re.compile(r"[^.!?\n]*\b(?:compatible with|replaces|replacement for|direct replacement|fits)\b[^.!?\n]*[.!?]?", re.I)
 # A retailer's "Alternate Aftermarket Version: <maker> <number>" field on an OEM part's page (Panther RV).
 # Staged as 'ALT|<maker>|<number>'; the database decides what, if anything, it means.
+# Product pages also list related products, each with its own "Alternate Aftermarket Version" line.
+# Only the page's own product counts, so ALT lines are read from the text before the first
+# related-products heading (Panther RV, 6 Dec 2026: 10 of 12 first claims came from that section).
+RELATED_SECTION = re.compile(r"\b(Related\s+Products|You\s+May\s+Also\s+Like|Customers\s+Also\s+(?:Viewed|Bought)|Frequently\s+Bought\s+Together|Recently\s+Viewed|Similar\s+Products|Other\s+Products)\b", re.I)
 ALT_VERSION = re.compile(r"Alternate\s+Aftermarket\s+Version\s*:?\s*([A-Za-z][A-Za-z&'.-]*(?:\s+[A-Za-z][A-Za-z&'.-]*){0,3})\s+([A-Za-z0-9][A-Za-z0-9./-]{2,39})\b", re.I)
 
 
@@ -198,7 +202,11 @@ def extract(html_text, url, url_pattern=None):
         note = f"page SKU {sku} differs from URL SKU {url_sku}"
         sku = None
     compat = table_entries(p.tables)
-    for m in ALT_VERSION.finditer(text):
+    rel = RELATED_SECTION.search(text)
+    alts = list(ALT_VERSION.finditer(text[:rel.start()] if rel else text))
+    if not rel:
+        alts = alts[:1]  # no related-products heading found: trust only the first line, nearest the page's own SKU
+    for m in alts:
         entry = f"ALT|{_clean(m.group(1))}|{_clean(m.group(2))}"
         if entry not in compat:
             compat.append(entry)

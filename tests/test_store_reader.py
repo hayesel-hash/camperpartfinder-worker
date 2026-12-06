@@ -145,5 +145,20 @@ class Sitemaps(unittest.TestCase):
         self.assertEqual(sent[0]["urls"], ["https://s.example/pump-a/"])
 
 
+class RelatedProductsAltTest(unittest.TestCase):
+    def test_related_products_alt_lines_ignored(self):
+        html = """<html><head><title>Dometic Atwood 37021 OEM Limit Switch</title></head><body>
+<h1>Dometic Atwood 37021 OEM Furnace High Temperature Limit Switch</h1>
+<div>SKU: 37021</div><div>Alternate Aftermarket Version:</div><div>MC Enterprise 37021MC</div>
+<div>Other Alternate Aftermarket Version:</div><div>NBK 20297</div>
+<h2>Related Products</h2>
+<div>Dometic Atwood 31091</div><div>Alternate Aftermarket Version:</div><div>MC Enterprise 31091MC</div>
+</body></html>"""
+        f = sr.extract(html, "https://pantherrvproducts.com/dometic-atwood-37021-oem-rv-furnace-high-temperature-limit-switch/")
+        self.assertIn("ALT|MC Enterprise|37021MC", f["compat"])
+        self.assertIn("ALT|NBK|20297", f["compat"])
+        self.assertNotIn("ALT|MC Enterprise|31091MC", f["compat"])
+
+
 if __name__ == "__main__":
     unittest.main()
