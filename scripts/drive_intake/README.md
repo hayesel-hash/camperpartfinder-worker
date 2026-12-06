@@ -4906,3 +4906,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1242-1245 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 639 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~23:00-23:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2300`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:00 ... 22:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 22:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (text regex and word list, private-use glyphs and
+    trailing punctuation stripped) agree on every file. Page renders checked (windows 2020 p6 = printed 22, water 2022 p10 = printed
+    332): "Référence" (and "Kit compas") columns hold X codes only; makers appear as logos / headings, vehicles as "Type" fitment. All held
+    with the Trigano X-reference question:
+    - Caravan Windows and Polyplastic Parapress Klein Parts 2013 (36 pp; sha 9f38d58a...64d9): 933 distinct (910 X + 6 digits, 19
+      suffixed, X21701, XKL003 / XLG008 / XLP031). p4 "prévoir le kit de montage X814931 ou X814932" is a fitting-kit note, not a link.
+    - Caravan Water and Toilets 2022 pp 001-028 (printed pp 323-350; sha e2f17436...4ef3): 471 distinct (421 + 28 suffixed + 19 other X
+      codes such as X4616031 / X5653215 + XCH002 / XCH003 / XCH012). "Compatibles avec les douchettes Duet" (p8) is fitment.
+    - Caravan Windows and Window Parts 2020 pp 001-038 (sha 85ff7e22...9abc): 903 distinct (863 + 38 suffixed + XLG008 / XLP031).
+      p3 "en remplacement d'anciennes fenêtres (Klein, Planet..)" names no number.
+    - Caravan Water and Toilets 2022 pp 029-048 (printed pp 351-370; sha 866326ac...615d): 250 distinct (227 + 21 suffixed + X5641 +
+      XCS0219S). p13 "remplacer tout type de WC" names no number; p17 "remplacer le filtre X814121 tous les ans" is maintenance.
+  - For Michael / Larry: (unchanged) **46 `new` Trigano Service rows remain at priority 3** and will fill the next ~12 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1246-1249 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 635 `new`, 0 `claimed`, 6 `needs_split`.
