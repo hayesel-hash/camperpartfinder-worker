@@ -4223,3 +4223,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_0900_readers.py`: 19 passed (no new reader, no new test).
   - Register after the run: 742 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1138-1141 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~10:00-10:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1000`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 09:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **3 done, 1 held (partly loaded), 0 skipped. 85 rows
+    loaded, 9 new parts, 76 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader rows for all four. Every
+    row checked on a 110 dpi page render; every number occurrence (88) re-read by tesseract from a 400 dpi crop: 0 mismatches (one 704065
+    crop on 811340 caught the table rule and was re-read correctly at a tighter crop).
+    - **Reader fix `alko_eti_sheet._drop_spacer`** (ETI 811043): below the last used row of the right-hand table the double rule stops, so
+      pdfplumber gives an empty row one wide description cell and no cell 2, and the whole half was skipped (pass B 14 vs pass A 23). Such a
+      row is now accepted only when it holds no word. Test `tests/test_run_2026_12_06_1000_readers.py`.
+    - ETI 811256 Rev A, Auflaufeinrichtung 161 HYD./VKT 100 (sha 7d25aafc...34c6): 26 of 26 agree, **23 loaded, 4 new**. **Held (partly
+      loaded):** 700739 (Pos 24 Gabelkopf 10x40 / Pos 26 Skt.-Schraube M8x55); Pos 28 cell lists three separate parts 701470 Bolzen /
+      700139 Scheibe / 702004 Splint with no base line (the reader holds multi-number cells without a base; needs a rule for cells that
+      list separate parts).
+    - ETI 811340 Rev A, Auflaufeinrichtung 131 R VKT 100 mit DIN-Zugöse (sha dbd3a5fe...fa01): 20 of 20 agree, **19 loaded, 0 new**.
+    - ETI 811043 Rev A, AE RHR70,0X4,0 131R/A D F GASFED KUG (sha 506a244d...b0b5, 2 pp, p2 blank): 23 of 23 agree after the fix, **20 loaded,
+      0 new**. Held: 702750 (Pos 6 M12 / Pos 13 AM12); **704095** printed "Scheibe A8,4 DIN 6798 A3C" - the same text as 703466 on this
+      sheet, while 811103 and the existing AL-KO evidence give 704095 as A10,5: likely a print error, not loaded from this sheet.
+    - ETI 811103 Rev A, AE RHR88,9X4,0 161R/A1 GASFED KUG (sha d58f1901...4a79): 25 of 25 agree, **23 loaded, 5 new**. Held: 702750 (two names).
+    - Pos 24-26 "* nicht bei drehbarer Ausführung" on 811043 / 811103 is fitment; kept out of the names.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1000_readers.py tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`:
+    22 passed.
+  - Register after the run: 738 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1142-1145 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.

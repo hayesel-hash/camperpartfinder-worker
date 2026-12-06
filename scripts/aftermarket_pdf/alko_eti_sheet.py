@@ -309,6 +309,13 @@ def _drop_spacer(rows, words):
     for r in rows[1:]:
         c0, c1, c2, c3 = r.cells
         if c1 is not None:
+            if c1[2] - c1[0] >= SPACER_MAX and c2 is None and r.bbox is not None \
+                    and not any(_inside(w, r.bbox) for w in words):
+                # ETI 811043: below the last used row the double rule stops, so an EMPTY row has one wide description
+                # cell (spacer + Bezeichnung) and no cell 2.  Accepted only when the whole row holds no word.
+                # Added 6 Dec 2026 (michael-claude-2026-12-06-1000).
+                out.append(_Row([c0, c1, c3]))
+                continue
             if c1[2] - c1[0] >= SPACER_MAX or any(_inside(w, c1) for w in words):
                 return rows
         live = [c for c in (c1, c2) if c is not None]
