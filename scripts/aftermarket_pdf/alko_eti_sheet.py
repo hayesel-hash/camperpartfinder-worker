@@ -29,6 +29,7 @@ NUM = re.compile(r"^\d{5,10}$")
 MARK = re.compile(r"^(\*+|\++)$")
 # a marker glued to the end of a description word ("ABREISSEIL**", ETI 811040; added 6 Dec 2026)
 GLUED_MARK = re.compile(r"[^*]\*+$")
+POS_MARK = re.compile(r"[*+]")
 HDR_NUM = {"Material-Nr.", "No."}
 HDR_POS = {"Pos.", "Item"}
 HDR_DESC = {"Bezeichnung", "Description"}
@@ -67,10 +68,15 @@ def join_spaced(num_words, gap=8.0):
     return out
 
 
-def name_row(desc_words, num_words):
+def name_row(desc_words, num_words, pos_words=()):
     """-> (rows [(number, name)], held [(number|None, reason, text)])"""
     num_words = join_spaced(num_words)
     nums =[w for w in num_words if NUM.match(w[4])]
+    # a footnote marker in the Pos cell ("24*" / "25*" / "26*" with "* nicht bei drehbarer Ausführung", ETI 811050; added
+    # 7 Dec 2026) is a sheet note about the row like a marker in the description, so the row is held too
+    if nums and any(POS_MARK.search(w[4]) for w in pos_words):
+        dtext = clean(" ".join(w[4] for w in desc_words))
+        return [], [(w[4], "footnote marker in the Pos cell", dtext) for w in nums]
     other = [w for w in num_words if not NUM.match(w[4])]
     dl = lines_of(desc_words)
     dtext = clean(" ".join(" ".join(w[4] for w in ws) for _, ws in dl))
@@ -226,7 +232,7 @@ def pass_a(page):
         for ya, yb in zip(ys, ys[1:]):
             def cell(c0, c1):
                 return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
-            r, h = name_row(cell(xa, xb), cell(xb, x1))
+            r, h = name_row(cell(xa, xb), cell(xb, x1), cell(x0, xa))
             out += r; held += h
     return out, held
 
@@ -273,7 +279,7 @@ def pass_b(pdf_path):
                 for ya, yb in groups:
                     def cell(c0, c1):
                         return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
-                    r, h = name_row(cell(xa, xb), cell(xb, x1))
+                    r, h = name_row(cell(xa, xb), cell(xb, x1), cell(rows[0].bbox[0], xa))
                     out += r; held += h
     return out, held
 
