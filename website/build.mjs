@@ -6,7 +6,7 @@
 // manufacturers. Preview and local builds may proceed without live data, with empty homepage lists.
 import {mkdir, readFile, writeFile, rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {fillHome, shell, renderNotFound} from './api/_lib/render.mjs';
+import {fillHome, shell, renderNotFound, injectTracker} from './api/_lib/render.mjs';
 import {rpc, pagesToken} from './api/_lib/db.mjs';
 
 export const INDEXNOW_KEY = '52c93d621e153d2f661cadf69dbac40a';
@@ -48,7 +48,7 @@ async function main() {
     files[rel] = createHash('sha256').update(data).digest('hex');
   };
   const home = fillHome(await readFile(new URL('./index.html', import.meta.url), 'utf8'), result.live || {});
-  await put('index.html', home);
+  await put('index.html', injectTracker(home));
   for (const asset of ['style.css', 'robots.txt']) await put(asset, await readFile(new URL('./' + asset, import.meta.url)));
   await put('icon.svg', await readFile(new URL('./static/icon.svg', import.meta.url)));
   // IndexNow key file (Bing, Copilot, ChatGPT search, Yandex): public by design; the database submits changed URLs.
