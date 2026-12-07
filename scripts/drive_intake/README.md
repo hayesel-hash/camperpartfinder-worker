@@ -5094,3 +5094,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1274-1277 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 607 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~03:00-03:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0300`). Checks: only
+  `michael-claude-` claims in the last 6 h (21:00 ... 02:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 02:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written (source_id left empty: no source created, as for the other held Trigano rows). Two passes
+    (pymupdf text regex; pdfplumber words with `use_text_flow=True`) agree on every file. All held with the Trigano X-reference question:
+    - Rooflights and Ventilation 2022 (26 pp; sha 49b5c841...88dd): 377 distinct (366 X + 11 S-suffixed). Render p17 (printed 127)
+      checked. "Lanterneaux type Digue ... pour le remplacer: Lanterneau PM = Fiamma Vent X915858" is Trigano's product recommendation
+      with Trigano stock codes -> distributor tier, not a link.
+    - Same chapter 2019 (28 pp; sha 57b11ec7...ca20): 503 distinct (490 X + 13 suffixed). Same Digue sentence and "kit de remplacement
+      ... NM = réf. X814270" (old remote / board, no old number printed).
+    - Same chapter 2012 (26 pp; sha e0418acd...d702): **no X prefix in this edition** (814257 Boîtier de réduction = X814257 in 2019).
+      500 distinct 6-digit references (incl. 166301A); pdfplumber glues footnote asterisks to codes ("802954*"), strip them before
+      comparing. Render p4 (printed 106, Heki 1 / Heki 2) checked: Dometic Seitz logo only, no Seitz numbers.
+    - Refrigerator and Cooking Chapter 12 2017 (26 pp; sha 3b53f2e4...ab32): 483 distinct (478 X + 5 suffixed). "Remplacement des
+      (anciens) réfrigérateurs Dometic" lists (p2, p12) = model-for-model statements, no part numbers -> distributor tier, as in 2014 / 2020.
+  - For Michael / Larry: (unchanged) **14 `new` Trigano Service rows remain at priority 3** (~4 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Results tab: rows 1278-1281 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 603 `new`, 0 `claimed`, 6 `needs_split`.
