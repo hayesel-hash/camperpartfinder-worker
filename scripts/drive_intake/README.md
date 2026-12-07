@@ -5573,3 +5573,43 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 539 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1342-1345 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~12:00-12:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1200`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:00 ... 11:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 11:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251VB-2 / 252VB-2 / 252 G overrun sheets): **2 done,
+    2 held (both partly loaded), 0 skipped. 143 rows loaded, 14 new parts, 129 existing evidenced, 0 links; legacy-map v2: 1 row, 1 new claim.**
+    All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all
+    four. Reader `alko_eti_sheet.py` unchanged; supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local reader output by md5
+    per document before publishing (all four equal). Every row checked on a 110 dpi render; every number occurrence (176, all four sheets)
+    re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 175 agree, 1 (604104 in the change-note row) read on a 500 dpi crop of the note
+    text. All loaded numbers compared with existing AL-KO evidence (3 conflicts, left out below). Overrun devices / drawbar treated as trailer
+    coupling, not the brakes hold.
+    - ETI 811355 Rev D, ZUGDEICHSEL MIT ZWISCHENSTÜCK 252VB-2 (sha 1c21bacb...e268; Excel 2010): 43 of 43 agree, **held, partly loaded: 40 loaded,
+      9 new** (Zwischenstück 400 / 600 / 700 mm 1335500 / 1335499 / 1335489, Steuerstange 400 / 600 / 700 mm 1335502 / 1335501 / 1335490,
+      580539 Feststell Knebel gekröpft, 209494 Abreißseil 1350 mm, 1362423 Scheibe Nord-Lock). Left out after the name check: Pos 12 702366
+      printed "SPRENGRING DIN 7993-A14" (DB: A22), Pos 22 1302225 printed "LAGERBUCHSE" (DB: Distanzbuchse), Pos 28 1302462 printed "UMLEMKHEBEL"
+      (misspelt, not yet in the DB - it would become the new part's name). Held: footnote-row rule (** ** nuts Pos 2 / 6 / 35 / 42 / 54;
+      "** ab Baujahr 12/07: Pos. 25 Sicherung BL25 (700898), Pos.27 Bolzen (625761), Pos. 26 entfällt" on Pos 25-27 702797 / 702796 / 702794 -
+      a design change by build year, not a renumbering, so not in legacy-map; "* Teile in Auflaufeinr. Kpl. (1213001 oder 1250327)" Pos 31-34;
+      "***" Pos 46 1302390 / 1366967), Pos 30 Seilzug 374170 / 374187 / 1335334 and Pos 38 Handbremshebel 241820 / 249335 / 1250630 / 1251270
+      (variant lines without a base line; the reader glued Pos 1 / 4 / 21's right-aligned lengths but not these). **Change note C 16405
+      "Pos. 23: 604104 war 604103"** (18.01.2011) -> legacy-map v2 (document 1c21bacb..., scope manufacturer_supersession_chart): 604103 ->
+      604104 Federstecker mit Kette, 1 new claim (both parts already existed).
+    - ETI 811509 Rev A, AE V 252G GASFED ST KUG/AKS OBEN VERST (sha fc632868...100e; Ghostscript 8.61): 33 of 33 agree, **done: 32 loaded, 4 new**
+      (1225404 Set AE Gleit-/Bund-Buchse gefräst, 375846 Bolzen, 702574 Scheibe PA 14x20x1 DIN 988, 570259 Stützrolle kpl.). Left out: Pos 3
+      702750 printed "6KT MUTTER M12 DIN 895" (78 AL-KO rows say DIN 985). Pos 7 "647900 / 647903" (two numbers, one cell) held by the reader;
+      both loaded from Pos 18 / 19. Names kept as printed: FALTENBALK, DISTANZUBUCHSE, LEMMSCHELLE (existing parts). 692034 printed
+      "SCHRAUBE 12x78 DAC" (no DIN; consistent with the M12x78 rows) loaded.
+    - ETI 811515 Rev A, Auflaufeinrichtung Typ 251VB-2 NA (sha 64aeb822...0131; Acrobat Distiller 9): 38 of 38 agree, **done: 38 loaded, 1 new**
+      (1223186 AE kpl. verzinkt, ohne Kupplungsteil).
+    - ETI 811640 Rev A, AE KPL 251VB-2 NA II (sha 4787df54...7085; Excel 2010): 33 of 33 agree, **held, partly loaded: 33 loaded, 0 new**. Held:
+      footnote-row rule Pos 9 702801, 10 375724, 11 371932 (** ** self-locking nuts).
+  - For Michael / Larry: (new) 811355's 702366 "A14" vs DB "A22", 1302225 Lagerbuchse vs Distanzbuchse, 1302462 "UMLEMKHEBEL" spelling, the
+    "ab Baujahr 12/07" design-change note; 811509's 702750 "DIN 895". (unchanged) hydraulic overrun scope (811535 / 811622 / 811332 / 811275 /
+    811260), footnote-row rule (1210131 / 1302439 still waiting; 811355 / 811640 add more), 701249 M12x80 vs M12x75 (811006), French-only names
+    from AL-KO online-catalogue prints (811025), 692034 DIN 931 vs DIN 7984, unbraked hub sheets, braked-axle split, Trigano X-reference
+    question, 811133's 375900 / 700193 / 702065 printings, 1251223, 380319 / 375900 / 2076810609 printings (811036 / 811038 / 811116).
+  - Register after the run: 535 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1346-1349 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`, read back.
