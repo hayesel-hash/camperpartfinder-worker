@@ -158,19 +158,24 @@ export function listingButtons(partId, listings) {
 }
 const ebayImage = (l) => /^https:\/\/i\.ebayimg\.com\//.test(String(l.image_url || ''));
 const isAmazon = (l) => /^amazon(?:-|$)/.test(l.store) && /^(www\.)?amazon\.(com|co\.uk)$/.test(String(l.host || ''));
+// Amazon's official "Available at Amazon" logo (owner decision 7 Dec 2026, same as BoatPartMatch). Associates may use
+// the badge; it is Amazon's own artwork, unaltered, served from Amazon's brand-asset CDN, linking through our tagged link.
+// If the image fails to load the link falls back to the words "Available at Amazon".
+export const AMAZON_BADGE_SRC = 'https://assets.ads.amazon.com/is/image/amazonads/available-at-amazon-us-stacked-logo-rgb-squid-ink?scl=1&fmt=png-alpha';
+const amazonBadge = (href) => '<a class="btn amazon" href="' + esc(href) + '" rel="nofollow sponsored noopener" target="_blank" aria-label="Buy on Amazon">'
+  + '<img src="' + esc(AMAZON_BADGE_SRC) + '" alt="Available at Amazon" width="110" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(\'Available at Amazon\')"></a>';
 function compactOffers(partId, listings, original = false, amazonUsTag = '') {
   const ls = usable(partId, listings, Infinity);
   const ebay = ls.find((l) => l.marketplace === true && ebayImage(l)) || ls.find((l) => l.marketplace === true);
   const amazon = ls.find(isAmazon);
   const other = ls.filter((l) => l.marketplace !== true && !/^amazon(?:-|$)/.test(l.store));
   const directUs = amazon?.store === 'amazon-us' && /^[A-Z0-9]{10}$/.test(amazon?.asin || '');
+  // Amazon only ever links to the exact product page of a verified ASIN (owner rule, 7 Dec 2026): no ASIN, no button.
   const amazonUrl = directUs
     // Through our click-out, so only genuine clicks carry the tag (api/go.mjs). Untagged when no tag is configured.
     ? (amazonUsTag ? '/go/amazon-us/' + partId + '/?a=' + amazon.asin : 'https://www.amazon.com/dp/' + amazon.asin)
-    : amazon && !amazon.asin && goHref(amazon, partId);
-  const amazonLink = amazonUrl ? '<a class="btn ' + (original && directUs ? 'primary' : 'ghost')
-    + '" href="' + esc(amazonUrl) + '" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon'
-    + (directUs ? ' US' : '') + '</a>' : '';
+    : '';
+  const amazonLink = amazonUrl ? amazonBadge(amazonUrl) : '';
   const price = ebay ? money(ebay.price, ebay.currency) : '';
   const ebayLink = ebay ? '<a class="' + (original ? (directUs ? 'btn ghost' : 'btn primary') : 'mini-ebay') + '" href="' + goHref(ebay, partId)
     + '" rel="' + goRel(ebay) + '" target="_blank">'
@@ -187,7 +192,7 @@ export function listingNote(listings, amazonUsTag = '') {
   const notes = [];
   if (ls.some((l) => l && l.marketplace === true)) notes.push(EBAY_NOTE);
   if (ls.some((l) => l && l.marketplace !== true && !isAmazon(l))) notes.push(LISTING_NOTE);
-  if (ls.some((l) => l && isAmazon(l) && (!l.asin || amazonUsTag))) notes.push('As an Amazon Associate we earn from qualifying purchases.');
+  if (ls.some((l) => l && isAmazon(l) && /^[A-Z0-9]{10}$/.test(l.asin || '') && amazonUsTag)) notes.push('As an Amazon Associate we earn from qualifying purchases.');
   return notes.join(' ');
 }
 // The cheapest exact eBay listing for a part (for the price column on a card).
@@ -365,7 +370,7 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
     + identityLine(first) + sisterLine(first) + '</div></section>';
   if (own.html) {
     // Product card (owner request 7 Dec 2026): photo, name, price and buy buttons. Photo and price come only from
-    // the matched eBay listing (licensed via the eBay API); Amazon gets a plain text button, never Amazon artwork.
+    // the matched eBay listing (licensed via the eBay API); Amazon gets its official badge, never a product photo or price.
     const priceText = own.ebay ? money(own.ebay.price, own.ebay.currency) : '';
     const img = photo
       ? '<a class="pc-img" href="' + goHref(photo, first.part_id) + '" rel="' + goRel(photo) + '" target="_blank"><img src="' + esc(photo.image_url) + '" alt="' + esc(label) + '" width="200" height="200" loading="lazy"></a>'
