@@ -5785,3 +5785,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 515 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1366-1369 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 7 Dec ~16:30-16:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1630`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:30 ... 14:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three 60S/2 overrun-device sheets = coupling side, one
+    unbraked hub): **3 done, 1 held (partly loaded), 0 skipped. 93 rows loaded, 4 new parts, 89 existing evidenced, 0 links; legacy-map v2:
+    3 rows (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Readers unchanged (`alko_ersatzteilliste.py` for 811088 / 811377,
+    `alko_eti_sheet.py` for 811089 / 811618); supplied lane called directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows
+    compared with the local row files by md5 per document before publishing (all four equal). Every row checked on a 110 dpi render; every
+    number occurrence (94, incl. the left-out 217241) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 94 agree (20531703 on 811088
+    re-cropped tighter after the first crop caught the line above). All numbers compared with existing AL-KO evidence (1 conflict, below).
+    - ETI 811088, Auflaufeinrichtung 60 S/2 V- und VKT-Ausführung (old "Ersatzteilliste" layout, created 07.04.93, last change 05.07.95;
+      sha 9f372f71...5a4f; Ghostscript 9.07): 29 of 29 agree, **done: 29 loaded, 1 new** (370882 Distanzbuchse). Header change note
+      "Pos 20A entfällt, Pos 17 entfällt" gives no old numbers; Pos 17 700625 "Scheibe" is still printed and kept as printed. Near-twin of 811072.
+    - ETI 811377, Auflaufeinrichtung 60 S/2 - V- und VKT-Ausführung (old layout, created 17.05.04; sha 8c717566...958b; Ghostscript 9.07):
+      25 of 25 agree, **done: 25 loaded, 0 new**.
+    - ETI 811089 Rev B, AE V/VKT 60S/2 FED ÖSE BIS 09/96 (sha 64397735...52cb; Ghostscript 9.0): 37 of 37 lines agree, **done: 34 loaded,
+      1 new** (217299 Zugöse (mit Befestigungsmaterial) - Ring Ø 68). Reader held Pos 6 700281 M12x55 / 701959 M12x75 (two screw lines, no
+      base line) and 700140 (Pos 30 "Schebie A13 DIN 125 (entfällt bei DIN und NATO)", Pos 32.3 "Scheibe A13 DIN 125"). Left out: 217241
+      printed "Zugöse (mit Befestigungsmaterial) - NATO" (an existing AL-KO row prints "Zugöse (ohne Befestigungsmaterial)"). Fitment notes
+      "(entfällt bei DIN und NATO)" / "(entfällt bei Ring Ø 68)" kept in the names as printed. Change note B 16151 (23.08.2010) "Pos 13 war
+      702121, Pos 16 war 701935, Pos 25 war 354001, Pos 33 neu hinzugefügt" -> legacy-map v2 (document 64397735...): 3 evidence rows, 0 new claims.
+    - ETI 811618 Rev B, Nabe kpl Spanischer Markt 650/750kg (sha 5fdb7d4f...3707; Acrobat Distiller 9.4.2): 10 of 10 agree, **held, partly
+      loaded: 5 loaded, 2 new** (1360053 Distanzscheibe, 605119 Achsstummel). Held: Pos 4 hubs "NABE RADANSCHLUSS" 98x4 1366853 / 112x5
+      1366854 / 139,7x6 1366855 / 140x5 1366856 and ET-SET Lager-Sicherungsring-Flanschmutter 1224801 in one cell with no base line.
+  - For Michael / Larry: (new) 811089's 217241 "mit" vs existing "ohne Befestigungsmaterial"; 811618's Pos 4 (hub PCD variants without a base
+    line plus a bearing set in the same cell). (unchanged) unbraked hub sheets in scope (811618 loaded on that reading), hydraulic overrun scope
+    (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule, hub PCD-variant cells without a base line (811265 / 811441 /
+    811606), 811241's 1369673 / 1369677, and the per-sheet printing questions in the 13:30, 14:00 and 14:30 notes.
+  - Register after the run: 511 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1370-1373 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
