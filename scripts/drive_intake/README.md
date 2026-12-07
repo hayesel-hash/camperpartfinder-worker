@@ -5074,3 +5074,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1270-1273 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 611 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~02:30-02:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0230`). Checks: only
+  `michael-claude-` claims in the last 6 h (20:30 ... 02:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 01:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex; pdfplumber words with `use_text_flow=True`, glued bullet
+    letters stripped) agree on every file. Only "Référence" columns (Trigano X codes); maker names are products / fitment. All held with
+    the Trigano X-reference question:
+    - Polyplastic Parapress and Klein Window Parts 2019 pp 001-030 (sha 9cbf68a4...eff7): 642 distinct (615 X + 6 digits,
+      27 suffixed). "en remplacement d'anciennes fenêtres (Klein, Planet..)" = product sentence.
+    - Same 2019 pp 031-038 (sha 3af3a231...076c): 285 distinct (274 + 11 suffixed).
+    - Refrigerator and Cooking Chapter 12 2014 (22 pp; sha b1dccdb7...2812): 391 distinct (380 + 6 suffixed + X1212 / X16414 / X16506 /
+      X17510 / X19416). Render p12 (printed 376, Thetford N3000) checked. "Remplacement des (anciens) réfrigérateurs Dometic / Electrolux"
+      lists (p2, p12) are Trigano model-for-model statements (model names, one-to-many, no part numbers) -> distributor tier, as in 2020.
+    - Legacy Awnings and Bike Carriers (26 pp; sha 661503af...da84): 391 distinct (373 + 15 suffixed + X35022 / X35024 / X36864).
+  - For Michael / Larry: (unchanged) **18 `new` Trigano Service rows remain at priority 3** (~5 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1274-1277 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 607 `new`, 0 `claimed`, 6 `needs_split`.
