@@ -27,6 +27,24 @@ export function withAffiliate(url, env = {}) {
   return u.href;
 }
 
+// Affiliate parameters that make a click count for us (Amazon tag; eBay Partner Network campaign fields).
+const AFFILIATE_PARAMS = ['tag', 'campid', 'customid', 'mkcid', 'mkrid', 'toolid', 'mkevt'];
+export function withoutAffiliate(href) {
+  const u = new URL(href);
+  for (const k of AFFILIATE_PARAMS) u.searchParams.delete(k);
+  return u.href;
+}
+
+// A genuine click: a browser navigation the visitor started. Browsers send Sec-Fetch-User: ?1 only for
+// user-activated navigations; prefetches, scripts and scrapers do not. Larry asked 7 Dec 2026, after a
+// residential-proxy scraper sent ~230 tagged Amazon clicks a day (zero orders) through the sister site.
+export function isGenuineClick(request) {
+  const h = (n) => String(request.headers?.[n] ?? '');
+  const prefetch = /prefetch|prerender/i.test(h('purpose') + ' ' + h('sec-purpose'));
+  return (request.method || 'GET') === 'GET' && visitor(request).agent === 'browser' && !prefetch
+    && h('sec-fetch-mode') === 'navigate' && h('sec-fetch-user') === '?1';
+}
+
 export default async function handler(request, response) {
   const store = query(request, 's'), part = query(request, 'p');
   const noindex = {'X-Robots-Tag': 'noindex, nofollow'};
@@ -41,7 +59,8 @@ export default async function handler(request, response) {
   const amazonStore = /^amazon(?:-|$)/.test(store);
   const exactAmazonProduct = /^https:\/\/(?:www\.)?amazon\.(?:com|co\.uk)\/(?:dp|gp\/product)\/[A-Z0-9]{10}(?:[/?#]|$)/;
   if (!target || (amazonStore && !exactAmazonProduct.test(target))) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
-  response.setHeader('Location', target);
+  // Bots and scripts still reach the product, but untagged, so they never count as our affiliate clicks.
+  response.setHeader('Location', isGenuineClick(request) ? target : withoutAffiliate(target));
   response.setHeader('Cache-Control', 'private, no-store');
   response.setHeader('X-Robots-Tag', 'noindex, nofollow');
   return response.status(302).end();

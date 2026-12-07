@@ -7,7 +7,10 @@ import lookup, {toLookup, relationshipOf} from '../api/lookup.mjs';
 import brand from '../api/brand.mjs';
 import category from '../api/category.mjs';
 import sitemap from '../api/sitemap.mjs';
-import go, {withAffiliate} from '../api/go.mjs';
+import go, {withAffiliate, withoutAffiliate} from '../api/go.mjs';
+
+// Headers a real browser sends when a person clicks a link.
+const CLICK = {'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'sec-fetch-mode': 'navigate', 'sec-fetch-user': '?1', 'sec-fetch-site': 'same-origin'};
 import middleware, {logArgs, ALIASES} from '../middleware.js';
 import {PUBLISHABLE_KEY} from '../api/_lib/db.mjs';
 
@@ -156,7 +159,7 @@ test('an Amazon click-out opens the exact product and preserves the stored affil
     const stub = stubRpc({cpf_go_v1: {url}});
     try {
       const res = fakeResponse();
-      await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}), res);
+      await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}, CLICK), res);
       assert.equal(res.statusCode, status);
       if (status === 302) assert.equal(res.headers.location, url);
     } finally { stub.restore(); }
@@ -168,7 +171,7 @@ test('click-out: destination comes from the database, is counted, and gets EPN p
   try {
     const id = '0009efb3-ad6b-415b-8559-8124ee59d0ec';
     const res = fakeResponse();
-    await go(fakeRequest({s: 'recpro-store', p: id}, {'x-vercel-ip-country': 'US'}), res);
+    await go(fakeRequest({s: 'recpro-store', p: id}, {...CLICK, 'x-vercel-ip-country': 'US'}), res);
     assert.equal(res.statusCode, 302);
     assert.equal(res.headers.location, 'https://recpro.com/product/');
     assert.equal(s.calls[0].args.p_country, 'US');
@@ -197,4 +200,27 @@ test('middleware: aliases redirect to the canonical origin; logging is backgroun
     const args = logArgs(new Request('https://camperpartfinder.com/style.css'), TOKEN);
     assert.equal(args.p_kind, 'other');
   } finally { s.restore(); }
+}));
+
+test('click-out: bots, scripts and prefetches reach the product untagged; only a genuine click is tagged', () => withEnv(env, async () => {
+  const url = 'https://www.amazon.com/dp/B002XM5G70?tag=camperpartmatch-20';
+  const stub = stubRpc({cpf_go_v1: {url}});
+  try {
+    for (const headers of [
+      {'user-agent': CLICK['user-agent'], 'x-vercel-ip-country': 'BR'},
+      {'user-agent': CLICK['user-agent'], 'sec-fetch-mode': 'navigate'},
+      {...CLICK, 'sec-purpose': 'prefetch'},
+      {'user-agent': 'curl/8.4.0', 'sec-fetch-mode': 'navigate', 'sec-fetch-user': '?1'},
+    ]) {
+      const res = fakeResponse();
+      await go({query: {s: 'amazon-us', p: '00000000-0000-4000-8000-000000000001'}, headers}, res);
+      assert.equal(res.statusCode, 302);
+      assert.equal(res.headers.location, 'https://www.amazon.com/dp/B002XM5G70');
+    }
+    const real = fakeResponse();
+    await go(fakeRequest({s: 'amazon-us', p: '00000000-0000-4000-8000-000000000001'}, CLICK), real);
+    assert.equal(real.headers.location, url);
+  } finally { stub.restore(); }
+  const ebay = new URL(withoutAffiliate(withAffiliate('https://www.ebay.com/itm/1', {})));
+  for (const k of ['campid', 'mkcid', 'mkrid', 'toolid', 'mkevt']) assert.equal(ebay.searchParams.get(k), null);
 }));
