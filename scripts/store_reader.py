@@ -204,12 +204,19 @@ def extract(html_text, url, url_pattern=None):
         sku = None
     compat = table_entries(p.tables)
     # Start at the page's own "SKU:" label: menus above it can say "Recently Viewed" (Panther RV, 7 Dec 2026).
-    own = OWN_SKU_LABEL.search(text)
-    start = own.start() if own else 0
-    rel = RELATED_SECTION.search(text, start)
-    alts = list(ALT_VERSION.finditer(text, start, rel.start() if rel else len(text)))
-    if not rel:
-        alts = alts[:1]  # no related-products heading found: trust only the first line, nearest the page's own SKU
+    # Only a product page qualifies: its title names its own SKU, and a "SKU:" label carrying that SKU marks
+    # where its details start. Category pages ("Fan Motors") list many products, so they get none.
+    own = None
+    _key = lambda v: re.sub(r"[^A-Z0-9]", "", (v or "").upper())
+    if sku and name and _key(sku) and _key(sku) in _key(name):
+        own = next((m for m in OWN_SKU_LABEL.finditer(text)
+                    if text[m.end():m.end() + len(sku) + 3].strip().upper().startswith(sku.upper())), None)
+    alts = []
+    if own:
+        rel = RELATED_SECTION.search(text, own.start())
+        alts = list(ALT_VERSION.finditer(text, own.start(), rel.start() if rel else len(text)))
+        if not rel:
+            alts = alts[:1]  # no related-products heading: trust only the line nearest the page's own SKU
     for m in alts:
         entry = f"ALT|{_clean(m.group(1))}|{_clean(m.group(2))}"
         if entry not in compat:

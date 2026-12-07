@@ -148,6 +148,7 @@ class Sitemaps(unittest.TestCase):
 class RelatedProductsAltTest(unittest.TestCase):
     def test_related_products_alt_lines_ignored(self):
         html = """<html><head><title>Dometic Atwood 37021 OEM Limit Switch</title></head><body>
+<script type="application/ld+json">{"@type":"Product","name":"Dometic Atwood 37021","sku":"37021","brand":{"@type":"Brand","name":"Dometic"}}</script>
 <nav><a href="/recent">Recently Viewed</a></nav>
 <h1>Dometic Atwood 37021 OEM Furnace High Temperature Limit Switch</h1>
 <div>SKU: 37021</div><div>Alternate Aftermarket Version:</div><div>MC Enterprise 37021MC</div>
@@ -159,6 +160,12 @@ class RelatedProductsAltTest(unittest.TestCase):
         self.assertIn("ALT|MC Enterprise|37021MC", f["compat"])
         self.assertIn("ALT|NBK|20297", f["compat"])
         self.assertNotIn("ALT|MC Enterprise|31091MC", f["compat"])
+
+    def test_category_page_reads_no_alt_lines(self):
+        html = """<html><body><h1>Furnace Parts</h1>
+<div>SKU: 31091</div><div>Alternate Aftermarket Version:</div><div>MC Enterprise 31091MC</div></body></html>"""
+        f = sr.extract(html, "https://pantherrvproducts.com/furnace-parts/")
+        self.assertFalse([e for e in f["compat"] if e.startswith("ALT|")])
 
 
 if __name__ == "__main__":
