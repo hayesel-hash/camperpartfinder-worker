@@ -5116,3 +5116,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
   - Results tab: rows 1278-1281 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 603 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~03:30-03:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0330`). Checks: only
+  `michael-claude-` claims in the last 6 h (21:30 ... 03:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 02:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written (source_id left empty, as for the other held Trigano rows). Two passes (pymupdf text;
+    pdfplumber words with `use_text_flow=True`) agree on every file once private-use bullet glyphs (U+E000-U+F8FF, e.g. "X813828")
+    are stripped. **These editions also print 4- and 7-digit X codes** (X4601, X5608, X4651529, X4616024 ...): allow `X\d{4,7}` when
+    counting. All held with the Trigano X-reference question:
+    - Water and Toilets 2020 pp 001-032 (cover + printed 318-348; sha d14517ae...928b): 553 distinct (503 X6 + 32 suffixed + 18 other X).
+      Render p31 (printed 347, Fiamma Roll Tank parts) checked: Fiamma logo, Trigano "Référence" only.
+    - Same 2020 pp 033-054 (printed 349-370; sha bf091945...37ab): 354 distinct (332 + 21 suffixed + X5641). "Permet de remplacer tout
+      type de WC" / Thetford filter advice = product sentences.
+    - Rooflights and Ventilation 2020 (cover + printed 116-142; sha 7c12d174...3d06): 482 distinct (467 + 14 suffixed + X5322). Same Digue
+      -> Fiamma Vent X915858 advice and Heki NM kit X814270 as 2019 / 2022; "Réf. conditionnement" = Trigano pack codes.
+    - Water Toilet and Sanitation Chapter 09 2017 pp 001-030 (cover + printed 278-306; sha aca0fa35...4d99): 489 distinct (457 + 15
+      suffixed + 17 other X).
+  - For Michael / Larry: (unchanged) **10 `new` Trigano Service rows remain at priority 3** (~3 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1282-1285 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 599 `new`, 0 `claimed`, 6 `needs_split`.
