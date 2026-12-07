@@ -5008,3 +5008,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1258-1261 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 623 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~01:00-01:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0100`). Checks: only
+  `michael-claude-` claims in the last 6 h (19:00 ... 00:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 00:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service "Exterior Equipment and AL-KO Running Gear Chapter 2018", priority 3,
+    oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes
+    equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex;
+    pdfplumber words with `use_text_flow=True`; Ducato / Volvo XC fitment codes dropped) agree on every file. All held with the Trigano
+    X-reference question:
+    - pp 001-011 (printed 159-169, movers / steps; sha 47d9ecb4...ae48): 127 distinct (124 X + 6 digits, 3 suffixed). "réf. X811372 est
+      compatible avec les Move Control" (p5) and the other "compatible" / "remplacement" sentences name products, not number pairs.
+    - pp 012-022 (printed 170-180, mirrors / jacks / levelling / wheel accessories; sha dc0a514a...7d7b): 139 distinct (134 + X818080B + 4
+      other such as X30054807). Render p3 (printed 172): "Ecrous de vérins" Réf. Al-Ko 371.580 / 355.198 / 357.864 beside X804269 /
+      X804286 / X804272 = distributor listing (same as 2020 / 2022).
+    - pp 023-028 (printed 181-186, wheels / rims / jockey wheels; sha 9284fdc0...ec73): 128 distinct X codes; no maker number column.
+    - pp 029-033 (printed 187-191, jockey wheels / Knott coupling heads / AL-KO after-sales; sha 20739722...afaa): 68 distinct (65 + 3
+      other). Render p4 (printed 190): ETI explanation page, plate examples are images only. Braked coupling heads under the brakes hold.
+  - For Michael / Larry: (unchanged) **30 `new` Trigano Service rows remain at priority 3** (~8 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1262-1265 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 619 `new`, 0 `claimed`, 6 `needs_split`.
