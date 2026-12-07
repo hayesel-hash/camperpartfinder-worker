@@ -5641,3 +5641,46 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 531 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1350-1353 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~13:00-13:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1300`). Checks: only
+  `michael-claude-` claims in the last 6 h (07:00 ... 12:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 12:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 30S/2 / 351S / 351 ZA overrun sheets = trailer
+    coupling, not the brakes hold): **2 done, 2 held (both partly loaded), 0 skipped. 131 rows loaded, 9 new parts, 122 existing evidenced,
+    0 links; legacy-map v2: 2 rows (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged; supplied lane called
+    directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    four equal). Every row checked on a 110 dpi render; every number occurrence (147, all four sheets) re-read by tesseract (--psm 7, digits)
+    from a 400 dpi crop: 147 agree. All loaded numbers compared with existing AL-KO evidence (3 conflicts, left out below).
+    - ETI 811060 Rev B, AE VKT 70 30S/2 FEDSP KUG BLECHGEH (sha edfc9ca9...1a7f; Ghostscript 9.0): 30 of 30 agree, **held, partly loaded: 29
+      loaded, 3 new** (359760 Zahnsegment, 384698 Zugrohr geschweißt, 385745 Umlenkhebel (mit Schmiernippel u. Gabelkopf montiert) iH = 90:27).
+      Held: footnote-row rule Pos 25 385744 "Handbremshebel kpl. mit Abreißseil*" (sheet note "*ohne Zahnsegment. Zahnsegment bitte sparat
+      bestellen (Pos 26)"). **Change note B 16151 "Pos 13 war 702121, Pos 16 war 701935, Pos 26 und Pos 30 neu hinzugefügt"** (25.08.2010)
+      -> legacy-map v2 (document edfc9ca9...): evidence on 702121 -> 647287 and 701935 -> 2076810609 (both published before); additions not
+      staged. 2076810609 printed "Bolzen" here (as on 811087 / 811133 / 811174; 811116 printed "Niet - Hbrd.").
+    - ETI 811104 Rev A, AE V 351S GAS/FED KUG BIS 09/95 (sha 63170c83...f933; Ghostscript 8.54): **done: 36 loaded, 1 new** (387953
+      Zugstange). 34 rows agree in both passes; pdfplumber find_tables glued Pos 32's two-line Handbremshebel cell onto the right-hand rows,
+      so Pos 2 203313, 19 700215, 23 701566, 34 380843 were pass A only - confirmed from pdfplumber words on each row (same text as pass A),
+      the render and tesseract, and loaded (as on 811147). Held: 700130 printed as Pos 30 "Federring B12 DIN 127" and Pos 35 "Federring B12
+      DIN 137" (two names).
+    - ETI 811132 Rev A, AE V 351S GAS/FED KUG OBEN/UNTEN (sha 956a4ec3...28af9; Ghostscript 8.54): **done: 34 loaded, 0 new**; 702857 / 366900
+      pass A only, confirmed the same way. Left out after the name check: Pos 18 700140 printed "Scheibe 13 DIN 1440" (62 AL-KO rows: A13 DIN
+      125); Pos 12 701854 printed "Skt.-Mutter M14 DIN 6925-10" (DB: B14 DIN 439) and Pos 13 704067 printed "Skt.-Mutter B 14 DIN 439" (DB:
+      M14 DIN 980) - the pair looks swapped against the DB (811104 prints the same Pos with 701961 / 701549). Held: 702200 printed as Federring
+      B12 DIN 127 (Pos 30) and DIN 137 (Pos 35); 702200 not yet in the DB.
+    - ETI 811362 Rev B, Auflaufeinrichtung 351 ZA (sha d3ffd052...a066f; Excel 2010; a TRAILERPLUS logo is printed below AL-KO's own footer -
+      the numbers are AL-KO's on AL-KO's sheet): 35 of 35 agree, **held, partly loaded: 32 loaded, 5 new** (1362789 Buchse (bei AK 351; 2x),
+      1363289 Federzylinder, 647453 Zugrohr, 647456 Anschlagplatte, 703339 Federring B12). Held: Pos 15 Umlenkhebel kpl. iH = 100:30 / 100:26 /
+      100:28 649511 / 571724 / 571712 (variant lines without a base line; 571724 / 571712 already in the DB with these variants), Pos 1
+      Kugelkupplung 1224333 and Zugöse "Bestellung nach Typ" in one cell, 702823 printed at Pos 6 "Skt.-Schraube M 12x90" and Pos 12
+      "... (AK350)". Kit notes "Pos.16/17/18/21 u. 22 in Umlenkhebel kpl. enthalten" / "Pos.35 in Handbremshebel kpl. enthalten" not loaded.
+  - For Michael / Larry: (new) 811132's 701854 / 704067 nut descriptions swapped against the DB and 700140 "DIN 1440"; Federring B12 printed
+    "DIN 137" beside "DIN 127" on 811104 / 811132 (700130 / 702200); TRAILERPLUS-branded copy of 811362 treated as AL-KO's own sheet.
+    (unchanged) unbraked hub sheets in scope, hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260), footnote-row rule
+    (1210131 / 1302439; 811355 / 811640; now 811060's 385744), 701249 M12x80 vs M12x75 (811006), French-only names (811025), 692034 DIN 931
+    vs DIN 7984, braked-axle split, Trigano X-reference question, 811133's 375900 / 700193 / 702065 printings, 1251223, 380319 / 375900 /
+    2076810609 printings, 811355's 702366 / 1302225 / 1302462 and the "ab Baujahr 12/07" note, 811509's 702750 "DIN 895", 811131's 704089
+    "DIN 980".
+  - Register after the run: 527 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1354-1357 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
