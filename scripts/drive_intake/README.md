@@ -5754,3 +5754,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 519 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1362-1365 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~14:30-14:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1430`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:30 ... 14:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 13:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; four 60S/2 overrun-device sheets = coupling side):
+    **4 done, 0 held, 0 skipped. 102 rows loaded, 2 new parts, 100 existing evidenced, 0 links; legacy-map v2: 6 rows (evidence only,
+    0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`;
+    doc_sha256 written on all four. Readers unchanged (`alko_eti_sheet.py`; `alko_ersatzteilliste.py` for 811072); supplied lane called
+    directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before
+    publishing (all four equal). Every row checked on a 110 dpi render; every loaded number occurrence (104) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: 104 agree. All numbers compared with existing AL-KO evidence (1 conflict, left out below).
+    - ETI 811072, Auflaufeinrichtung 60 S/2 V- und VKT-Ausführung (old "Ersatzteilliste" layout, created 05.04.93, last change 05.07.95;
+      sha b9297660...0d74; Ghostscript 9.07): 27 of 27 lines agree, **done: 25 loaded, 1 new** (573480 Umlenkhebel iH = 90:23; 90:27 is
+      384760). Left out: 700645 printed twice (Pos 11 "Skt.-Mutter M12 DIN 6925-8", Pos 22 "Skt.- Mutter ...": the reader holds two
+      printings; 27 AL-KO rows already). The change note "Pos 20A entfällt, Pos 17 entfällt" gives no old numbers. This is the sheet named in
+      811073's footer "811072_de".
+    - ETI 811148 Rev B, AE V/VKT 60S/2 FED KUG/AKS BIS 09/96 (sha b0466431...917f; Ghostscript 9.0): 27 of 27 agree, **done: 25 loaded, 0 new**.
+      Left out: 704065 printed with two names (Pos 12 "6kt Mutter M12 A3C", Pos 29 "6kt Mutter M12 DIN 980-V-8 A3C"). Change note B 16151
+      (23.08.2010) "Pos 13 war 702121, Pos 16 war 701935, Pos 25 war 354001, Pos 30 neu hinzugefügt" -> legacy-map v2 (document b0466431...):
+      3 evidence rows, all pairs published before.
+    - ETI 811173 Rev B, AE V/VKT 60S/2 FEDSP KUG/AKS (sha 449d632c...c59; Ghostscript 9.0): 28 of 28 agree (704065 at Pos 12 and 29, same
+      name, loaded once), **done: 27 loaded, 0 new**. Change note B 16151 (24.08.2010), same text -> legacy-map v2 (document 449d632c...):
+      3 evidence rows, 0 new claims.
+    - ETI 811171 Rev A, OD V/VKT 60S/2 GAS SP COUPL/AKS (English; sha 81d030c9...b99e; Ghostscript 8.54): 26 of 26 agree, **done: 25 loaded,
+      1 new** (626673 bell crank iH = 90:23). Left out: Item 5 705140 printed "BOLT HEX M10x55 A3C" (7 AL-KO rows: M10x50; same printing as
+      811287).
+  - For Michael / Larry: (new) 811171's 705140 "M10x55" (second sheet after 811287); 811148's 704065 printed both "M12 A3C" and
+    "M12 DIN 980-V-8 A3C". (unchanged) hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule,
+    hub PCD-variant cells without a base line, 811241's 1369673 / 1369677, and the per-sheet printing questions in the 13:30 and 14:00 notes.
+  - Register after the run: 515 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1366-1369 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
