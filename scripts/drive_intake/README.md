@@ -5178,3 +5178,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
   - Results tab: rows 1290-1293 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 591 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~05:00-05:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0500`). Checks: only
+  `michael-claude-` claims in the last 6 h (23:00 ... 04:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 04:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; 2 Trigano Service priority 3 + 2 AL-KO priority 50, all oem_parts_list): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written (source_id left empty: no source created).
+    - ETI 811409 Rev A Radbremse 2361 Bausatz (1 p; sha 64634bf7...b87f): wheel-brake sheet -> standing brakes hold (message 191).
+    - ETI 811652 Rev A Radbremse 2361 wasserdicht (1 p; sha 8a24146b...3cb8): wheel-brake sheet with wheel bolts 2081670018 / 2081670020 on
+      it -> standing brakes hold; the bolt rows are the same scope question as ETI 811661 and were not split out.
+    - Trigano Service Workshop Repair and Numbered Caravan Body Profiles 2022 pp 001-033 (index 51 + printed 52-83; sha 8ee7e1b1...c17b):
+      536 distinct (439 X6 + 97 suffixed), pymupdf and pdfplumber passes agree. Render p2 (printed 52, Tôles de pavillon) checked.
+      Sikaflex / Teroson named as products, no maker numbers -> Trigano X-reference question.
+    - Same chapter pp 034-038 (printed 84-88, care products; sha b4422be8...ec70d): 47 distinct. Passes agree on 46; the text layer gives
+      "X82119" + a broken glyph for one code (pdfplumber drops it) - render of p1 shows **X821198** (Nettoyant inox 250 ml). Allow for broken
+      final-digit glyphs in this edition. Held with the X-reference question.
+  - For Michael / Larry: **the last 2 `new` Trigano Service priority-3 rows are now handled** (all held with the X-reference question).
+    Next runs reach the priority-50 queue (AL-KO ETIs, Polar, MPK, Fiamma, Knott ...), where brake-titled AL-KO rows can only be held.
+    Other open items unchanged (footnote-row rule, braked-axle split, hydraulic overrun devices, Trigano X-reference question).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
+  - Results tab: rows 1294-1297 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 587 `new`, 0 `claimed`, 6 `needs_split`.
