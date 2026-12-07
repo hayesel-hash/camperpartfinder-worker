@@ -5817,3 +5817,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 511 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1370-1373 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~18:30-18:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1830`). Checks: only
+  `michael-claude-` claims in the last 6 h (12:30 ... 16:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 16:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; four unbraked hub sheets): **1 done, 3 held (partly
+    loaded), 0 skipped. 28 rows loaded, 11 new parts, 17 existing evidenced, 0 links; legacy-map v2: 2 rows, 1 new claim (AL-KO 605119 ->
+    1368305 Achsstummel).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`;
+    doc_sha256 written on all four. Reader unchanged (`alko_eti_sheet.py`); supplied lane called directly (source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    four equal). Every row checked on a 110 dpi render; every number occurrence (45, incl. held and left-out, plus the change-note numbers)
+    re-read by tesseract (--psm 7, digits) from a 400 dpi crop: all agree. All numbers compared with existing AL-KO evidence (1 conflict, below).
+    - ETI 811302 Rev A, Nabe 650 kg (Radlast) Achstype 1300 kg (sha 10496191...3683; Ghostscript 8.61): 15 of 15 agree, **done: 14 loaded,
+      6 new** (hubs "Nabe gebohrt" 357723 98x4 / 357724 100x4 / 357741 112x5 M12x1,5, 1303691 114,3x5, 1310922 130x4 M14x1,5; 2388750003
+      Abdeckscheibe). Left out: Pos 7 700764 printed "Lager KM 11949/910" (2 existing AL-KO rows: "LM 11949/910" / "LM 11949 / LM 11910").
+    - ETI 811484 Rev C, NABE 650 KG / UNIT-LAGER 34 (sha a1256252...e519; Excel 2010): 4 of 4 unheld lines agree, **held, partly loaded:
+      4 loaded, 2 new** (1368305 Achsstummel 2051 bis 1300 kg, 1360225 Prallschutz). Held: Pos 1 704096 and Pos 6 581200 (** ** footnote
+      rule), Pos 5 hubs NABE KOMPLETT MIT LAGER 1360714 / 1360243 / 1360242 plus ET-SET 1224801 in one cell. Change note C 16511
+      (18.04.2011) "Pos. 3 : 1368305 war 605119" -> legacy-map v2 (document a1256252...): 1 row, **1 new claim** (605119 loaded from 811618).
+    - ETI 811516 Rev B, NABE KPL MONT 650 UNITLAGER 34 WASSERDICHT (sha 887121f1...542c; Ghostscript 8.61): 6 of 6 unheld lines agree,
+      **held, partly loaded: 6 loaded, 0 new**. Held: Pos 5 hubs NABE GEBOHRT 98x4 1360483 / 100X4 1360241 / "GEBORHT" 112X5 1360039 plus
+      ET-SET COMPACTLAGER 1224802 in one cell (each hub has its own name line here; the reader holds the cell because of the ET-SET sub-row).
+      Change note B 16511 (09.08.2011) same pair -> legacy-map v2 (document 887121f1...): 1 evidence row, 0 new claims.
+    - ETI 811627 Rev A, NABE 750 KG / UNIT-LAGER 39 (sha 7eea070a...0cf; Excel 2010): 4 of 4 unheld lines agree, **held, partly loaded:
+      4 loaded, 3 new** (1368362 Distanzscheibe, 1368304 Achsstummel bis 1500 kg, 1367102 Prallschutz Ø50). Held: Pos 1 704096 / Pos 6 581200
+      (** **), Pos 5 hub 1367101 with ET-SET 1224803 in one cell.
+  - For Michael / Larry: (new) 811302's 700764 "KM 11949/910" vs existing "LM"; hub + ET-SET cells on 811484 / 811516 / 811627 (same shape as
+    811618; 811516's hubs have one name line each and could be read by a reader change). (unchanged) unbraked hub sheets in scope (all four
+    loaded on that reading), hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule, hub PCD-variant
+    cells without a base line, 811241's 1369673 / 1369677, and the per-sheet printing questions in the 13:30, 14:00, 14:30 and 16:30 notes.
+  - Register after the run: 507 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1374-1377 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+    Column F here holds rows held, as its header says; the 7 Dec 13:30-16:30 rows (e.g. 1366-1373) appear to carry new-part counts in F.
