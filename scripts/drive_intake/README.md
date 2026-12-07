@@ -5849,3 +5849,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1374-1377 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
     Column F here holds rows held, as its header says; the 7 Dec 13:30-16:30 rows (e.g. 1366-1373) appear to carry new-part counts in F.
+- 7 Dec ~20:30-20:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-2030`). Checks: only
+  `michael-claude-` claims in the last 6 h (14:30 ... 18:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 18:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three 90 S/3 overrun devices, one unbraked hub):
+    **3 done, 1 held (partly loaded), 0 skipped. 92 rows loaded, 5 new parts, 87 existing evidenced, 0 links; legacy-map v2: 6 rows
+    (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Reader unchanged (`alko_eti_sheet.py`); supplied lane called directly (source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    four equal). Every row checked on a 110 dpi render; every number occurrence (98, incl. held and left-out) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: all agree. All numbers compared with existing AL-KO evidence (2 conflicts, below).
+    - ETI 811118 Rev B, AE V 90S/3 FEDSP KUG/AKS BIS 09/96 (sha eb70f593...a6a7; Ghostscript 9.0): 34 of 34 agree, **done: 33 loaded, 1 new**
+      (702491 6kt Schraube M12x80 DIN 931). Left out: Pos 32.4 700127 printed "6kt Schraube M8x65 DIN 931" (33 existing AL-KO rows, incl.
+      the twin sheet 811065 Pos 35, give the M8x65 screw as 701127; 700127 has no other evidence). Change note B 16151 (23.08.2010) "Pos 13
+      war 702121, Pos 16 war 701935, Pos 25 war 354001, Pos 30 neu hinzugefügt" -> legacy-map v2 (document eb70f593...): 3 evidence rows.
+    - ETI 811412 Rev A, NABE 800KG RADLAST (unbraked hub; sha bee3e0cb...5ad1; Ghostscript 8.54): 12 of 12 agree, **done: 11 loaded, 4 new**
+      (357722 NABE 112X5, 700260 LAGER 32005 X DIN720, 703437 SCHEIBE B23 DIN125, 700118 KRONENMUTTER M22X1,5 DIN 937). Left out: Pos 1
+      1310922 printed "NABE 1130X5" (the 811302 row says "Nabe gebohrt - 130x4/ M14x1,5").
+    - ETI 811466 Rev A, AUFLAUFEINRICHTUNG V 90 S/3 MIT AK160 UND GASFEDER (sha bf37430d...7b62; Excel 2010): 15 of 15 unheld lines agree,
+      **held, partly loaded: 15 loaded, 0 new**. Held (footnote-row rule): Pos 2 702750 / Pos 11 375724 (** **, one-time-use nuts), Pos 5
+      ET-SET 1210678 (**, ream bushes after fitting). Pos 12 Gehäuse (*) has no number.
+    - ETI 811065 Rev B, AE V/VKT 90S/3 KUG/AKS BIS 03/97 (sha e691bb6f...5dba; Ghostscript 9.0): 33 of 33 agree, **done: 33 loaded, 0 new**
+      ("Abeißseil mit Haken" kept as printed). Change note B 16151 (25.08.2010), same pairs, "Pos 36 neu hinzugefügt" -> legacy-map v2
+      (document e691bb6f...): 3 evidence rows.
+  - For Michael / Larry: (new) 811118's 700127 vs 701127 for the M8x65 screw; 811412's 1310922 "NABE 1130X5". (unchanged) footnote-row rule
+    (now also 811466), hub + ET-SET cells (811484 / 811516 / 811618 / 811627), unbraked hub sheets in scope (811412 loaded on that reading),
+    hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), 811241's 1369673 / 1369677, and the per-sheet printing
+    questions in the 13:30 ... 18:30 notes.
+  - Register after the run: 503 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1378-1381 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
