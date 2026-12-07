@@ -84,3 +84,6 @@ begin
     'parts', coalesce(v_parts, '[]'::jsonb), 'suggestions', coalesce(v_suggest, '[]'::jsonb),
     'matches', coalesce(v_matches, '[]'::jsonb));
 end $function$;
+
+-- 7 Dec 2026 evening: migration cpf_search_match_total adds "match_total" (count of all word matches, same filter as matches)
+-- to public.cpf_search_v1 output.

@@ -305,7 +305,7 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + '<meta name="robots" content="' + esc(robots) + '">'
     + (canonical ? '<link rel="canonical" href="' + esc(canonical) + '">' : '')
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207b">'
+    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207c">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
     + '</head><body class="light"><header>' + LOGO + '<a class="hsearch" href="/">Search parts</a></header>'
@@ -445,8 +445,8 @@ export function chatgptPrompt(query) {
   return q ? 'I’m looking for a camper or motorhome part. I searched ' + ORIGIN.replace('https://', '') + ' for “' + q + '”. ' + CHATGPT_PROMPT : CHATGPT_PROMPT;
 }
 export function chatgptHelp(query) {
-  return '<p class="notice photo-help">Have a photo of the part? <a class="photo-search" href="https://chatgpt.com/?q=' + encodeURIComponent(chatgptPrompt(query))
-    + '" target="_blank" rel="noopener noreferrer">ChatGPT photo search</a> <span class="photo-note">Opens ChatGPT in a new tab with the request filled in. Attach your photo there and it will look for the part on ' + SITE + '.</span></p>';
+  return '<div class="photo-help"><p class="photo-q">Got a photo of the part?</p><a class="photo-search" href="https://chatgpt.com/?q=' + encodeURIComponent(chatgptPrompt(query))
+    + '" target="_blank" rel="noopener noreferrer">ChatGPT photo search</a> <p class="photo-note">Opens ChatGPT with your search filled in. Attach the photo and send.</p></div>';
 }
 
 // --- Search results (server-rendered; never indexed) -----------------------------------------------------
@@ -466,10 +466,13 @@ export function renderSearchPage(data, query) {
   const matches = (data.matches || []).filter((s) => s && s.number);
   if (!parts.length && matches.length) {
     // Word search (7 Dec 2026): no part has this exact number, but parts match the words typed.
-    body += '<p class="muted">No part number matches “' + esc(q) + '” exactly. These parts match your words:</p><ul class="part-list">'
-      + matches.map((s) => '<li>' + partLink(s) + '</li>').join('') + '</ul>'
-      + '<p class="muted small">Check the number on your old part, its label or the appliance manual before buying.</p>'
-      + chatgptHelp(q);
+    const total = Number.isInteger(data.match_total) && data.match_total >= matches.length ? data.match_total : matches.length;
+    body += '<p class="muted">No part number matches “' + esc(q) + '” exactly.</p>'
+      + '<h2 class="match-count">' + esc(plural(total, 'part matches', 'parts match')) + ' your words</h2>'
+      + (total > matches.length ? '<p class="muted small">Showing the best ' + matches.length + '. Add a model or appliance name to narrow it down.</p>' : '')
+      + chatgptHelp(q)
+      + '<ul class="part-list">' + matches.map((s) => '<li>' + partLink(s) + '</li>').join('') + '</ul>'
+      + '<p class="muted small">Check the number on your old part, its label or the appliance manual before buying.</p>';
   } else if (!parts.length) {
     body += '<p class="notice">Nothing matches <b>' + esc(q) + '</b> yet. Try the part number from the old part or its manual, or fewer words. We record unmatched searches to decide which catalogues to add next.</p>' + chatgptHelp(q);
     const sug = (data.suggestions || []).filter((s) => s && s.number);

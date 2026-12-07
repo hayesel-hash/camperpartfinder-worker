@@ -195,11 +195,13 @@ test('HTML escaping of database text', () => {
 });
 
 test('search page: word matches when no part number matches exactly', () => {
-  const data = {query: 'truma heater', parts: [], suggestions: [], matches: [
+  const data = {query: 'truma heater', parts: [], suggestions: [], match_total: 9, matches: [
     {manufacturer: 'Truma', number: '30402-02', name: 'Ultraheat additional electric heater', page_url: '/parts/truma/30402-02/'},
     {manufacturer: 'Truma', number: '<b>x', name: null, page_url: null}]};
   const html = renderSearchPage(data, 'truma heater');
-  assert.match(html, /These parts match your words/);
+  assert.match(html, /9 parts match your words/);
+  assert.match(html, /Showing the best 2\./);
+  assert.ok(html.indexOf('photo-help') < html.indexOf('part-list'), 'ChatGPT box sits above the list');
   assert.match(html, /<a href="\/parts\/truma\/30402-02\/">Truma 30402-02<\/a> · Ultraheat additional electric heater/);
   assert.match(html, /<a href="\/search\/\?part=%3Cb%3Ex">Truma &lt;b&gt;x<\/a>/);
   assert.doesNotMatch(html, /Nothing matches/);
