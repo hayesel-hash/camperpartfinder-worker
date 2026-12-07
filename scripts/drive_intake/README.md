@@ -5353,3 +5353,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 567 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1314-1317 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~08:30-08:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0830`). Checks: only
+  `michael-claude-` claims in the last 6 h (02:30 ... 08:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 07:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S overrun devices): **0 done, 4 held (2 partly
+    loaded), 0 skipped. 46 rows loaded, 2 new parts, 44 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal
+    to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader unchanged (`alko_eti_sheet.py`);
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for both loaded files. Every loaded row checked on a 110 dpi
+    render; every number occurrence (48) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; every number compared with
+    existing AL-KO evidence. Overrun devices treated as trailer coupling, not the brakes hold (mechanical ones only).
+    - ETI 811448 Rev A, AUFLAUFEINRICHTUNG 251 S / AKS 3004 (sha 6dea0089...4e6c): 21 of 21 agree, **held, partly loaded: 20 loaded, 1 new**
+      (647571 DISTANZBUCHSE). **Held (name conflict):** 692034 printed "SCHRAUBE 6KT M12X75 DIN 931"; existing AL-KO evidence calls it a
+      DIN 7984 / Zylinderkopfschraube M12x75 / M12X78 (same treatment as 703340 on 811129). Pos 1 AKS 3004 (nach Typ), Pos 10 Gehäuse (*):
+      no number.
+    - ETI 811115 Rev A, AE V 251S GASFED GU KUG OBEN (sha 7943bdfa...388e): 27 of 27 agree (700645 at Pos 3 and 17, same name), **held, partly
+      loaded: 26 loaded, 1 new** (574911 Zugrohr). Held: Pos 19 Umlenkhebel kpl. UNI 380487 / 380489 / 380490 (three numbers, no variant
+      lines, as on 811114). "Schneidschraube A8x20 DIN 7613" and "Abreißseil mit Hakenl" kept as printed.
+    - ETI 811332 Rev A, Auflaufeinrichtung 251 S HYD. / VKT 100 (sha 4f29845a...fec1): **held, nothing loaded**. Hydraulic overrun device
+      around Hydraulikzylinder 1311411, same open scope question as 811535 / 811622. `alko_eti_sheet.py` reads it (25 of 25 agree), so it can
+      be loaded once ruled coupling side.
+    - ETI 811025 "Ersatzteilliste für 811025" (sha d3d62d44...c736): 2-page print of AL-KO's online parts catalogue (etk.al-ko.com, 26.01.2018),
+      French names only (POS / Artikelnummer / Name). **Held, nothing loaded:** no reader for this web-print layout, and all 22 numbers are
+      already evidenced, so it could add French names only (no new parts). Also: Pos 15 prints 380525 / 380526 / 380527 all as "LEVIER DE
+      RENVOI"; Pos 9 / 21 print the number as the name (701959, 700312).
+  - For Michael / Larry: (new) are French-only names from AL-KO's online-catalogue prints wanted as evidence (811025; no new parts)? 692034
+    DIN 931 vs DIN 7984 name conflict. (unchanged) hydraulic overrun scope (811535 / 811622, now 811332), unbraked hub sheets, footnote-row
+    rule, braked-axle split, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Register after the run: 563 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1318-1321 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
