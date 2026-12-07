@@ -40,6 +40,7 @@ COMPAT = re.compile(r"[^.!?\n]*\b(?:compatible with|replaces|replacement for|dir
 # Only the page's own product counts, so ALT lines are read from the text before the first
 # related-products heading (Panther RV, 6 Dec 2026: 10 of 12 first claims came from that section).
 RELATED_SECTION = re.compile(r"\b(Related\s+Products|You\s+May\s+Also\s+Like|Customers\s+Also\s+(?:Viewed|Bought)|Frequently\s+Bought\s+Together|Recently\s+Viewed|Similar\s+Products|Other\s+Products)\b", re.I)
+OWN_SKU_LABEL = re.compile(r"\bSKU\s*:", re.I)
 ALT_VERSION = re.compile(r"Alternate\s+Aftermarket\s+Version\s*:?\s*([A-Za-z][A-Za-z&'.-]*(?:\s+[A-Za-z][A-Za-z&'.-]*){0,3})\s+([A-Za-z0-9][A-Za-z0-9./-]{2,39})\b", re.I)
 
 
@@ -202,8 +203,11 @@ def extract(html_text, url, url_pattern=None):
         note = f"page SKU {sku} differs from URL SKU {url_sku}"
         sku = None
     compat = table_entries(p.tables)
-    rel = RELATED_SECTION.search(text)
-    alts = list(ALT_VERSION.finditer(text[:rel.start()] if rel else text))
+    # Start at the page's own "SKU:" label: menus above it can say "Recently Viewed" (Panther RV, 7 Dec 2026).
+    own = OWN_SKU_LABEL.search(text)
+    start = own.start() if own else 0
+    rel = RELATED_SECTION.search(text, start)
+    alts = list(ALT_VERSION.finditer(text, start, rel.start() if rel else len(text)))
     if not rel:
         alts = alts[:1]  # no related-products heading found: trust only the first line, nearest the page's own SKU
     for m in alts:

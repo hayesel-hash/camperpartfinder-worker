@@ -148,6 +148,7 @@ class Sitemaps(unittest.TestCase):
 class RelatedProductsAltTest(unittest.TestCase):
     def test_related_products_alt_lines_ignored(self):
         html = """<html><head><title>Dometic Atwood 37021 OEM Limit Switch</title></head><body>
+<nav><a href="/recent">Recently Viewed</a></nav>
 <h1>Dometic Atwood 37021 OEM Furnace High Temperature Limit Switch</h1>
 <div>SKU: 37021</div><div>Alternate Aftermarket Version:</div><div>MC Enterprise 37021MC</div>
 <div>Other Alternate Aftermarket Version:</div><div>NBK 20297</div>
