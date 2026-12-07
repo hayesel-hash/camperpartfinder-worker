@@ -5053,3 +5053,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1266-1269 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 615 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~02:00-02:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0200`). Checks: only
+  `michael-claude-` claims in the last 6 h (20:00 ... 01:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 01:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service "Heating / Water Heaters / Air Conditioning" chapters, priority 3,
+    oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes
+    equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex;
+    pdfplumber words with `use_text_flow=True`; Ducato / Volvo XC fitment codes dropped) agree on every file. These chapters have only
+    the Trigano "Référence" column (no "Réf. Truma" or other maker column); Truma / Webasto / Alde / Dometic appear as product names and
+    fitment ("compatible avec les gaines type Truma", "remplacés par une nouvelle génération" = product sentences, no number pairs).
+    All held with the Trigano X-reference question:
+    - Legacy 2014 (30 pp, printed 335-364; sha 93fb8581...b229): 484 distinct X codes.
+    - Chapter 11 2017 (28 pp, printed 343-370; sha 213aa9dc...9ca3): 484 distinct X codes.
+    - 2019 (32 pp, printed 381-412; sha e0fd0c9b...a494): 488 distinct X codes. Render p14 (printed 394, Truma ducting / clamps / vents)
+      checked. One maker-looking number inside a description (p25 Vaillant spares: "Bouchon de vidange 01-0050" beside X805088) - kept
+      as printed, not loaded.
+    - 2020 (32 pp, printed 389-420; sha 6e374705...3100): 469 distinct X codes.
+  - For Michael / Larry: (unchanged) **22 `new` Trigano Service rows remain at priority 3** (~6 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1270-1273 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 611 `new`, 0 `claimed`, 6 `needs_split`.
