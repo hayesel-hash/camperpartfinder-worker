@@ -5879,3 +5879,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 503 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1378-1381 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~22:30-22:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-2230`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:30 ... 20:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 20:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three old-layout 90 S/3 overrun devices, one unbraked
+    hub): **2 done, 2 held (partly loaded), 0 skipped. 82 rows loaded, 3 new parts, 79 existing evidenced, 0 links; no change notes, no
+    legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`;
+    doc_sha256 written on all four. Readers unchanged (`alko_ersatzteilliste.py` for the three "Ersatzteilliste" sheets, `alko_eti_sheet.py`
+    for 811628); supplied lane called directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local
+    row files by md5 per document before publishing (all four equal). Every row checked on a 110 dpi render; every number occurrence (102,
+    incl. held and unread) re-read by tesseract from a 400 dpi crop: all agree (205 317 03 on 811101 needed --psm 8: the --psm 7 crop
+    caught the neighbouring lines). All numbers compared with existing AL-KO evidence: no conflicts.
+    - ETI 811121, Auflaufeinrichtung 90 S/3 V- Ausf. mit Federzylinder Unteneinbau (Erstelldatum 10.10.94; sha 5e1137c4...f796; Ghostscript
+      9.07): 27 of 27 agree, **held, partly loaded: 27 loaded, 0 new**. Neither pass reads the Pos 32 Klemmschelle block (32.1 205 318 02,
+      32.2 354 248 / 205 317 03, 32.3 700 140, 32.4 701 127, 32.5 700643): it sits below a vertical gap > 15 pt after Pos 29, which ends the
+      reader's right half. All six numbers already have AL-KO evidence (811101 / 811062 print the same block as Pos 24.x and are read).
+      A reader change (keep going after a gap when the next line starts with a Pos token) would pick it up; not made in this run.
+    - ETI 811101, Auflaufeinrichtung 90S/3/ V-Ausführung Abreißseil 950 lg. (Erstelldatum 11.05.93; sha 6f825732...7152): 26 of 26 agree,
+      **done: 24 loaded, 0 new**. Reader held 700645 (printed twice, Pos 11 "Skt.-Mutter M12 DIN 6925-8" / Pos 22 "Skt.- Mutter M12 ...").
+    - ETI 811062, Auflaufeinrichtung 90 S/3 V- und VKT -Ausführung (Erstelldatum 01.02.93; sha 9b858403...7913): 26 of 26 agree, **done:
+      24 loaded, 0 new**. Same 700645 hold.
+    - ETI 811628 Rev A, NABE 900 KG / UNIT-LAGER 42 (unbraked hub; sha 2147a316...da54; Ghostscript 8.61): 7 of 7 agree, **held, partly
+      loaded: 7 loaded, 3 new** (1367166 DISTANZSCHEIBE, 1368306 ACHSSTUMMEL GEDREHT, 1367161 PRALLSCHUTZ D56). Held: Pos 6 hubs NABE
+      GEBOHRT 112x5 1367157 / 139,7x5 1368875 plus ET-SET COMPACTLAGER 1224805 in one cell (same shape as 811516: one name line per hub).
+  - For Michael / Larry: (new) 811121's unread Pos 32 block (reader gap rule; nothing wrong was loaded). (unchanged) hub + ET-SET cells
+    (now also 811628), footnote-row rule, unbraked hub sheets in scope (811628 loaded on that reading), hydraulic overrun scope (811535 /
+    811622 / 811332 / 811275 / 811260 / 811579), 811241's 1369673 / 1369677, 811118's 700127 vs 701127, 811412's "NABE 1130X5", 811302's
+    "KM 11949/910", and the per-sheet printing questions in the 13:30 ... 20:30 notes.
+  - Register after the run: 499 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1382-1385 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
