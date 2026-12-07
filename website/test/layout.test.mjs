@@ -96,12 +96,13 @@ test('original offers lead and each replacement row has at most one eBay listing
   const html = renderPartPage(page([a, duplicate, alt(4), kit], {listings: [ebay(1), amazon]}), 'grote', '41160');
   const original = html.match(/<section class="buy-box original-shop product-card">.*?<\/section>/s)[0];
   const buttons = original.match(/<div class="part-offers">.*?<\/div>/s)[0]; // the photo links to eBay too; button order is what matters
-  assert.ok(buttons.indexOf('/go/amazon-uk/') < buttons.indexOf('/go/ebay-us/'));
+  // An Amazon listing without a verified ASIN gets no button at all (exact product pages only).
+  assert.doesNotMatch(html, /\/go\/amazon-uk\//);
+  assert.match(buttons, /\/go\/ebay-us\//);
   assert.ok(html.indexOf(original) < html.indexOf('<h2>2 direct replacements</h2>'));
   const priced = html.match(/<article class="alt part-row"><div><div class="alt-head"><span class="tier">Manufacturer supersession<\/span>.*?<\/article>/s)[0];
   assert.match(priced, /\/go\/ebay-us\/00000000-0000-4000-8000-000000000003\/[^>]*><img src="https:\/\/i\.ebayimg\.com\/images\/g\/x\/s-l225\.jpg"/);
   assert.match(priced, /<b>\$17\.00<\/b>/);
-  assert.ok(priced.indexOf('/go/ebay-us/') < priced.indexOf('/go/amazon-uk/'));
   assert.doesNotMatch(priced, /\/go\/ebay-uk\/|£8\.00/);
   assert.equal((html.match(/<h3>Truck-Lite TL3<\/h3>/g) || []).length, 1);
   assert.match(html, /<h3>Truck-Lite TL4<\/h3>/);
@@ -126,12 +127,20 @@ test('database Amazon offers render exact US links and use only the configured C
   assert.doesNotMatch(direct, /boatpartmatch-20|As an Amazon Associate/);
 });
 
-test('product card: a part with no eBay photo shows a placeholder, no price, and a plain Amazon text button', () => {
+test('product card: a part with no eBay photo shows a placeholder, no price, and the official Amazon badge', () => {
   const amazon = {store: 'amazon-us', host: 'www.amazon.com', asin: 'B000000001', checked_at: '2026-12-03T17:00:00Z'};
   const html = renderPartPage(page([alt(3, 'Truck-Lite')], {listings: [amazon]}), 'grote', '41160', 'example-camper-20');
   const card = html.match(/<section class="buy-box original-shop product-card">.*?<\/section>/s)[0];
   assert.match(card, /<div class="pc-img placeholder" aria-hidden="true"><svg/);
-  assert.doesNotMatch(card, /pc-price|<img /);
-  assert.match(card, />Buy on Amazon US<\/a>/);
-  assert.doesNotMatch(card, /media-amazon|amazon[^"]*\.(png|svg|jpg)/i);
+  assert.doesNotMatch(card, /pc-price/);
+  assert.match(card, /<a class="btn amazon" href="\/go\/amazon-us\/[^"]+\/\?a=B000000001"[^>]*><img src="https:\/\/assets\.ads\.amazon\.com\/is\/image\/amazonads\/available-at-amazon-[^"]*" alt="Available at Amazon"/);
+  assert.doesNotMatch(card, /media-amazon|m\.media-amazon|Buy on Amazon US/);
+});
+
+test('no Amazon button without a verified ASIN, wherever the listing comes from', () => {
+  const noAsin = {store: 'amazon-us', host: 'www.amazon.com', checked_at: '2026-12-03T17:00:00Z'};
+  const badAsin = {...noAsin, asin: 'not-an-asin'};
+  const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [badAsin]})], {listings: [noAsin]}), 'grote', '41160', 'example-camper-20');
+  const main = html.match(/<main.*<\/main>/s)[0]; // the page script mentions /go/amazon/ for click tracking only
+  assert.doesNotMatch(main, /\/go\/amazon|amazon\.com\/(dp|s)|Available at Amazon|As an Amazon Associate/);
 });
