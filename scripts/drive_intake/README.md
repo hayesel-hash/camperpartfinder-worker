@@ -5138,3 +5138,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1282-1285 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 599 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~04:00-04:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0400`). Checks: only
+  `michael-claude-` claims in the last 6 h (22:00 ... 03:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 03:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1` (column `sha256` there); doc_sha256 written (source_id left empty, as for the other held Trigano rows). Two
+    passes (pymupdf text; pdfplumber words with `use_text_flow=True`) agree on every file once pdfplumber's glued bullet letters
+    ("uX915342", "XX913357", "btX804912S") and trailing punctuation ("X804011." in a sentence) are stripped. All held with the Trigano
+    X-reference question:
+    - Water Toilet and Sanitation Chapter 09 2018 pp 001-008 (printed 307-314; sha 2421e4d3...7dea): 100 distinct (93 X6 + 2 suffixed + 5 other X).
+    - Same 2018 pp 009-016 (printed 315-322; sha f306aaa0...34d7): 116 distinct (109 + 5 suffixed + 2 other). "Type Reich Keramik Twist"
+      = product type, no Reich numbers.
+    - Same 2018 pp 017-024 (printed 323-330; sha d90be8e0...bab6): 143 distinct (130 + 10 suffixed + 3 other).
+    - Chapter 09 2017 pp 031-052 (printed 307-328; sha 4419e4b9...688a): 351 distinct (326 + 23 suffixed + 2 other). Render p13 (printed
+      319, Thetford C2-C3-C4 / Fiamma Bi-Pot spares) checked: maker logos only, Trigano "Référence" only.
+  - For Michael / Larry: (unchanged) **6 `new` Trigano Service rows remain at priority 3** (~2 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: 30 passed.
+  - Results tab: rows 1286-1289 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`, read back.
+  - Register after the run: 595 `new`, 0 `claimed`, 6 `needs_split`.
