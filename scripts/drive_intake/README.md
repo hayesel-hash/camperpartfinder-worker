@@ -4482,7 +4482,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     - Open for Michael / Larry (unchanged): the footnote-row rule (702750 / 1210131 again on all four sheets - every one of these Excel ETI
       sheets closes as held only because of them), the two-names-on-one-sheet rule, and fastener sizes that differ between two AL-KO sheets.
   - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
-    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Register after the run: 707 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1174-1177 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
 - 6 Dec ~14:30-14:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1430`). Checks: only
@@ -5029,3 +5029,27 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1262-1265 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 619 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~01:30-01:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0130`). Checks: only
+  `michael-claude-` claims in the last 6 h (19:30 ... 01:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 00:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service exterior chapters, priority 3, oem_parts_list): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex; pdfplumber words with
+    `use_text_flow=True`; Ducato / Volvo XC fitment codes dropped) agree on every file. New pitfall in the 2017 edition: pdfplumber glues
+    the numbered-circle / bullet glyphs to the code ("uX817848", "atX804531", "XX817971"); strip one or two leading letters before an
+    X-code before comparing (render p32 checked). All held with the Trigano X-reference question:
+    - Exterior Equipment and Running Gear 2019 pp 001-029 (printed 161-189; sha a089642f...b01e): 426 distinct (418 X + 6 digits, 8 other).
+      Render p14 (printed 174): "Ecrous de vérins" Réf. Al-Ko beside X codes = distributor listing; "remplacer" / "compatible" sentences
+      name products, not number pairs.
+    - Same 2019 pp 030-044 (printed 190-204; sha 2a68183c...a2a2): 243 distinct (226 + 14 other incl. XV codes + ETI 811342 / 811426 /
+      811431). "Réf. Al-Ko" columns = distributor listing; dampers / drums / shoes under the brakes hold.
+    - Exterior Equipment, Movers and Running Gear 2017 pp 001-040 (printed 145-184; sha 92188f00...a952): 649 distinct (624 + 22 other + 3
+      ETI digits). Render p32 (printed 176): AKS spares Réf. Al-Ko (1.220.755 etc.; one combination cell "690.243+690.244") = distributor
+      listing; brake parts under the brakes hold.
+    - Exterior Equipment and AL-KO Running Gear Chapter 2018 pp 034-044 (printed 192-202; sha c76bc76e...f3f8): 200 distinct (186 + 11
+      other + 3 ETI digits). "Réf. Al-Ko" columns pp 3-11 = distributor listing; dampers / drums / shoes under the brakes hold.
+  - For Michael / Larry: (unchanged) **26 `new` Trigano Service rows remain at priority 3** (~7 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1266-1269 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 615 `new`, 0 `claimed`, 6 `needs_split`.
