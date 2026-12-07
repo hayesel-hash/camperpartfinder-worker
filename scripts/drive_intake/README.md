@@ -5310,3 +5310,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 571 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1310-1313 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~07:30-07:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0730`). Checks: only
+  `michael-claude-` claims in the last 6 h (01:30 ... 07:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 06:45 UTC (Michael's folder and the RV Parts Finder root).
+  - **Claimed 0, nothing processed.** `claim_drive_intake_v2('michael-claude-2026-12-07-0730', 4)` was refused four times before it reached
+    the database: the session's auto-mode safety check returned no verdict ("The server-side auto mode classifier gave no verdict
+    (error)"), a transient tool-permission failure, not a database error. Read-only queries kept working; checked afterwards that no row
+    is claimed by this session (0) and none is `claimed` at all. Next in the queue (priority 50, oem_parts_list): AL-KO BPW ZAV 1.6 / 2.0 /
+    2.7 gas-assisted drawbar sheets, Trailblazer RV dealer catalogue Section K, AL-KO BPW S3006-5 / S2504-7 wheel-brake sheets (the last
+    two fall under the brakes hold).
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
+    split, hydraulic overrun devices, Trigano X-reference question.
+  - Tests: not run (no reader changed, nothing loaded).
+  - Register after the run: 571 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: not written. `update_values` on row 1314 of "Results (Larry’s Claude)" was refused by the same check: "The server-side
+    auto mode classifier gave no verdict (error), so auto mode cannot determine the safety of ...update_values".
