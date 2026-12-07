@@ -5253,3 +5253,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 579 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1302-1305 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~06:30-06:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (00:30 ... 06:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 05:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 G "AE V 251G FEDSP GU" overrun devices):
+    **4 done, 0 held, 0 skipped. 149 rows loaded, 12 new parts, 137 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`. `alko_eti_sheet.py` unchanged;
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored row counts equal the reader output. Every row checked on a 110 dpi render;
+    every number occurrence (155) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; all 57 distinct numbers
+    compared with existing AL-KO evidence: no name conflicts. Overrun devices treated as trailer coupling, not the brakes hold.
+    - ETI 811093 Rev A, AE V 251G FEDSP GU KUP OBEN (sha c0cd1b07...d1dc): pass A 39 / pass B 38, 38 agree, **done: 35 loaded, 1 new**
+      (626016 Umlenkhebel iH 90:33,5). Not loaded: Pos 20 702121 Halbrundniet (pdfplumber missed the cell; the number is loaded from the
+      other three sheets) and **700645, printed for the Pos 3 / 17 Skt.-Mutter M12 and also for Pos 5 Skt.-Schraube M12x80** - looks
+      like a sheet misprint (811143 / 811119 print 700945 for the bolt); the reader drops a number printed with two names, nothing
+      corrected. Marked done: no rule decision would change this.
+    - ETI 811102 Rev A, AE V 251G FEDSP GU ÖSE OBEN (sha a5694d14...af27): 38 of 38 agree, **done: 38 loaded, 3 new** (354239 Umlenkhebel
+      mit Gelenkkopf iH 90:27, 702368 / 702370 Spannhülse 7x50 / 12x50).
+    - ETI 811143 Rev A, AE V 251G FEDSP GU KUP BIS 05/96 (sha 5386c83c...fd68): 39 of 39 agree (700645 at Pos 3 and 17, same name, stored
+      once), **done: 38 loaded, 7 new** (370853 Distanzbuchse, 625349 Zugrohr, 626373 / 626472 / 626474 Umlenkhebel, 702494
+      Schneidschraube, 704094 Splint).
+    - ETI 811119 Rev A, AE V 251G FEDSP GU KUP UNTEN (sha 057aa51b...d323): 39 of 39 agree (700645 twice, stored once), **done: 38
+      loaded, 1 new** (220229 Handbremshebel kpl mit Abreißseil; the sister sheets print 244764 for the same name - both kept as printed).
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
+    split, hydraulic overrun devices, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Register after the run: 575 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: 30 passed.
+  - Results tab: rows 1306-1309 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
