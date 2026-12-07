@@ -204,4 +204,6 @@ test('search page: word matches when no part number matches exactly', () => {
   assert.match(html, /<a href="\/search\/\?part=%3Cb%3Ex">Truma &lt;b&gt;x<\/a>/);
   assert.doesNotMatch(html, /Nothing matches/);
   assert.match(html, /noindex/);
+  assert.match(html, /<a href="https:\/\/chatgpt\.com\/\?q=[^"]+" target="_blank" rel="noopener noreferrer">Ask ChatGPT to identify it<\/a>/);
+  assert.match(decodeURIComponent(html.match(/chatgpt\.com\/\?q=([^"]+)/)[1]), /photo of a camper.*camperpartfinder\.com/);
 });
