@@ -165,7 +165,8 @@ function compactOffers(partId, listings, original = false, amazonUsTag = '') {
   const other = ls.filter((l) => l.marketplace !== true && !/^amazon(?:-|$)/.test(l.store));
   const directUs = amazon?.store === 'amazon-us' && /^[A-Z0-9]{10}$/.test(amazon?.asin || '');
   const amazonUrl = directUs
-    ? 'https://www.amazon.com/dp/' + amazon.asin + (amazonUsTag ? '?tag=' + encodeURIComponent(amazonUsTag) : '')
+    // Through our click-out, so only genuine clicks carry the tag (api/go.mjs). Untagged when no tag is configured.
+    ? (amazonUsTag ? '/go/amazon-us/' + partId + '/?a=' + amazon.asin : 'https://www.amazon.com/dp/' + amazon.asin)
     : amazon && !amazon.asin && goHref(amazon, partId);
   const amazonLink = amazonUrl ? '<a class="btn ' + (original && directUs ? 'primary' : 'ghost')
     + '" href="' + esc(amazonUrl) + '" rel="nofollow sponsored noopener" target="_blank">Buy on Amazon'

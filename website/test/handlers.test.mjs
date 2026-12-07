@@ -203,7 +203,7 @@ test('middleware: aliases redirect to the canonical origin; logging is backgroun
 }));
 
 test('click-out: bots, scripts and prefetches reach the product untagged; only a genuine click is tagged', () => withEnv(env, async () => {
-  const url = 'https://www.amazon.com/dp/B002XM5G70?tag=camperpartmatch-20';
+  const url = 'https://www.amazon.co.uk/dp/B002XM5G70?tag=camperpartmatch-21';
   const stub = stubRpc({cpf_go_v1: {url}});
   try {
     for (const headers of [
@@ -213,14 +213,30 @@ test('click-out: bots, scripts and prefetches reach the product untagged; only a
       {'user-agent': 'curl/8.4.0', 'sec-fetch-mode': 'navigate', 'sec-fetch-user': '?1'},
     ]) {
       const res = fakeResponse();
-      await go({query: {s: 'amazon-us', p: '00000000-0000-4000-8000-000000000001'}, headers}, res);
+      await go({query: {s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}, headers}, res);
       assert.equal(res.statusCode, 302);
-      assert.equal(res.headers.location, 'https://www.amazon.com/dp/B002XM5G70');
+      assert.equal(res.headers.location, 'https://www.amazon.co.uk/dp/B002XM5G70');
     }
     const real = fakeResponse();
-    await go(fakeRequest({s: 'amazon-us', p: '00000000-0000-4000-8000-000000000001'}, CLICK), real);
+    await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}, CLICK), real);
     assert.equal(real.headers.location, url);
   } finally { stub.restore(); }
   const ebay = new URL(withoutAffiliate(withAffiliate('https://www.ebay.com/itm/1', {})));
   for (const k of ['campid', 'mkcid', 'mkrid', 'toolid', 'mkevt']) assert.equal(ebay.searchParams.get(k), null);
+}));
+
+test('part-page Amazon buttons go through /go/amazon-us/ so only genuine clicks are tagged', () => withEnv({...env, CAMPER_AMAZON_US_ASSOCIATE_TAG: 'camperpartmatch-20'}, async () => {
+  const id = '00000000-0000-4000-8000-000000000001';
+  const real = fakeResponse();
+  await go(fakeRequest({s: 'amazon-us', p: id, a: 'B002XM5G70'}, CLICK), real);
+  assert.equal(real.statusCode, 302);
+  assert.equal(real.headers.location, 'https://www.amazon.com/dp/B002XM5G70?tag=camperpartmatch-20');
+  const bot = fakeResponse();
+  await go(fakeRequest({s: 'amazon-us', p: id, a: 'B002XM5G70'}), bot);
+  assert.equal(bot.headers.location, 'https://www.amazon.com/dp/B002XM5G70');
+  for (const a of ['', 'https://evil.example', 'b002xm5g70', 'B002XM5G7']) {
+    const r = fakeResponse();
+    await go(fakeRequest({s: 'amazon-us', p: id, a}, CLICK), r);
+    assert.equal(r.statusCode, 404);
+  }
 }));

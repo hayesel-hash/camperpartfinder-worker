@@ -111,8 +111,10 @@ test('database Amazon offers render exact US links and use only the configured C
   const sellerClaim = alt(4, 'Truck-Lite', {trust: 'seller_stated', listings: [{...listing, asin: 'B000000003'}]});
   const data = page([replacement, sellerClaim], {listings: [ebay(1), listing]});
   const tracked = renderPartPage(data, 'grote', '41160', 'example-camper-20');
-  assert.match(tracked, /www\.amazon\.com\/dp\/B000000001\?tag=example-camper-20/);
-  assert.match(tracked, /www\.amazon\.com\/dp\/B000000002\?tag=example-camper-20/);
+  // Tagged offers go through the guarded click-out; the tag is added there, only for genuine clicks.
+  assert.match(tracked, /href="\/go\/amazon-us\/[^"\/]+\/\?a=B000000001"/);
+  assert.match(tracked, /href="\/go\/amazon-us\/[^"\/]+\/\?a=B000000002"/);
+  assert.doesNotMatch(tracked, /tag=example-camper-20/);
   assert.match(tracked, /As an Amazon Associate/);
   assert.match(tracked, /"@type":"Product".*"mpn":"41160"/);
   assert.doesNotMatch(tracked, /B000000003/);

@@ -9,6 +9,12 @@ const STORE = /^[a-z0-9-]{2,40}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 export const EPN_CAMPAIGN = '5339258914';
+const ASIN = /^[A-Z0-9]{10}$/;
+// Same rule as the part page: a US Associates tag (…-20) that is not the sister site's.
+export function amazonUsTag(env = {}) {
+  const t = String(env.CAMPER_AMAZON_US_ASSOCIATE_TAG || '');
+  return /^[a-z0-9][a-z0-9-]{1,60}-20$/i.test(t) && !/^boatpartmatch-20$/i.test(t) ? t : '';
+}
 
 export function withAffiliate(url, env = {}) {
   let u;
@@ -49,6 +55,18 @@ export default async function handler(request, response) {
   const store = query(request, 's'), part = query(request, 'p');
   const noindex = {'X-Robots-Tag': 'noindex, nofollow'};
   if (!STORE.test(store) || !UUID.test(part)) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
+  // Verified US Amazon product (part pages link /go/amazon-us/<part>/?a=<ASIN>): the destination can only be an
+  // amazon.com product page, tagged with our own Associates ID.
+  if (store === 'amazon-us') {
+    const asin = query(request, 'a');
+    if (!ASIN.test(asin)) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
+    const tag = amazonUsTag(process.env);
+    const target = 'https://www.amazon.com/dp/' + asin + (tag ? '?tag=' + encodeURIComponent(tag) : '');
+    response.setHeader('Location', isGenuineClick(request) ? target : withoutAffiliate(target));
+    response.setHeader('Cache-Control', 'private, no-store');
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return response.status(302).end();
+  }
   const token = pagesToken();
   if (!token) return send(response, 503, 'text/plain; charset=utf-8', 'no-store', 'Unavailable', noindex);
   const v = visitor(request);
