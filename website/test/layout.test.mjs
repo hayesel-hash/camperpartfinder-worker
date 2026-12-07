@@ -25,8 +25,10 @@ test('part page: own exact eBay listing gives the photo and a buy box; alternati
   const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [ebay(3, '17.00')]})], {listings: [ebay(1)]}), 'grote', '41160');
   assert.match(html, /<body class="light">/);
   assert.match(html, /<a class="hsearch" href="\/">Search a part number<\/a>/);
-  assert.match(html, /class="thumb photo" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"/);
-  assert.match(html, /<section class="buy-box original-shop"><h2>Buy Grote 41160<\/h2>/);
+  assert.match(html, /<section class="buy-box original-shop product-card"><a class="pc-img" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"[^>]*><img [^>]*width="200"/);
+  assert.match(html, /<div class="pc-body"><h2>Buy Grote 41160<\/h2>/);
+  assert.match(html, /<p class="pc-price"><b>\$[0-9.]+<\/b>/);
+  assert.doesNotMatch(html, /class="thumb photo"/);
   assert.match(html, /class="mini-ebay"[^>]*><img [^>]*>.*?<b>\$17\.00<\/b>/s);
   assert.ok(html.includes(EBAY_NOTE.replace(/’/g, '’')));
   assert.match(html, /As an eBay Partner, CamperPartFinder may be compensated/);
@@ -92,8 +94,9 @@ test('original offers lead and each replacement row has at most one eBay listing
   const duplicate = {...a, kind: 'supersession'};
   const kit = alt(5, 'Dometic', {kind: 'conversion_kit_replacement'});
   const html = renderPartPage(page([a, duplicate, alt(4), kit], {listings: [ebay(1), amazon]}), 'grote', '41160');
-  const original = html.match(/<section class="buy-box original-shop">.*?<\/section>/s)[0];
-  assert.ok(original.indexOf('/go/amazon-uk/') < original.indexOf('/go/ebay-us/'));
+  const original = html.match(/<section class="buy-box original-shop product-card">.*?<\/section>/s)[0];
+  const buttons = original.match(/<div class="part-offers">.*?<\/div>/s)[0]; // the photo links to eBay too; button order is what matters
+  assert.ok(buttons.indexOf('/go/amazon-uk/') < buttons.indexOf('/go/ebay-us/'));
   assert.ok(html.indexOf(original) < html.indexOf('<h2>2 direct replacements</h2>'));
   const priced = html.match(/<article class="alt part-row"><div><div class="alt-head"><span class="tier">Manufacturer supersession<\/span>.*?<\/article>/s)[0];
   assert.match(priced, /\/go\/ebay-us\/00000000-0000-4000-8000-000000000003\/[^>]*><img src="https:\/\/i\.ebayimg\.com\/images\/g\/x\/s-l225\.jpg"/);
@@ -121,4 +124,14 @@ test('database Amazon offers render exact US links and use only the configured C
   const direct = renderPartPage(data, 'grote', '41160', 'boatpartmatch-20');
   assert.match(direct, /www\.amazon\.com\/dp\/B000000001"/);
   assert.doesNotMatch(direct, /boatpartmatch-20|As an Amazon Associate/);
+});
+
+test('product card: a part with no eBay photo shows a placeholder, no price, and a plain Amazon text button', () => {
+  const amazon = {store: 'amazon-us', host: 'www.amazon.com', asin: 'B000000001', checked_at: '2026-12-03T17:00:00Z'};
+  const html = renderPartPage(page([alt(3, 'Truck-Lite')], {listings: [amazon]}), 'grote', '41160', 'example-camper-20');
+  const card = html.match(/<section class="buy-box original-shop product-card">.*?<\/section>/s)[0];
+  assert.match(card, /<div class="pc-img placeholder" aria-hidden="true"><svg/);
+  assert.doesNotMatch(card, /pc-price|<img /);
+  assert.match(card, />Buy on Amazon US<\/a>/);
+  assert.doesNotMatch(card, /media-amazon|amazon[^"]*\.(png|svg|jpg)/i);
 });

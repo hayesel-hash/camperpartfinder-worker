@@ -154,3 +154,27 @@ body.light .mini-ebay:hover, body.light .mini-ebay:focus-visible { border-color:
   body.light .mini-ebay { gap: 4px; padding-inline: 4px; }
   body.light .mini-ebay img { width: 34px; height: 34px; }
 }
+
+/* Product cards (7 Dec 2026): photo, name, price, buy buttons on part pages. */
+body.light .product-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start;padding:16px}
+body.light .product-card .pc-img{display:grid;place-items:center;width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+body.light .product-card .pc-img img{width:100%;height:100%;object-fit:contain}
+body.light .product-card .pc-img.placeholder{background:var(--bg);color:var(--muted)}
+body.light .product-card .pc-img.placeholder svg{width:72px;height:72px}
+body.light .product-card h2{font-size:1.15rem;margin:0 0 4px}
+body.light .product-card .pc-name{margin:0 0 6px;color:var(--muted)}
+body.light .product-card .pc-price{margin:6px 0 12px}
+body.light .product-card .pc-price b{font-size:1.7rem;letter-spacing:-.01em;margin-right:4px}
+body.light .product-card .part-offers{flex-direction:row;flex-wrap:wrap;gap:8px}
+body.light .product-card .part-offers .btn{flex:0 1 auto;padding:11px 18px;font-size:.95rem}
+body.light .product-card .pc-cap{margin:8px 0 0}
+body.light .part-row .mini-ebay{flex-direction:column;align-items:center;text-align:center;width:132px;padding:8px}
+body.light .part-row .mini-ebay img{width:96px;height:96px}
+body.light .part-row .mini-ebay b{font-size:1.05rem}
+@media (max-width:560px){
+  body.light .product-card{grid-template-columns:1fr}
+  body.light .product-card .pc-img{width:100%;height:240px}
+  body.light .part-row .part-offers{max-width:116px}
+  body.light .part-row .mini-ebay{width:112px}
+  body.light .part-row .mini-ebay img{width:80px;height:80px}
+}

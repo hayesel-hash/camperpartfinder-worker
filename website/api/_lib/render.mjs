@@ -358,15 +358,23 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
   const own = compactOffers(first.part_id, first.listings, true, amazonUsTag);
   const photo = own.ebay && ebayImage(own.ebay) ? own.ebay : null;
   const nDirect = directReplacements(first.alternatives).length;
-  const thumb = photo
-    ? '<a class="thumb photo" href="' + goHref(photo, first.part_id) + '" rel="' + goRel(photo) + '" target="_blank"><img src="' + esc(photo.image_url) + '" alt="' + esc(label) + '" width="96" height="96" loading="lazy"><span class="cap">Photo: ' + esc(photo.seller || 'eBay') + ' listing</span></a>'
-    : '<div class="thumb" aria-hidden="true">' + PART_ICON + '</div>';
+  // The photo now leads the product card below; the header keeps the plain part icon.
+  const thumb = '<div class="thumb" aria-hidden="true">' + PART_ICON + '</div>';
   body += '<section class="hero">' + thumb + '<div><h1>' + esc(label) + '</h1>' + (nameLine ? '<p class="name">' + nameLine + '</p>' : '')
     + (nDirect ? '<p class="count">' + esc(plural(nDirect, 'direct replacement', 'direct replacements')) + '</p>' : '')
     + identityLine(first) + sisterLine(first) + '</div></section>';
   if (own.html) {
-    body += '<section class="buy-box original-shop"><h2>Buy ' + esc(label) + '</h2>' + own.html
-      + '<p class="muted small">' + esc(listingNote(first.listings, amazonUsTag)) + '</p></section>';
+    // Product card (owner request 7 Dec 2026): photo, name, price and buy buttons. Photo and price come only from
+    // the matched eBay listing (licensed via the eBay API); Amazon gets a plain text button, never Amazon artwork.
+    const priceText = own.ebay ? money(own.ebay.price, own.ebay.currency) : '';
+    const img = photo
+      ? '<a class="pc-img" href="' + goHref(photo, first.part_id) + '" rel="' + goRel(photo) + '" target="_blank"><img src="' + esc(photo.image_url) + '" alt="' + esc(label) + '" width="200" height="200" loading="lazy"></a>'
+      : '<div class="pc-img placeholder" aria-hidden="true">' + PART_ICON + '</div>';
+    body += '<section class="buy-box original-shop product-card">' + img + '<div class="pc-body"><h2>Buy ' + esc(label) + '</h2>'
+      + (first.name ? '<p class="pc-name">' + esc(first.name) + '</p>' : '')
+      + (priceText ? '<p class="pc-price"><b>' + esc(priceText) + '</b> <span class="muted small">' + esc((own.ebay.seller || 'eBay') + (own.ebay.condition ? ' · ' + own.ebay.condition : '')) + '</span></p>' : '')
+      + own.html + (photo ? '<p class="muted small pc-cap">Photo: ' + esc(photo.seller || 'eBay') + ' listing</p>' : '')
+      + '<p class="muted small">' + esc(listingNote(first.listings, amazonUsTag)) + '</p></div></section>';
   }
   body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
 
