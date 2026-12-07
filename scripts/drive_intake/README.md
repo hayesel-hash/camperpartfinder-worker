@@ -5199,3 +5199,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
   - Results tab: rows 1294-1297 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 587 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~05:30-05:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0530`). Checks: only
+  `michael-claude-` claims in the last 6 h (23:30 ... 05:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 04:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **3 done, 1 held (partly loaded), 0 skipped. 61 rows
+    loaded, 10 new parts, 51 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register,
+    hash not registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored row counts equal the reader output. Every row
+    checked on a 110 dpi render; every number occurrence re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; every number
+    compared with the existing AL-KO evidence: no name conflicts. No reader changes.
+    - **Scope reading (new, for Michael / Larry to confirm):** the unbraked hub sheets (811240, 811265) carry no brake parts (hub, bearings,
+      seal, castle nut, cap, wheel bolts), so they were treated as trailer running gear, not the brakes hold. Braked hubs / hub-drums stay held.
+    - ETI 811240 Rev A, Nabe 250 kg (Radlast) Achstype 400 kg (sha fd07e80e...50b0): 12 of 12 agree, **done: 12 loaded, 6 new** (hubs 1311067 /
+      381587 / 690196 for PCD 98x4 / 100x4 / 108x4, bearings 700761 / 700762, seal 700777).
+    - ETI 811265 Rev B, UNIT Nabe 250 kg/375 kg (sha 52f4ea21...7c48): 4 of 4 agree, **held, partly loaded: 4 loaded, 1 new** (1311584 PA-Ring).
+      Held: Pos 1 1311585 / 1362970 / 1224800 (two hub variants printed right of "NABE KOMPLETT MIT LAGER" plus an ET-SET line in the same Pos
+      cell; the reader holds variant lines without a separate base line) and Pos 4 581200 Flanschmutter M24x1.5 (footnote-row rule, "** **").
+    - ETI 811271, Auflaufeinrichtung 250 S/1 V (sha 0d3a8530...24e3; overrun device = trailer coupling, not the brakes hold): 24 of 24 agree
+      (704065 printed twice, same name), **done: 23 loaded, 3 new** (647106 Zugrohr, 690215 Umlenkhebel iH=100:28, 581554 Buchse). Pos 1
+      Kugelkupplung (nach Typ) and Pos 10 Gehäuse (Einprägung): no number.
+    - ETI 811297, Auflaufeinrichtung 250 S/1 V with DIN-Zugöse (sha 105732fe...e7e3): 22 of 22 agree, **done: 22 loaded, 0 new**.
+  - For Michael / Larry: (new) confirm unbraked hub sheets are in scope (11 more `new` AL-KO hub ETIs queued: 811606, 811628, 811627, 811241,
+    811516, 811618, 811617, 811441, 811323, 811412, 811302); (unchanged) footnote-row rule, braked-axle split, hydraulic overrun devices,
+    Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
+  - Register after the run: 583 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1298-1301 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
