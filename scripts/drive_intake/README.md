@@ -5473,3 +5473,37 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (30 before + 4 new).
   - Register after the run: 551 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: rows 1330-1333 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~10:30-10:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1030`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 10:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 09:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S overrun devices): **2 done, 2 held
+    (1 partly loaded, 1 nothing loaded), 0 skipped. 65 rows loaded, 5 new parts, 60 existing evidenced, 0 links, 0 legacy-map rows.**
+    All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written
+    on all four. Reader `alko_eti_sheet.py` unchanged; supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all three
+    loaded sheets. Every row checked on a 130 dpi render; every number occurrence (103, all four sheets) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: 101 agree, 2 (811032 370693 / 700945) gave noise from the cell rules and were checked by eye on 300 dpi
+    crops; all loaded numbers compared with existing AL-KO evidence: no name conflicts. Mechanical overrun devices treated as trailer
+    coupling, not the brakes hold.
+    - ETI 811013 Rev A, AE V 251S GASFED STAHL AKS BIS 10/92 (sha 87c5e7f7...b082): pass A 21, pass B 22, 21 agree (702750 at Pos 3 / 6 /
+      13, same name), **done: 18 loaded, 0 new**. Not loaded: Pos 24 293020 Klemmschelle - **reader issue**: both passes give the row the
+      second description line only ("wahlweise an¬ge¬baut werden)"), apparently because the Pos column has a rule between the two
+      description lines; caught on the render check and dropped (293020 already evidenced 64 times with the full name). Candidate fix:
+      join a description line to the row above when its Pos cell is empty and no rule crosses the description column. Pos 1 AKS 2000 (nach
+      Typ), Pos 10 Gehäuse, Pos 15 Umlenkhebel iH=90 : X: no number.
+    - ETI 811032 Rev A, AE V 251S GASFED ST AKS OBEN (sha 6150f67c...4918): 30 of 30 agree, **done: 30 loaded, 1 new** (1213423 AKS 3004
+      ohne Befestigungsmaterial). Pos 1 AKS 2000 / 2004 / 3004 each on its own full line; 692034 printed "M12x75 DIN 7984 10.9" (matches
+      existing DIN 7984-10.9 evidence).
+    - ETI 811619 Rev A, AUFLAUFEINRICHTUNG VKT 251S MIT GASFEDER 360°DREHBAR (sha cd2c469d...6cb6f; Excel 2010 export): 17 of 17 agree,
+      **held, partly loaded: 17 loaded, 4 new** (647361 Zugrohr drehbare Ausführung, 1540071 Distanzbuchse 45MM, 704176
+      Sechskantschraube M16X120, 1351107 Umlenkhebel iH = 105/39). Held: footnote-row rule (Pos 2 1210131 ET-SET "* *", Pos 8 1302439
+      "** **", Pos 14 702750 "** **"; 1210131 and 1302439 are not yet in the DB). Pos 13 Gehäuse (*): no number.
+    - ETI 811260, Auflaufeinrichtung 251 S HYD. / VKT 100 (sha 0cdb1dae...4018): **held, nothing loaded**. Hydraulic overrun device around
+      Hydraulikzylinder 1311411, same scope question as 811275 / 811535 / 811622 / 811332. Reader gives 25 agreed rows (pin set 701470 /
+      700139 / 702004 without a base line held), so it can be loaded once ruled coupling side.
+  - For Michael / Larry: (unchanged) hydraulic overrun scope (811535 / 811622 / 811332 / 811275, now 811260), footnote-row rule (811619
+    adds 1210131 / 1302439 waiting on it), 701249 M12x80 vs M12x75 (811006), French-only names from AL-KO online-catalogue prints (811025),
+    692034 DIN 931 vs DIN 7984, unbraked hub sheets, braked-axle split, Trigano X-reference question.
+  - Register after the run: 547 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1334-1337 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
