@@ -5325,3 +5325,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 571 `new`, 0 `claimed`, 6 `needs_split`.
   - Results tab: not written. `update_values` on row 1314 of "Results (Larry’s Claude)" was refused by the same check: "The server-side
     auto mode classifier gave no verdict (error), so auto mode cannot determine the safety of ...update_values".
+- 7 Dec ~08:00-08:05 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0800`). Checks: only
+  `michael-claude-` claims in the last 6 h (02:00 ... 07:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 07:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S / 251 R overrun devices): **3 done, 1 held
+    (partly loaded), 0 skipped. 87 rows loaded, 3 new parts, 84 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`. Readers unchanged (`alko_eti_sheet.py`;
+    `alko_ersatzteilliste.py` for 811019); supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader output for all four.
+    Every row checked on a 110 dpi render; every number occurrence (101) re-read by tesseract (--psm 7, digits) from a 400 dpi crop:
+    0 mismatches; all 57 distinct loaded numbers compared with existing AL-KO evidence: no name conflicts. Overrun devices treated as
+    trailer coupling, not the brakes hold.
+    - ETI 811114 Rev A, AE V 251S GASFED GU ÖSE OBEN (sha fa5a36bf...11c7): 29 of 29 agree (700645 at Pos 3 and 17, same name),
+      **held, partly loaded: 28 loaded, 0 new**. Held: Pos 19 Umlenkhebel kpl. UNI 380487 / 380489 / 380490 (three numbers under one
+      description, no variant lines; all three already evidenced by other AL-KO sheets). Pos 25 not printed. "Schneidschraube A8x20 DIN
+      7613" kept as printed (other sheets print DIN 7513 for 702751).
+    - ETI 811144 Rev A, AE RHR88,9X8,8 251R/E GASFED KUG (sha a45d6fb1...4cda): 23 of 23 agree, **done: 20 loaded, 1 new** (583049 Zugrohr
+      geschweißt.). Not loaded: 704065 printed with three nut names (Pos 3 / 6 / 13). Pos 24-26 "* nicht bei drehbarer Ausführung" = fitment.
+    - ETI 811228 Rev A, Auflaufeinr. Typ 251 R/C (sha 28e0d2b3...6a03): 24 of 24 agree, **done: 19 loaded, 1 new** (626882 Zugrohr
+      geschweißt.). Not loaded: 704065 (three names), 700313 (Pos 8 without / Pos 21 with "verz").
+    - ETI 811019 Ersatzteilliste, Auflaufeinrichtung 251 S VKT 82 (05.03.92 / 13.02.96; sha defa92a0...79e9): 22 of 22 agree (702750 at
+      Pos 3 / 6 / 13, same name), **done: 20 loaded, 1 new** (219010 Handbremshebel kpl mit Abreißseil). "Schmiernippel AM 9x1 Keg" for
+      375900 kept as printed (already in evidence in that form).
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
+    split, hydraulic overrun devices, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Register after the run: 567 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: 30 passed.
+  - Results tab: rows 1314-1317 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
