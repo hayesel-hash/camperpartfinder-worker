@@ -5159,3 +5159,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: 30 passed.
   - Results tab: rows 1286-1289 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`, read back.
   - Register after the run: 595 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~04:30-04:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0430`). Checks: only
+  `michael-claude-` claims in the last 6 h (22:30 ... 04:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 03:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written (source_id left empty, as for the other held Trigano rows). Two passes (pymupdf text;
+    pdfplumber words with `use_text_flow=True`, private-use glyphs and punctuation stripped) agree on every file. All held with the
+    Trigano X-reference question:
+    - Water Toilet and Sanitation Chapter 09 2018 pp 025-032 (printed 331-338; sha 1bd27933...e122): 168 distinct (154 X6 + 3 suffixed + 11 other).
+    - Same 2018 pp 033-041 (printed 339-347; sha 84e6b0b3...0edc): 106 distinct (101 + 4 suffixed + 1 other). "Permet de remplacer tout
+      type de WC monté d'origine" = product sentence.
+    - Same 2018 pp 042-049 (printed 348-355; sha cc951f68...263a): 162 distinct (159 + 3 suffixed).
+    - Same 2018 pp 050-054 (printed 356-360; sha 3d459d8a...30da): 77 distinct (58 + 19 suffixed). Render p2 (printed 357, SOG kits /
+      Thetford ventilation kits) checked: maker logos only, Trigano "Référence" only.
+  - For Michael / Larry: (unchanged) **2 `new` Trigano Service rows remain at priority 3** (~1 more run), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
+  - Results tab: rows 1290-1293 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 591 `new`, 0 `claimed`, 6 `needs_split`.
