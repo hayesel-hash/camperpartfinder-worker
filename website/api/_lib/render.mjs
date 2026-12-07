@@ -305,7 +305,7 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + '<meta name="robots" content="' + esc(robots) + '">'
     + (canonical ? '<link rel="canonical" href="' + esc(canonical) + '">' : '')
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'
+    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207b">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
     + '</head><body class="light"><header>' + LOGO + '<a class="hsearch" href="/">Search parts</a></header>'
@@ -441,7 +441,7 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
 export const CHATGPT_PROMPT = 'I’m going to upload a photo of a camper or motorhome part. Please identify it (make, part name and any part number you can see), then find it on ' + ORIGIN.replace('https://', '') + '.';
 export function chatgptHelp() {
   return '<p class="notice photo-help">Have a photo of the part? <a class="photo-search" href="https://chatgpt.com/?q=' + encodeURIComponent(CHATGPT_PROMPT)
-    + '" target="_blank" rel="noopener noreferrer">ChatGPT photo search</a><span class="photo-note">Opens ChatGPT in a new tab with the request filled in. Attach your photo there and it will look for the part on ' + SITE + '.</span></p>';
+    + '" target="_blank" rel="noopener noreferrer">ChatGPT photo search</a> <span class="photo-note">Opens ChatGPT in a new tab with the request filled in. Attach your photo there and it will look for the part on ' + SITE + '.</span></p>';
 }
 
 // --- Search results (server-rendered; never indexed) -----------------------------------------------------
