@@ -4952,3 +4952,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
   - Results tab: rows 1250-1253 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 631 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~00:00-00:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0000`). Checks: only
+  `michael-claude-` claims in the last 6 h (18:00 ... 23:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 23:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (pymupdf text regex and pdfplumber word list,
+    private-use glyphs and trailing punctuation stripped) agree on every file. Page renders checked (Spécial aménageurs p6 = printed
+    504, Exterior 2016 p33 = printed 179). All held:
+    - "Converter Components and Numbered Replacement Charger Kits" 2019 pp 001-030 (sha e43d7bfe...2e16): the Drive title is wrong - the
+      content is the "Spécial aménageurs" chapter (printed pp 499-528; "contreplaqués" = plywood), plus fittings, lighting, chargers.
+      501 distinct (460 X + 6 digits, 36 suffixed, X5641 + 4 other X). pdfplumber also reads "449999" on p1: the printed page number
+      499 drawn with doubled glyphs (render checked), dropped. p20 "remplacement des chargeurs A-915" names no replacing number (as in
+      the 2020 / 2022 editions); "compatibles avec les châssis Al-Ko" (p16) is fitment. Held with the Trigano X-reference question.
+    - Same 2019 chapter pp 031-034 (printed pp 529-532, kitchen / hobs; sha 00b48898...7a1a): 32 distinct X codes. Model names in the
+      Désignation column (e.g. FC1336) carry no maker label; "monté chez ..." is fitment. Held with the X-reference question.
+    - Caravan Windows Polyplastic Parapress and Klein Parts 2018 pp 030-038 (Seitz windows from printed p46; sha 169216b9...003a): 289
+      distinct (273 + 15 suffixed + 102013); no replacement statement. Held with the X-reference question.
+    - Exterior Equipment AL-KO Running Gear and Mover Parts 2016 (printed pp 147-184; sha 32226185...247e): 591 distinct (568 X + 6
+      digits, 4 suffixed, 16 other X such as XV212781 / XV280827-XV280841, 811342 / 811426 / 811431). "Réf. Al-Ko" columns (pp 12,
+      30-38, e.g. 357.048, L2.063.630) sit beside Trigano X codes: a distributor listing, as in the 2015 edition; overrun dampers,
+      drums and shoes (pp 33-37) also fall under the standing brakes hold. Reich Move Control movers carry X codes only.
+  - For Michael / Larry: (unchanged) **38 `new` Trigano Service rows remain at priority 3** and will fill the next ~10 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged. ChatGPT's "Converter Components"
+    title for the 2019 Spécial aménageurs chapter is a mistranslation of "contreplaqués"; the register title was left as is.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1254-1257 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 627 `new`, 0 `claimed`, 6 `needs_split`.
