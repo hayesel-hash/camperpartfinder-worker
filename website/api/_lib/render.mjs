@@ -440,8 +440,8 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
 // Cheap photo search (7 Dec 2026): ChatGPT opens in a new tab with the prompt filled in; the visitor attaches the photo there.
 export const CHATGPT_PROMPT = 'I’m going to upload a photo of a camper or motorhome part. Please identify it (make, part name and any part number you can see), then find it on ' + ORIGIN.replace('https://', '') + '.';
 export function chatgptHelp() {
-  return '<p class="notice">Have a photo of the part? <a href="https://chatgpt.com/?q=' + encodeURIComponent(CHATGPT_PROMPT)
-    + '" target="_blank" rel="noopener noreferrer">Ask ChatGPT to identify it</a> (opens in a new tab; attach your photo there).</p>';
+  return '<p class="notice photo-help">Have a photo of the part? <a class="photo-search" href="https://chatgpt.com/?q=' + encodeURIComponent(CHATGPT_PROMPT)
+    + '" target="_blank" rel="noopener noreferrer">ChatGPT photo search</a><span class="photo-note">Opens ChatGPT in a new tab with the request filled in. Attach your photo there and it will look for the part on ' + SITE + '.</span></p>';
 }
 
 // --- Search results (server-rendered; never indexed) -----------------------------------------------------
