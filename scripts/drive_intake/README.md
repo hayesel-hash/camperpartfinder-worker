@@ -5613,3 +5613,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 535 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1346-1349 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`, read back.
+- 7 Dec ~12:30-12:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1230`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:30 ... 12:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 11:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **2 done, 2 held (brakes hold, nothing read), 0 skipped.
+    47 rows loaded, 4 new parts, 43 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the
+    register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged; supplied
+    lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (both
+    equal). Every row checked on a 110 dpi render; every number occurrence (55, both read sheets) re-read by tesseract (--psm 7, digits) from a
+    400 dpi crop: 55 agree. All loaded numbers compared with existing AL-KO evidence (1 conflict, left out below).
+    - ETI 811131 Rev A, AE V 3,0VB GAS/FED KUG OBEN/UNTEN (sha ae343dfd...7ef1; Ghostscript 8.54; gas-spring overrun = trailer coupling, not
+      the brakes hold): 39 of 39 agree (702000 printed twice, Pos 30 / 35, same name), **done: 37 loaded, 3 new** (366366 Verbindungsbolzen,
+      21783403 Zugstange, 385729 Umlenkhebel mit Schmiernippel u. Gabelkopf mont.). Left out after the name check: Pos 4 704089 printed
+      "Skt.-Mutter M16 DIN 980" (existing AL-KO evidence DIN 985 / DIN 6924 only). "Ab¬reißseil" in 220297's name kept as in the text layer
+      (as "Nach¬rüstsatz" before). Pos 1 Gehäuse and Pos 22 Gestänge: no number.
+    - ETI 811617 Rev A, NABE KPL SPANISCHER MARKT 300/500KG (sha 1d57c815...9a7e; Ghostscript 9.0): unbraked hub (no brake parts; same scope
+      reading as 811240), 10 of 10 agree, **done: 10 loaded, 1 new** (566092 Nabe gebohrt 98x4/M12x1,5).
+    - ETI 811403 Rev B, wheel brake 3062 with anti-lock device (sha a2ead58b...78af2) and ETI 811531, wheel brake 3062 WD and flushing system
+      (sha 0deab9d0...9976): **held, nothing read or loaded**: wheel brake spare parts, standing brakes hold (message 191).
+  - For Michael / Larry: (new) 811131's 704089 "DIN 980" vs DB DIN 985 / 6924. (unchanged) unbraked hub sheets in scope (811617 loaded on
+    that reading; 811606 / 811628 / 811627 / 811241 / 811516 / 811618 / 811441 / 811323 / 811412 / 811302 still `new`), hydraulic overrun scope
+    (811535 / 811622 / 811332 / 811275 / 811260), footnote-row rule (1210131 / 1302439; 811355 / 811640), 701249 M12x80 vs M12x75 (811006),
+    French-only names (811025), 692034 DIN 931 vs DIN 7984, braked-axle split, Trigano X-reference question, 811133's 375900 / 700193 / 702065
+    printings, 1251223, 380319 / 375900 / 2076810609 printings (811036 / 811038 / 811116), 811355's 702366 / 1302225 / 1302462 and the
+    "ab Baujahr 12/07" note, 811509's 702750 "DIN 895".
+  - Register after the run: 531 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1350-1353 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
