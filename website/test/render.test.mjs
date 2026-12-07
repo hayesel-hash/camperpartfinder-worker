@@ -205,5 +205,5 @@ test('search page: word matches when no part number matches exactly', () => {
   assert.doesNotMatch(html, /Nothing matches/);
   assert.match(html, /noindex/);
   assert.match(html, /<a class="photo-search" href="https:\/\/chatgpt\.com\/\?q=[^"]+" target="_blank" rel="noopener noreferrer">ChatGPT photo search<\/a>/);
-  assert.match(decodeURIComponent(html.match(/chatgpt\.com\/\?q=([^"]+)/)[1]), /photo of a camper.*camperpartfinder\.com/);
+  assert.match(decodeURIComponent(html.match(/chatgpt\.com\/\?q=([^"]+)/)[1]), /searched camperpartfinder\.com for “truma heater”.*photo of a camper.*camperpartfinder\.com/);
 });

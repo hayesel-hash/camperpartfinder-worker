@@ -439,8 +439,13 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
 
 // Cheap photo search (7 Dec 2026): ChatGPT opens in a new tab with the prompt filled in; the visitor attaches the photo there.
 export const CHATGPT_PROMPT = 'I’m going to upload a photo of a camper or motorhome part. Please identify it (make, part name and any part number you can see), then find it on ' + ORIGIN.replace('https://', '') + '.';
-export function chatgptHelp() {
-  return '<p class="notice photo-help">Have a photo of the part? <a class="photo-search" href="https://chatgpt.com/?q=' + encodeURIComponent(CHATGPT_PROMPT)
+// Carries what the visitor typed into our search box into the ChatGPT request.
+export function chatgptPrompt(query) {
+  const q = String(query || '').replace(/\s+/g, ' ').trim().slice(0, 70);
+  return q ? 'I’m looking for a camper or motorhome part. I searched ' + ORIGIN.replace('https://', '') + ' for “' + q + '”. ' + CHATGPT_PROMPT : CHATGPT_PROMPT;
+}
+export function chatgptHelp(query) {
+  return '<p class="notice photo-help">Have a photo of the part? <a class="photo-search" href="https://chatgpt.com/?q=' + encodeURIComponent(chatgptPrompt(query))
     + '" target="_blank" rel="noopener noreferrer">ChatGPT photo search</a> <span class="photo-note">Opens ChatGPT in a new tab with the request filled in. Attach your photo there and it will look for the part on ' + SITE + '.</span></p>';
 }
 
@@ -464,9 +469,9 @@ export function renderSearchPage(data, query) {
     body += '<p class="muted">No part number matches “' + esc(q) + '” exactly. These parts match your words:</p><ul class="part-list">'
       + matches.map((s) => '<li>' + partLink(s) + '</li>').join('') + '</ul>'
       + '<p class="muted small">Check the number on your old part, its label or the appliance manual before buying.</p>'
-      + chatgptHelp();
+      + chatgptHelp(q);
   } else if (!parts.length) {
-    body += '<p class="notice">Nothing matches <b>' + esc(q) + '</b> yet. Try the part number from the old part or its manual, or fewer words. We record unmatched searches to decide which catalogues to add next.</p>' + chatgptHelp();
+    body += '<p class="notice">Nothing matches <b>' + esc(q) + '</b> yet. Try the part number from the old part or its manual, or fewer words. We record unmatched searches to decide which catalogues to add next.</p>' + chatgptHelp(q);
     const sug = (data.suggestions || []).filter((s) => s && s.number);
     if (sug.length) {
       body += '<h2>Different part numbers that begin with ' + esc(q) + '</h2><p class="muted small">These are not matches for your number: check carefully before using one.</p><ul class="part-list">'
