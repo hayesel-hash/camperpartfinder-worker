@@ -5113,7 +5113,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       (anciens) réfrigérateurs Dometic" lists (p2, p12) = model-for-model statements, no part numbers -> distributor tier, as in 2014 / 2020.
   - For Michael / Larry: (unchanged) **14 `new` Trigano Service rows remain at priority 3** (~4 more runs), each held with the
     X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
-  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1278-1281 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
   - Register after the run: 603 `new`, 0 `claimed`, 6 `needs_split`.
 - 7 Dec ~03:30-03:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0330`). Checks: only
@@ -5155,7 +5155,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       319, Thetford C2-C3-C4 / Fiamma Bi-Pot spares) checked: maker logos only, Trigano "Référence" only.
   - For Michael / Larry: (unchanged) **6 `new` Trigano Service rows remain at priority 3** (~2 more runs), each held with the
     X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
-  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Tests: 30 passed.
   - Results tab: rows 1286-1289 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`, read back.
   - Register after the run: 595 `new`, 0 `claimed`, 6 `needs_split`.
@@ -5249,7 +5249,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       description line; 626827, 626829, 648997 remain unloaded); Pos 22 Gehäuse (*) no number.
   - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle split,
     hydraulic overrun devices, Trigano X-reference question.
-  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Register after the run: 579 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1302-1305 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
@@ -5277,7 +5277,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       loaded, 1 new** (220229 Handbremshebel kpl mit Abreißseil; the sister sheets print 244764 for the same name - both kept as printed).
   - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
     split, hydraulic overrun devices, Trigano X-reference question.
-  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Register after the run: 575 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1306-1309 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
@@ -5306,7 +5306,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       the Skt.-Mutter M12 and 700945 for the Skt.-Schraube M12x80, consistent with the 811093 misprint reading (nothing corrected).
   - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
     split, hydraulic overrun devices, Trigano X-reference question.
-  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Register after the run: 571 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1310-1313 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
@@ -5349,7 +5349,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       375900 kept as printed (already in evidence in that form).
   - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
     split, hydraulic overrun devices, Trigano X-reference question.
-  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Register after the run: 567 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1314-1317 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
@@ -5435,7 +5435,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - For Michael / Larry: (new) 701249 M12x80 vs M12x75 (811006). (unchanged) French-only names from AL-KO online-catalogue prints (811025),
     692034 DIN 931 vs DIN 7984, hydraulic overrun scope (811535 / 811622 / 811332), unbraked hub sheets, footnote-row rule, braked-axle split,
     Trigano X-reference question.
-  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Register after the run: 555 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: 30 passed.
   - Results tab: rows 1326-1329 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
@@ -5719,3 +5719,38 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 523 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1358-1361 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~14:00-14:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1400`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:00 ... 13:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 13:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three 60S/2 overrun-device sheets = coupling side, one
+    unbraked hub): **3 done, 1 held (partly loaded), 0 skipped. 101 rows loaded, 9 new parts, 92 existing evidenced, 0 links; legacy-map v2:
+    5 rows (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged; supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows compared with the local row files by md5 per document before publishing (all four equal). Every row checked on a 110 dpi
+    render; every number occurrence (110, all four sheets) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 110 agree. All loaded
+    numbers compared with existing AL-KO evidence (4 conflicts, left out below).
+    - ETI 811073, AE V/VKT 60S/2 FED KUG/AKS BIS 09/96 (sha 66399803...2736; Ghostscript 9.0): **header ETI 811073, footer ETI-Nummer
+      "811072_de" revision A** (file name says Rev B). 34 of 34 agree, **done: 33 loaded, 1 new** (573649 Umlenkhebel iH = 90:23). Left out:
+      Pos 14 700193 printed "Scheibe 10,5 DIN 125" (10 AL-KO rows: Splint 4x25 DIN 94; 811074 prints 700139 at the same Pos). Kept as printed:
+      700140 "Schebie A13". Change note A 16151 "Pos 13 war 702121, Pos 16 war 701935, Pos 25 war 354001, Pos 30 neu hinzugefügt" ->
+      legacy-map v2 (document 66399803...): 3 evidence rows, all pairs published before.
+    - ETI 811074 Rev B, AE V/VKT 60S/2 FED KUG/AKS BIS 04/97 (sha 844885ae...fb3c; Ghostscript 9.0): 35 of 35 lines agree (702750 printed at
+      Pos 25 and 31 with the same name, loaded once), **done: 32 loaded, 0 new**. Left out: Pos 32.5 700643 printed "6kt Mutter M12 DIN 980-V-8"
+      (20 AL-KO rows and 811073 / 811287: M8; sits with the M8x65 screw 701127) and Pos 23 2170630503 printed "Bolzen" (only other row:
+      Lagerschraube). 700281 printed "DIN 933" here and "DIN 931" on 811073 (both forms already in the DB) - loaded. Change note B 16151
+      "Pos 13 war 702121, Pos 27 war 354001, Pos 33 neu hinzugefügt" -> legacy-map v2 (document 844885ae...): 2 evidence rows, 0 new claims.
+    - ETI 811287 Rev A, Auflaufeinrichtung 60S/2 VKT 70 mit NATO-Zugöse (sha bcb5ef71...4372; Ghostscript 8.61): 25 of 25 agree, **done:
+      24 loaded, 0 new**. Left out: Pos 21 705140 printed "Skt.-Schraube M10x 55 DIN 931" (5 AL-KO rows: M10x50).
+    - ETI 811323 Rev A, Nabe 425 kg (Radlast) wasserdicht Achstype 700/850 kg (sha f4a52d0e...d759; Excel 2010): 12 of 12 agree, **held,
+      partly loaded: 12 loaded, 8 new** (hubs "NABE KOMPLETT MIT LAGER" 1369680 Ø100X4 M10X1.25 / 1369679 Ø100X4 M12X1.5 / 1369681 Ø101.6X4
+      M10X1.25 / 1369682 Ø101.6X4 M12X1.5 / 1369678 Ø112X5 M12X1.5 / 1369683 Ø130X4 M14X1.5 - variants right-aligned with the base printed once
+      on the first line, the reader's glued_base case, unlike 811441 / 811606; 1335088 Verschlusskappe wasserdicht Ø40; 704458 O-Ring DIN
+      3771-40X3.5-NBR70). Held: footnote-row rule +++ (701513 / 701512 Kegelrollenlager, 1312430 Wellendichtring) and ** ** (1312008).
+  - For Michael / Larry: (new) 811073's footer "811072_de" under an 811073 header; 811073's 700193 printed as a washer; 811074's 700643 "M12"
+    and 2170630503 "Bolzen"; 811287's 705140 "M10x 55". (unchanged) unbraked hub sheets in scope (811323 loaded on that reading), hydraulic
+    overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule, hub PCD-variant cells without a base line (811265 /
+    811441 / 811606), 811241's 1369673 / 1369677, and the earlier per-sheet printing questions listed in the 13:30 note.
+  - Register after the run: 519 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1362-1365 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
