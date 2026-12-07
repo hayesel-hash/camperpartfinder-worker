@@ -298,7 +298,7 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
-    + '</head><body class="light"><header>' + LOGO + '<a class="hsearch" href="/">Search a part number</a></header>'
+    + '</head><body class="light"><header>' + LOGO + '<a class="hsearch" href="/">Search parts</a></header>'
     + '<main class="part-page' + (wide ? ' wide' : '') + '">' + body + '</main>' + FOOTER + '<script>(()=>{if(navigator.webdriver||document.prerendering)return;const path=location.pathname.replace(/\\/?$/,\'/\');if(!/^\\/([a-zA-Z0-9-]{1,80}\\/){0,4}$/.test(path))return;let referrer=\'direct\';try{if(document.referrer){const u=new URL(document.referrer),h=u.hostname.toLowerCase(),is=d=>h===d||h.endsWith(\'.\'+d);referrer=u.origin===location.origin?\'internal\':is(\'chatgpt.com\')||is(\'openai.com\')?\'chatgpt\':is(\'claude.ai\')?\'claude\':is(\'perplexity.ai\')?\'perplexity\':h===\'gemini.google.com\'?\'gemini\':h===\'copilot.microsoft.com\'?\'copilot\':/(^|\\.)google\\.[a-z.]+$/.test(h)?\'google\':is(\'bing.com\')?\'bing\':\'other\';}}catch{referrer=\'other\'}const seen=new Set();function send(event){if(seen.has(event)&&event!==\'retailer\'&&!event.startsWith("amazon:"))return;seen.add(event);const body=JSON.stringify({path,referrer,event});fetch(\'/api/engagement\',{method:\'POST\',headers:{\'Content-Type\':\'application/json\'},body,keepalive:true,credentials:\'omit\'}).catch(()=>{});}let timer;function visible(){clearTimeout(timer);if(document.visibilityState===\'visible\'){send(\'view\');timer=setTimeout(()=>{if(document.visibilityState===\'visible\')send(\'visible5\')},5000);}}document.addEventListener(\'visibilitychange\',visible);visible();for(const name of [\'pointerdown\',\'keydown\',\'scroll\'])addEventListener(name,e=>{if(e.isTrusted&&document.visibilityState===\'visible\')send(\'interaction\')},{passive:true});function retailClick(e){if(!e.isTrusted||e.type==="auxclick"&&e.button!==1)return;const a=e.target.closest?.("a[href]");if(!a)return;let u;try{u=new URL(a.href)}catch{return}if(u.origin===location.origin&&u.pathname.startsWith("/go/amazon/")){u.searchParams.set("ref",referrer);a.href=u.href;}if(["www.amazon.com","amazon.com","www.amazon.co.uk","amazon.co.uk"].includes(u.hostname)){const seg=u.pathname.split("/");const asin=seg[1]==="dp"?seg[2]:seg[1]==="gp"&&seg[2]==="product"?seg[3]:"";if(/^[A-Z0-9]{10}$/.test(asin))send("amazon:"+(u.hostname.endsWith(".co.uk")?"GB":"US")+":"+asin);send("retailer")}else if(u.origin===location.origin&&u.pathname.startsWith("/go/")||["www.ebay.com","ebay.com","www.ebay.co.uk","ebay.co.uk"].includes(u.hostname))send("retailer")}document.addEventListener("click",retailClick,true);document.addEventListener("auxclick",retailClick,true);})();</script></body></html>';
 }
 export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a>';
@@ -433,19 +433,26 @@ export function renderSearchPage(data, query) {
   let body = '<h1>Results for “' + esc(q) + '”</h1>';
   if (!data || data.error) {
     const msg = data?.error === 'rate_limited' ? 'Too many searches from your network in the last hour. Please try again shortly.'
-      : data?.error === 'query_too_short' ? 'Enter at least two letters or digits of a part number.'
+      : data?.error === 'query_too_short' ? 'Enter at least two letters or digits of a part number or name.'
       : 'Search is temporarily unavailable. Please try again.';
     body += '<p class="notice">' + esc(msg) + '</p>';
-    return shell({title: 'Search | ' + SITE, description: 'Part-number search', canonical: null, body, robots: 'noindex,follow'});
+    return shell({title: 'Search | ' + SITE, description: 'Part search', canonical: null, body, robots: 'noindex,follow'});
   }
   const parts = data.parts || [];
-  if (!parts.length) {
-    body += '<p class="notice">No part with the number <b>' + esc(q) + '</b> is in the database yet. We record unmatched searches to decide which catalogues to add next.</p>';
+  const partLink = (s) => (s.page_url ? '<a href="' + esc(s.page_url) + '">' + esc(s.manufacturer + ' ' + s.number) + '</a>'
+    : '<a href="/search/?part=' + encodeURIComponent(s.number) + '">' + esc(s.manufacturer + ' ' + s.number) + '</a>') + (s.name ? ' · ' + esc(s.name) : '');
+  const matches = (data.matches || []).filter((s) => s && s.number);
+  if (!parts.length && matches.length) {
+    // Word search (7 Dec 2026): no part has this exact number, but parts match the words typed.
+    body += '<p class="muted">No part number matches “' + esc(q) + '” exactly. These parts match your words:</p><ul class="part-list">'
+      + matches.map((s) => '<li>' + partLink(s) + '</li>').join('') + '</ul>'
+      + '<p class="muted small">Check the number on your old part, its label or the appliance manual before buying.</p>';
+  } else if (!parts.length) {
+    body += '<p class="notice">Nothing matches <b>' + esc(q) + '</b> yet. Try the part number from the old part or its manual, or fewer words. We record unmatched searches to decide which catalogues to add next.</p>';
     const sug = (data.suggestions || []).filter((s) => s && s.number);
     if (sug.length) {
       body += '<h2>Different part numbers that begin with ' + esc(q) + '</h2><p class="muted small">These are not matches for your number: check carefully before using one.</p><ul class="part-list">'
-        + sug.map((s) => '<li>' + (s.page_url ? '<a href="' + esc(s.page_url) + '">' + esc(s.manufacturer + ' ' + s.number) + '</a>'
-          : '<a href="/search/?part=' + encodeURIComponent(s.number) + '">' + esc(s.manufacturer + ' ' + s.number) + '</a>') + (s.name ? ' · ' + esc(s.name) : '') + '</li>').join('') + '</ul>';
+        + sug.map((s) => '<li>' + partLink(s) + '</li>').join('') + '</ul>';
     }
   } else {
     body += '<p class="muted">' + esc(plural(parts.length, 'part', 'parts')) + ' with this number' + (parts.length > 1 ? ' from different manufacturers: pick yours.' : '.') + '</p>';

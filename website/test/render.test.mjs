@@ -131,7 +131,7 @@ test('search page: matches, identity-only and not-found with labelled suggestion
   assert.match(idHtml, /href="\/go\/recpro-store\/[0-9a-f-]{36}\/"/);
   assert.match(idHtml, /View at RecPro/);
   const nf = renderSearchPage(fixture('search-notfound.json'), '0310');
-  assert.match(nf, /is in the database yet/);
+  assert.match(nf, /Nothing matches/);
   assert.match(nf, /These are not matches for your number/);
   const limited = renderSearchPage({error: 'rate_limited'}, 'x');
   assert.match(limited, /Too many searches/);
@@ -192,4 +192,16 @@ test('HTML escaping of database text', () => {
   const html = renderPartPage(evil, 'a-b', '1-2');
   assert.ok(!html.includes('<script>alert(1)</script>'));
   assert.ok(html.includes('&lt;script&gt;'));
+});
+
+test('search page: word matches when no part number matches exactly', () => {
+  const data = {query: 'truma heater', parts: [], suggestions: [], matches: [
+    {manufacturer: 'Truma', number: '30402-02', name: 'Ultraheat additional electric heater', page_url: '/parts/truma/30402-02/'},
+    {manufacturer: 'Truma', number: '<b>x', name: null, page_url: null}]};
+  const html = renderSearchPage(data, 'truma heater');
+  assert.match(html, /These parts match your words/);
+  assert.match(html, /<a href="\/parts\/truma\/30402-02\/">Truma 30402-02<\/a> · Ultraheat additional electric heater/);
+  assert.match(html, /<a href="\/search\/\?part=%3Cb%3Ex">Truma &lt;b&gt;x<\/a>/);
+  assert.doesNotMatch(html, /Nothing matches/);
+  assert.match(html, /noindex/);
 });
