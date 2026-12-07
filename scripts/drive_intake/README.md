@@ -5684,3 +5684,38 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 527 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1354-1357 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~13:30-13:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1330`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:00 ... 13:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 12:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held (3 partly loaded, 1 nothing loaded),
+    0 skipped. 21 rows loaded, 8 new parts, 13 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal
+    to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged;
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    three equal). Every row checked on a 110 dpi render; every number occurrence on the three hub sheets (44) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: 44 agree. All loaded numbers compared with existing AL-KO evidence: no conflict. The three hub sheets are
+    unbraked hubs (no brake parts), loaded on the same scope reading as 811240 / 811617.
+    - ETI 811441 Rev A, NABE 425KG RADLAST (sha 59c52595...4279; Excel 2010): 6 of 6 agree, **held, partly loaded: 6 loaded, 1 new** (1312431
+      Prallschutz). Held: Pos 1 hub PCD variants 1311639 / 564864 / 607976 / 564977 / 604883 / 1368699 (variants under "NABE 98X4 / M12X1.5",
+      no separate base line); footnote-row rule +++ (701512 / 701513 Kegelrollenlager, 701511 Wellendichtring) and ** ** (700754 Kronenmutter,
+      1312008 Sicherungsmutter). "VERSCHLUSSKAPPE D40" kept as printed (811241 prints "Ø40").
+    - ETI 811606 Rev A, NABE UNIT RADLAST 375KG STARRACHSE/WASSERDICHT (sha 640a5d01...1109; Excel 2010): 5 of 5 agree, **held, partly loaded:
+      5 loaded, 2 new** (705887 Radial-Wellendichtring DIN3760-AS 42X60X7-NBR, 705854 O-Ring DIN 3771-55X2.65-N-NBR70). Held: Pos 4 hub
+      variants 1369828 / 1367698 / 1367334 + ET-SET 1224800 in one cell (as 811265); Pos 6 581200 Flanschmutter (** **).
+    - ETI 811241 Rev B, Nabe kpl 425 kg (Radlast) (sha 658c0a1e...ae73; Excel 2010): 12 of 12 agree, **held, partly loaded: 10 loaded, 5 new**
+      (hubs 1369671 Ø112X5 / 1369672 Ø100X5 / 1369674 Ø98X4 / 1369675 Ø100X4 / 1369676 Ø115X4, all M12X1.5). Held: **1369673 and 1369677
+      are both printed "Ø101.6X4 M12X1.5"** (one name, two numbers; change B 16591 07.06.2011 "Nabe 101,6x4 neu hinzu" does not say which);
+      footnote-row rule as 811441.
+    - ETI 811579, OVERRUN DEVICE 351VB-2 (sha ef3720d1...5ece; Ghostscript 8.54, English): **held, nothing loaded**: hydraulic overrun device
+      around HYDRAULIC CYLINDER 1311411 (+ shock absorber 372854), the open hydraulic-overrun scope question (811535 / 811622 / 811332 / 811275
+      / 811260). `alko_eti_sheet.py` reads it (32 of 32 agree, 31 numbered rows), ready if ruled coupling side.
+  - For Michael / Larry: (new) 811241's two "Ø101.6X4" hubs 1369673 / 1369677; 811579 added to the hydraulic overrun scope question.
+    (unchanged) unbraked hub sheets in scope (811441 / 811606 / 811241 loaded on that reading; 811628 / 811627 / 811516 / 811618 / 811323 /
+    811412 / 811302 still `new`), footnote-row rule (1210131 / 1302439; 811355 / 811640; 811060's 385744; hub +++ / ** ** rows), hub
+    PCD-variant cells without a base line (811265 / 811441 / 811606), 701249 M12x80 vs M12x75 (811006), French-only names (811025), 692034
+    DIN 931 vs DIN 7984, braked-axle split, Trigano X-reference question, 811133's 375900 / 700193 / 702065 printings, 1251223, 380319 /
+    375900 / 2076810609 printings, 811355's 702366 / 1302225 / 1302462 and the "ab Baujahr 12/07" note, 811509's 702750 "DIN 895", 811131's
+    704089 "DIN 980", 811132's 701854 / 704067 / 700140, Federring B12 "DIN 137" (700130 / 702200), TRAILERPLUS copy of 811362.
+  - Register after the run: 523 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1358-1361 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
