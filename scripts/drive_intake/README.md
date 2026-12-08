@@ -5963,3 +5963,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 491 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1390-1393 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~04:30-04:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0430`). Checks: only
+  `michael-claude-` claims in the last 6 h (22:30 ... 02:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 02:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **1 done, 3 held, 0 skipped. 6 rows loaded, 6 new parts,
+    0 existing evidenced, 0 links; no legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or
+    in `supplied_documents_v1`; doc_sha256 written on all four.
+    - ETI 811324 Rev A, Big foot (corner steady foot; sha 73b3eb5e...b611; Ghostscript 8.61): `alko_eti_sheet.py` 6 of 6 agree, **done: 6
+      loaded, 6 new** (704591, 690518, 690491, 703185, 704415, 690490 Big foot). Supplied lane called directly (source
+      `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the reader output by md5 (equal) before publishing. Every row
+      checked on a 110 dpi render and a 250 dpi table crop; every number re-read by tesseract (--psm 7, digits) at 400 dpi: all agree. Pos 1
+      is printed truncated "Skt.-Schraube M6x120 DIN 931 A2-" and kept as printed. No earlier AL-KO evidence for any of the six numbers.
+    - Held whole for the braked-axle scope decision (wheel-brake rows beside axle / lowering rows; nothing loaded, reader run for counts
+      only): ETI 811956 Rev A BRA 1600/2051 EA/TA 90GR (M22) (sha 5c41321e...d1ac) 24 / 24 agree, 30 held lines; ETI 811604 Rev C BRA
+      1600/2051 EA/TA 90GR (sha d6426923...b4df; change note "BOWDENZÜGE GEÄNDERT") pass A 40, pass B 0 (find_tables finds no table, as on
+      811607); ETI 811486 Rev B BL2000 with Radbremse 2361AR (sha 594a3321...dc75) pass A 14 / pass B 36, 14 agree, 27 held lines.
+  - For Michael / Larry: (unchanged, now 9 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486):
+    hold whole, or load the axle-side / lowering rows and hold the brake rows? (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 487 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1394-1397 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
