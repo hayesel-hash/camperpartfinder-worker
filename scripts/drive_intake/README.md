@@ -6157,3 +6157,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     braked-axle ETI question (27 sheets; note the other consumer is now working AL-KO BPW brake ETIs), the base-vehicle hold in this task's
     HELD list vs the 8 Dec STANDING DECISIONS, other open items in the 00:30 note.
   - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 8 Dec ~22:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-2230`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Non-`michael-claude-` consumers in the last 6 h: `session_017XuwiNZ8qLUxMhEPnEPGiQ`,
+  `session_017XuwiNDQRJ1ZDvYAKbVVL2:49`, `session_017XuwiKdSxNJx9gFTNjmw23`, `session_017XuwiMDPeVCgjXbYBinZxC` (as in the 20:30 note) and a
+  new one, `session_017XuwiLJoJnpfuk9vRhrrbq` (claims 20:50-21:05 UTC: 31 oem_parts_list done, 2 oem_parts_list + 1 aftermarket_xref held).
+  No rows open as `claimed`. Since 20:27 UTC a further 66 oem_parts_list rows were set `done` and 37 `held` with no claimed_by (latest
+  22:16 UTC), and 3 rows went back to `new`. Register at 22:30 UTC: 419 `new`, 0 `claimed`, 878 `held`, 1436 `done`, 35 `skipped`,
+  6 `needs_split`.
+  - For Michael / Larry: (unchanged from the 20:30 note) other consumers are running alongside this schedule, so it stops every time:
+    pause or retire `camper-drive-intake`, or change its consumer check? Rows are also being finished with no claimed_by, which the
+    consumer check cannot see. Other open items as in the 20:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
