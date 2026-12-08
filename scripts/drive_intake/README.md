@@ -3476,12 +3476,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 8 Dec ~21:19-21:55 UK run (session_017XuwiNs7K67t7QrqQezpZ3, :19): **nothing new in Drive** (no PDF / CSV created or modified after 19:45 UTC; only
   the Source log and Michael's "RV Parts Finder — Live Activity Log" doc in the root folder, which is not a message; Michael's folder: no new message,
   371 is the latest). Priority 1 had only Ashika (not touched, same reason as the earlier runs), so the run worked the priority-3 heater lists of the
-  Batch-100 folder (C-files): **50 files - 26 done, 24 held; 566 new parts (538 Eberspächer, 28 Webasto), 719 existing evidenced; 0 new cross-maker
-  links** (parts lists only). DH key `drops-2026-12-08-intake-ns7k-dh`; 16 drops (source `eberspacher-spare-parts-lists-drive-supplied` /
+  Batch-100 folder (C-files): **56 files - 28 done, 28 held; 585 new parts (538 Eberspächer, 47 Webasto), 728 existing evidenced; 0 new cross-maker
+  links** (parts lists only). DH key `drops-2026-12-08-intake-ns7k-dh`; 17 drops (source `eberspacher-spare-parts-lists-drive-supplied` /
   `webasto-spare-parts-lists-drive-supplied`). C-files are not from Michael's shared folder: no Results-tab rows.
   - **New reader `eberspaecher_ersatzteilliste.py`** (see Readers): released and loaded C005 / C011 (held 20:49 for it), plus C003, C004, C012, C016,
     C021, C022, C025, C045 (V7S, English-only print). Existing `eberspacher_spare_parts_list.py` unchanged for C035, C036, C038, C043 (C043 = the S3 /
-    M3 / L3 list already loaded 27 Nov: evidence only). Existing `webasto_spare_parts_list.py` unchanged for C050 (Air Top 3500 / 5000 ST) and C054.
+    M3 / L3 list already loaded 27 Nov: evidence only). Existing `webasto_spare_parts_list.py` unchanged for C050 (Air Top 3500 / 5000 ST), C054 and C072 (Thermo Pro 90).
+    C074 is byte-identical to the Thermo Top Evo list loaded 27 Nov (done, nothing added).
   - **Duplicates marked done, not loaded again** (same list, different file bytes; rows compared): C008 / C010 = C005 (25 2069 95 12 95); C024 / C027
     = C022 (20 1820 95 15 06); C026 = C025 (25 2009 95 11 85); C037 / C041 = C043 part rows; C039 / C040 = C038; C052 = C050.
   - **The pass-A switch to characters (rawdict)** was regression-checked on the 9 Ersatzteilliste drops loaded before it: no loaded row changes; it
@@ -3490,7 +3491,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Hydronic II C 12 V / 24 V order-number columns C032 / C033; German-only 2-page list C031; **C017 E-Airtronic EHV (2025): new "8399 34017887" number
     scheme and every page says "THIS NOTICE IS CONFIDENTIAL, NO DISEMINATION IS PERMITED" - question for Larry**; Webasto: C047 / C048 (two-line
     rotated version headers - reader fix), C053 / C055 (InDesign CS5 layout; C053's "Ersatz für / Replacement for" heater table is a legacy-map v2
-    candidate), C046 / C049 / C051 / C056 / C057 (older 5-language one-line designations, spaced 6-digit numbers "447 056").
-  - Still `new` at priority 3 for the next runs: Eberspächer C002, C020, C030, C044; Webasto C058-C075 (try `webasto_spare_parts_list.py` /
+    candidate), C046 / C049 / C051 / C056 / C057 (older 5-language one-line designations, spaced 6-digit numbers "447 056"), C066 / C071
+    (Thermo 50 / Thermo Pro 50: webasto_spare_parts_list.py pass B returns no rows), C070 (pass B finds no version-header names), C075 (Distiller 7).
+  - Still `new` at priority 3 for the next runs: Eberspächer C002, C020, C030, C044; Webasto C058-C065, C067-C069, C073 (try `webasto_spare_parts_list.py` /
     `webasto_word_spare_list.py` first); then frankana freiko (6), hrb heinemann (5), dexter (5), nieper / osculati / autodist (4 each) ...
 
