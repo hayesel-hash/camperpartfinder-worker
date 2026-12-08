@@ -306,3 +306,12 @@ body.home .photo-tile svg{color:var(--blue)}
 body.home .photo-tile b{font-size:.9rem;line-height:1.15;font-weight:800}
 body.home .photo-tile small{font-size:.68rem;color:#5f6b7a;line-height:1.2}
 @media(max-width:560px){body.home .hero-search a.photo-tile{width:88px;min-height:100px;padding:10px 6px}body.home .photo-tile b{font-size:.8rem}}
+/* Smaller AI photo tile (Larry, 8 Dec 2026) */
+body.home .hero-top{gap:12px}
+body.home .hero-search a.photo-tile{width:84px;min-height:84px;padding:8px 6px;gap:4px;border-radius:10px}
+body.home .photo-tile svg{width:24px;height:24px}
+body.home .photo-tile b{font-size:.78rem}
+body.home .photo-tile small{font-size:.62rem}
+@media(max-width:560px){body.home .hero-search a.photo-tile{width:72px;min-height:72px;padding:6px 4px}body.home .photo-tile svg{width:20px;height:20px}body.home .photo-tile b{font-size:.7rem}body.home .photo-tile small{display:none}}
+/* "Find my camper part" on one line beside the tile on phones */
+@media(max-width:560px){body.home .hero-top h1{white-space:nowrap;font-size:min(6.2vw,1.6rem)}}
