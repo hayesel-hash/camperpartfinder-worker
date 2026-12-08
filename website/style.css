@@ -294,3 +294,15 @@ body.home .hero-search a.photo-search{display:inline-flex;align-items:center;gap
 body.home .hero-search a.photo-search:hover{background:#e8e8e8;color:#0d0d0d}
 body.home .hero-search a.photo-search:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 body.home .hero-search a.photo-search::before{content:"";width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E") no-repeat center/contain}
+
+/* AI photo search as a tall tile to the right of the hero heading (Larry, 8 Dec 2026); replaces the pill button */
+body.home .ai-photo{display:none}
+body.home .hero-top{display:flex;align-items:stretch;justify-content:space-between;gap:14px;margin:0 0 16px}
+body.home .hero-top h1{margin:0;align-self:center}
+body.home .hero-search a.photo-tile{flex:none;width:104px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fff;color:#0d0d0d;text-decoration:none;text-align:center;border-radius:12px;padding:12px 8px;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:transform .15s,background .15s}
+body.home .hero-search a.photo-tile:hover{background:#f1f3f6;transform:translateY(-2px)}
+body.home .hero-search a.photo-tile:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+body.home .photo-tile svg{color:var(--blue)}
+body.home .photo-tile b{font-size:.9rem;line-height:1.15;font-weight:800}
+body.home .photo-tile small{font-size:.68rem;color:#5f6b7a;line-height:1.2}
+@media(max-width:560px){body.home .hero-search a.photo-tile{width:88px;min-height:100px;padding:10px 6px}body.home .photo-tile b{font-size:.8rem}}
