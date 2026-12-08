@@ -250,3 +250,17 @@ footer a{color:var(--blue)}
   body.light header{padding:10px 12px;flex-wrap:wrap}body.light header .logo{flex:1 0 100%}.hsearch-form{max-width:none;flex:1 0 100%}
 }
 @media(max-width:560px){.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-grid a{padding:10px 12px}}
+/* Big centred logo (Larry, 8 Dec 2026): Autodoc-style masthead on phone and desktop */
+body.home .site-head,body.light header{flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 16px 12px;text-align:center}
+body.home .logo,body.light .logo{justify-content:center;gap:12px;font-size:clamp(1.9rem,4.2vw,2.8rem);font-weight:900;letter-spacing:-.03em;line-height:1}
+body.home .logo svg,body.light .logo svg{width:1.25em;height:1.25em;flex:none}
+body.home .site-nav{justify-content:center;width:auto}
+.hsearch-form{width:100%;max-width:640px;flex:none}
+@media(max-width:560px){
+  body.home .site-head,body.light header{padding:14px 12px 10px;gap:8px}
+  body.home .logo,body.light .logo{font-size:min(9.4vw,2.6rem);gap:8px;flex:none;width:auto}
+  body.light header .logo{flex:none}
+  body.home .site-nav{width:auto;gap:4px 18px}
+}
+body.home .logo .logo-text,body.light .logo .logo-text{white-space:nowrap}
+@media(max-width:560px){body.home .logo,body.light .logo{font-size:min(7.9vw,2.4rem);gap:7px}}
