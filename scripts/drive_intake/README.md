@@ -6041,3 +6041,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 475 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1406-1409 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~12:30-12:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1230`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:30 ... 10:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 10:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; braked lowerable axles): **0 done, 4 held, 0 skipped.
+    0 rows loaded, 0 new parts, 0 links; no legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Each carries wheel-brake rows beside lowering rows, so all
+    four are held whole for the braked-axle scope decision. `alko_eti_sheet.py` run for counts only:
+    - ETI 811454 Rev B, Achse absenkbar BRA 2500 / RB 3062 (sha 7e34b470...82e0; Ghostscript 8.61): 52 / 52 agree, 4 held lines (hydraulic
+      items printed "*" with no number). Brake rows: Bremsbackenset 1220334, Bremstrommel kpl 1302420, Spreizschloss 385165, Bowdenzüge.
+    - ETI 811238 Rev B, Achse absenkbar BRA 2500 / 3081A (sha 6f0ee0c5...2659; Ghostscript 8.61): 52 / 52 agree, 49 rows, 8 held lines
+      (4 hydraulic without number, 4 Bowden cable variant lines). Brake rows: Bremsbackenset 1220333, Bremstrommel kpl 384423.
+    - ETI 811376 Rev B, Achse absenkbar BRA 3000 / 3081 (sha a8227bbd...5494; Ghostscript 8.61): 53 / 53 agree, 50 rows, 8 held lines.
+      Revision note "POS 33: 702126 WAR 358893" is a same-maker renumbering for legacy-map v2 once the scope is decided.
+    - ETI 811539 Rev A, AXLE LOWERABLE BRA1800/2361TA90GR, English (sha c4427da1...45fe5; Ghostscript 8.54): pass A 45, pass B 25,
+      25 agree, 23 held lines (brake jaw set 1224393, brake drum 573194, spread lock 571510, 12 mountable Bowden cables).
+  - For Michael / Larry: (unchanged, now 25 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486,
+    811505, 811524, 811608, 811609, 811565, 811581, 811493, 811571, 811492, 811337, 811566, 811488, 811454, 811238, 811376, 811539): hold
+    whole, or load the axle-side / lowering rows and hold the brake rows? (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 471 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1410-1413 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
