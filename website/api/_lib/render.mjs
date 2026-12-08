@@ -314,9 +314,13 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
     + '</head><body class="light"><header>' + LOGO + HEADER_SEARCH + '</header>'
-    + '<main class="part-page' + (wide ? ' wide' : '') + '">' + body + '</main>' + FOOTER + TO_TOP + TRACKER_SCRIPT + '</body></html>';
+    + '<main class="part-page' + (wide ? ' wide' : '') + '">' + body + '</main>' + FOOTER + TO_TOP + (body.includes('btn amazon') ? AMAZON_MARKET_SCRIPT : '') + TRACKER_SCRIPT + '</body></html>';
 }
 // Floating "back to top" button (Larry, 8 Dec 2026): appears once the visitor has scrolled down a screen.
+// Amazon OneLink (8 Dec 2026): Amazon redirects UK visitors sent to an amazon.com product to its own "best bet" on
+// amazon.co.uk, often a different product. We only hold US ASINs here, so UK visitors (by time zone; pages are
+// CDN-cached) don't see the Amazon button. Same rule as BoatPartMatch.
+export const AMAZON_MARKET_SCRIPT = '<script>(()=>{let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}if(!/^Europe\\/(London|Dublin|Isle_of_Man|Jersey|Guernsey)$/.test(tz))return;for(const a of document.querySelectorAll("a.btn.amazon")){const h=a.getAttribute("href")||"";if(/^\\/go\\/amazon-us\\//.test(h)||/^https:\\/\\/(www\\.)?amazon\\.com\\//.test(h))a.remove()}})();</script>';
 export const TO_TOP = '<a class="to-top" href="#" aria-label="Back to top">↑ Top</a><script>(()=>{const b=document.querySelector(".to-top");if(!b)return;const f=()=>b.classList.toggle("show",scrollY>innerHeight*.8);addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})});})();</script>';
 export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a>';
 export const SISTER_LINE = 'Boat parts? Our sister site <a href="https://boatpartmatch.com/">BoatPartMatch</a> does the same for marine engines and equipment.';
