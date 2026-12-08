@@ -1,10 +1,58 @@
 // Static pages, rendered with the same shell as the live pages at build time (build.mjs).
 import {ORIGIN} from './api/_lib/render.mjs';
 
-const UPDATED = '28 November 2026';
+const UPDATED = '8 December 2026';
 const LOOKUP = ORIGIN + '/api/lookup/?part=';
 
+// Operator and contact (Larry, 8 Dec 2026): Michael Pilkington, at his camperpartmatch.com address.
+export const OPERATOR = 'Michael Pilkington';
+export const CONTACT_EMAIL = 'CONTACT_EMAIL_PENDING';
+const MAIL = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+const ORG = {'@type': 'Organization', name: 'CamperPartFinder', url: ORIGIN + '/', logo: ORIGIN + '/icon.svg',
+  founder: {'@type': 'Person', name: OPERATOR},
+  contactPoint: {'@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, availableLanguage: 'English'}};
+
 export const PAGES = {
+  'about/index.html': {
+    title: 'About CamperPartFinder | Who we are and how the database is built',
+    description: 'Who runs CamperPartFinder, where its part-number cross-references come from, and how each one is checked before it is published.',
+    canonical: ORIGIN + '/about/',
+    jsonld: [{'@context': 'https://schema.org', '@type': 'AboutPage', url: ORIGIN + '/about/', name: 'About CamperPartFinder', about: ORG}],
+    body: `<h1>About CamperPartFinder</h1>
+<p class="lead">CamperPartFinder helps caravan, campervan, motorhome and RV owners and technicians find a replacement when a part number is discontinued, out of stock or hard to source, and shows the document that says so.</p>
+<h2>Who runs it</h2>
+<p>CamperPartFinder is run by ${OPERATOR}. It is a sister site of <a href="https://boatpartmatch.com/">BoatPartMatch</a>, which does the same for marine parts. You can reach us at ${MAIL}.</p>
+<h2>Where the data comes from</h2>
+<p>We read manufacturers’ parts catalogues, service manuals, supersession lists and interchange charts, aftermarket makers’ cross-reference tables, and dealer and distributor catalogues. Each relationship we publish carries its source: the document, the page and the statement printed there.</p>
+<h2>How a replacement gets onto a page</h2>
+<ul>
+<li><b>Exact part numbers only.</b> We never match numbers because they look alike: a letter or digit of difference is a different part.</li>
+<li><b>Typed relationships.</b> A manufacturer’s supersession, an aftermarket maker’s interchange, a conversion kit and a standard designation (such as a bearing size) are listed separately, because they mean different things when you come to fit them.</li>
+<li><b>Restrictions travel with the claim.</b> If the source limits a replacement to certain models, serial ranges or voltages, the page says so.</li>
+<li><b>Seller-stated claims are labelled.</b> Where the only source is a retailer saying one part replaces another, the page marks it as seller-stated, a lower level of trust.</li>
+<li><b>Pages only where there is an answer.</b> A part gets its own page when at least one documented replacement exists.</li>
+</ul>
+<h2>How we make money</h2>
+<p>Some links to sellers are affiliate links (eBay Partner Network and Amazon Associates): if you buy, we may earn a commission at no extra cost to you. Sellers cannot pay to appear, and a commission never decides which replacement is shown.</p>
+<h2>Found a mistake?</h2>
+<p>Email ${MAIL} with the page address and what is wrong. If you publish one of the documents we cite and want something changed, we will review it promptly. See also our <a href="/contact/">contact page</a>.</p>`,
+  },
+  'contact/index.html': {
+    title: 'Contact CamperPartFinder',
+    description: 'How to contact CamperPartFinder about a part, a correction, data licensing or partnerships.',
+    canonical: ORIGIN + '/contact/',
+    jsonld: [{'@context': 'https://schema.org', '@type': 'ContactPage', url: ORIGIN + '/contact/', name: 'Contact CamperPartFinder', about: ORG}],
+    body: `<h1>Contact us</h1>
+<p class="lead">Email ${MAIL}. CamperPartFinder is run by ${OPERATOR}.</p>
+<h2>What to include</h2>
+<ul>
+<li><b>A correction:</b> the page address, what is wrong and, if you can, the document that shows the right answer.</li>
+<li><b>A part we don’t have:</b> the manufacturer and the exact part number as printed on the part or its label.</li>
+<li><b>Manufacturers and distributors:</b> if you publish a catalogue or cross-reference we should cite, or want one of our citations changed.</li>
+<li><b>Data licensing and partnerships:</b> bulk access to the database, retailer feeds and affiliate partnerships.</li>
+</ul>
+<p>We can’t confirm that a part fits your vehicle or appliance: check the cited source against your model, year and serial number, or ask a qualified technician.</p>`,
+  },
   'ai/index.html': {
     title: 'CamperPartFinder for AI assistants and developers | Part-number lookup',
     description: 'A documented, read-only JSON lookup for caravan, motorhome and RV part numbers: replacements, supersessions and aftermarket alternatives with their sources.',
@@ -39,6 +87,8 @@ export const PAGES = {
     canonical: ORIGIN + '/terms/',
     body: `<h1>Terms of use and database rights</h1>
 <p class="lead">CamperPartFinder helps owners and technicians find documented replacements for caravan, campervan, motorhome and RV part numbers. Please read these terms before using the site.</p>
+<h2>Who we are</h2>
+<p>CamperPartFinder (camperpartfinder.com) is run by ${OPERATOR}. Contact: ${MAIL}. In these terms “we” and “us” mean the operator of CamperPartFinder.</p>
 <h2>1. What the information is</h2>
 <p>Each cross-reference cites the catalogue, manufacturer page or seller listing it comes from. A listed replacement is a statement made by that source; it is not a guarantee that a part fits a particular vehicle, appliance, model, year or serial number. Always check the cited source before you buy or fit a part. Do not rely on CamperPartFinder alone for gas, electrical, brake, towing or other safety-critical systems: use a qualified technician.</p>
 <h2>2. Our database</h2>
@@ -49,9 +99,9 @@ export const PAGES = {
 <ul><li>Extract or re-use all or a substantial part of the database, including by repeated and systematic extraction of insubstantial parts.</li><li>Use scrapers, bots or other automated means to collect pages or data, except search-engine and AI-search crawlers acting within our robots.txt.</li><li>Use our content to train or fine-tune machine-learning models without our written permission.</li><li>Circumvent rate limits, access controls or the robots.txt file.</li></ul>
 <p>Our pages carry identifying marks that let us recognise copies of our compilation. Bulk-access tools are refused automatically.</p>
 <h2>5. Sellers and links</h2>
-<p>Links to sellers open their product page for the exact part number shown. An eBay listing is shown only when its brand and part number match the part exactly; its price and condition are as eBay reported them when last checked and can change. We do not check stock or the seller’s description. eBay links are affiliate links (eBay Partner Network): we may earn a commission if you buy, at no extra cost to you. Where any other link is an affiliate link we say so beside it.</p>
+<p>Links to sellers open their product page for the exact part number shown. An eBay listing is shown only when its brand and part number match the part exactly; its price and condition are as eBay reported them when last checked and can change. We do not check stock or the seller’s description. eBay links are affiliate links (eBay Partner Network): we may earn a commission if you buy, at no extra cost to you. Amazon links open the Amazon product page for that exact part; as an Amazon Associate we earn from qualifying purchases. Where any other link is an affiliate link we say so beside it.</p>
 <h2>6. Sources and corrections</h2>
-<p>If you believe a cross-reference is wrong, or you publish one of the sources we cite and want it changed, tell us and we will review it promptly.</p>
+<p>If you believe a cross-reference is wrong, or you publish one of the sources we cite and want it changed, email ${MAIL} and we will review it promptly.</p>
 <h2>7. Liability</h2>
 <p>The information is provided “as is”. To the extent the law allows, we are not liable for losses arising from reliance on a cross-reference without checking its source and applicability. Nothing in these terms limits liability that cannot be limited by law.</p>
 <h2>8. Changes</h2>
@@ -63,19 +113,24 @@ export const PAGES = {
     canonical: ORIGIN + '/privacy/',
     body: `<h1>Privacy policy</h1>
 <p class="lead">Updated ${UPDATED}. This covers camperpartfinder.com and its lookup endpoint.</p>
+<h2>Who is responsible</h2>
+<p>CamperPartFinder is run by ${OPERATOR}, who is responsible for the data described here. Contact: ${MAIL}.</p>
 <h2>What we record</h2>
 <ul>
 <li><b>Searches.</b> The normalised part number searched, whether we found it, the manufacturer and category it matched, and the type of visitor (for example “web browser”, “search engine crawler” or “ChatGPT”), counted per day. We use this to decide which catalogues to add next.</li>
 <li><b>Page and click counts.</b> Daily totals by page type, visitor type, referring platform (for example “Google” or “ChatGPT”), country and seller clicked. These totals contain no personal identifiers; a visitor or referrer we cannot identify is counted as “unknown”.</li>
 <li><b>Rate limiting.</b> A salted one-way hash of the requesting network address with an hourly request count, deleted automatically within three hours. We do not store the address itself.</li>
 </ul>
-<p>We do not use cookies, accounts, advertising trackers or third-party analytics.</p>
+<ul>
+<li><b>Visitor statistics.</b> Vercel Web Analytics counts page views, referring sites, countries and device types. It sets no cookies and does not identify or follow individual visitors across sites.</li>
+</ul>
+<p>We do not use cookies, accounts or advertising trackers.</p>
 <h2>How we use it</h2>
 <p>To answer searches, to keep the service available by limiting excessive or automated use, to protect the database from bulk extraction, and to understand demand. We do not build advertising profiles and we do not sell data.</p>
 <h2>Sharing</h2>
-<p>Our hosting and database providers (Vercel and Supabase) process requests on our behalf. If you follow a link to a seller, that seller’s privacy policy applies.</p>
+<p>Our hosting and database providers (Vercel and Supabase) process requests on our behalf. Where a part page shows the “Available at Amazon” badge, your browser loads that image from Amazon’s servers. If you follow a link to a seller, that seller’s privacy policy applies.</p>
 <h2>Your rights</h2>
-<p>Under UK and EU data protection law you can ask what we hold about you and ask us to correct or delete it. Because we store only daily totals and short-lived hashes, we are unlikely to be able to link any record to you. You can complain to the UK Information Commissioner’s Office (ico.org.uk).</p>`,
+<p>Under UK and EU data protection law you can ask what we hold about you and ask us to correct or delete it: email ${MAIL}. Because we store only daily totals and short-lived hashes, we are unlikely to be able to link any record to you. You can complain to the UK Information Commissioner’s Office (ico.org.uk).</p>`,
   },
 };
 

@@ -314,7 +314,7 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
 export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a>';
 export const SISTER_LINE = 'Boat parts? Our sister site <a href="https://boatpartmatch.com/">BoatPartMatch</a> does the same for marine engines and equipment.';
 export const FOOTER = '<footer><p>CamperPartFinder lists part-number replacements and cross-references for caravans, campervans, motorhomes and RVs, each cited to the catalogue it comes from. A cross-reference is not a guarantee that a part fits your vehicle: check the cited source, model, year and serial number before buying, and use a qualified technician for gas, electrical, brake and other safety-critical work.</p>'
-  + '<p><a href="/">Search</a> · <a href="/parts/">Manufacturers</a> · <a href="/categories/">Categories</a> · <a href="/ai/">For AI tools</a> · <a href="/terms/">Terms &amp; database rights</a> · <a href="/privacy/">Privacy</a></p>'
+  + '<p><a href="/">Search</a> · <a href="/parts/">Manufacturers</a> · <a href="/categories/">Categories</a> · <a href="/ai/">For AI tools</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/terms/">Terms &amp; database rights</a> · <a href="/privacy/">Privacy</a></p>'
   + '<p>' + SISTER_LINE + '</p>'
   + '<p>As an eBay Partner, CamperPartFinder may be compensated if you make a purchase through an eBay link.</p></footer>';
 
@@ -642,7 +642,7 @@ export function renderSitemapIndex(data) {
 
 export function renderSiteSitemap(data) {
   const origin = data.origin || ORIGIN;
-  const urls = [[origin + '/'], [origin + '/parts/'], [origin + '/categories/'], [origin + '/ai/']];
+  const urls = [[origin + '/'], [origin + '/parts/'], [origin + '/categories/'], [origin + '/ai/'], [origin + '/about/'], [origin + '/contact/']];
   for (const c of (data.categories || []).filter((x) => SLUG.test(String(x.slug || '')) && Number(x.pages) > 0)) urls.push([origin + '/categories/' + c.slug + '/']);
   for (const b of publishedBrands(data.brands)) urls.push([origin + '/parts/' + b.slug + '/', isoDate(b.lastmod)]);
   return xmlUrls(urls);
