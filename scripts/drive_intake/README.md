@@ -6146,3 +6146,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     numbers x~297, assembly numbers x~395, colours x~490; 56 candidate new parts) and the legacy fridge catalogue (`1ugSWqwv...` + `1-OeX8PI...`,
     same family of layout, item no. x~82 / single x~262 / assembly x~403-442; half the numbers are 8-digit colour forms).
   - Michael's folder: backlog 192-366 answered in message 370; CCOD_FULL_2026_12.csv / .zip (Larry's 1.6 GB upload, not parts data) skipped.
+- 8 Dec ~20:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-2030`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Non-`michael-claude-` consumers in the last 6 h: `session_017XuwiNZ8qLUxMhEPnEPGiQ`
+  (18:27-18:44 UTC), `session_017XuwiNDQRJ1ZDvYAKbVVL2:49` (18:50-19:14), `session_017XuwiKdSxNJx9gFTNjmw23` (19:20-19:42),
+  `session_017XuwiMDPeVCgjXbYBinZxC` (19:50-20:14) and `session_017XuwiKcTRgjXnbV96K42Fb`, which held 11 rows `claimed` at 20:27-20:28 UTC
+  (all oem_parts_list priority 3, AL-KO BPW wheel-brake / handbrake ETIs 827070-827089). 12 more rows were set `done` with no claimed_by at
+  20:20-20:27 UTC. Register at 20:30 UTC: 545 `new`, 11 `claimed`, 838 `held`, 1339 `done`, 35 `skipped`, 6 `needs_split`.
+  - For Michael / Larry: Larry's :19 / :49 runs (and other sessions) are clearly running again alongside this schedule, so every run of
+    this schedule now stops at the consumer check. Pause or retire `camper-drive-intake`, or change its consumer check? (unchanged) the
+    braked-axle ETI question (27 sheets; note the other consumer is now working AL-KO BPW brake ETIs), the base-vehicle hold in this task's
+    HELD list vs the 8 Dec STANDING DECISIONS, other open items in the 00:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
