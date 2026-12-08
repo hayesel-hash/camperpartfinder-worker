@@ -329,5 +329,11 @@ body.ps-open{overflow:hidden}
 .ps-note{color:#5f6b7a;font-size:.82rem;line-height:1.45;margin:10px 0 0}
 .ps-share{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:#0d0d0d!important;color:#fff!important;font-weight:800;font-size:1rem;border:0;border-radius:999px;padding:14px 18px;margin-top:8px;cursor:pointer}
 .ps-share::before{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8'/%3E%3Cpath d='M16 6l-4-4-4 4'/%3E%3Cpath d='M12 2v13'/%3E%3C/svg%3E") no-repeat center/contain}
+.ps-lead{font-weight:700;font-size:.95rem;margin:4px 0 0}
+.ps-share.ps-web,.ps-app{flex-direction:column;gap:1px;line-height:1.2}
+.ps-share.ps-web{position:relative;padding:11px 18px 11px 46px}
+.ps-share.ps-web::before{position:absolute;left:18px;top:50%;transform:translateY(-50%);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20'/%3E%3Cpath d='M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20'/%3E%3C/svg%3E")}
+.ps-share small,.ps-app small{font-weight:500;font-size:.76rem;opacity:.75}
+.ps-app{display:flex;width:100%;align-items:center;justify-content:center;background:#fff!important;color:#14181f!important;border:2px solid #0d0d0d;border-radius:999px;padding:10px 18px;margin-top:10px;font-weight:800;font-size:1rem;cursor:pointer}
 .ps-again{display:block;width:100%;background:#fff!important;color:#14181f!important;border:1px solid #d5d9e0;border-radius:999px;padding:11px 16px;margin-top:10px;font-weight:700;cursor:pointer}
 .ps-list{list-style:none;padding:0;margin:8px 0 0}.ps-list li{border:1px solid #e3e6eb;border-radius:10px;margin:6px 0}.ps-list a{display:block;padding:10px 12px;color:#14181f;font-weight:650;text-decoration:none}.ps-list a:hover{background:#f5f6f8}

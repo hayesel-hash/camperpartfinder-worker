@@ -146,23 +146,51 @@ export function setupPhotoSearch(doc = document, win = window) {
   const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   let currentFile = null;
 
+  // Saves the photo so it can be attached in ChatGPT on the web (a camera
+  // capture is not always kept in the phone's gallery).
+  function savePhoto(file) {
+    try {
+      const ext = (file.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+      const a = doc.createElement('a');
+      a.href = URL.createObjectURL(file); a.download = 'part-photo.' + ext; a.hidden = true;
+      doc.body.append(a); a.click(); a.remove();
+      return true;
+    } catch { return false; }
+  }
+
   function showSending(read) {
     body.replaceChildren();
     body.append(el('h2', null, read.length ? 'No part we know matches that' : 'We couldn’t read a part number'));
     if (read.length) body.append(el('p', 'ps-read', 'We read: ' + read.slice(0, 4).join(', ')));
-    const share = el('button', 'ps-share', 'Send this photo to ChatGPT');
-    share.type = 'button';
-    share.addEventListener('click', async () => {
-      try { await win.navigator.clipboard?.writeText(prompt); } catch { /* clipboard is a bonus */ }
-      const files = currentFile ? [currentFile] : [];
-      if (files.length && win.navigator.canShare?.({files})) {
-        try { await win.navigator.share({files, text: prompt, title: 'Identify this part'}); return; } catch (e) { if (e?.name === 'AbortError') return; }
-      }
+    body.append(el('p', 'ps-lead', 'Ask ChatGPT to identify it:'));
+
+    // 1. ChatGPT in the browser: works without the app (photos need a ChatGPT sign-in).
+    const web = el('button', 'ps-share ps-web'); web.type = 'button';
+    web.append(el('span', null, 'Ask ChatGPT in your browser'), el('small', null, 'Sign-in needed for photos'));
+    web.addEventListener('click', () => {
+      const saved = currentFile ? savePhoto(currentFile) : false;
+      win.navigator.clipboard?.writeText(prompt).catch(() => {});
       win.open(chatUrl, '_blank', 'noopener');
-      note.textContent = 'ChatGPT has opened with the question filled in. Attach the photo you just took and send it.';
+      note.textContent = saved
+        ? 'ChatGPT has opened with the question typed in, and your photo has been saved to your phone. In ChatGPT, tap + (attach), choose part-photo, then send.'
+        : 'ChatGPT has opened with the question typed in. In ChatGPT, tap + (attach), add your photo, then send.';
     });
-    body.append(share);
-    const note = el('p', 'ps-note', 'Your photo and question go to ChatGPT, which identifies the part and finds it on our site. The question is also copied, in case ChatGPT doesn’t fill it in.');
+    body.append(web);
+
+    // 2. The ChatGPT app, through the phone's share menu (only where the browser can share photos).
+    const files = currentFile ? [currentFile] : [];
+    if (files.length && win.navigator.canShare?.({files})) {
+      const app = el('button', 'ps-app'); app.type = 'button';
+      app.append(el('span', null, 'Send to the ChatGPT app'), el('small', null, 'Then pick ChatGPT from the list'));
+      app.addEventListener('click', async () => {
+        try { await win.navigator.clipboard?.writeText(prompt); } catch { /* clipboard is a bonus */ }
+        try { await win.navigator.share({files, text: prompt, title: 'Identify this part'}); }
+        catch (e) { if (e?.name !== 'AbortError') note.textContent = 'Sharing didn’t work on this phone. Use “Ask ChatGPT in your browser” instead.'; }
+      });
+      body.append(app);
+    }
+
+    const note = el('p', 'ps-note', 'ChatGPT identifies the part from your photo and finds it on our site. The question is also copied, in case ChatGPT doesn’t fill it in.');
     body.append(note);
     const again = el('button', 'ps-again', 'Try another photo'); again.type = 'button';
     again.addEventListener('click', () => input.click());
