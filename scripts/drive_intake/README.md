@@ -6082,3 +6082,21 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 473 `new`, 0 `claimed`, 870 `held`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1414-1417 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~16:30-16:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1630`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:30 ... 14:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts, 0 links; no legacy-map rows.**
+    - UFI Product News 02-2025 and UFI Filter OE Cross Reference Booklet 2018 (aftermarket_xref, priority 1): held again, not read;
+      base-vehicle filters stay held by the standing decision (message 191); existing doc_sha256 kept.
+    - AL-KO ETI 811489 Rev A, Euro-Axle lowerable BRA1800/2361, English (sha 36f194ac...16b4; Ghostscript 8.54; 1 page, copy allowed,
+      bytes equal to the register, hash new): 41 / 41 agree, 3 held lines. Brake rows: set brake jaw 1213890, brake drum 573194,
+      spread lock 571510, auto-reverse levers 571386 / 571387, Bowden cables -> held whole for the braked-axle scope decision.
+    - AL-KO ETI 811446 Rev A, Drehstabachse BT 16250 absenkbar (disc brake), German (sha 6db87e87...7a17; Distiller 8.1.0; 1 page, copy
+      allowed, bytes equal, hash new): 30 / 30 agree, 14 held lines (spaced numbers "581 200", "208 167 00 02" ...). Brake rows:
+      Bremssattel 690 807 / 690 808, Bremsbelag Set 1360187, Bremsscheibe 690 812, Bowdenzüge -> held whole likewise.
+  - For Michael / Larry: (unchanged, now 27 sheets) the braked-axle ETI question (25 listed in the 12:30 note + 811489, 811446);
+    (unchanged) the priority-1 base-vehicle requeue conflict in the 14:30 note (2 UFI rows now held; 164 `new` priority-20 rows tagged
+    "consumables-first" remain); all other open items in the 00:30 note.
+  - Register after the run: 469 `new`, 0 `claimed`, 874 `held`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Results tab: rows 1418-1421 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
