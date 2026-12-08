@@ -215,6 +215,31 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   version columns with square glyphs | Part no. | Description in 5 languages; Air Top Evo 40/55, Thermo Top Evo 4/5/5+).
   English description only; rows whose English text wraps are held (pass A reads one line). Source
   `webasto-spare-parts-lists-drive-supplied`.
+- `scripts/aftermarket_pdf/webasto_dbw_list.py` (8 Dec) — older Webasto five-language Distiller lists (DBW 2010/2012
+  Sensoric 70975E, DBW 2020/300/350 709 76C, BBW/DBW 46, Air Top 2000 S 70958G, Air Top 24/32 709 60D, Air Top 3500/5000
+  70946F): Pos | Stück | Bestell-Nr. | A/N | Benennung | Description over Désignation | Denominazione over Benämning |
+  Bemerkungen. Numbers printed in digit groups ("425 060", "157 06B", "13 007 44A") stored unspaced = Webasto's own form
+  (24 of them already in the DB unspaced under the same names); printed form kept "[printed 425 060]". German added
+  "[DE: ...]" when it has a digit or a second line (sizes / voltages / heater model the English omits); "DBW 2012.21"
+  remarks kept "[remark: ...]", "fig. 3" dropped; any other remark, a note in the row band ("ersetzbar durch Pos. 20",
+  "paarweise austauschen"), a Description cell of 3+ lines or another number holds the row. Group headings
+  ("Teile für Heizgerät / parts for heater / ...") = section, carried across pages. Pass A pymupdf words, pass B
+  pdfplumber words (German compared as a sorted word list without "•"). Test `tests/test_webasto_dbw_list.py`.
+  "Ersatz für / replacement for <old>" remarks (e.g. 13 007 44A for 359 939) are same-maker legacy-map v2 leads, held.
+- `scripts/aftermarket_pdf/webasto_bilingual_list.py` (8 Dec) — Webasto German / English InDesign CS5 lists (HL 90 70962F):
+  Pos | Stück (12V / 24V sub-columns) | Bestell-Nr. | Benennung | Description | Bemerkung. Cells are vertically centred:
+  bands run half-way to the neighbouring numbers. "[n]" remarks replaced by the footnote text; "[models: 24V]" when not
+  every version has a quantity; group labels printed across the columns ("Steckhülsengehäuse / Plug connector:")
+  prefixed to the English of the rows below. Held: notes across the table, remarks naming another item / Pos. or a
+  replacement ("Ersatz für / replacement for 348 45A" - legacy-map v2 lead), remarks cut by merged cells.
+- `webasto_spare_parts_list.py` extended 8 Dec: pass A reads dict lines with x0, so wrapped English cells are joined
+  (they were held before); section = nearest chapter heading ABOVE the row (headings later in the text stream but higher
+  on the page, e.g. Thermo 90 ST p4; table footnotes "1 The coloured parts differ ..." no longer become sections).
+  Regression: C050 / C054 / C072 re-read - no loaded row changed, 28 wrapped rows added as n 1xx supplements.
+- `espar_airtronic_parts_list.py` extended 8 Dec: optional 4th argument "<first>-<last>" = parts-list pages of another
+  Espar manual of the same layout (no Airtronic cover rows); header line must hold "Number" (not the rotated
+  "Description & Part #'s" title); refs up to 3 digits; "Serial N°:____" form lines skipped. Airtronic D2/D4 manual
+  re-read: rows identical. Used for the Espar D12W manual (C002, pp 43-47).
 - `scripts/aftermarket_pdf/webasto_word_spare_list.py` — Webasto North-America bilingual Word spare parts lists (Air Top
   2000 STC): find_tables cells mapped to header columns by x (find_tables splits columns oddly under rotated headers);
   checked by "every number on the page is a row, inside a Notes cell or in a footnote sentence" + page image. No unit test
@@ -3496,3 +3521,26 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Still `new` at priority 3 for the next runs: Eberspächer C002, C020, C030, C044; Webasto C058-C065, C067-C069, C073 (try `webasto_spare_parts_list.py` /
     `webasto_word_spare_list.py` first); then frankana freiko (6), hrb heinemann (5), dexter (5), nieper / osculati / autodist (4 each) ...
 
+
+- 8 Dec ~21:49-22:20 UK run (session_017XuwiKER71ib8pxweUaqqq, :49): **nothing new in Drive** (no PDF / CSV created or modified after 20:30 UTC;
+  Michael's folder: only message 372 written by the :19 run and the Source log). Priority 1 still only Ashika (not touched - same reason as the
+  earlier runs). Worked the priority-3 Batch-100 heater lists (Webasto C-files, then Eberspächer C002 / C020 / C030) and re-checked the held
+  Webasto lists: **26 files touched - 20 done (incl. 4 duplicates), 6 held; ~1,040 new parts (Webasto ~930, Eberspächer 112), ~200 existing
+  evidenced; 0 new cross-maker links** (makers' own parts lists). DH key `drops-2026-12-08-intake-ker7-dh`. C-files are not from Michael's
+  shared folder: no Results-tab rows.
+  - New readers `webasto_dbw_list.py`, `webasto_bilingual_list.py`; `webasto_spare_parts_list.py` and `espar_airtronic_parts_list.py` extended
+    (see Readers).
+  - Done: C061 Dual Top series (60 rows), C069 Thermo 90 ST (85), C073 Thermo Top C/E/P/Z (53) with webasto_spare_parts_list.py; C058 DBW
+    2010/2012 (84), C059 DBW 2020/300/350 (124), C064 Air Top 24/32 (104) and the held C046 Air Top 2000 S (131), C049 Air Top 3500/5000 (56),
+    C056 / C057 BBW/DBW 46 (37 / 83) with webasto_dbw_list.py; C065 HL 90 (70) with webasto_bilingual_list.py; C002 Espar D12W manual (131) with
+    espar_airtronic_parts_list.py 43-47. Supplements (n 1xx) to the loaded C050 (10 rows), C054 (5), C072 (13) via load_supplied_rows_v1 +
+    publish_supplied_document_v1. Duplicates (done, nothing new): C067 = the 70972F list loaded 6 Dec (same SHA-256), C068 = C067 except the
+    cover title, C051 = C049 except the cover title.
+  - Held: C062 HL 100 and C063 Air Top 18 (Paper Capture scans: OCR / text-layer copy needed); C060 Dual Top Evo / RHA 2013 (one five-language
+    cell per row, English lacks the model: reader needed); C053 = C055 Air Top Evo 3900/5500 (German line + run-on EN/FR/IT/SV paragraph:
+    reader needed; heater "Ersatz für" table = legacy-map v2 lead); C020 Eberspächer product-information catalogue (accessory order-number
+    tables: reader needed); **C030 D5WZ Mercedes factory-installation sheet: Eberspächer number next to the Mercedes-Benz number for each heater
+    part - HUMAN DECISION for Larry (outside the approved filter / brake base-vehicle scope).**
+  - Legacy-map v2 leads seen (same maker, not loaded): Webasto "Ersatz für / replacement for" remarks in C046 / C049 / C056 / C057 / C058 / C059
+    / C064 / C065 (e.g. 1300744A for 359939, 97704A for 34845A, 70948A for 157895) and the Air Top Evo heater table in C053.
+  - Still `new` at priority 3: hrb heinemann (10), frankana freiko (7), kama fritid (7), nieper (5), dexter (5), osculati / autodist (4), ...

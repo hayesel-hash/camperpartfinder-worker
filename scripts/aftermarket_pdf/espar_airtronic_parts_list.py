@@ -19,7 +19,9 @@ Pass B: pdfplumber words grouped by baseline; columns from the "Description" hea
 token suffix of the line (left of the bullet columns) that has a number shape, the rest splits into description and
 variant by the gap between them.
 A number printed under two different descriptions (20 1280 09 01 03: "Grommet" and "Fuel screen") is not loaded.
-usage: python3 -I espar_airtronic_parts_list.py <pdf> <out.json> "<section label>"
+usage: python3 -I espar_airtronic_parts_list.py <pdf> <out.json> "<section label>" [<first>-<last> parts pages]
+(8 Dec 2026: the page-range form reads other Espar manuals of this layout, e.g. the D12W manual pp 43-47, whose
+"Ref." / "No." header is printed on two lines and refs run past 99; no cover rows then.)
 """
 import hashlib, json, re, sys
 import pdfplumber, pymupdf
@@ -27,7 +29,7 @@ import pdfplumber, pymupdf
 PARTS_PAGES = (31, 33, 34)   # 1-based
 COVER_PAGE = 1
 NUM = re.compile(r"^(?:\d{2} \d{4} \d{2} \d{2} \d{2}|\d{3} \d{2} \d{3}|[A-Z]{2}\d \d{2} \d{3}|\d{3} \d{3} \d{4})$")
-REF = re.compile(r"^(\*?)\s?(\d{1,2}[a-z]?)$")
+REF = re.compile(r"^(\*?)\s?(\d{1,3}[a-z]?)$")  # 3-digit refs from 100 on in the D12W manual
 VOLT = re.compile(r"^(12V|24V)$")
 VAR = re.compile(r"^(?:12V|24V|ø ?\d[\d\-]*(?: mm)?|\d+(?:\.\d+)? mm|\d+ amp|\d/\d[”\"'] ?NPT)$")
 COVER = re.compile(r"^AIRTRONIC\s+(D\d)\s*-\s*(\d+)\s*volt$", re.I)
@@ -101,7 +103,7 @@ def pass_a_page(page):
         if not started:
             started = t.endswith("Part Number") or t == "Number"
             continue
-        if t == "•":
+        if t == "•" or "____" in t:
             continue
         if t == "*":
             skip_legend = True; continue
@@ -132,11 +134,13 @@ def lines_b(ppage):
 
 def pass_b_page(ppage):
     L = lines_b(ppage)
-    hdr = next((ln for ln in L if any(w["text"] == "Description" for w in ln) and any(w["text"] == "Part" for w in ln)), None)
+    hdr = next((ln for ln in L if any(w["text"] == "Description" for w in ln) and any(w["text"] == "Part" for w in ln)
+                and any(w["text"] == "Number" for w in ln)), None)  # not the rotated "Description & Part #'s" title
     if hdr is None:
         return []
     dx = next(w["x0"] for w in hdr if w["text"] == "Description")
     hy = hdr[0]["bottom"]
+
     it = Items()
     for ln in L:
         if ln[0]["bottom"] <= hy + 1:
@@ -145,7 +149,7 @@ def pass_b_page(ppage):
         if not ws:
             continue
         txt = sp(" ".join(w["text"] for w in ws))
-        if txt in ("* indicates optional features",):
+        if txt in ("* indicates optional features",) or "____" in txt:  # "Serial N°:____ Date installed:____" form
             continue
         refw = [w for w in ws if w["x1"] < dx - 3]
         rest = [w for w in ws if w["x1"] >= dx - 3]
@@ -211,13 +215,17 @@ def name(r):
     return f"{d} (printed {r['printed']})"
 
 
-def main(pdf, outp, section):
+def main(pdf, outp, section, page_range=None):
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf); pl = pdfplumber.open(pdf)
     keep, diffs, unread = [], [], []
     key = lambda r: (r["ref"], r["printed"], "".join(r["desc"].split()).casefold(), "".join(r["variant"].split()).casefold())
-    pages = [(COVER_PAGE, cover_rows(d[COVER_PAGE - 1].get_text()), cover_rows_b(pl.pages[COVER_PAGE - 1]))]
-    pages += [(p, pass_a_page(d[p - 1]), pass_b_page(pl.pages[p - 1])) for p in PARTS_PAGES]
+    if page_range:  # another Espar manual of the same layout: "43-47" = its parts-list pages, no Airtronic cover rows
+        a0, a1 = (int(x) for x in page_range.split("-"))
+        pages = [(p, pass_a_page(d[p - 1]), pass_b_page(pl.pages[p - 1])) for p in range(a0, a1 + 1)]
+    else:
+        pages = [(COVER_PAGE, cover_rows(d[COVER_PAGE - 1].get_text()), cover_rows_b(pl.pages[COVER_PAGE - 1]))]
+        pages += [(p, pass_a_page(d[p - 1]), pass_b_page(pl.pages[p - 1])) for p in PARTS_PAGES]
     for p, a, b in pages:
         ka, kb = [key(r) for r in a], [key(r) for r in b]
         if sorted(ka) != sorted(kb):
@@ -251,4 +259,4 @@ def main(pdf, outp, section):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
