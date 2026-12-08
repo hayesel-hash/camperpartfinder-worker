@@ -273,3 +273,10 @@ body.home .hero-art.photo img{object-position:50% 60%}
 body.home .seo-blurb{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line)}body.home .seo-blurb h2{font-size:1.05rem;margin:0 0 6px}body.home .seo-blurb p{color:var(--muted);font-size:.9rem;line-height:1.55;margin:0}
 @media(max-width:560px){body.home .seo-blurb{padding-left:12px;padding-right:12px}}
 body.home .hero-search h1{margin-bottom:16px}
+/* Back-to-top button (8 Dec 2026) */
+.to-top{position:fixed;right:16px;bottom:18px;z-index:50;background:#111;color:#fff!important;text-decoration:none;font-weight:800;font-size:.9rem;border:2px solid var(--orange,#ff6a00);border-radius:999px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--orange,#ff6a00)}
+/* No white strip between the header and the hero photo on phones */
+@media(max-width:780px){body.home .hero-card{margin-top:0;border-top:0;border-radius:0}}
+@media(max-width:560px){body.home main{padding-top:0}}
