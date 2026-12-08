@@ -3299,10 +3299,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     same family of layout, item no. x~82 / single x~262 / assembly x~403-442; half the numbers are 8-digit colour forms).
   - Michael's folder: backlog 192-366 answered in message 370; CCOD_FULL_2026_12.csv / .zip (Larry's 1.6 GB upload, not parts data) skipped.
 
-- 8 Dec ~18:49-19:25 UK run (session_017XuwiNDQRJ1ZDvYAKbVVL2, :49): **nothing new in Drive** since the :19 run's registration (no PDF / CSV
-  created or modified after 17:30 UTC; Michael's folder: only messages 367-370 and the Source log). Worked the priority-1 queue: **31 files - 9
-  done, 21 held, 1 skipped; 98 new parts (62 Cummins Onan, 26 Dometic, 10 MPK), 63 existing parts evidenced, 0 new cross-maker links.**
-  DH key `drops-2026-12-08-intake-ndqr-dh`. Results tab rows A1437:A1460 (24 rows for Michael's-folder files; the tab's last row was 1436).
+- 8 Dec ~18:49-19:20 UK run (session_017XuwiNDQRJ1ZDvYAKbVVL2, :49): **nothing new in Drive** since the :19 run's registration (no PDF / CSV
+  created or modified after 17:30 UTC; Michael's folder: only messages 367-370 and the Source log). Worked the priority-1 queue: **34 files - 10
+  done, 23 held, 1 skipped; 103 new parts (62 Cummins Onan, 26 Dometic, 10 MPK, 5 SKF), 63 existing parts evidenced, 5 new cross-maker links
+  (SKF seal replaces Dexter seal - fast-movers) + 2 existing links evidenced.** DH key `drops-2026-12-08-intake-ndqr-dh`. Results tab rows
+  A1437:A1460 (24 rows for Michael's-folder files; the tab's last row was 1436).
+  - **SKF Seals Master Interchange 457012 (2010, 444 pp, letter-spaced numbers)**: pdf p127 DEXTER rows read twice (pymupdf lines with single
+    letter spaces removed / pdfplumber words) and checked on the page image; 7 rows staged and published (source
+    `skf-seals-master-interchange-457012-2010-drive-supplied`): new links 010-010-00 -> SKF 21353, 010-019-00 -> 17144, 010-036-00 -> 22573,
+    010-040-00 -> 19220, 010-060-00 -> 14824; 010-051-00 -> 28758 / 010-056-00 -> 31281 evidence the 2015 links. Held: "01005503" (shape),
+    Dexter short forms (8 Dec rule), heavy-truck / industrial rows. Timken SIG 2003 seal guide: its 12 DEXTER rows are all short forms -> held.
+    NOTE for Larry: the 27 Nov SKF 2015 load published Dexter "1056" and "1005503" as Dexter numbers, before the short-form rule.
+  - Thetford_General_spares.pdf (Grove print) was back at `new`: same file as drop e83e283aedc10388 (329 rows already published); the remaining
+    ~335 multi-row-cell numbers still need the reader extension -> re-held.
   - **New reader `scripts/aftermarket_pdf/onan_green_label.py`** (test `tests/test_onan_green_label.py`): Cummins Onan Green Label guide
     (bulletin 5544159 / F-1061). Pass A pymupdf spans, pass B pdfplumber chars; 8 pt number runs vs 4.7 pt superscript letters (letters
     dropped by size only); columns by header centre; two-line model names joined; a number must have an Onan shape (NNN-NNNN[-NN],
