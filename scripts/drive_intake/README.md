@@ -3405,3 +3405,28 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     pass A reads 41-44 rows - needs a second pass on pdfplumber edges.
   - Ashika still not loaded (single-vehicle-maker attribution needs Larry's rule in the task prompt and a publisher change). Arleigh's marine
     "replaces" lines (Jabsco impellers, Fram filters) are out of scope.
+
+- 8 Dec ~20:19-20:50 UK run (session_017XuwiKcTRgjXnbV96K42Fb, :19): **nothing new in Drive** (no PDF / CSV created or modified after 19:00 UTC;
+  Michael's folder: only message 371 and the Source log; no message to answer). Priority 1 had only Ashika left (not touched, same reason as the
+  :49 run), so the run worked priority-3 fast-mover / rooflight OEM lists: **41 files - 34 done, 7 held; 328 new parts, ~770 existing evidenced;
+  63 new BPW -> AL-KO renumbering links (legacy-map v2, wheel-brake / handbrake spares) + 1 Truma supersession; 0 aftermarket / kit links.**
+  DH key `drops-2026-12-08-intake-kcvt-dh`. Results tab rows A1487:A1527 (written with update_values after the last used row 1486).
+  - **Truma (12 done)**: `truma_parts_viewer.py` extended (Dutch "pagina N van M", "Truma/<SECTION>/" breadcrumb, https URL; every 00000-0000N
+    placeholder skipped - "00000-00004 is no longer required" was read as a part before), `truma_pos_art_sheet.py` accepts Pos "x" (parts without
+    illustration), `truma_tcpdf_spare_list.py` unchanged. 28 new Truma parts, 437 evidenced. Legacy-map v2: 34020-04900 (O-ring, used up to
+    12/09) -> 34020-55000 (form seal), printed in the Information cell of the Combi 4 / 4 E / 6 / 6 E / D 6 prints.
+  - **AL-KO BPW ETI 827070-827089 (11 done)**: `alko_eti_parts_list.py` (+ `--variants`) unchanged; payload `supplied-drops/legacy-ab9f82b281205ea3.b64`
+    (11 documents, 224 map rows decrypted server-side): 213 staged / published -> 63 claims, 124 new parts, 302 evidenced. Gate holds: 02.3310.04.00
+    (4018618 / 701422), 02.5022.07.82 (706745 here vs 706869), 706884 (02.5078.10.00 here vs 02.5271.19.42 in the DB), 4014906 (02.3722.25.01 and
+    02.3722.29.01). 827082 (Peitz R 234-76) prints Peitz-style 10.30.nnnnnn numbers in the BPW-FZT column: not a Sach-Nr. shape, not loaded.
+  - **MPK (6 done, 5 held)**: new readers `mpk_spare_matrix.py` (Model 42 / 44 / 46 spare-parts colour matrix, Jan 2011: 47 new) and
+    `mpk_extras_table.py` (Designation | Article No. tables in instructions; neighbouring text column skipped; DE and EN must give the same
+    numbers): Model 29 accessories, VisionStar L / L LED adapter frames and seal sets 7503.11 / -75 / -150, VisionStar M seals 4903.11 / -75 / -150;
+    opening mechanism 750.23 from the sheet title. 58 new MPK parts. Held: "440.52 VB-3" (two pieces); the five Product Catalogue 2025-2026 splits
+    (whole-rooflight order codes in colour matrices: need a catalogue matrix reader, low priority).
+  - **Dometic Seitz (5 done, 2 held)**: `seitz_spare_parts.py` unchanged for C2 / C2Z (22 new), Heki 4 DOK 1094 (28 new), ROLF 1333 DOK 1089 (23 new;
+    3 rows differing by a space before a bracket held); `short_parts_sheets.py seitz_dok_de` extended (pack header VE / VPE as well as VEP, BG with
+    or without the space, 1-digit Pos) for SkyView DOK 1130 (41 new; BG2285 held) and SK3 DOK 1002 (3 new; BG1118 two texts, BG0005 held).
+    **SK4 DOK 1022 / SK5 DOK 1149 held**: pdfplumber pass finds no header on these prints (pass A reads 4 / 7 rows) - next reader fix.
+  - Still `new` for the next runs: Ashika (priority 1, needs the single-vehicle-maker rule in the task prompt + a publisher change), then priority 3:
+    al-ko (8), frankana freiko (6), dexter (5), hrb heinemann (5), nieper / osculati / autodist (4 each), trigano service / kama fritid / alde (3) ...
