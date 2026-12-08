@@ -28,12 +28,20 @@ CALLOUT = re.compile(r"^\d{1,2}\.$")
 D4, D3 = re.compile(r"^\d{4}$"), re.compile(r"^\d{3}$")
 
 
+# Compact 3000 92x-94x V-3000 41 (02.10.08): number and heading on one line, mixed case: "5:1 Article Numbers for
+# Exploded Diagram", "6:0 Spare parts".
+HEAD_2008 = re.compile(r"^\d{1,2}:\d\s+(?:(Article Numbers (?:on|for) Exp?loded Diagram)|(Spare parts))\s*$", re.I)
+
+
 def section_of(lines):
     L = [l.strip() for l in lines]
     for k, l in enumerate(L):
         m = HEAD.match(l)
         if m:
             return m.group(1)
+        m = HEAD_2008.match(l)
+        if m:
+            return "EXPLODED DRAWING" if m.group(1) else "SPARE PARTS"
         if k and SECNO.match(L[k - 1]):
             for rx, sec in HEAD_2006.items():
                 if rx.match(l):

@@ -3525,8 +3525,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 8 Dec ~21:49-22:20 UK run (session_017XuwiKER71ib8pxweUaqqq, :49): **nothing new in Drive** (no PDF / CSV created or modified after 20:30 UTC;
   Michael's folder: only message 372 written by the :19 run and the Source log). Priority 1 still only Ashika (not touched - same reason as the
   earlier runs). Worked the priority-3 Batch-100 heater lists (Webasto C-files, then Eberspächer C002 / C020 / C030) and re-checked the held
-  Webasto lists: **26 files touched - 20 done (incl. 4 duplicates), 6 held; ~1,040 new parts (Webasto ~930, Eberspächer 112), ~200 existing
-  evidenced; 0 new cross-maker links** (makers' own parts lists). DH key `drops-2026-12-08-intake-ker7-dh`. C-files are not from Michael's
+  Webasto lists, then the Alde family: **23 files - 16 done (incl. 3 duplicates), 7 held, plus 3 supplements to lists loaded earlier today; 846
+  new parts (Webasto 733, Eberspächer 112, Alde 1), 252 existing evidenced; 0 new cross-maker links** (makers' own parts lists). DH key `drops-2026-12-08-intake-ker7-dh`. C-files are not from Michael's
   shared folder: no Results-tab rows.
   - New readers `webasto_dbw_list.py`, `webasto_bilingual_list.py`; `webasto_spare_parts_list.py` and `espar_airtronic_parts_list.py` extended
     (see Readers).
@@ -3543,4 +3543,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     part - HUMAN DECISION for Larry (outside the approved filter / brake base-vehicle scope).**
   - Legacy-map v2 leads seen (same maker, not loaded): Webasto "Ersatz für / replacement for" remarks in C046 / C049 / C056 / C057 / C058 / C059
     / C064 / C065 (e.g. 1300744A for 359939, 97704A for 34845A, 70948A for 157895) and the Air Top Evo heater table in C053.
+  - Alde (Michael's folder; Results tab rows A1560:A1562): Compact 3000 92x-94x handbook V-3000 41 done with `alde_service_parts.py` (extended:
+    one-line mixed-case headings "5:1 Article Numbers for Exploded Diagram" / "6:0 Spare parts"): 51 of 52 numbers already in the DB, 1 new.
+    Swedish No 23 edition (2 splits) held: 484 numbers, 368 in the DB; `alde_catalogue_blocks.py` needs "Art. nr" + Swedish headings.
   - Still `new` at priority 3: hrb heinemann (10), frankana freiko (7), kama fritid (7), nieper (5), dexter (5), osculati / autodist (4), ...
