@@ -264,3 +264,8 @@ body.home .site-nav{justify-content:center;width:auto}
 }
 body.home .logo .logo-text,body.light .logo .logo-text{white-space:nowrap}
 @media(max-width:560px){body.home .logo,body.light .logo{font-size:min(7.9vw,2.4rem);gap:7px}}
+/* Hero photo (8 Dec 2026): fills the right-hand side of the hero card; on phones a wide strip above the search panel */
+body.home .hero-art.photo{padding:0;background:#111;overflow:hidden}
+body.home .hero-art.photo picture{display:block;width:100%;height:100%}
+body.home .hero-art.photo img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:40% 55%}
+@media(max-width:780px){body.home .hero-art.photo{padding:0;height:230px}body.home .hero-art.photo img{max-width:none}}

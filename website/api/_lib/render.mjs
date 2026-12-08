@@ -305,7 +305,7 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + '<meta name="robots" content="' + esc(robots) + '">'
     + (canonical ? '<link rel="canonical" href="' + esc(canonical) + '">' : '')
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261208b">'
+    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261208c">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
     + '</head><body class="light"><header>' + LOGO + HEADER_SEARCH + '</header>'
