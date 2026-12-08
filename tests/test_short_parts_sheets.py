@@ -57,3 +57,16 @@ def test_pls_dometic_no_header_and_code_number_on_one_line():
     assert pls_a(page) == [("7", "4460000017", "Interior Frame Complete with Roller blind & Flyscreen"),
                            ("8", "4460000022", "Mounting Frame - Roof 43-60mm (Special Order)"),
                            ("9", "4460000023", "Spring Clamp for Interior Frame")]
+
+
+def test_pls_mpk_number_shape():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location(
+        "sps", pathlib.Path(__file__).resolve().parents[1] / "scripts/aftermarket_pdf/short_parts_sheets.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    for n in ("4903.52", "4801.11S", "290.52VB", "4750.22PW", "4903PW150", "8000.4", "420.5RB"):
+        assert m.MPK.match(n), n
+    for n in ("280.22B / 320.22B /", "S/O", "900091", "420.21B /"):
+        assert not m.MPK.match(n), n
+    assert m.PIC.match("1a") and m.PIC.match("9A") and not m.PIC.match("100")

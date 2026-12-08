@@ -35,9 +35,23 @@ Folders watched (Drive folder ids):
   (attributed, kind `distributor_catalogue`); distributor stock numbers are never parts; a distributor's statement that one
   maker's part replaces another goes to the distributor-stated tier (`publish_distributor_pdf_v1`); parts whose only links are
   distributor-stated get site pages. Never hold a file "for the third-party tier decision": it has been made. Marine-only is out.
-- **Still waiting on Larry (keep held, do not re-ask every run):** Trigano Service "X" stock codes; Dometic 9-digit vs 10-digit
-  numbers; Thetford dashed colour suffixes (623026-07); Dexter short-form seal numbers; Apuljack "or" alternatives;
-  heavy-truck / commercial-vehicle scope. Copy-protected PDFs are never bypassed.
+- **Onan Green Label (8 Dec 18:45).** Load the Onan numbers in guide F-1061 as Onan identities (supplied lane, two agreeing
+  passes); strip the superscript service-interval letters by FONT SIZE (140-2105C -> 140-2105); hold any number whose letter
+  cannot be separated by font; generator models are description / fitment only. Done 8 Dec :49 run (`onan_green_label.py`).
+- **Dometic 9-digit numbers (8 Dec 18:45).** A 9-digit Dometic number is the same part as an existing 10-digit Dometic part ONLY
+  when exactly one 10-digit Dometic part in the database starts with those 9 digits AND its description names the same object
+  (any language): add the file as identity evidence to that part, printed form kept in the row text. Otherwise hold the row.
+  Never add or guess a 10th digit; never create a 9-digit part that duplicates a 10-digit one. (SeaLand's own 9-digit scheme,
+  loaded earlier, has no 10-digit counterparts.)
+- **Dexter short-form seals (8 Dec 18:45).** A Dexter short form (102, 10-51, 10063, P1019 ...) printed in a National, Timken or
+  other guide may be mapped to Dexter's full number (010-0NN-00) ONLY where a Dexter-published document (in the database or the
+  file being read) prints both forms for the same seal; record it as the mapping evidence. None known as of 8 Dec (Dexter's
+  2018 seal chart prints full numbers only).
+- **Grote combination cells (8 Dec 18:45, already applied).** "A + B" Fit & Function cells -> replaces_with_kit (first number =
+  replacement, the rest = kit parts); cells starting / ending with "+" / "&" or holding anything but clean numbers stay held.
+- **Still waiting on Larry (keep held, do not re-ask every run):** Trigano Service "X" stock codes; Thetford dashed colour
+  suffixes (623026-07); Fiamma and Frankana number-format questions; Apuljack "or" alternatives; several-numbers-in-one-cell
+  alternatives; heavy-truck / commercial-vehicle scope. Copy-protected PDFs are never bypassed.
 
 ## Decisions from Larry, 27 Nov 2026 ~12:40 ("yes to all")
 - **Peterson / Grote truck-lighting interchanges are in scope.** Published 27 Nov ~13:00 as manufacturer-certified aftermarket
@@ -3284,3 +3298,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     numbers x~297, assembly numbers x~395, colours x~490; 56 candidate new parts) and the legacy fridge catalogue (`1ugSWqwv...` + `1-OeX8PI...`,
     same family of layout, item no. x~82 / single x~262 / assembly x~403-442; half the numbers are 8-digit colour forms).
   - Michael's folder: backlog 192-366 answered in message 370; CCOD_FULL_2026_12.csv / .zip (Larry's 1.6 GB upload, not parts data) skipped.
+
+- 8 Dec ~18:49-19:25 UK run (session_017XuwiNDQRJ1ZDvYAKbVVL2, :49): **nothing new in Drive** since the :19 run's registration (no PDF / CSV
+  created or modified after 17:30 UTC; Michael's folder: only messages 367-370 and the Source log). Worked the priority-1 queue: **31 files - 9
+  done, 21 held, 1 skipped; 98 new parts (62 Cummins Onan, 26 Dometic, 10 MPK), 63 existing parts evidenced, 0 new cross-maker links.**
+  DH key `drops-2026-12-08-intake-ndqr-dh`. Results tab rows A1437:A1460 (24 rows for Michael's-folder files; the tab's last row was 1436).
+  - **New reader `scripts/aftermarket_pdf/onan_green_label.py`** (test `tests/test_onan_green_label.py`): Cummins Onan Green Label guide
+    (bulletin 5544159 / F-1061). Pass A pymupdf spans, pass B pdfplumber chars; 8 pt number runs vs 4.7 pt superscript letters (letters
+    dropped by size only); columns by header centre; two-line model names joined; a number must have an Onan shape (NNN-NNNN[-NN],
+    A0NNXNNN). Held cells: "122-08004" (7x, shape; maybe 122-0800 + note 4), "147-0860I" (letter at full size), 167-0241 / 167-0272 printed
+    under Fuel Filter on NH RV rows. Drop 0528eadebc8cab72, source `cummins-onan-green-label-guide-drive-supplied`: **62 new Onan parts**
+    (filters, plugs, maintenance kits). The OnaMax / OnaFresh chemicals block is not read.
+  - **`short_parts_sheets.py pls_table` extended** (test +1): "MPK Part Number" header (one line or "MPK Part" / "Number"), MPK number
+    shape, lower-case picture numbers (1a), header row found from the topmost "Description" (descriptions say "MPK ..."), and a
+    header-less page directly after a table page continues it (Heki 4 Plus p5; its first row's band starts at its first word). Drops
+    6c23292dcf9196e8 (Midi Heki crank, 21 rows, 8 new), 95a380576180c60a (Heki 4 PLUS, 35 rows, 18 new) on
+    `pls-heki-rooflight-service-parts-dometic-drive-supplied`; a532d05a24915739 / 0ae7f18641446e22 / 31790c773175ae6b (MPK 48P, 28/32/40,
+    42: 24 rows, 10 new) on new source `pls-mpk-rooflight-service-parts-drive-supplied`. Multi-number cells held.
+  - **Dometic 9-digit rule applied** to the CTS4110 Parts Web exports 921000749 (Dutch) / 921000771 (German): two passes (text lines;
+    words by header column PartNo | Pos | Qty | Name | Specification) agree on all 52 rows; 19 rows matched by hand to the single 10-digit
+    Dometic part starting with the same 9 digits and naming the same object (e.g. 242601571 cassette kompleet -> 2426015711) and loaded as
+    evidence with "[printed as 242601571 ...]" in the row text (drops c789e1a443db2207, 5987b38a2afa015b, new source
+    `dometic-parts-web-toilet-lists-drive-supplied`); 33 rows held (no 10-digit part). The unbranded Leisure Spares "CTW4050" sheet prints
+    10-digit forms of some of them (2426017154, 2426014870, 2426015810 ...) but names no maker -> held.
+  - Held / skipped this run: 8 Reimo "Numbered Parts" chapters (Reimo article numbers only; Thetford spares under Reimo codes); 3 Arwinger
+    conversion instructions (no part numbers); 2 KAMA Fritid toilet lists ("KPP-" dealer codes); 2 Leisure Spares toilet lists (no maker
+    named); Dometic Seitz DOK 1007 ("BG 63" vs the DB's zero-padded BG0067 form - padding not guessed; BG1097 ready); Bower 2021 / 2025
+    taper-bearing interchanges (Class 4-8 truck sets: heavy-truck scope); Dinosaur SR1 (model fitment only); Dinosaur P-246 Plus
+    (copy-protected -> skipped); Butler Technik Eberspächer upgrade guide (distributor's same-maker old -> new heater paths with refit
+    conditions: HUMAN DECISION NEEDED on the lane); Dometic renew-kit pictorial sheet. `dexter-axle-seal-replacement-cross-reference-chart.pdf`
+    is byte-identical to the 2018 "Branded Mirror" copy already published (done as duplicate) and prints no short forms.
+  - Still `new` at priority 1-2 for the next run: Arleigh catalogue (2 splits, 12 MB), Thetford_General_spares.pdf, Dometic SeaLand pp 034-066,
+    Trailblazer Section L, Abyss cooker parts, NSK / SKF bearing + seal / Timken bearing + seal interchanges, HELLA Pagid, Errevi, Bosch,
+    Ashika, National 2021 specifications guide, the two Timken driveline guides (priority 2).
