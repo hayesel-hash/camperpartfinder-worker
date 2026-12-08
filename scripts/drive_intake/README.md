@@ -6062,3 +6062,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 471 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1410-1413 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~14:30-14:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1430`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:30 ... 12:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 12:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all aftermarket_xref, **priority 1**): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts,
+    0 links.** Nothing downloaded or read; the existing doc_sha256 values (from earlier runs) were kept on all four:
+    - HELLA Pagid light-commercial brake pads and discs, Ducato / Transit / Sprinter OE (12 pp; sha 31d90fa1...).
+    - Errevi commercial-vehicle brake system catalogue, Ducato / Sprinter OE (162 pp; sha 2d4d3522...).
+    - Bosch filters catalogue 2023-2024, Fiat / Ford / Mercedes OE and van application pages (45 pp; sha cc6c8712...).
+    - Ashika brake catalogue 02-2026, Ducato / Transit / Sprinter OE pages (7 pp; sha c3d5b469...).
+    Held because the scheduled task's rules still hold base-vehicle filters and brakes by standing decision (message 191: separately
+    scoped database and website category work).
+  - **Conflict for Michael / Larry:** someone requeued these rows today at priority 1, with register notes "[8 Dec 2026: base_vehicle category
+    now exists (scope approved by Larry 29 Nov); requeued at priority 1 under consumables-first ...]". This README does not record that requeue
+    or the hold being lifted. 2 more priority-1 rows with that note are still `new`, plus 164 `new` priority-20 rows tagged "consumables-first",
+    so the next runs will claim and hold them again. If the hold is lifted, update the scheduled task's HELD list and this README; the UFI
+    Product News 02-2025 reading (30 Nov note) is ready to stage once the hold is lifted. (unchanged) the braked-axle ETI question (25 sheets) and the
+    other open items in the 00:30 note.
+  - Register after the run: 473 `new`, 0 `claimed`, 870 `held`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1414-1417 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
