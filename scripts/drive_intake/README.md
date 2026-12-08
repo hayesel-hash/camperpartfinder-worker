@@ -6022,3 +6022,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 479 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1402-1405 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~10:30-10:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1030`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 08:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 08:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; BRA 1800 lowerable axles): **0 done, 4 held, 0 skipped.
+    0 rows loaded, 0 new parts, 0 links; no legacy-map rows.** All 1 page, German, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Each carries wheel-brake rows (Bremsbackenset 1213889 / 1224783,
+    Bremstrommel 586450, Spreizschloss 571510, Rückmatikhebel 571386 / 571387, Bowden cables) beside lowering rows, so all four are held whole
+    for the braked-axle scope decision. `alko_eti_sheet.py` run for counts only:
+    - ETI 811492 Rev B, Achse BRA 1800 TA RB 2051 (sha c74cb942...0c31; Distiller 9.4.2): 39 / 39 agree, 5 held lines (TA twin of 811488).
+    - ETI 811337 Rev B, Achse absenkbar BRA 1800 (sha 418270ce...5c7a; Distiller 9.4.0): 44 / 44 agree, 5 held lines.
+    - ETI 811566 Rev C, Absenkbare Achse BRA 1800 TA RB 2051 90GR (sha c639d789...d40c; Excel 2010; "BOWDENZÜGE GEÄNDERT"): 25 / 25 agree,
+      23 held lines.
+    - ETI 811488 Rev B, Achse BRA 1800 EA RB 2051 (sha 7240aff8...b188; Distiller 9.4.0): pass A 42, pass B 43, 41 agree, 6 held lines.
+  - For Michael / Larry: (unchanged, now 21 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486,
+    811505, 811524, 811608, 811609, 811565, 811581, 811493, 811571, 811492, 811337, 811566, 811488): hold whole, or load the axle-side /
+    lowering rows and hold the brake rows? (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 475 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1406-1409 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
