@@ -60,3 +60,19 @@ class SparePartsListTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_german_matrix_without_production_date():
+    """RM6401L Ersatzteilliste 599508547 (2009): 'Modell' label, no ProdDatum value, 'Explosionszeichn Nr.:' view id."""
+    lines = ["Matrix", "PNC", "ELC", "ProdDatum", "Modell", "A", "921086016", "00", "RM6401L", "B", "921086017", "00",
+             "RM6401L", "Pos", "ET-Nr.", "Matrix", "Beschreibung"]
+    t = d.matrix_table(lines)
+    assert t == {"A": ("921086016", "RM6401L"), "B": ("921086017", "RM6401L")}
+    assert d.applies(["A", "-"], t) == " [applies to: RM6401L 921086016]"
+
+
+def test_german_view_id():
+    class P:
+        def get_text(self):
+            return "- 9 -\n© Dometic\nExplosionszeichn Nr.: N06270T01\nN00002037132\n"
+    assert d.view_id(P()) == "N06270T01"

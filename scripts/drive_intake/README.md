@@ -3430,3 +3430,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     **SK4 DOK 1022 / SK5 DOK 1149 held**: pdfplumber pass finds no header on these prints (pass A reads 4 / 7 rows) - next reader fix.
   - Still `new` for the next runs: Ashika (priority 1, needs the single-vehicle-maker rule in the task prompt + a publisher change), then priority 3:
     al-ko (8), frankana freiko (6), dexter (5), hrb heinemann (5), nieper / osculati / autodist (4 each), trigano service / kama fritid / alde (3) ...
+
+- 8 Dec ~20:49-21:20 UK run (session_017XuwiLJoJnpfuk9vRhrrbq, :49): **nothing new in Drive** (no PDF / CSV created or modified after 19:00 UTC;
+  Michael's folder: only message 371 and the Source log). Priority 1 had only Ashika (not touched, same reason as the 19:49 / 20:19 runs), so the run
+  worked priority 3: **38 files - 31 done, 7 held; 172 new parts (79 AL-KO, 78 Dometic, 14 Eberspächer, 1 Thetford), ~830 existing evidenced; 1 new
+  AL-KO supersession (legacy-map v2: 1250098 -> 204549 handbrake lever, ETI 811311 change 16151) + 2 existing supersessions evidenced (358893 ->
+  702126, 604103 -> 604104); 0 new cross-maker or conversion-kit links** (none of these files states a maker-to-maker replacement). DH key
+  `drops-2026-12-08-intake-ljoj-dh`. Results tab rows A1528:A1559 (32 files from Michael's folder; written with update_values after row 1527).
+  - **AL-KO ETIs (25 done)** with `alko_eti_sheet.py` unchanged (priority-3 wheel-brake / overrun / coupling sheets incl. the single-file families
+    "al-ko eti 8115xx"): 811576, 811603, 811753, 811596, 811233, 811199, 811549, 811222, 811126, 811415, 811420, 811452, 811476, 811522A, 811550,
+    811577, 811587, 811593, 811605, 811647, 811253, 811311, 811414, 811447, 811478 (source `alko-eti-spare-parts-sheets-drive-supplied`).
+    811447 (BT 16250 torsion axle) prints most numbers with spaces ("704 759", "690 807", "208 167 00 02") or as L-codes: 20 rows held.
+    811522A change note "BOWDENZUG GEÄNDERT WAR 1221291" names no new number: not staged. The register's `family` splits these sheets into
+    "al-ko" (titles "AL-KO - ...") and one family per file ("AL-KO ETI 8115xx - ..."): claim both.
+  - **Thetford N3145 / N4175 fridge lists (2 done)**: `thetford_eu_spare_list.py` + `thetford_eu_cell_guard.py` unchanged; kit cells over items 1-4
+    (626985 / 691468 by production date) read correctly (checked on the page image). 1 new Thetford part.
+  - **`dometic_spare_parts_list.py` extended for German prints** (test +2): "Explosionszeichn Nr.:", Matrix table with "Modell" and no ProdDatum value
+    (letter | PNC | ELC | model), header "Pos | ET-Nr. | Matrix | Beschreibung". Dometic Germany RM6401L Ersatzteilliste 599508547 (2009; the fridge
+    brand printed is Electrolux, publisher and number scheme Dometic): 105 rows, **78 new Dometic fridge parts** (source `dometic-spare-parts-lists-drive-supplied`).
+  - **New reader `scripts/aftermarket_pdf/dometic_parts_web9.py`**: Dometic Parts Web exports with 9-digit numbers (RMS8400 / RMS8401 fridges 2018;
+    the CTS4110 toilet exports have the same layout). Both passes agree on all rows. 9-digit rule applied row by row: 37 + 31 rows loaded as evidence
+    for the single 10-digit Dometic part naming the same object (new source `dometic-parts-web-refrigerator-lists-drive-supplied`); 292408220 "mantle
+    cooker" held (DB 2924082205 is "Sleeve, insulation"); 26 / 35 other 9-digit numbers held (no 10-digit part).
+  - **Eberspächer Batch-100 C-files**: C042 Airtronic S2 / M2 list with `eberspacher_spare_parts_list.py` (65 rows, 14 new; the 7 cover-page heater rows
+    left out: the cover has two order-number columns, "Order No." and "Order No. incl. EasyStart Pro", and the reader puts the first into the name -
+    fix before loading them). **Held for a reader: C005 / C008 / C010 / C011** - the older Eberspächer 4-language "Ersatzteilliste" (Bild-Nr. |
+    Stückzahl pro Gerät / pro VE | Benennung DE/EN/SV/FR | Bestell-Nr. | one dot column per heater; spaced numbers -> dotted form per Larry 27 Nov;
+    several numbers per item with a 12 V / 24 V variant column; translations interleaved with the number lines). Most of the ~40 Espar C0xx parts lists
+    in the Batch-100 folder probably share it: a reader for this layout unlocks the family. C001 (B1L / D1L, Butler Technik copy) is a Paper Capture
+    scan -> OCR needed.
+  - Held: **Genfitt 2020** (Irish distributor; CODE = stock numbers, "OE REF" maker numbers named only in branded headings: ~40 Bradley / Knott /
+    Avonride / AL-KO identities, no cross-maker links possible; reader pattern midland_chandlers_blocks.py); **Dometic Service Top-Ten 599 4724-45**
+    (numbers printed "292 6528-10/6"; 26 of 115 exist as the joined 10 digits - same format question as Berger "2412137-00/8").

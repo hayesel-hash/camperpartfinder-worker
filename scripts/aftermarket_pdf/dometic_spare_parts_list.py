@@ -9,6 +9,9 @@ a line with no part number continues the description above (e.g. "< 0923..." pro
 Rows whose matrix does not cover every PNC get " [applies to: <model> <PNC>, ...]" appended, as printed in the
 Matrix table. Numbers are stored as printed (Dometic's "add a 0 in front of part numbers with less than 10
 digits" ordering rule is not applied). Only rows on which both passes agree are kept.
+German prints ("Ersatzteilliste", e.g. RM6401L 599508547, 2009) are read the same way: "Explosionszeichn Nr.:", Matrix table
+"PNC | ELC | ProdDatum | Modell" (ProdDatum may be empty: letter | PNC | ELC | model), header "Pos | ET-Nr. | Matrix | Beschreibung"
+(added 8 Dec 2026).
 usage: python3 -I dometic_spare_parts_list.py <pdf> <out.json>"""
 import hashlib, json, re, sys
 import pymupdf
@@ -20,21 +23,30 @@ STOP = re.compile(r"^(- \d+ -|©.*|Page \d+)$")
 PNC = re.compile(r"^\d{9}$")
 
 
+MODEL_LABELS = ("Model", "Modell")
+DESC_LABELS = ("Description", "Beschreibung")
+HDR_ALIAS = {"ET-Nr.": "Part", "Beschreibung": "Description"}
+
+
 def matrix_table(lines):
-    """letter -> (pnc, model) from the Matrix block between 'Model' and 'Pos'."""
-    if "Model" not in lines or "Pos" not in lines:
+    """letter -> (pnc, model) from the Matrix block between 'Model' / 'Modell' and 'Pos'."""
+    lab = next((m for m in MODEL_LABELS if m in lines), None)
+    if lab is None or "Pos" not in lines:
         return {}
-    blk = lines[lines.index("Model") + 1:lines.index("Pos")]
+    blk = lines[lines.index(lab) + 1:lines.index("Pos")]
     out, k = {}, 0
-    while k + 4 < len(blk):
-        if re.match(r"^[A-Z]$", blk[k]) and PNC.match(blk[k + 1]) and re.match(r"^\d{8}$", blk[k + 3]):
-            out[blk[k]] = (blk[k + 1], blk[k + 4]); k += 5; continue
+    while k + 3 < len(blk):
+        if re.match(r"^[A-Z]$", blk[k]) and PNC.match(blk[k + 1]) and re.match(r"^\d{2}$", blk[k + 2]):
+            if k + 4 < len(blk) and re.match(r"^\d{8}$", blk[k + 3]):
+                out[blk[k]] = (blk[k + 1], blk[k + 4]); k += 5; continue
+            if not re.match(r"^\d+$", blk[k + 3]):  # no production date printed (German RM6401L list)
+                out[blk[k]] = (blk[k + 1], blk[k + 3]); k += 4; continue
         k += 1
     return out
 
 
 def view_id(page):
-    m = re.search(r"Exploded view no\.:\s*(\S+)", page.get_text())
+    m = re.search(r"(?:Exploded view no\.|Explosionszeichn(?:ung)?\.? Nr\.):\s*(\S+)", page.get_text())
     return m.group(1) if m else None
 
 
@@ -47,11 +59,12 @@ def applies(matrix, table):
 
 def pass_a(page):
     L = [l.strip() for l in page.get_text().splitlines() if l.strip()]
-    if not view_id(page) or "Description" not in L or "Pos" not in L:
+    dl = next((d for d in DESC_LABELS if d in L[L.index("Pos"):]), None) if "Pos" in L else None
+    if not view_id(page) or dl is None:
         return [], {}
     table = matrix_table(L)
     ncols = len(table)
-    body = L[L.index("Description", L.index("Pos")) + 1:]
+    body = L[L.index(dl, L.index("Pos")) + 1:]
     rows, k = [], 0
     while k < len(body):
         if k + 1 < len(body) and POS.match(body[k]) and NUM.match(body[k + 1]):
@@ -81,7 +94,7 @@ def pass_b(page, table):
     if not hp or not view_id(page):
         return []
     yh = hp[-1][1]
-    hdr = {w[4]: w[0] for w in W if abs(w[1] - yh) < 2}
+    hdr = {HDR_ALIAS.get(w[4], w[4]): w[0] for w in W if abs(w[1] - yh) < 2}
     if not all(k in hdr for k in ("Pos", "Part", "Matrix", "Description")):
         return []
     xs = [hdr["Pos"] - 3, hdr["Part"] - 3, hdr["Matrix"] - 3, hdr["Description"] - 3]
