@@ -3373,3 +3373,35 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Not touched: **Ashika** (released 18:55 with oem_brand_basis "single_vehicle_maker_on_page", but `publish_aftermarket_pdf_v2` publishes only
     `named_on_page` rows and the task prompt still says never infer a brand - needs Larry to confirm and a publisher change), Arleigh x2 and
     Trailblazer Section L (distributor catalogues -> supplied lane with kind distributor_catalogue; next runs), National 2021 specifications guide.
+
+- 8 Dec ~19:49-20:30 UK run (session_017XuwiMDPeVCgjXbYBinZxC, :49): **nothing new in Drive** (no PDF / CSV created or modified after 18:30 UTC; only
+  message 371 and the Source log). Worked priority 1 -> 3: **23 files - 19 done, 3 held (+ 1 already held re-opened twice counted in done)**;
+  **251 new parts (127 Thetford incl. 122 Spinflo-brand cooker service parts, 34+11 AL-KO brake / axle, 23 Camco, 10 Ventmate, 10 National seals),
+  ~560 existing parts evidenced; 0 new cross-maker links** (none of these files states a maker-numbered replacement). DH key
+  `drops-2026-12-08-intake-mdpe-dh`. Results tab rows A376:A397 (the tab's append lands after row 375, as for the 18:19 run).
+  - **New reader `scripts/aftermarket_pdf/midland_chandlers_blocks.py`** (test `tests/test_distributor_block_readers.py`): Midland Chandlers (Arleigh
+    Group) Equipment Catalogue Issue 24 product blocks (Bold 8 pt title / Light 7 pt description / Bold 8 pt stock code). A maker number only where the
+    block title starts with the maker or the nearest Medium 10-12 pt heading above names it ("Thetford / Spinflo - Cocina Cooker"); numbers from the
+    title bracket, "<maker> Part Number:" / "Reference/Manufacturer Number:" lines and "Comprises:" components. pymupdf lines mix the Bold 11 tab and
+    the Medium 10 heading in one line: split spans by kind. Loaded Thetford only (source `midland-chandlers-equipment-catalogue-24-thetford-drive-supplied`,
+    distributor_catalogue): split 1 pdf pp 165-174 toilet spares (5 new, 47 evidenced), split 2 pdf pp 176-185 Spinflo cooker spares (122 new, 44
+    evidenced). Held: dashed colour forms, 0752478 (look-alike of 752478), numbers printed with two component names, unused shapes. Alde spares in the
+    same split print dashed forms of existing undashed Alde parts (1900-523 = DB 1900523) and one title / reference mismatch - not loaded (format rule).
+  - **New reader `scripts/aftermarket_pdf/trailblazer_blocks.py`** (same test file): the "distributor multi-column reader" the Trailblazer sections
+    waited for. Maker only from the NEAREST product heading above the row that overlaps it horizontally (Helvetica-Narrow-Bold >= 9.5 pt) and starts
+    with a DB maker name / alias; headings naming no maker (BLADEX, POLYETHYLENE ...) attribute nothing. Pass A pairs stock -> "#" number by pymupdf
+    text-block order, pass B by geometry (same baseline, close, no other stock number between; or next line within 14 pt); rows the passes disagree
+    on are dropped - this caught the cross-column pairings. Sections L, H, I, K loaded (one source per maker `trailblazer-rv-catalogue-<maker>-drive-supplied`,
+    second-maker drops `<sha16>-<maker>`): Camco 23 new, Ventmate 10 new, Thetford 3 new, the rest evidence (Valterra 26, Atwood/Dometic 4, RV Designer,
+    SHURflo). **Held: Heng's and new Ventline rows** - their blocks mix makers (Ventmate 69284 / 65484 and a Ventline-style BVC0468-01 under Heng's
+    headings, RV Designer H710 under Ventline) and both makers have too few DB parts for the shape gate: a per-row page-image check is needed before
+    loading. Makers not in the DB (Duraflex, Teknor Apex, Bri-Rus, Zebra, CP / JR Products, Fan-Tastic, Jensen ...) not loaded.
+  - **New reader `scripts/aftermarket_pdf/national_trailer_seals.py`**: National 430-SB (Feb 2021) - only the 22 seals of the Light Trailer Bearing and
+    Seal Guide (pdf p12), with their "Seals by Part Number" specs (the by-specification pages print 3 values and are skipped; pdfplumber puts the inch
+    line ~6 pt above the number's baseline). 10 new National seals, 8 evidenced; 370014A / 370219A / 370450A / 470350 held (no spec row). Axle makers
+    are description only. The other ~3,000 National rows wait for the same scope rule as the Timken BIG / NSK guides.
+  - AL-KO ETI wheel-brake sheets with `alko_eti_sheet.py` unchanged: 811230, 811303, 811304, 811333, 811455, 811620, 811671, 811959, 811001, 811002,
+    811159, 811169, 811294 (45 new, 378 evidenced). **811166 / 811167 / 811168 (Euro Plus drive axle) held: pdfplumber find_tables finds no table**,
+    pass A reads 41-44 rows - needs a second pass on pdfplumber edges.
+  - Ashika still not loaded (single-vehicle-maker attribution needs Larry's rule in the task prompt and a publisher change). Arleigh's marine
+    "replaces" lines (Jabsco impellers, Fram filters) are out of scope.
