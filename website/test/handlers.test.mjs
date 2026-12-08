@@ -240,3 +240,12 @@ test('part-page Amazon buttons go through /go/amazon-us/ so only genuine clicks 
     assert.equal(r.statusCode, 404);
   }
 }));
+
+test('lookup sellers: Amazon only with a verified US ASIN, linked with ?a= so /go/amazon-us/ resolves', async () => {
+  const {sellerVia} = await import('../api/lookup.mjs');
+  const id = '22ed2589-cec2-40a0-b85d-3deb3b0d80e3';
+  assert.equal(sellerVia({store: 'amazon-us', asin: 'B0006H934G'}, id), 'https://camperpartfinder.com/go/amazon-us/' + id + '/?a=B0006H934G');
+  assert.equal(sellerVia({store: 'amazon-us'}, id), null);
+  assert.equal(sellerVia({store: 'amazon', asin: 'B0006H934G'}, id), null);
+  assert.equal(sellerVia({store: 'ebay-us'}, id), 'https://camperpartfinder.com/go/ebay-us/' + id + '/');
+});

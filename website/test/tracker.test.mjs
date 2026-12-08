@@ -34,3 +34,10 @@ test('injectTracker adds the beacon once, before </body>', () => {
 test('shell pages still carry the beacon', () => {
   assert.ok(shell({title: 't', description: 'd', canonical: 'https://camperpartfinder.com/', body: ''}).includes(TRACKER_SCRIPT));
 });
+
+test('tracker counts clicks on /go/amazon-us/ links as Amazon clicks with their ASIN', async () => {
+  const {TRACKER_SCRIPT} = await import('../api/_lib/render.mjs');
+  assert.ok(TRACKER_SCRIPT.includes('u.pathname.startsWith("/go/amazon-us/")'));
+  assert.ok(TRACKER_SCRIPT.includes('send("amazon:US:"+u.searchParams.get("a"))'));
+  new Function(TRACKER_SCRIPT.replace(/^<script>|<\/script>$/g, '')); // still parses
+});

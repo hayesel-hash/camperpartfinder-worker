@@ -6,6 +6,16 @@ import {rpc, pagesToken, clientIp} from './_lib/db.mjs';
 import {ORIGIN, sentence, tierLabel, restrictionNotes, sourceHref, pdfPageOf} from './_lib/render.mjs';
 import {query, visitor, send} from './_lib/http.mjs';
 
+// Click-out address for a seller. Amazon follows the part-page rule (owner, 7 Dec 2026): only a verified US ASIN gets
+// a link, and /go/amazon-us/ needs that ASIN (?a=) or it answers 404, so Amazon listings without one are left out.
+export function sellerVia(l, partId) {
+  if (/^amazon(?:-|$)/.test(String(l.store || ''))) {
+    return l.store === 'amazon-us' && /^[A-Z0-9]{10}$/.test(String(l.asin || ''))
+      ? ORIGIN + '/go/amazon-us/' + partId + '/?a=' + l.asin : null;
+  }
+  return ORIGIN + '/go/' + l.store + '/' + partId + '/';
+}
+
 export const SCHEMA_VERSION = '1.0';
 const NOTICE = 'Each relationship is what the cited source states. CamperPartFinder has not verified fitment to any vehicle: check model, year and serial number against the source before buying. Seller-stated relationships are not verified by either manufacturer.';
 
@@ -39,7 +49,7 @@ export function toLookup(data) {
           printed_statement: a.statement || null},
         restrictions: restrictionNotes(a), interchange: a.interchange || null, verified_at: a.verified_at || null,
       })),
-      sellers: (p.listings || []).map((l) => ({seller: l.seller, product_page_via: ORIGIN + '/go/' + l.store + '/' + p.part_id + '/',
+      sellers: (p.listings || []).filter((l) => l && sellerVia(l, p.part_id)).map((l) => ({seller: l.seller, product_page_via: sellerVia(l, p.part_id),
         ...(l.marketplace === true ? {exact_product_listing: true, price: l.price ?? null, currency: l.currency || null,
           condition: l.condition || null, checked_at: l.checked_at || null} : {})})),
       also_on: p.sister && /^https:\/\/boatpartmatch\.com\//.test(String(p.sister.url || ''))
