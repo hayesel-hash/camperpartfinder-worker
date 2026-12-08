@@ -304,6 +304,11 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + '<meta name="description" content="' + esc(String(description || '').slice(0, 300)) + '">'
     + '<meta name="robots" content="' + esc(robots) + '">'
     + (canonical ? '<link rel="canonical" href="' + esc(canonical) + '">' : '')
+    // Social and AI link previews (8 Dec 2026): Open Graph + Twitter card on every page.
+    + '<meta property="og:site_name" content="CamperPartFinder"><meta property="og:type" content="website">'
+    + '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(String(description || '').slice(0, 300)) + '">'
+    + (canonical ? '<meta property="og:url" content="' + esc(canonical) + '">' : '')
+    + '<meta property="og:image" content="' + ORIGIN + '/img/hero-800.jpg"><meta name="twitter:card" content="summary_large_image">'
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
     + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261208g">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
