@@ -5983,3 +5983,23 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 487 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1394-1397 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~06:30-06:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (00:30 ... 04:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 04:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts,
+    0 links; no legacy-map rows.** All 1 page, German, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Each carries wheel-brake rows beside axle-side / lowering rows, so all four are
+    held whole for the braked-axle scope decision, nothing loaded in part. `alko_eti_sheet.py` run for counts only:
+    - ETI 811505 Rev A, BRA 16250 torsion axle with hydraulic brake (sha 3bc0a710...94d5; Ghostscript 8.54): 20 / 20 agree, 4 held lines
+      (Bremsbelag set li / re, Bremstrommel 250X40, Radbremszylinder set, Bowdenzüge).
+    - ETI 811524 Rev A, BRA 16250 torsion axle and wheel brake (sha 8f07c2de...97cf; Distiller 8.1): 32 / 32 agree, 14 held lines (Bowdenzug
+      1130/1340 1224364 / 1620/1830 1224365, Reparatursatz, KAB ABV sensor; "KPL (inkl. Pos. ...) *" assembly lines).
+    - ETI 811608 Rev B, BRA 1800/2361 Humbaur lowerable axle (sha 6d38fc80...7fbc; Excel 2010): pass A 30, pass B 20, 20 agree, 26 held lines.
+    - ETI 811609 Rev B, BRA 1800/2051 Humbaur lowerable axle (sha 07d1608e...53e3; Excel 2010): pass A 28, pass B 18, 18 agree, 28 held lines.
+      Twin of 811608 except Bremstrommel 586450 (811609) vs 573194 (811608).
+  - For Michael / Larry: (unchanged, now 13 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486,
+    811505, 811524, 811608, 811609): hold whole, or load the axle-side / lowering rows and hold the brake rows? The queue head is still mostly
+    braked AL-KO axles, so runs will keep holding until this is decided. (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 483 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1398-1401 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
