@@ -5944,3 +5944,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 495 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1386-1389 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~02:30-02:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0230`). Checks: only
+  `michael-claude-` claims in the last 6 h (20:30 ... 00:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 00:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; ASB 1800 lowerable axles): **0 done, 4 held, 0 skipped.
+    0 rows loaded, 0 new parts, 0 links; no legacy-map rows.** All 1 page, German, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Each is a braked lowerable axle whose rows are mostly
+    wheel-brake parts (Bremsbackenset 1213890, Bremstrommel 573194, ET-Set 1224805, Spreizgelenkschloss 571510, Rückmatikhebel 571386 /
+    571387, Nachstellschraube 21873708, springs, Bowden cables 247284-247290 / 1231584 / 1231585 or Zugseil 224265) alongside axle-side and
+    lowering rows (Hydraulikzylinder 645541, Hydraulikschlauch 623704, Rückschlagventil 606442, Schwinghebel 614329 / 614330, Radschraube
+    2081670020, fasteners). Same open braked-axle scope question as ETI 811537 / 811661, so held whole, nothing loaded in part.
+    `alko_eti_sheet.py` reads them (count only, nothing loaded): 811338 Rev B (sha b8171513...0af0) 39 / 40 lines, 38 agree; 811339 Rev B
+    (sha e0eb5e41...ee93) 33 / 34, 32 agree; 811591 Rev D (sha f7f86707...4048) 41 / 41 agree; 811592 Rev D (sha 74a402a3...5539) 25 / 25
+    agree. `alko_ersatzteilliste.py` reads 0 lines on the two Distiller sheets.
+  - For Michael / Larry: (unchanged, now 6 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592): hold whole, or load the
+    axle-side / lowering rows and hold the brake rows? About a dozen more BRA / ASB lowering-axle sheets are still `new` and will land in the
+    same hold. (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 491 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1390-1393 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
