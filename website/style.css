@@ -315,3 +315,19 @@ body.home .photo-tile small{font-size:.62rem}
 @media(max-width:560px){body.home .hero-search a.photo-tile{width:72px;min-height:72px;padding:6px 4px}body.home .photo-tile svg{width:20px;height:20px}body.home .photo-tile b{font-size:.7rem}body.home .photo-tile small{display:none}}
 /* "Find my camper part" on one line beside the tile on phones */
 @media(max-width:560px){body.home .hero-top h1{white-space:nowrap;font-size:min(6.2vw,1.6rem)}}
+/* Photo search panel (8 Dec 2026): one photo, read on the phone; ChatGPT share as the fallback */
+body.ps-open{overflow:hidden}
+.ps-panel{position:fixed;inset:0;z-index:100;background:rgba(10,14,20,.62);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.ps-panel[hidden]{display:none}
+.ps-box{position:relative;background:#fff;color:#14181f;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:18px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25);max-height:88vh;overflow:auto}
+@media(min-width:600px){.ps-panel{align-items:center}.ps-box{border-radius:16px}}
+.ps-close{position:absolute;top:8px;right:10px;background:none!important;border:0;color:#5f6b7a!important;font-size:1.8rem;line-height:1;padding:4px 8px;cursor:pointer}
+.ps-thumb{display:block;max-width:100%;max-height:180px;margin:0 auto 12px;border-radius:10px;object-fit:contain;background:#f5f6f8}
+.ps-thumb:not([src]){display:none}
+.ps-body h2{font-size:1.2rem;margin:0 0 6px;letter-spacing:-.01em}
+.ps-read{color:#5f6b7a;font-size:.9rem;margin:0 0 12px;overflow-wrap:anywhere}
+.ps-note{color:#5f6b7a;font-size:.82rem;line-height:1.45;margin:10px 0 0}
+.ps-share{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:#0d0d0d!important;color:#fff!important;font-weight:800;font-size:1rem;border:0;border-radius:999px;padding:14px 18px;margin-top:8px;cursor:pointer}
+.ps-share::before{content:"";width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8'/%3E%3Cpath d='M16 6l-4-4-4 4'/%3E%3Cpath d='M12 2v13'/%3E%3C/svg%3E") no-repeat center/contain}
+.ps-again{display:block;width:100%;background:#fff!important;color:#14181f!important;border:1px solid #d5d9e0;border-radius:999px;padding:11px 16px;margin-top:10px;font-weight:700;cursor:pointer}
+.ps-list{list-style:none;padding:0;margin:8px 0 0}.ps-list li{border:1px solid #e3e6eb;border-radius:10px;margin:6px 0}.ps-list a{display:block;padding:10px 12px;color:#14181f;font-weight:650;text-decoration:none}.ps-list a:hover{background:#f5f6f8}

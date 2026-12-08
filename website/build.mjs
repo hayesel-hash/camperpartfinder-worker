@@ -5,6 +5,7 @@
 // unless CPF_PAGES_TOKEN is set and the live database answers cpf_sitemap_brands_v1 with published
 // manufacturers. Preview and local builds may proceed without live data, with empty homepage lists.
 import {mkdir, readFile, writeFile, rm, readdir} from 'node:fs/promises';
+import {readTesseractFiles} from './vendor-tesseract.mjs';
 import {createHash} from 'node:crypto';
 import {fillHome, shell, renderNotFound, injectTracker} from './api/_lib/render.mjs';
 import {rpc, pagesToken} from './api/_lib/db.mjs';
@@ -49,12 +50,14 @@ async function main() {
   };
   const home = fillHome(await readFile(new URL('./index.html', import.meta.url), 'utf8'), result.live || {});
   await put('index.html', injectTracker(home));
-  for (const asset of ['style.css', 'robots.txt']) await put(asset, await readFile(new URL('./' + asset, import.meta.url)));
+  for (const asset of ['style.css', 'robots.txt', 'photo-search.mjs']) await put(asset, await readFile(new URL('./' + asset, import.meta.url)));
   await put('icon.svg', await readFile(new URL('./static/icon.svg', import.meta.url)));
   // Fixed illustrations on white (homepage hero, category tiles): Autodoc-style restyle, 8 Dec 2026.
   for (const f of (await readdir(new URL('./static/img/', import.meta.url))).filter((x) => /^[a-z0-9-]+\.(svg|webp|jpg)$/.test(x)).sort()) {
     await put('img/' + f, await readFile(new URL('./static/img/' + f, import.meta.url)));
   }
+  // Photo search text reader (8 Dec 2026), served from our own domain; see vendor-tesseract.mjs.
+  for (const [rel, data] of await readTesseractFiles()) await put(rel, data);
   // IndexNow key file (Bing, Copilot, ChatGPT search, Yandex): public by design; the database submits changed URLs.
   await put(INDEXNOW_KEY + '.txt', INDEXNOW_KEY);
   for (const [rel, p] of Object.entries(PAGES)) await put(rel, shell({title: p.title, description: p.description, canonical: p.canonical, body: p.body, jsonld: p.jsonld || []}));

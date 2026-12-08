@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 website/dist/
 website/.vercel/
+website/node_modules/
