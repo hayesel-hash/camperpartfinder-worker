@@ -31,22 +31,23 @@ def clean(s):
 
 
 # ---------------------------------------------------------------- seitz_dok_de
-POS = re.compile(r"^\d{2}$")
-BG = re.compile(r"^BG (\d{3,5})$")
+POS = re.compile(r"^\d{1,2}$")  # 1-digit Pos (SK3 DOK 1002) added 8 Dec 2026
+BG = re.compile(r"^BG ?(\d{3,5})$")  # "BG 2331" (2009 sheets) and "BG1118" (SK3 / SK4 2009 print)
+PACK = ("VEP", "VPE", "VE")  # pack-unit header: Mini-Heki S "VEP", SK3 "VPE", SkyView "VE"
 
 
 def seitz_a(page):
     lines = [clean(l) for l in page.get_text().splitlines()]
     lines = [l for l in lines if l]
-    try:
-        start = lines.index("VEP") + 1
-    except ValueError:
+    hdr = [i for i, l in enumerate(lines) if l in PACK and i > 0 and lines[i - 1] == "BG"]
+    if not hdr:
         return []
+    start = hdr[0] + 1
     rows, pos, desc = [], None, []
     for l in lines[start:]:
         if l.startswith("Bei Ersatzteilbestellungen"):
             break
-        m = re.match(r"^(\d{2})\s+(.*)$", l)
+        m = re.match(r"^(\d{1,2})\s+(.*)$", l)
         if POS.match(l):
             pos, desc = l, []
             continue
@@ -58,7 +59,7 @@ def seitz_a(page):
             rows.append((pos, "BG" + b.group(1), " ".join(desc)))
             desc = []
             continue
-        if re.match(r"^\d+ (Stck|Satz)\.?$", l):
+        if re.match(r"^\d+ ?(Stck|Satz|m)\.?$", l):
             continue
         desc.append(l)
     return rows
@@ -66,10 +67,11 @@ def seitz_a(page):
 
 def seitz_b(ppage):
     words = ppage.extract_words(keep_blank_chars=False, use_text_flow=False)
-    head = {w["text"]: w for w in words if w["text"] in ("Benennung", "BG", "VEP") and w["top"] < 200}
-    if len(head) < 3:
+    head = {w["text"]: w for w in words if w["text"] in ("Benennung", "BG") + PACK and w["top"] < 400}
+    pack = [k for k in PACK if k in head]
+    if not ("Benennung" in head and "BG" in head and pack):
         return []
-    bg_x, vep_x, top = head["BG"]["x0"] - 20, head["VEP"]["x0"] - 15, head["Benennung"]["bottom"]
+    bg_x, vep_x, top = head["BG"]["x0"] - 20, head[pack[0]]["x0"] - 15, head["Benennung"]["bottom"]
     body = [w for w in words if w["top"] > top + 1]
     lines = {}
     for w in body:

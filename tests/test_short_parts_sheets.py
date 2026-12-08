@@ -70,3 +70,10 @@ def test_pls_mpk_number_shape():
     for n in ("280.22B / 320.22B /", "S/O", "900091", "420.21B /"):
         assert not m.MPK.match(n), n
     assert m.PIC.match("1a") and m.PIC.match("9A") and not m.PIC.match("100")
+
+
+def test_seitz_dok_de_header_and_bg_forms_8dec():
+    import short_parts_sheets as sps
+    assert sps.BG.match("BG 2331") and sps.BG.match("BG1118") and not sps.BG.match("BG0004 ..")
+    assert sps.POS.match("3") and sps.POS.match("05")
+    assert set(sps.PACK) == {"VEP", "VPE", "VE"}
