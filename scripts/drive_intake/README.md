@@ -20,6 +20,25 @@ Folders watched (Drive folder ids):
   (the "RV Parts Finder — Larry & Michael" root; pass `orderBy` or the connector returns 5 per page). Marine /
   BoatPartMatch folders are a different project and are not registered here.
 
+## STANDING DECISIONS (Larry, updated 8 Dec 2026) - these override any older hold reason (register notes, message 191)
+- **Fast-movers and toilets first (8 Dec).** Fast-movers = consumables / often-replaced parts: filters, seals and gaskets, bearings
+  and grease seals, brake shoes / pads / discs, anodes, igniters and elements, pump spares, fridge and heater service parts.
+  Toilets / sanitation (Thetford, Dometic / SeaLand, SOG, Porta Potti, cassettes, seals, valves) are a named priority.
+  Register toilet / sanitation files and aftermarket cross-references of fast-movers at priority 1, OEM parts lists of
+  fast-movers at priority 3, otherwise the usual rules (10 other xref, 20 appliance OEM lists, 50 other, 90 fitment).
+  Work the queue strictly in priority order.
+- **Base vehicle (approved 29 Nov).** Fiat Ducato, Ford Transit and Mercedes Sprinter filter and brake cross-references are in
+  scope; category `base_vehicle` exists. Load through the aftermarket lane with the filter / brake maker as publisher; OE numbers
+  the maker prints against its own part are its replacement claims; vehicle applications are qualifiers (fitment, never
+  interchangeability). Rows only for other vehicles (cars, heavy trucks) stay out. Cells printing two forms of one number are held.
+- **Distributor catalogues (decided 27 Nov, extended 29 Nov).** Maker numbers printed by a distributor become that maker's parts
+  (attributed, kind `distributor_catalogue`); distributor stock numbers are never parts; a distributor's statement that one
+  maker's part replaces another goes to the distributor-stated tier (`publish_distributor_pdf_v1`); parts whose only links are
+  distributor-stated get site pages. Never hold a file "for the third-party tier decision": it has been made. Marine-only is out.
+- **Still waiting on Larry (keep held, do not re-ask every run):** Trigano Service "X" stock codes; Dometic 9-digit vs 10-digit
+  numbers; Thetford dashed colour suffixes (623026-07); Dexter short-form seal numbers; Apuljack "or" alternatives;
+  heavy-truck / commercial-vehicle scope. Copy-protected PDFs are never bypassed.
+
 ## Decisions from Larry, 27 Nov 2026 ~12:40 ("yes to all")
 - **Peterson / Grote truck-lighting interchanges are in scope.** Published 27 Nov ~13:00 as manufacturer-certified aftermarket
   claims: Peterson 1714 (Grote, Truck-Lite, Maxxima, Optronics -> Peterson), Grote 3058 (TruckLite, Peterson, Primatronics,
