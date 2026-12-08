@@ -6100,3 +6100,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 469 `new`, 0 `claimed`, 874 `held`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
   - Results tab: rows 1418-1421 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~18:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1830`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** A non-`michael-claude-` consumer, `session_017XuwiNZ8qLUxMhEPnEPGiQ`, claimed 8
+  rows at 18:27-18:30 UTC (all oem_parts_list, priority 1 / 3, Thetford: Duplex Mk3-4 SOG7XXXX, Porta Potti 145-365, C250 cassette,
+  C250 legacy / C250-C260 tank, 2 x legacy refrigerator + LE439 gas valve conversion, Sanitation compendium 2014, S220 / SK220 separation
+  toilet) and they were still `claimed` at 18:30:43 UTC. Register at that time: 533 `new`, 8 `claimed`, 802 `held`, 1287 `done`,
+  32 `skipped`, 6 `needs_split` (vs 469 new / 874 held after the 16:30 run: about 72 rows moved from `held` back to `new` since then,
+  not by this schedule).
+  - For Michael / Larry: who is `session_017XuwiNZ8qLUxMhEPnEPGiQ`, and should this schedule keep running alongside it? (unchanged) the
+    braked-axle ETI question (27 sheets), the priority-1 base-vehicle requeue conflict (14:30 note), other open items in the 00:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
