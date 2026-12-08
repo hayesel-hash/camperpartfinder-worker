@@ -9,6 +9,9 @@ Table pages (header row "Bild-Nr. | Stückzahl pro Gerät | Stückzahl pro VE | 
   An item may carry several order numbers (one per heater family / voltage); each number sits on its own baseline next
   to whichever language line happens to be there, so numbers and designation lines are read as two separate columns.
 
+English-only prints (no "Benennung" anywhere: "Item No. | Number of units per device | Designation | Order no. | For
+device") take the whole designation block. Newer prints already use the dotted form (25.2652.99.5000) and are kept as printed.
+
 Numbers: Larry's 27 Nov decision, Eberspächer's own dotted form: 12 digits "25 2069 99 06 00" -> 25.2069.99.0600,
 8 digits "103 10 348" -> 103.10.348. The printed form is kept in the row text ("(printed 25 2069 99 06 00)").
 
@@ -18,7 +21,7 @@ the line above. "Pipe / Rör / Collier" on one line under the German line = EN /
 or whose English line has German / Swedish letters, is reported as `unresolved` and not loaded.
 A voltage at the end of the German line ("Verbrennungsluftgebläse 12 V") is the variant when the item has one number.
 
-Pass A: pymupdf spans (dict), split at tabs. Pass B: pdfplumber words joined into phrases by gap. Both feed the same
+Pass A: pymupdf characters (rawdict) joined into phrases by gap. Pass B: pdfplumber words joined into phrases by gap. Both feed the same
 item builder; only rows both passes produce identically are kept, and a number on any row the passes read differently is
 not loaded at all (listed in `diffs`; e.g. a long German line running into the variant cell: "drehbar Ø 60"). A number printed under two different names is not
 loaded (`conflicts`).
@@ -27,7 +30,7 @@ usage: python3 -I eberspaecher_ersatzteilliste.py <pdf> <out.json> "<section lab
 import hashlib, json, re, sys
 import pdfplumber, pymupdf
 
-NUMRE = r"\d{2} \d{4} \d{2} \d{2} \d{2}|\d{3} \d{2} \d{3}"
+NUMRE = r"\d{2} \d{4} \d{2} \d{2} \d{2}|\d{3} \d{2} \d{3}|\d{2}\.\d{4}\.\d{2}\.\d{4}|\d{3}\.\d{2}\.\d{3}"
 NUM_END = re.compile(r"^(.*?)\s*(" + NUMRE + r")$")
 REF = re.compile(r"^(?:\d{1,3}[a-z]?\*{0,3}|–)$")
 VOLT_END = re.compile(r"\s+(\d{1,2}\s?V(?:olt)?)$")
@@ -50,6 +53,8 @@ def short_var(v):
 
 
 def dotted(printed):
+    if "." in printed:              # already printed in the dotted form (newer lists)
+        return printed
     p = printed.split()
     if len(p) == 5:
         return f"{p[0]}.{p[1]}.{p[2]}.{p[3]}{p[4]}"
@@ -123,8 +128,11 @@ def build_items(lines, cols, page_h):
     return items
 
 
-def resolve(item):
+def resolve(item, en_only=False):
     raw = [t for _, t in sorted(item["lines"])]
+    if en_only:                     # English-only print: the whole block is the designation
+        en = sp(" ".join(raw))
+        return ({"de": en, "en": en}, [en]) if en and not FOREIGN.search(en) else (None, raw)
     merged = []
     for t in raw:
         prev_last = merged[-1].split()[-1] if merged else ""
@@ -143,7 +151,7 @@ def resolve(item):
     return {"de": merged[0], "en": en}, merged
 
 
-def rows_for(page_no, lines, page_h):
+def rows_for(page_no, lines, page_h, en_only=False):
     cols = page_columns(lines)
     if cols is None:
         return None, [], []
@@ -157,7 +165,7 @@ def rows_for(page_no, lines, page_h):
             unresolved.append({"page": page_no, "ref": it["ref"], "why": "variant cell without a number",
                                "stray": it["stray"], "numbers": [n["printed"] for n in it["nums"]]})
             continue
-        lang, merged = resolve(it)
+        lang, merged = resolve(it, en_only)
         if lang is None:
             unresolved.append({"page": page_no, "ref": it["ref"], "why": "language lines", "lines": merged,
                                "numbers": [n["printed"] for n in it["nums"]]})
@@ -173,25 +181,29 @@ def rows_for(page_no, lines, page_h):
 
 
 def lines_a(page):
+    """pymupdf characters (rawdict) joined into phrases: a gap of more than 6.5 pt between two non-blank characters of a span
+    starts a new phrase. Some prints put a whole table row in one span ("1 1 1 Mantel 25 1922 01 01 01 • •", InDesign 1.5)
+    or separate cells by tabs inside a span; character positions split both correctly."""
     spans = []
-    for b in page.get_text("dict")["blocks"]:
+    for b in page.get_text("rawdict")["blocks"]:
         for l in b.get("lines", []):
             for s in l["spans"]:
-                if not s["text"].strip():
-                    continue
-                # split at tabs: pymupdf keeps "Wärmetauscher inkl. Dichtung\t 25 2069 06 01 00" in one span on some prints
-                x = s["bbox"][0]
-                parts = [p for p in s["text"].split("\t")]
-                if len(parts) > 1 and sum(1 for p in parts if p.strip()) > 1:
-                    # estimate x of later parts from character widths
-                    w = (s["bbox"][2] - s["bbox"][0]) / max(1, len(s["text"]))
-                    off = 0
-                    for p in parts:
-                        if p.strip():
-                            spans.append((s["bbox"][3], x + off * w, p))
-                        off += len(p) + 1
-                else:
-                    spans.append((s["bbox"][3], x, s["text"]))
+                cur, prev = None, None
+                for ch in s["chars"]:
+                    c = ch["c"]
+                    if not c.strip():
+                        if cur is not None:
+                            cur[2] += " "
+                        continue
+                    x0, x1 = ch["bbox"][0], ch["bbox"][2]
+                    if cur is None or (prev is not None and x0 - prev > 6.5):
+                        if cur is not None:
+                            spans.append(tuple(cur))
+                        cur = [s["bbox"][3], x0, ""]
+                    cur[2] += c
+                    prev = x1
+                if cur is not None:
+                    spans.append(tuple(cur))
     return group(spans)
 
 
@@ -255,11 +267,12 @@ def main(pdf, outp, section):
     raw = open(pdf, "rb").read(); sha = hashlib.sha256(raw).hexdigest()
     d = pymupdf.open(pdf); pl = pdfplumber.open(pdf)
     keep, diffs, problems, table_pages, unread = [], [], [], [], []
+    en_only = not any("Benennung" in pg.get_text() for pg in d)
     key = lambda r: (r["ref"], r["printed"], r["en"].casefold().replace(" ", ""), r["var"].replace(" ", ""))
     for i in range(d.page_count):
         pa, pb = d[i], pl.pages[i]
-        ca, a, pa_prob = rows_for(i + 1, lines_a(pa), pa.rect.height)
-        cb, b, pb_prob = rows_for(i + 1, lines_b(pb), float(pb.height))
+        ca, a, pa_prob = rows_for(i + 1, lines_a(pa), pa.rect.height, en_only)
+        cb, b, pb_prob = rows_for(i + 1, lines_b(pb), float(pb.height), en_only)
         if ca is None and cb is None:
             continue
         table_pages.append(i + 1)
