@@ -13,6 +13,7 @@
     {"source": "/categories/:c/", "destination": "/api/category?c=:c"},
     {"source": "/go/:s/:p/", "destination": "/api/go?s=:s&p=:p"},
     {"source": "/api/lookup/", "destination": "/api/lookup"},
+    {"source": "/api/photo-match/", "destination": "/api/photo-match"},
     {"source": "/sitemap.xml", "destination": "/api/sitemap"},
     {"source": "/sitemap-parts.xml", "destination": "/api/sitemap"},
     {"source": "/sitemaps/site.xml", "destination": "/api/sitemap?b=site"},
