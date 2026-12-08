@@ -286,3 +286,11 @@ body.home .hero-search .cta-row .cta{justify-content:center;text-align:center;wh
 @media(max-width:380px){body.home .hero-search .cta-row .cta{font-size:.82rem;padding:9px 6px}}
 body.home .hero-search .cta-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.home .hero-search .cta-row .cta{min-width:0}
 @media(max-width:560px){body.home .hero-search .cta-row{gap:8px}body.home .hero-search .cta-row .cta{font-size:.78rem;padding:10px 4px;gap:5px}}
+/* AI photo search button above the hero search (Larry, 8 Dec 2026): opens ChatGPT with a generic prompt filled in */
+body.home .hero-search h1{margin-bottom:12px}
+body.home .ai-photo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 16px}
+body.home .ai-photo span{font-size:.8rem;color:#c3d4ee;flex:1 1 200px;line-height:1.35}
+body.home .hero-search a.photo-search{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0d0d0d;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px;font-size:.95rem;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+body.home .hero-search a.photo-search:hover{background:#e8e8e8;color:#0d0d0d}
+body.home .hero-search a.photo-search:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+body.home .hero-search a.photo-search::before{content:"";width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E") no-repeat center/contain}
