@@ -270,3 +270,6 @@ body.home .hero-art.photo picture{display:block;width:100%;height:100%}
 body.home .hero-art.photo img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:40% 55%}
 @media(max-width:780px){body.home .hero-art.photo{padding:0;height:230px}body.home .hero-art.photo img{max-width:none}}
 body.home .hero-art.photo img{object-position:50% 60%}
+body.home .seo-blurb{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line)}body.home .seo-blurb h2{font-size:1.05rem;margin:0 0 6px}body.home .seo-blurb p{color:var(--muted);font-size:.9rem;line-height:1.55;margin:0}
+@media(max-width:560px){body.home .seo-blurb{padding-left:12px;padding-right:12px}}
+body.home .hero-search h1{margin-bottom:16px}
