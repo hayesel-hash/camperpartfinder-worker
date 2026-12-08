@@ -20,6 +20,25 @@ Folders watched (Drive folder ids):
   (the "RV Parts Finder — Larry & Michael" root; pass `orderBy` or the connector returns 5 per page). Marine /
   BoatPartMatch folders are a different project and are not registered here.
 
+## STANDING DECISIONS (Larry, updated 8 Dec 2026) - these override any older hold reason (register notes, message 191)
+- **Fast-movers and toilets first (8 Dec).** Fast-movers = consumables / often-replaced parts: filters, seals and gaskets, bearings
+  and grease seals, brake shoes / pads / discs, anodes, igniters and elements, pump spares, fridge and heater service parts.
+  Toilets / sanitation (Thetford, Dometic / SeaLand, SOG, Porta Potti, cassettes, seals, valves) are a named priority.
+  Register toilet / sanitation files and aftermarket cross-references of fast-movers at priority 1, OEM parts lists of
+  fast-movers at priority 3, otherwise the usual rules (10 other xref, 20 appliance OEM lists, 50 other, 90 fitment).
+  Work the queue strictly in priority order.
+- **Base vehicle (approved 29 Nov).** Fiat Ducato, Ford Transit and Mercedes Sprinter filter and brake cross-references are in
+  scope; category `base_vehicle` exists. Load through the aftermarket lane with the filter / brake maker as publisher; OE numbers
+  the maker prints against its own part are its replacement claims; vehicle applications are qualifiers (fitment, never
+  interchangeability). Rows only for other vehicles (cars, heavy trucks) stay out. Cells printing two forms of one number are held.
+- **Distributor catalogues (decided 27 Nov, extended 29 Nov).** Maker numbers printed by a distributor become that maker's parts
+  (attributed, kind `distributor_catalogue`); distributor stock numbers are never parts; a distributor's statement that one
+  maker's part replaces another goes to the distributor-stated tier (`publish_distributor_pdf_v1`); parts whose only links are
+  distributor-stated get site pages. Never hold a file "for the third-party tier decision": it has been made. Marine-only is out.
+- **Still waiting on Larry (keep held, do not re-ask every run):** Trigano Service "X" stock codes; Dometic 9-digit vs 10-digit
+  numbers; Thetford dashed colour suffixes (623026-07); Dexter short-form seal numbers; Apuljack "or" alternatives;
+  heavy-truck / commercial-vehicle scope. Copy-protected PDFs are never bypassed.
+
 ## Decisions from Larry, 27 Nov 2026 ~12:40 ("yes to all")
 - **Peterson / Grote truck-lighting interchanges are in scope.** Published 27 Nov ~13:00 as manufacturer-certified aftermarket
   claims: Peterson 1714 (Grote, Truck-Lite, Maxxima, Optronics -> Peterson), Grote 3058 (TruckLite, Peterson, Primatronics,
@@ -6110,3 +6129,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - For Michael / Larry: who is `session_017XuwiNZ8qLUxMhEPnEPGiQ`, and should this schedule keep running alongside it? (unchanged) the
     braked-axle ETI question (27 sheets), the priority-1 base-vehicle requeue conflict (14:30 note), other open items in the 00:30 note.
   - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 8 Dec ~18:19-18:55 UK run (session_017XuwiNZ8qLUxMhEPnEPGiQ, :19; first run after the 2-8 Dec pause): STANDING DECISIONS section added above.
+  - **Batch 100 folder registered**: `17X3X-PjE5X883TlaSy4fera-P_Lz5UPN` ("Aftermarket Cross-Reference Catalogues – Michael GPT – Batch 100", under the
+    200 Catalogue Intake folder, created 1 Dec) was never registered: 104 PDFs added (bearing / seal / heater interchange guides priority 1, 74
+    Eberspächer / Webasto heater parts lists priority 3). A trigger sets the Timken driveline-bearing guides to priority 2 whatever is inserted.
+    ConMet -> Timken and the National / SKF hub-cap chart are Class-8 truck wheel ends: held for the heavy-truck scope.
+  - **Base vehicle loaded**: manufacturer `UFI` added; UFI Product News 2/2025 (9 claims) and UFI 2018 NEW PRODUCTS booklet via new reader
+    `scripts/aftermarket_pdf/ufi_new_products_cards.py` (two passes; only cards whose applications name Ducato / Transit / Sprinter; 40 claims).
+    Brands stored in maker spelling (Hengst, MANN+HUMMEL, Knecht-Mahle, Purflux, Bosch, Mercedes-Benz, Ford, Fiat ...); Iveco / Renault Trucks OE
+    numbers held (commercial scope). publish_aftermarket_pdf_v2 holds MANN "WK820/18"-style slash numbers as "variant shorthand" - real numbers,
+    needs a rule change. HELLA Pagid held (numbers printed with spaces "8DB 355 012-761": storage form undecided; mixed-maker OE cells); Ashika held
+    (OE lists name no maker).
+  - **Thetford**: C250 1225 / 0524, Porta Potti 1222, Duplex SOG7 0426, S220 1025 via existing readers (all numbers already known; drops on key
+    `drops-2026-12-08-intake-nzb8-dh`). Porta Potti "92904111" / "9290907" = number + colour code run on (held with the colour-suffix question).
+    **Reader needed next**: Thetford "Spare parts list Sanitation 1013" compendium (`17m8eLW5...`, 78 pp, no ruled cells: "N. Name" x~120, single
+    numbers x~297, assembly numbers x~395, colours x~490; 56 candidate new parts) and the legacy fridge catalogue (`1ugSWqwv...` + `1-OeX8PI...`,
+    same family of layout, item no. x~82 / single x~262 / assembly x~403-442; half the numbers are 8-digit colour forms).
+  - Michael's folder: backlog 192-366 answered in message 370; CCOD_FULL_2026_12.csv / .zip (Larry's 1.6 GB upload, not parts data) skipped.

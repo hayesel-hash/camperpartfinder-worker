@@ -1357,6 +1357,24 @@ def adaptive_page(page,p,adapter,family_profile=None,authority="manufacturer"):
     return list(chosen.values()),{"page":p,"generated_strategies":strategies,"signals":page_layout_signals(page),"words":len(page.get_text("words")),"methods":{k:len(v) for k,v in methods.items()},"errors":errors,"failure_class":("parser_error" if errors else "image_only" if not page.get_text("words") else "unrecognised_layout") if not chosen else None,"unique":len(chosen),"profiles":family_templates(page,p) if chosen else [],"layout":"parts" if chosen else "unresolved" if re.search(r"part\s*(?:no\.?|number|#)|spare parts|repair parts|kit no\.",page.get_text(),re.I) else "other"}
 
 
+FINISH_PAYLOAD_LIMIT = 1_500_000  # the gateway answered 413 Payload Too Large on 1 Dec 2026 (extract-1)
+
+
+def fit_finish_payload(outcome, details, limit=FINISH_PAYLOAD_LIMIT):
+    """Keep a batch result under the gateway's body limit instead of crashing the whole matrix.
+    First drop the layout-preview diagnostics (analysis only); if the rows themselves are still too big,
+    hold the batch with a clear reason so the queue moves on and the batch can be re-split later."""
+    size = len(json.dumps(details, default=str).encode())
+    if size <= limit:
+        return outcome, details
+    slim = {k: v for k, v in details.items() if k != "layout_preview"}
+    slim["layout_preview_dropped_bytes"] = size
+    if len(json.dumps(slim, default=str).encode()) <= limit:
+        return outcome, slim
+    return "held", {"error": f"batch payload too large ({size} bytes); needs a smaller page batch",
+                    "hash": details.get("hash"), "extracted": details.get("extracted")}
+
+
 def finish_with_recovery(action, args, call=rpc, sleep=time.sleep):
     """Only retry lease-bound completion; never retry a claim after an ambiguous response."""
     uncertain = False
@@ -1680,6 +1698,7 @@ def main(work_mode='any'):
                 details = {"error": f"source HTTP {exc.code}"}
             except Exception as exc:
                 details = {"error": type(exc).__name__}
+            outcome, details = fit_finish_payload(outcome, details)
             saved = finish_with_recovery("manifest" if mode == "manifest" else "finish", {**args, "outcome": outcome, "details": details})
             if saved is None:
                 print(json.dumps({"catalogue":cid,"mode":mode,"outcome":"completion_uncertain","error":"gateway_transient","lease_recovery":True}),flush=True)
@@ -1813,6 +1832,12 @@ def discover_repositories():
 
 
 def self_test():
+    big = {"rows": [{"n": "X" * 100}] * 4000, "layout_preview": [{"m": "Y" * 1000}] * 1500, "hash": "h", "extracted": 4000}
+    o, d = fit_finish_payload("complete", big, limit=1_000_000)
+    assert o == "complete" and "layout_preview" not in d and d["rows"]
+    o, d = fit_finish_payload("complete", {"rows": [{"n": "X" * 1000}] * 2000, "hash": "h", "extracted": 2000}, limit=1_000_000)
+    assert o == "held" and "too large" in d["error"]
+    assert fit_finish_payload("complete", {"rows": []}) == ("complete", {"rows": []})
     # Only a host from a trusted claimed job is added, never arbitrary links.
     test_url = "https://official.example.net/parts-library"
     try:

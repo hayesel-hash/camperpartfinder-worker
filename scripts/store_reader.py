@@ -34,6 +34,14 @@ LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
 SKU_TEXT = re.compile(r"\bSKU\s*#?\s*:?\s*([A-Za-z0-9][A-Za-z0-9./-]{2,39})\b", re.I)
 BRAND_TEXT = re.compile(r"\bBrand\s*:\s*([A-Za-z][A-Za-z0-9 &'.-]{1,40}?)(?:\s*[®™]|\s{2,}|\s*\||$)", re.M)
 COMPAT = re.compile(r"[^.!?\n]*\b(?:compatible with|replaces|replacement for|direct replacement|fits)\b[^.!?\n]*[.!?]?", re.I)
+# A retailer's "Alternate Aftermarket Version: <maker> <number>" field on an OEM part's page (Panther RV).
+# Staged as 'ALT|<maker>|<number>'; the database decides what, if anything, it means.
+# Product pages also list related products, each with its own "Alternate Aftermarket Version" line.
+# Only the page's own product counts, so ALT lines are read from the text before the first
+# related-products heading (Panther RV, 6 Dec 2026: 10 of 12 first claims came from that section).
+RELATED_SECTION = re.compile(r"\b(Related\s+Products|You\s+May\s+Also\s+Like|Customers\s+Also\s+(?:Viewed|Bought)|Frequently\s+Bought\s+Together|Recently\s+Viewed|Similar\s+Products|Other\s+Products)\b", re.I)
+OWN_SKU_LABEL = re.compile(r"\bSKU\s*:", re.I)
+ALT_VERSION = re.compile(r"Alternate\s+Aftermarket\s+Version\s*:?\s*([A-Za-z][A-Za-z&'.-]*(?:\s+[A-Za-z][A-Za-z&'.-]*){0,3})\s+([A-Za-z0-9][A-Za-z0-9./-]{2,39})\b", re.I)
 
 
 class _Page(HTMLParser):
@@ -195,6 +203,24 @@ def extract(html_text, url, url_pattern=None):
         note = f"page SKU {sku} differs from URL SKU {url_sku}"
         sku = None
     compat = table_entries(p.tables)
+    # Start at the page's own "SKU:" label: menus above it can say "Recently Viewed" (Panther RV, 7 Dec 2026).
+    # Only a product page qualifies: its title names its own SKU, and a "SKU:" label carrying that SKU marks
+    # where its details start. Category pages ("Fan Motors") list many products, so they get none.
+    own = None
+    _key = lambda v: re.sub(r"[^A-Z0-9]", "", (v or "").upper())
+    if sku and name and _key(sku) and _key(sku) in _key(name):
+        own = next((m for m in OWN_SKU_LABEL.finditer(text)
+                    if text[m.end():m.end() + len(sku) + 3].strip().upper().startswith(sku.upper())), None)
+    alts = []
+    if own:
+        rel = RELATED_SECTION.search(text, own.start())
+        alts = list(ALT_VERSION.finditer(text, own.start(), rel.start() if rel else len(text)))
+        if not rel:
+            alts = alts[:1]  # no related-products heading: trust only the line nearest the page's own SKU
+    for m in alts:
+        entry = f"ALT|{_clean(m.group(1))}|{_clean(m.group(2))}"
+        if entry not in compat:
+            compat.append(entry)
     for m in COMPAT.finditer(text):
         s = _clean(m.group(0))
         if 12 <= len(s) <= 300 and s not in compat:
