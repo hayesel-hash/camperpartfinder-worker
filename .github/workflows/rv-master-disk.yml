@@ -62,12 +62,23 @@ jobs:
         env:
           RV_WORKER: ${{ matrix.worker }}
         run: |
+          set -o pipefail
           case "$RV_WORKER" in
             discover) python3 scripts/rv_master_disk.py --discovery-only ;;
-            acquire) python3 scripts/rv_master_disk.py --manifest-only ;;
-            extract-*) python3 scripts/rv_master_disk.py --batch-only ;;
+            acquire) python3 scripts/rv_master_disk.py --manifest-only | tee "$RUNNER_TEMP/worker.log" ;;
+            extract-*) python3 scripts/rv_master_disk.py --batch-only | tee "$RUNNER_TEMP/worker.log" ;;
             *) exit 1 ;;
           esac
+          if grep -qE '"mode": "(batch|manifest)", "outcome"' "$RUNNER_TEMP/worker.log" 2>/dev/null; then
+            echo "worked" > "$RUNNER_TEMP/worked.txt"
+          fi
+      - name: Record that this worker handled work
+        if: hashFiles(format('{0}/worked.txt', runner.temp)) != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: worked-${{ matrix.worker }}
+          path: ${{ runner.temp }}/worked.txt
+          retention-days: 1
   # GitHub's own schedule fires this repo's crons only every few hours, so a successful
   # matrix that still found work launches the next one itself. It stops when the extract
   # workers find nothing to do, or when any worker fails (the capacity dispatcher's
@@ -87,12 +98,11 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
-          worked=0
-          for job in $(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=50" --jq '.jobs[] | select(.name | test("extract|acquire")) | .id'); do
-            n="$(gh api "repos/$REPO/actions/jobs/$job/logs" 2>/dev/null | grep -cE '"mode": "(batch|manifest)", "outcome"' || true)"
-            worked=$((worked + n))
-          done
-          echo "Batches and manifests handled in this run: $worked"
+          # Job logs are not readable with the run token (the 22:00 run counted 0 although the
+          # acquire worker readied 7 catalogues), so each worker that handled work uploads a
+          # tiny "worked-<worker>" artifact instead.
+          worked="$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?per_page=50" --jq '[.artifacts[] | select(.name | startswith("worked-"))] | length')"
+          echo "Workers that handled batches or manifests in this run: $worked"
           if [ "$worked" -gt 0 ]; then
             gh workflow run rv-master-disk.yml --repo "$REPO" --ref main
             echo "Next matrix dispatched"
