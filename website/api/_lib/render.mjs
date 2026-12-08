@@ -305,10 +305,10 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + '<meta name="robots" content="' + esc(robots) + '">'
     + (canonical ? '<link rel="canonical" href="' + esc(canonical) + '">' : '')
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261207c">'
+    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261208a">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
-    + '</head><body class="light"><header>' + LOGO + '<a class="hsearch" href="/">Search parts</a></header>'
+    + '</head><body class="light"><header>' + LOGO + HEADER_SEARCH + '</header>'
     + '<main class="part-page' + (wide ? ' wide' : '') + '">' + body + '</main>' + FOOTER + '' + TRACKER_SCRIPT + '</body></html>';
 }
 export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a>';
@@ -563,7 +563,7 @@ export function renderCategoryIndex(data) {
   const cats = (data.categories || []).filter((c) => c && SLUG.test(String(c.slug || '')) && Number(c.pages) > 0);
   let body = crumbs([[null, 'Categories']]);
   body += '<h1>Browse parts by category</h1><p class="lead">Grouped by the category of the catalogue each part comes from.</p><div class="cat-grid">';
-  for (const c of cats) body += '<a class="cat" href="/categories/' + esc(c.slug) + '/"><h2>' + esc(c.name) + '</h2><p>' + esc(c.blurb || '') + '</p><span class="cat-count">' + esc(plural(c.pages, 'part', 'parts')) + '</span></a>';
+  for (const c of cats) body += '<a class="cat" href="/categories/' + esc(c.slug) + '/">' + catImg(c.slug) + '<h2>' + esc(c.name) + '</h2><p>' + esc(c.blurb || '') + '</p><span class="cat-count">' + esc(plural(c.pages, 'part', 'parts')) + '</span></a>';
   body += '</div>';
   return shell({title: 'Caravan & motorhome parts by category | ' + SITE, description: 'Browse caravan, motorhome and RV parts with documented replacements by category.', canonical: origin + '/categories/', body});
 }
@@ -604,10 +604,15 @@ export function renderHomeBrands(brands) {
   if (!list.length) return '<p><a href="/parts/">All manufacturers</a></p>';
   return '<ul class="brand-grid">' + list.map((b) => '<li><a href="/parts/' + esc(b.slug) + '/"><b>' + esc(b.name) + '</b><span>' + esc(plural(b.pages, 'part', 'parts')) + '</span></a></li>').join('') + '</ul>';
 }
+// Category illustrations (static/img/cat-<slug>.svg): fixed, generic, on white.
+export const CAT_IMAGES = new Set(['exterior-electrical-equipment', 'running-gear-axles-brakes', 'water-systems', 'heating-air-conditioning',
+  'refrigeration', 'toilets-sanitation', 'windows-doors', 'body-trim', 'base-vehicle-van-parts']);
+export const catImg = (slug) => CAT_IMAGES.has(slug) ? '<img class="cat-img" src="/img/cat-' + slug + '.svg" alt="" width="160" height="110" loading="lazy">' : '';
+export const HEADER_SEARCH = '<form class="hsearch-form" action="/search/" method="get" role="search"><input name="part" aria-label="Part number or name" placeholder="Part number or name" maxlength="70" required autocomplete="off" spellcheck="false"><button>Search</button></form>';
 export function renderHomeCategories(categories) {
   const list = (categories || []).filter((c) => c && SLUG.test(String(c.slug || '')) && Number(c.pages) > 0);
   if (!list.length) return '<p><a href="/categories/">All categories</a></p>';
-  return '<div class="cat-grid">' + list.map((c) => '<a class="cat" href="/categories/' + esc(c.slug) + '/"><h3>' + esc(c.name) + '</h3><p>' + esc(c.blurb || '') + '</p><span class="cat-count">' + esc(plural(c.pages, 'part', 'parts')) + '</span></a>').join('') + '</div>';
+  return '<div class="cat-grid">' + list.map((c) => '<a class="cat" href="/categories/' + esc(c.slug) + '/">' + catImg(c.slug) + '<h3>' + esc(c.name) + '</h3><p>' + esc(c.blurb || '') + '</p><span class="cat-count">' + esc(plural(c.pages, 'part', 'parts')) + '</span></a>').join('') + '</div>';
 }
 export function renderHomeStats(data) {
   const t = data?.totals || {};

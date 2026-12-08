@@ -180,3 +180,73 @@ body.light .part-row .mini-ebay b{font-size:1.05rem}
 }
 /* ChatGPT photo search box (7 Dec 2026, v2): ChatGPT-style black and white; no OpenAI logo (needs their permission) */
 .photo-help{background:#0d0d0d;color:#fff;border-radius:16px;padding:14px 16px;margin:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;line-height:1.4}.photo-help .photo-q{margin:0;font-weight:650;font-size:1rem;flex:1 1 auto;color:#fff}.photo-help a.photo-search{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0d0d0d;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;font-size:.95rem;white-space:nowrap}.photo-help a.photo-search:hover{background:#e8e8e8;color:#0d0d0d}.photo-help a.photo-search:focus-visible{outline:3px solid #fff;outline-offset:3px}.photo-help a.photo-search::before{content:"";width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z'/%3E%3Ccircle cx='12' cy='13' r='4'/%3E%3C/svg%3E") no-repeat center/contain}.photo-help .photo-note{margin:0;flex-basis:100%;font-size:.8rem;color:#b4b4b4}
+
+/* ===== Autodoc-style theme (Larry, 8 Dec 2026): black header with orange and white, white page, blue search panel
+   with a yellow button, fixed generic illustrations on white. Overrides everything above. ===== */
+:root{--hdr:#111;--orange:#ff6a00;--orange-d:#e05d00;--blue:#0b4ea2;--blue-d:#083d80;--yellow:#ffd400;--yellow-d:#f2c200;--ink:#14181f;--muted:#5f6b7a;--line:#e3e6eb}
+body.home,body.light{background:#fff;--accent:var(--orange);--bg:#f5f6f8;--line:#e3e6eb}
+/* Header: black, white logo with orange "Finder", white nav */
+body.home .site-head,body.light header{background:var(--hdr);border-bottom:3px solid var(--orange);color:#fff;padding:12px 20px;max-width:none}
+body.home .logo .logo-text,body.light .logo .logo-text{color:#fff}body.home .logo .logo-text span,body.light .logo .logo-text span{color:var(--orange)}
+body.home .site-nav a{color:#fff;font-weight:600}body.home .site-nav a:hover{color:var(--orange)}
+/* Part-page header search: white field, yellow button */
+body.light header{gap:14px;flex-wrap:nowrap}
+.hsearch-form{display:flex;flex:1;max-width:460px;margin:0;gap:0}
+.hsearch-form input{flex:1;min-width:0;border:0;border-radius:6px 0 0 6px;padding:9px 12px;font-size:.95rem;background:#fff;color:var(--ink)}
+.hsearch-form button{border-radius:0 6px 6px 0;background:var(--yellow);color:#111;padding:9px 16px;font-weight:800;font-size:.95rem}
+.hsearch-form button:hover{background:var(--yellow-d)}
+/* Homepage hero: blue search panel + illustration on white */
+body.home main{max-width:1120px;padding:20px}
+body.home .hero-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+body.home .hero-search{background:var(--blue);color:#fff;padding:28px 28px 24px}
+body.home .hero-search h1{color:#fff;font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0 0 8px;letter-spacing:-.02em}
+body.home .hero-search .lead{color:#dbe6f7;font-size:1rem;margin:0 0 18px}
+body.home .hero-search .search-label{color:#fff;font-weight:700}
+body.home .hero-search .search{gap:0;margin:0 0 8px}
+body.home .hero-search .search input{border:0;border-radius:6px 0 0 6px;padding:14px;font-size:1.05rem}
+body.home .hero-search .search button{background:var(--yellow);color:#111;border-radius:0 6px 6px 0;padding:14px 24px;font-size:1.05rem;font-weight:800}
+body.home .hero-search .search button:hover{background:var(--yellow-d)}
+body.home .hero-search input:focus{outline:3px solid var(--yellow);outline-offset:0}
+body.home .hero-search .hint{color:#c3d4ee}
+body.home .hero-search .cta-row{margin-top:16px}
+body.home .hero-search .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:6px}
+body.home .hero-search .cta.ghost:hover{background:rgba(255,255,255,.12)}
+body.home .hero-art{display:flex;align-items:center;justify-content:center;background:#fff;padding:18px;height:auto}
+body.home .hero-art img{width:100%;height:auto;max-width:560px;display:block}
+body.home .stats{margin:12px 2px 0}
+/* Section headings and tiles: white cards, thin borders, orange accents */
+body.home .row-head h2{font-size:1.35rem}body.home .row-head a,body.home a{color:var(--blue)}
+body.home .cat-grid,.cat-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cat{border-radius:8px;border:1px solid var(--line);background:#fff;text-align:center;padding:14px 12px 16px;transition:border-color .15s,box-shadow .15s}
+.cat:hover,body.home a.cat:hover{border-color:var(--orange);box-shadow:0 4px 14px rgba(20,24,31,.08)}
+.cat .cat-img{display:block;width:100%;max-width:160px;height:auto;margin:0 auto 8px}
+.cat h2,.cat h3{font-size:1rem}.cat p{font-size:.82rem}
+.cat-count{color:var(--orange-d)}
+.brand-grid a{border-radius:8px}.brand-grid a:hover{border-color:var(--orange)}
+body.home .feature,body.home .trust-grid>div{border-radius:8px}
+body.home .feature h2 span{color:var(--orange)}
+body.home .ghost-btn{border-color:var(--orange);color:var(--orange-d);border-radius:6px}
+/* Buttons and accents on inner pages */
+button{background:var(--orange)}button:hover{background:var(--orange-d)}
+body.light .btn.primary,a.button,.chip.on{background:var(--orange);border-color:var(--orange)}
+body.light .card,body.light .alt,body.light .hero,body.light .buy-box,body.light .listing,.pcard,.cat-tile,.eng-tile{border-radius:8px}
+.pcard:hover,.cat-tile:hover,.eng-tile:hover{border-color:var(--orange)}
+.pimg{background:#fff}
+body.light .more a{color:var(--blue)}
+footer a{color:var(--blue)}
+/* Mobile */
+@media(max-width:780px){
+  body.home .hero-card{grid-template-columns:1fr}
+  body.home .hero-art{order:-1;padding:12px 12px 0}body.home .hero-art img{max-width:420px}
+  body.home .hero-search{padding:20px 16px}
+}
+@media(max-width:560px){
+  body.home .site-head{padding:10px 12px}body.home .site-nav a{font-size:.85rem}
+  body.home main{padding:0 0 12px}body.home .hero-card{border-radius:0;border-left:0;border-right:0}
+  body.home .categories,body.home .block,body.home .features,body.home .trust,body.home .try,body.home .stats{padding-left:12px;padding-right:12px}
+  body.home .hero-search .search{flex-direction:row}body.home .hero-search .search button{padding:12px 14px}
+  body.home .cat-grid,.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cat{padding:10px 8px 12px}.cat p{display:none}
+  body.light header{padding:10px 12px;flex-wrap:wrap}body.light header .logo{flex:1 0 100%}.hsearch-form{max-width:none;flex:1 0 100%}
+}
+@media(max-width:560px){.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-grid a{padding:10px 12px}}

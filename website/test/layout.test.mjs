@@ -24,7 +24,7 @@ test('eBay buttons: exact listings only, priced, sponsored, through /go/', () =>
 test('part page: own exact eBay listing gives the photo and a buy box; alternatives show price; disclosure shown', () => {
   const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [ebay(3, '17.00')]})], {listings: [ebay(1)]}), 'grote', '41160');
   assert.match(html, /<body class="light">/);
-  assert.match(html, /<a class="hsearch" href="\/">Search parts<\/a>/);
+  assert.match(html, /<form class="hsearch-form" action="\/search\/" method="get" role="search">/);
   assert.match(html, /<section class="buy-box original-shop product-card"><a class="pc-img" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"[^>]*><img [^>]*width="200"/);
   assert.match(html, /<div class="pc-body"><h2>Buy Grote 41160<\/h2>/);
   assert.match(html, /<p class="pc-price"><b>\$[0-9.]+<\/b>/);
