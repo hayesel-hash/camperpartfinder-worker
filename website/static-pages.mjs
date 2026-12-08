@@ -4,9 +4,9 @@ import {ORIGIN} from './api/_lib/render.mjs';
 const UPDATED = '8 December 2026';
 const LOOKUP = ORIGIN + '/api/lookup/?part=';
 
-// Operator and contact (Larry, 8 Dec 2026): Michael Pilkington, at his camperpartmatch.com address.
+// Operator and contact (Larry, 8 Dec 2026): Michael Pilkington, michael@camperpartfinder.com (Workspace mailbox).
 export const OPERATOR = 'Michael Pilkington';
-export const CONTACT_EMAIL = 'CONTACT_EMAIL_PENDING';
+export const CONTACT_EMAIL = 'michael@camperpartfinder.com';
 const MAIL = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
 const ORG = {'@type': 'Organization', name: 'CamperPartFinder', url: ORIGIN + '/', logo: ORIGIN + '/icon.svg',
   founder: {'@type': 'Person', name: OPERATOR},

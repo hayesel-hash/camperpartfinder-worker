@@ -13,8 +13,8 @@ test('about and contact pages exist and name the operator and email', () => {
   }
 });
 
-test('contact email is a real camperpartmatch.com address', () => {
-  assert.match(CONTACT_EMAIL, /^[a-z0-9._-]+@camperpartmatch\.com$/i);
+test('contact email is a real camperpartfinder.com address', () => {
+  assert.match(CONTACT_EMAIL, /^[a-z0-9._-]+@camperpartfinder\.com$/i);
 });
 
 test('privacy page discloses Vercel Web Analytics and terms disclose Amazon Associates', () => {
