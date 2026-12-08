@@ -310,7 +310,7 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + (canonical ? '<meta property="og:url" content="' + esc(canonical) + '">' : '')
     + '<meta property="og:image" content="' + ORIGIN + '/img/hero-800.jpg"><meta name="twitter:card" content="summary_large_image">'
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261208k">'
+    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261208l">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
     + '</head><body class="light"><header>' + LOGO + HEADER_SEARCH + '</header>'
