@@ -5909,3 +5909,38 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 499 `new`, 0 `claimed`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
   - Results tab: rows 1382-1385 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~00:30-00:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0030`). Checks: only
+  `michael-claude-` claims in the last 6 h (18:30 ... 22:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 22:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three AKS stabiliser sheets and the AL-KO South
+    Africa catalogue): **2 done, 2 held (one partly loaded), 0 skipped. 51 rows loaded, 0 new parts, 51 existing evidenced, 0 links; no
+    legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256
+    written on all four. Supplied lane called directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the
+    local row files by md5 per document before publishing (all three equal). Every row checked on a 110 dpi render; every number occurrence
+    (57, incl. held and left-out) re-read by tesseract (--psm 7 / 8, digits) from a 400 dpi crop: all agree. All numbers compared with
+    existing AL-KO evidence (1 conflict, below).
+    - ETI 811431 Rev A, AKS 3004 (UK) (sha 6e928749...03d2; Acrobat Distiller 8.1): 22 of 22 agree, **done: 21 loaded, 0 new**. Left out:
+      Pos 11 691241 printed "GUMMIPUFFER SOFT-DOCK" (ETI 811342 AKS 3004, ETI 811280 and the Grove-printed AL-KO list give the AKS 3004
+      soft-dock buffer as 690251; 691241 has no other evidence). "207 240 02 08" stored as 2072400208 (existing form).
+    - ETI 811607 Rev A, AKS 3004 (A3; sha e333b9e4...e48d; Ghostscript 8.70): `alko_eti_sheet.py` pass A 23 lines, pass B 0 (pdfplumber
+      find_tables found no table on this sheet). Second pass = an independent pdfplumber word pass (columns from the header words, rows by
+      baseline; scratch script, not committed): 23 of 23 agree, **done: 23 loaded, 0 new**. Glued printings kept as printed
+      ("ET-SET REIBBELÄGEAKS30043504", "SCHRAUBE12X 78 7984-10.9DAC"). A reader fallback (word pass when find_tables finds nothing) would
+      make this repeatable; not made in this run.
+    - ETI 811120 Rev B, SICHERHEITSKUPPLUNG AKS 1300 (sha b298be2c...f981; Excel 2010): 7 of 7 unheld lines agree, **held, partly loaded:
+      7 loaded, 0 new** (1220759 ET-SET: DRUCKBOLZEN AKS 1300 had a part row but no supplied evidence). Held: Pos 6 HANDRAD RUBINROT 614358 /
+      FEUERROT (AB JUNI 2011) 1225285 and Pos 7 SPANNHEBEL RUBINROT 603379 / FEUERROT (AB JUNI 2011) 1225283 (variant lines, no separate
+      base line). Change note B 16561 "POS 6 UND POS 7 IN FEUERROT AB JUNI 2011" adds a colour, it is not a renumbering: no legacy-map row.
+    - AL-KO - African Product Catalogue 2019 with European Kober Coupling References (104 pp, InDesign; sha 033a75d8...25f4): **held**, nothing
+      loaded. ~25 DESCRIPTION / CODE layouts; CODE is AL-KO South Africa's local stock code (1248190, GCAP50, RIMTYRE185R14/5X114W), and the
+      "European Kober references" are AL-KO Europe numbers inside the descriptions (p47 "SHOCK ABSORBER 251S 370589" -> 1348598; p45
+      couplers; p71 AKS service parts, e.g. "FRICTION PAD KIT AKS 2004/3004 1220755" -> 1358370, while the ETI sheets call 1220755
+      ET-SET DRUCKBOLZEN). A same-maker regional code mapping has no lane; hubs / brakes pages fall under the standing brakes hold.
+  - For Michael / Larry: (new) 811431's 691241 vs 690251 for the AKS 3004 soft-dock buffer; whether AL-KO South Africa local codes against
+    AL-KO Europe numbers (African catalogue) should get a lane, and what p71's "FRICTION PAD KIT ... 1220755" means. (unchanged) hub + ET-SET
+    cells, footnote-row rule, colour-variant cells without a base line (now also 811120), unbraked hub sheets in scope, hydraulic overrun
+    scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), 811121's unread Pos 32 block, 811241's 1369673 / 1369677, 811118's 700127
+    vs 701127, 811412's "NABE 1130X5", 811302's "KM 11949/910", and the per-sheet printing questions in the 13:30 ... 22:30 notes.
+  - Register after the run: 495 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1386-1389 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
