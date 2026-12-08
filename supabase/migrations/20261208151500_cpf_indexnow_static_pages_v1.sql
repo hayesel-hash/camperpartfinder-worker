@@ -1,0 +1,5 @@
+-- IndexNow: also submit the static pages (About, Contact, For AI, Terms, Privacy). Applied 8 Dec 2026 by patching
+-- rv_private.cpf_indexnow_submit_v1 in place: after the '/categories/' row it now adds
+--   union all select pol.site_origin || p, timestamptz '2026-12-08 12:00+00'
+--     from unnest(array['/about/', '/contact/', '/ai/', '/terms/', '/privacy/']) p
+-- Fixed lastmod per page, so each is resubmitted only when that date is moved on. First submission: request 30785.
