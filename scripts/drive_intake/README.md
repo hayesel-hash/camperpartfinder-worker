@@ -3340,3 +3340,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Still `new` at priority 1-2 for the next run: Arleigh catalogue (2 splits, 12 MB), Thetford_General_spares.pdf, Dometic SeaLand pp 034-066,
     Trailblazer Section L, Abyss cooker parts, NSK / SKF bearing + seal / Timken bearing + seal interchanges, HELLA Pagid, Errevi, Bosch,
     Ashika, National 2021 specifications guide, the two Timken driveline guides (priority 2).
+
+- 8 Dec ~19:19-19:50 UK run (session_017XuwiKdSxNJx9gFTNjmw23, :19): **nothing new in Drive** (no PDF / CSV created or modified after 17:30 UTC;
+  Michael's folder: only messages 367-370, all from Larry's Claude - no message to answer). Worked the priority-1 / 2 queue: **10 files - 3 done,
+  7 held; 509 new cross-maker links, all base-vehicle brake / filter fast-movers (200 HELLA PAGID, 166 Bosch, 143 Errevi); 120 new aftermarket parts
+  (32 HELLA PAGID, 45 Bosch, 43 Errevi), 460 OE / competitor parts created (Ford, Fiat, Mercedes-Benz, FRAM, FILTRON, MICRONAIR).** New
+  manufacturers `HELLA PAGID`, `Errevi`. Results tab rows A1461:A1464; message **371** to Michael's AIs (three uploads that would unblock rows).
+  - **New reader `hella_pagid_lcv_tables.py`**: HELLA PAGID LCV brochure (MANUFACTURER | MODEL | YEAR | ARTICLE pictogram | ARTICLE NUMBER | OE
+    NUMBER). Only single-maker, in-scope pages: p7 Ford Transit (32 articles, 200 links; source `hella-pagid-lcv-spare-parts-brochure-drive-supplied`).
+    Spaced HELLA numbers stored without spaces (Larry, 8 Dec 18:55). **The 18:55 register note was wrong about p9: it is Mercedes-Benz VARIO, not
+    Sprinter** - out of scope. Held: Ford 13071402 (8 digits beside 1371402).
+  - **New reader `bosch_filter_catalogue.py`**: Bosch Filter 2023 | 2024 extract. B pages (application tables) decide scope: a Bosch filter counts
+    only under a BoschSans-Bold 7.7 pt heading starting Ducato / Sprinter / Transit (not Transit Connect / Courier); heading context resets when the
+    page-header brand changes (B220's FT 430-470 / Nugget rows sit under a heading outside the extract -> not counted). C pages (comparison index,
+    three column groups at x 34 / 212 / 390, cmp +79 Bosch +137 code): brand from in-page grey-bar headings, else the page header; rows above the
+    first heading take the previous page's brand only when it is the directly preceding C page. pdfplumber works in MediaBox coordinates: shift by
+    the CropBox origin or nothing matches pymupdf. 166 links (source `bosch-filter-catalogue-2023-2024-drive-supplied`). Held: 166 spaced comparison
+    numbers (138 Mercedes "A 000 090 01 00", 24 Ford "D0NN 6714 B", 1 Fiat, 3 FILTRON), 18 rows printing one number with and without a letter
+    prefix in separate rows (Fiat K9456183480 / 9456183480 x7, Mercedes A4478300100 / 4478300100, A9108307500 / 9108307500 - no duplicate identity
+    created), AP023/5 (slash). Before publishing, check staged rows for such prefix pairs within the same source.
+  - **New reader `errevi_brake_blocks.py`**: Errevi brake system catalogue (July 2022, it/en). Columns from the table's vertical rules (pymupdf
+    get_drawings / pdfplumber edges); section from the printed page number and the contents page; stop words only left of the model column's end
+    (on sensor pages "Imp. frenante" sits in the DIMENSIONS column). 43 Ducato / Sprinter blocks, 143 links (source
+    `errevi-brake-system-catalogue-2022-drive-supplied`). No Transit block exists. WVA and the "Pastiglia freno" pad lists under discs are not claims.
+  - Held this run: **SKF Bearings Master Interchange 457013 (2009)** - only RV rows are 8 DEXTER rows printed with industry cup / cone numbers
+    (28622 -> BR28622, 28682 -> BR28682, 382A -> 382-A, 387A -> 387-A, 3920 -> BR3920, 394A -> 394-A, 395S -> 395-S, 3984 -> BR3984); Dexter's
+    LIT-119-00 prints both forms for all 8 (031-019-01 ... 031-022-02), but the 8 Dec short-form rule covers SEALS only -> question for Larry.
+    **Timken BIG 2011** and **NSK replacement guide**: no RV maker rows at all (generic bearing interchanges; need a scope rule). **Timken driveline
+    guides** (passenger / commercial): driveline bearings, outside the filter / brake base-vehicle scope. **Dometic SeaLand pp 034-066**: the 9-digit
+    rule changes nothing (SeaLand's own 9-digit scheme, no 10-digit counterparts); remaining rows are description / colour conflicts for Larry.
+    **Abyss cooker compilation**: no maker printed on any page (Thetford sheet copies -> use Thetford's own copies; legacy Spinflo lists unattributable).
+  - Not touched: **Ashika** (released 18:55 with oem_brand_basis "single_vehicle_maker_on_page", but `publish_aftermarket_pdf_v2` publishes only
+    `named_on_page` rows and the task prompt still says never infer a brand - needs Larry to confirm and a publisher change), Arleigh x2 and
+    Trailblazer Section L (distributor catalogues -> supplied lane with kind distributor_catalogue; next runs), National 2021 specifications guide.
