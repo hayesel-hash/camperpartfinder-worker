@@ -160,9 +160,9 @@ export function setupPhotoSearch(doc = document, win = window) {
 
   function showSending(read) {
     body.replaceChildren();
-    body.append(el('h2', null, read.length ? 'No part we know matches that' : 'We couldn’t read a part number'));
-    if (read.length) body.append(el('p', 'ps-read', 'We read: ' + read.slice(0, 4).join(', ')));
-    body.append(el('p', 'ps-lead', 'Ask ChatGPT to identify it:'));
+    body.append(el('h2', null, 'We couldn’t clearly identify the part from that photo'));
+    body.append(el('p', 'ps-lead', 'ChatGPT can identify it for you:'));
+    if (read.length && /psdebug/.test(win.location.search)) body.append(el('p', 'ps-read', 'We read: ' + read.slice(0, 4).join(', ')));
 
     // 1. ChatGPT in the browser: works without the app (photos need a ChatGPT sign-in).
     const web = el('button', 'ps-share ps-web'); web.type = 'button';
