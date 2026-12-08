@@ -3375,9 +3375,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Trailblazer Section L (distributor catalogues -> supplied lane with kind distributor_catalogue; next runs), National 2021 specifications guide.
 
 - 8 Dec ~19:49-20:30 UK run (session_017XuwiMDPeVCgjXbYBinZxC, :49): **nothing new in Drive** (no PDF / CSV created or modified after 18:30 UTC; only
-  message 371 and the Source log). Worked priority 1 -> 3: **23 files - 19 done, 3 held (+ 1 already held re-opened twice counted in done)**;
-  **251 new parts (127 Thetford incl. 122 Spinflo-brand cooker service parts, 34+11 AL-KO brake / axle, 23 Camco, 10 Ventmate, 10 National seals),
-  ~560 existing parts evidenced; 0 new cross-maker links** (none of these files states a maker-numbered replacement). DH key
+  message 371 and the Source log). Worked priority 1 -> 3 (plus the held Trailblazer I / K, re-opened for the new reader): **23 files - 20 done,
+  3 held; 218 new parts (130 Thetford incl. 122 Spinflo-brand cooker service parts, 45 AL-KO brake / axle, 23 Camco, 10 Ventmate, 10 National seals),
+  544 existing parts evidenced; 0 new cross-maker links** (none of these files states a maker-numbered replacement). DH key
   `drops-2026-12-08-intake-mdpe-dh`. Results tab rows A376:A397 (the tab's append lands after row 375, as for the 18:19 run).
   - **New reader `scripts/aftermarket_pdf/midland_chandlers_blocks.py`** (test `tests/test_distributor_block_readers.py`): Midland Chandlers (Arleigh
     Group) Equipment Catalogue Issue 24 product blocks (Bold 8 pt title / Light 7 pt description / Bold 8 pt stock code). A maker number only where the
