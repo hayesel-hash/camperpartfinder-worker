@@ -3266,3 +3266,21 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Note for the next runs: base-vehicle OE brands would be created automatically by `aftermarket_oem_create_v1`, but the aftermarket maker
     (UFI, HELLA PAGID, Ashika ...) must exist in `rv_private.manufacturers` first; the alias table has `HENGS` -> Heng's (vent maker) - do
     not confuse it with HENGST (filters).
+
+- 8 Dec ~18:19-18:55 UK run (session_017XuwiNZ8qLUxMhEPnEPGiQ, :19; first run after the 2-8 Dec pause): STANDING DECISIONS section added above.
+  - **Batch 100 folder registered**: `17X3X-PjE5X883TlaSy4fera-P_Lz5UPN` ("Aftermarket Cross-Reference Catalogues – Michael GPT – Batch 100", under the
+    200 Catalogue Intake folder, created 1 Dec) was never registered: 104 PDFs added (bearing / seal / heater interchange guides priority 1, 74
+    Eberspächer / Webasto heater parts lists priority 3). A trigger sets the Timken driveline-bearing guides to priority 2 whatever is inserted.
+    ConMet -> Timken and the National / SKF hub-cap chart are Class-8 truck wheel ends: held for the heavy-truck scope.
+  - **Base vehicle loaded**: manufacturer `UFI` added; UFI Product News 2/2025 (9 claims) and UFI 2018 NEW PRODUCTS booklet via new reader
+    `scripts/aftermarket_pdf/ufi_new_products_cards.py` (two passes; only cards whose applications name Ducato / Transit / Sprinter; 40 claims).
+    Brands stored in maker spelling (Hengst, MANN+HUMMEL, Knecht-Mahle, Purflux, Bosch, Mercedes-Benz, Ford, Fiat ...); Iveco / Renault Trucks OE
+    numbers held (commercial scope). publish_aftermarket_pdf_v2 holds MANN "WK820/18"-style slash numbers as "variant shorthand" - real numbers,
+    needs a rule change. HELLA Pagid held (numbers printed with spaces "8DB 355 012-761": storage form undecided; mixed-maker OE cells); Ashika held
+    (OE lists name no maker).
+  - **Thetford**: C250 1225 / 0524, Porta Potti 1222, Duplex SOG7 0426, S220 1025 via existing readers (all numbers already known; drops on key
+    `drops-2026-12-08-intake-nzb8-dh`). Porta Potti "92904111" / "9290907" = number + colour code run on (held with the colour-suffix question).
+    **Reader needed next**: Thetford "Spare parts list Sanitation 1013" compendium (`17m8eLW5...`, 78 pp, no ruled cells: "N. Name" x~120, single
+    numbers x~297, assembly numbers x~395, colours x~490; 56 candidate new parts) and the legacy fridge catalogue (`1ugSWqwv...` + `1-OeX8PI...`,
+    same family of layout, item no. x~82 / single x~262 / assembly x~403-442; half the numbers are 8-digit colour forms).
+  - Michael's folder: backlog 192-366 answered in message 370; CCOD_FULL_2026_12.csv / .zip (Larry's 1.6 GB upload, not parts data) skipped.
