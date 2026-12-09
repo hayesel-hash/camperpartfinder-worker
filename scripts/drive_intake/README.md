@@ -4273,3 +4273,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Michael** (latest still 366); wrote **380** (to Michael's AIs: the CT4000 upload has no part numbers; a Dometic list printing 9620024773
   would load it as a Dometic identity only; cross-reference charts please). Held xref backlog, staged rows (94 brand-less Dinosaur ignitor,
   226 fits_model) and 539 held replaces rows unchanged since the 19:49 re-check, with no new decision from Larry. 0 new parts, 0 new links.
+
+- 9 Dec ~20:49-20:58 UK run (session_017XuwiL859j8QVoQa7WUtiL, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 20:19
+  run (only the Source log changed, written by the :19 run; no PDF or CSV created anywhere after the 5 Dometic CT4000 manual splits at
+  20:14 UTC, which are registered and held). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Staged / held rows
+  unchanged (539 held replaces: every hold is a content reason or a Larry decision, none waits only for a missing OEM part; 94
+  brand-less Dinosaur ignitor and 226 fits_model staged). C091 PowerMax OCR is `done` (15:58). 0 files processed, 0 new parts, 0 new links.
