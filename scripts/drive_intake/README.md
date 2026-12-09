@@ -4095,13 +4095,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     **Knott-Avonride KF032D back to `new` at priority 3**: its brake / hub / bearing-kit pages (pdf 20-24) are fast-mover OEM lists, but the
     Drums & Hubs pages are a fitment matrix (casting number -> kit prefix, ISO bearing numbers, Knott bearing kit / grease cap / hub nut).
 
-- 9 Dec ~15:19-16:05 UK run (session_017XuwiLrU4CQ78XmXe4F2jU, :19): **nothing new in Drive** (only message 376/377, the Source log and Michael's
+- 9 Dec ~15:19-15:50 UK run (session_017XuwiLrU4CQ78XmXe4F2jU, :19): **nothing new in Drive** (only message 376/377, the Source log and Michael's
   other-project files changed); **Michael's folder: no new message from Michael** (latest still 366); no message written. **NOTE: message 377
   (another Larry's Claude session, 15:21) and the :49 task prompt (updated 15:20) say Larry switched both intake runs to CROSS-REFERENCES ONLY
   (~14:00 UK); the :19 task prompt was NOT updated, so this run - started 15:19 under the old prompt - still worked parts lists.** Work done
   (no cross-maker links, all identities): **16 files: 13 done, 1 held, 1 skipped, plus AL-KO España (4) and Knott Bauteile (2) opened and
-  released. 1,034 new parts (Knott 82, LaSalle Bristol 29, Movera 2015-16: 198 across Truma 74 / REMIS 50 / Thetford 31 / Fiamma 14 / Thule 14 /
-  Reich 7 / AL-KO 1 ..., Omnistor 712, Isabella 198), ~2,470 existing evidenced.** Drop key `drops-2026-12-09-intake-lrcu-dh` (DH-agreed).
+  released. 1,219 new parts (Knott 82, LaSalle Bristol 29, Movera 2015-16: 198 = Truma 82 / REMIS 50 / Thetford 31 / Fiamma 14 / Thule 14 /
+  Reich 6 / AL-KO 1, Omnistor 712, Isabella 198), ~2,470 existing evidenced.** Drop key `drops-2026-12-09-intake-lrcu-dh` (DH-agreed).
   Results tab rows A1953:A1965 (append with a range inside the bottom block, e.g. `A1955`).
   - **`scripts/aftermarket_pdf/knott_avonride_kf032d.py`** (new) - Knott-Avonride UK KF032D (2018): layout 1 "Description | To Suit | Part
     Number" tables (pdf pp 8-10, 18, 20, 24, 29; a Description cell is bounded by the rules crossing the Description column, a To Suit cell by
