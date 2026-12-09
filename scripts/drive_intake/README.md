@@ -6168,3 +6168,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     pause or retire `camper-drive-intake`, or change its consumer check? Rows are also being finished with no claimed_by, which the
     consumer check cannot see. Other open items as in the 20:30 note.
   - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 9 Dec ~00:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0030`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Non-`michael-claude-` consumers in the last 6 h: the same five sessions as in the
+  22:30 note (latest `session_017XuwiLJoJnpfuk9vRhrrbq`, last update 21:04 UTC). No rows open as `claimed`; no register row changed since
+  22:16 UTC (no activity since the 22:30 run). Register at 00:30 UTC: 419 `new`, 0 `claimed`, 878 `held`, 1436 `done`, 35 `skipped`,
+  6 `needs_split` (unchanged).
+  - For Michael / Larry: (unchanged from the 20:30 / 22:30 notes) this schedule stops whenever another consumer has claimed in the last 6 h:
+    pause or retire `camper-drive-intake`, or change its consumer check? Other open items as in the 20:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
