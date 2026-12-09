@@ -6214,3 +6214,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Register after the run: 415 `new`, 0 `claimed`, 882 `held`, 1436 `done`, 35 `skipped`, 6 `needs_split`.
   - Tests: `python -m pytest tests/test_autodist_maker_column_tables.py tests/test_handoff_run1_readers.py`: 10 passed.
   - Results tab: rows 1563-1566 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 9 Dec ~06:30-06:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 04:30 run), none open.
+  - **Registered 0**: the newest PDF under Michael's folder / the RV Parts Finder root is still 6 Dec 13:28 UTC (Trailblazer RV section H,
+    registered, `done`).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all priority 3, released 8 Dec under the distributor decision): **2 done, 2 held, 0 skipped.
+    0 rows loaded, 0 parts, 0 links, 0 legacy-map rows.** All four: bytes and sha256 equal to the register, copy allowed, no other register
+    row with the same hash. No source created (source_id left empty). No new reader, so no tests added.
+    - Cheval Liberte Finland other-trailers price list 2026 (sha 1638ab59..., 20 pp): **done**. Only the dealer's own stock codes (COVJ20,
+      TH31336, CZ000031 ...) with prices; BPW / Knott / Peitz / Humbaur only in descriptions (fitment). No maker-number column, no replacement
+      statement: nothing for the distributor lane.
+    - BS Center trailer axles and brakes 2014 (sha 07b6f033..., 213 pp): **done**. "Artikelnummer / Beschreibung / Preis" tables of BS Center
+      7-digit stock numbers; makers only in descriptions; `first_look.py` label hits are p78 "versetzt" and the p210 terms only.
+    - Codex sales catalogue 2010 (sha fc42de0e..., 144 pp): **held**. p77 spherical plain bearing table gives series patterns (GE...E), not
+      numbers; p84+ car wheel-hub bearings (Codex DAC... vs Koyo / SKF 445539A, VKBA1191 ...) with no vehicle applications = base vehicle,
+      still on this task's HELD list. Industrial bearings / belts / chains are not camper parts.
+    - Autodist 2016 split pp 251-334 (sha e1690181..., 84 pp): **held** with splits 1-3. `autodist_maker_column_tables.py` over pp 1-84:
+      0 MANUFACTURER-column tables (both passes 0); 27 pages of unnamed "MFG #" columns (tie-downs, tools, chemicals, powersports) wait for
+      the heading-paired reader; "Replaces" lines are a drill-bit set and Ski-Doo / Harley-Davidson parts (out of scope).
+  - For Michael / Larry: (unchanged from the 04:30 note) the base-vehicle conflict between this task's HELD list and the 8 Dec STANDING
+    DECISIONS; manufacturer Hopkins (+ Bulldog / Fulton / Buyers); the braked-axle ETI question. New: are car wheel-hub bearings from a
+    trader's comparison table (Codex) wanted at all?
+  - Register after the run: 411 `new`, 0 `claimed`, 884 `held`, 1438 `done`, 35 `skipped`, 6 `needs_split`.
+  - Results tab: rows 1567-1570 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read
+    back. The grid had 1,576 rows; a first write to 1577-1580 failed ("exceeds grid limits"), so 4 rows were added at the end of the grid
+    and written, then the rows were moved up to 1567-1570 (1567-1576 were blank) and 1577-1580 cleared. The tab now has 1,580 rows; the
+    last filled row is 1570. No protections touched.
