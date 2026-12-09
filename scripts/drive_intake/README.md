@@ -3743,11 +3743,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     always paste the full `sha256sum` output.
   - Still `new`: priority 20 - al-ko bpw (24 ETIs, alko_eti_parts_list.py), al-ko ETIs (14), truma (7), thetford (7), knott (3) ...
 
-- 9 Dec ~10:19-11:15 UK run (session_017XuwiLJ9NFQYWfgu6V51eb, :19): **nothing new in Drive** (newest items: the Source log, message 373 and
+- 9 Dec ~10:19-10:50 UK run (session_017XuwiLJ9NFQYWfgu6V51eb, :19): **nothing new in Drive** (newest items: the Source log, message 373 and
   Michael's Live Activity Log); **Michael's folder: no new message** (latest from Michael is still 366, answered by 370) - no message written.
-  Priority 1-10 queues empty of new files; worked priority 20 (families truma, thetford, al-ko): **26 files - 25 done, 1 held (+4 opened and
-  released, 1 released unopened); 120 new parts (AL-KO 64, Truma 40, Thetford 16), ~470 existing evidenced; 0 cross-maker links** (makers'
-  own lists). All from Michael's folder; Results tab rows A1655:A1680. Drops under DH key `drops-2026-12-09-intake-lj9n-dh`.
+  Priority 1-10 queues empty of new files; worked priority 20 (families truma, thetford, al-ko, the six single-ETI families): **32 files -
+  31 done, 1 held (+4 opened and released, 1 released unopened); 158 new parts (AL-KO 102, Truma 40, Thetford 16), ~570 existing
+  evidenced; 0 cross-maker links** (makers' own lists). All from Michael's folder; Results tab rows A1655:A1686. Drops under DH key
+  `drops-2026-12-09-intake-lj9n-dh`.
   - Truma: S 3002 / S 3002 P cover and roof-cowl TCPDF sheets (`truma_tcpdf_spare_list.py` as is, all known); **Camping World International
     dealer catalogue 2017** read with `truma_dealer_catalogue.py` unchanged (the 2025 reader fits: 299 rows, 248 numbers, 35 new; new source
     `truma-camping-world-dealer-catalogue-2017-drive-supplied`). Michael's "Truma - Spare Parts Catalogue - undated" (3 x 18 pp) is the
@@ -3762,13 +3763,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     is read inconsistently by `thetford_eu_spare_list.py`: held.
   - AL-KO ETIs (`alko_eti_sheet.py` unchanged): 811632, 811266, 811481, 811725, 811203, 811575, 811283, 811749, 811482, 811418 done (64 new);
     look-alike check done in SQL with overlay() (no levenshtein in this DB). 811482 swaps 704407 (7x48) / 704408 (12x48) against 811749 and
-    the DB: those two rows not loaded. 811460 Rev B held (pass B finds 5 of 25 rows).
+    the DB: those two rows not loaded. 811460 Rev B held (pass B finds 5 of 25 rows). Single-ETI families 811048 (16 of 28 rows agree;
+    the rest held), 811281, 811356, 811397, 811449, 811495 done (38 new); on 811356 held as same-name one-digit look-alikes: 1335580
+    Zwischenstück 700mm (DB 1335520), 372779 Lagerschraube (DB 372777), 375104 Sicherungsscheibe (DB 375101-03).
   - **AL-KO CATALOGcreator exports (807073 V 161S, 807080 V 251S, 807081 V 251G, 811915 V PROFI 3500, dated 12.12.2024) released to `new`**:
     not one-page ETIs but TCPDF exports with "Item no. | Article no. | Description | Quantity | Unit | Remark" (the Truma TCPDF layout plus a
     Remark column). ETK0115-1 style refs are catalogue groups, not parts; Remark cells carry "Old material number: 02.5021.80.82" (same-maker
     legacy-map leads). Next run: generalise `truma_tcpdf_spare_list.py` (AL-KO 6-10 digit numbers, Remark column) and read them.
   - Sheets: the Results tab has exactly 1654 rows before this run, so `update_values` past the grid fails; `append_values` on
     `'Results (Larry’s Claude)'!A1654` appended correctly at A1655.
-  - Still `new` at priority 20: al-ko bpw (24 ETIs, `alko_eti_parts_list.py`), the 4 CATALOGcreator files above, al-ko eti singles (811048,
-    811281, 811356, 811397, 811449, 811495), knott (3), clydesdale (2), lippert (2), c076 / c078 Webasto, indespension, leisure spares,
-    frankana Truma mover, al-ko france.
+  - Still `new` at priority 20: al-ko bpw (24 ETIs, `alko_eti_parts_list.py`), the 4 CATALOGcreator files above, knott (3), clydesdale (2), lippert (2), c076 / c078 Webasto, indespension, leisure spares,
+    frankana Truma mover, al-ko france (the single-ETI families are now empty).
