@@ -4260,3 +4260,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   a missing OEM part (item (e)); 94 brand-less Dinosaur ignitor and 226 fits_model staged rows unchanged. Item (d) distributor splits
   (Valeryd, Quart, Pennine) were all scanned at 16:19 / 16:49 with no replaces statements. The retailer reader migration
   `20261209140000_store_retailer_statements_rs_v1` is still unapplied (waiting for Larry). 0 files processed, 0 new parts, 0 new links.
+
+- 9 Dec ~20:19-20:30 UK run (session_017XuwiNPQSEsWc2okCj2Y9s, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **5 new PDFs in Michael's folder, registered, claimed, read and HELD; nothing loaded.** "Dometic - CT4000 Dry Separation Conversion
+  Kit 9620024773 2026 - pp 001-004 / 005-010 / 011-045 / 046-080 / 081-100" (uploaded 20:14 UTC under laurencechayes@gmail.com, no
+  Source log row) -> lane `oem_parts_list`, family `dometic`, priority 1 (sanitation). They are splits of Dometic's 100-page multilingual
+  INSTALLATION MANUAL 4445105387 (2026-09-17; text layer, copying allowed; pp 5-19 drawings only) for its cassette dry-separation
+  conversion kit for Dometic's own CT4050 / CT4110 / CTE4110 / CTLP4050 / CTLP4110 / CTS4050 / CTS4110 / CTES4110 / CTW4050 / CTW4110
+  (same maker, model list = fitment). Scope of delivery = item positions 1-26 with names and quantities, no part numbers. The kit number
+  9620024773 is only in the Drive title (not in the text layer of any page, nor on the cover / back-cover images) and not in the DB, so it
+  is not loaded. Results tab rows A1989:A1993 (added with `appendDimension` + `update_values`, as noted at 19:19). **No new message from
+  Michael** (latest still 366); wrote **380** (to Michael's AIs: the CT4000 upload has no part numbers; a Dometic list printing 9620024773
+  would load it as a Dometic identity only; cross-reference charts please). Held xref backlog, staged rows (94 brand-less Dinosaur ignitor,
+  226 fits_model) and 539 held replaces rows unchanged since the 19:49 re-check, with no new decision from Larry. 0 new parts, 0 new links.
