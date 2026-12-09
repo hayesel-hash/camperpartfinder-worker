@@ -3662,9 +3662,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 
 - 9 Dec ~09:19-10:05 UK run (session_017XuwiPuWCvHYHaNS9CKer5, :19): **nothing new in Drive** (only Michael's Live Activity Log changed); **Michael's
   folder: no new message** (latest from Michael is still 366, answered by 370) - no message written. Took over the 8 claims the :49 run left (its DB
-  connector had stopped) and worked the rest of the priority-3 AL-KO brake / overrun ETIs: **29 files - 24 done, 4 held, 1 keystone held
-  (HUMAN DECISION NEEDED); 2 Nieper splits opened and put back at priority 50. 60 new parts (43 AL-KO, 17 Nieper), ~640 existing evidenced;
-  0 cross-maker links** (makers' own lists). Results tab rows A1612:A1639. 22 ETI drops under key `drops-2026-12-09-intake-puwc-dh` (DH exchange,
+  connector had stopped) and worked the rest of the priority-3 AL-KO brake / overrun ETIs: **29 files - 23 done (22 AL-KO ETIs loaded +
+  811060 already loaded), 4 held (IRMI, Lider x2, Keystone - HUMAN DECISION NEEDED), 2 Nieper splits opened (pages 14-16 of one loaded) and put
+  back at priority 50. 60 new parts (43 AL-KO, 17 Nieper), 620 existing evidenced; 0 cross-maker links** (makers' own lists). Results tab rows A1612:A1639. 22 ETI drops under key `drops-2026-12-09-intake-puwc-dh` (DH exchange,
   `scripts/supplied/dh_drop_key.py`), pushed to supplied-drops, fetched and ingested - far cheaper than pasting rows into SQL.
   - **`alko_eti_sheet.py` extended** (commit 32c6808): pass A takes the table bottom from the outer borders (ETI 811486 / 811403: the description /
     number rule is broken where "ZUGSTANGE Ø10 (Länge bei Bestellung angeben)" spills into the number column, so the left table stopped after 2 rows);
@@ -3685,6 +3685,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Lider references only, the "Référence AL-KO" column holds axle types).
   - **Keystone advisory 21-214 held - HUMAN DECISION NEEDED**: an RV builder's list of approved replacement regulators for the recalled Winn-Tec
     6020 (~11 links). The only third-party tier publishes as "Distributor-stated"; Larry to say whether builder recall advisories go there.
+  - Dexter V1-24 pp 130-193 opened for the short-form seal rule: seals are printed by short form only (10-19, 10-36, 10-10, 10-63, 10-51,
+    10-56 ... with branch REF #), never with 010-0NN-00, so it does not unlock the held National / Timken rows (both forms appear only for
+    CP-3 cotter pin (019-040-00) and RP-200 plug (046-220-00)). Released back to new.
   - **Sheets gotcha**: `append_values` on `'Results (Larry’s Claude)'!A1` finds the table A1:I397 (rows 398-428 are blank) and INSERTS the rows at
     398, shifting everything below. Fixed this run with one `moveDimension` (rows back to 1612-1634). Append to `'Results (Larry’s Claude)'!A<last row>`.
   - Still `new` at priority 3: dexter V1-24 (5), hrb heinemann (5), mecanorem, schuhknecht, wap, multiroue, kama Alde list, trailer enterprises,
