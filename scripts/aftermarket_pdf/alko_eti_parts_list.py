@@ -21,7 +21,7 @@ first row -> pass B finds the header row and reads every Pos./Item column group.
 material numbers (variants such as 827032 item 84: three hub groups) or "-" instead of a material number are
 reported in `held`, never split or guessed.
 
-Usage: python3 -I alko_eti_parts_list.py <pdf> [--json]
+Usage: python3 -I alko_eti_parts_list.py <pdf> [--json | --variants | --subrows]
 """
 import json, re, sys
 
@@ -255,8 +255,151 @@ def read_variants(path):
     return rows, held
 
 
+# --- 9 Dec 2026: merged Pos cells (AL-KO BPW PAV SR / ZAAQ sheets 827094-827102) -------------------------------
+# One Pos. cell spans several ruled sub-rows, each with its own description, material number and Sach-Nr.
+# (827094 Item 441: "COUPLING EM150R-A" 1860781 / "COUPLING WW300-H GA_B" 1860815). read() anchors rows on the Pos.
+# label, which sits at the vertical middle of the merged cell, so it disagrees with pdfplumber there and the rows are
+# lost. read_subrows() keys every sub-row as (page, pos, sub) with two independent passes:
+#   A  pymupdf words cut by the drawn horizontal rules: a rule across the description + number columns ends a
+#      sub-row; a rule that also crosses the Pos. column ends the Pos. cell;
+#   B  pdfplumber extract_tables: a None Pos. cell is the continuation of the merged cell above (an empty string is
+#      not), so the sub-row index restarts at every printed Pos. number.
+# A sub-row is returned only when both passes agree on material number, Sach-Nr. as printed, description and extra
+# line; number cells that are not exactly one material number + one Sach-Nr. ("no longer available") are held.
+
+
+def _h_rules(page):
+    out = []
+    for g in page.get_drawings():
+        for it in g["items"]:
+            if it[0] == "re" and it[1].height < 1.5 and it[1].width > 20:
+                out.append((it[1].y0, it[1].x0, it[1].x1))
+            elif it[0] == "l" and abs(it[1].y - it[2].y) < 0.5 and abs(it[1].x - it[2].x) > 20:
+                out.append((it[1].y, min(it[1].x, it[2].x), max(it[1].x, it[2].x)))
+    return out
+
+
+def _merge_y(ys, tol=1.0):
+    out = []
+    for y in sorted(ys):
+        if not out or y - out[-1] > tol:
+            out.append(y)
+    return out
+
+
+def _subrows_a(path):
+    out, held = {}, []
+    doc = pymupdf.open(path)
+    for pi, page in enumerate(doc):
+        words = page.get_text("words")
+        rules = _h_rules(page)
+        heads = [w for w in words if w[4] in POS_HEAD]
+        for h in heads:
+            x0h = h[0]
+            same = [w for w in words if abs(w[1] - h[1]) < 12 and w[0] > x0h]
+            mats = [w for w in same if w[4] in NUM_HEAD] or [w for w in same if w[4] in ("Material-Nr.", "Material-No.")]
+            bez = [w for w in same if w[4] in DESC_HEAD]
+            if not mats or not bez:
+                continue
+            shift = 4 if mats[0][4] in NUM_HEAD else 6
+            mx = min(mats, key=lambda w: w[0] - x0h)[0] - shift
+            bx = min(bez, key=lambda w: w[0] - x0h)[0]
+            nxt = [w[0] for w in heads if w[0] > x0h + 20 and abs(w[1] - h[1]) < 12]
+            right = min(nxt) - 2 if nxt else mx + 90
+            hb = max(w[3] for w in same + [h]) - 3  # the header's bottom rule runs ~0.5 pt above its last line's bottom
+            row_y = _merge_y([y for y, a, b in rules if y > hb and a < bx + 2 and b > mx + 20 and b < right + 40])
+            pos_y = _merge_y([y for y, a, b in rules if y > hb and a < x0h - 1 and b > mx + 20 and b < right + 40])
+            if len(row_y) < 2 or len(pos_y) < 2:
+                continue
+            for top, bottom in zip(pos_y, pos_y[1:]):
+                labels = [w for w in words if x0h - 15 < w[0] and w[2] < bx - 2 and top < (w[1] + w[3]) / 2 < bottom]
+                if len(labels) != 1 or not POSNUM.match(labels[0][4]):
+                    if labels:  # "448 a/b": one Pos. cell for two items -> not read
+                        held.append({"key": (pi + 1, " ".join(w[4] for w in labels)), "reason": "Pos. cell is not one item number"})
+                    continue
+                pos = _pos(labels[0][4])
+                subs = [y for y in row_y if top - 0.5 <= y <= bottom + 0.5]
+                for si, (st, sb) in enumerate(zip(subs, subs[1:])):
+                    cell = [w for w in words if st < (w[1] + w[3]) / 2 < sb and bx - 3 <= w[0] < right]
+                    desc_lines, nums = {}, []
+                    for w in sorted(cell, key=lambda w: (round(w[3]), w[0])):
+                        if w[0] >= mx:
+                            nums.append(w[4])
+                        else:
+                            desc_lines.setdefault(round(w[3]), []).append(w[4])
+                    lines = [" ".join(v) for k, v in sorted(desc_lines.items())]
+                    key = (pi + 1, pos, si + 1)
+                    if len(nums) != 2 or not MAT.match(nums[0]) or not sach(nums[1]):
+                        held.append({"key": key, "cell": nums, "lines": lines,
+                                     "reason": "number cell is not exactly one material number + one Sach-Nr."})
+                        continue
+                    out[key] = {"page": pi + 1, "pos": pos, "sub": si + 1, "subrows": len(subs) - 1,
+                                "description": _norm(lines[0]) if lines else "", "extra": _norm(" ".join(lines[1:])),
+                                "material_number": nums[0], "bpw_fzt_number": sach(nums[1]), "sach_printed": nums[1]}
+    return out, held
+
+
+def _subrows_b(path):
+    out = {}
+    with pdfplumber.open(path) as pdf:
+        for pi, page in enumerate(pdf.pages):
+            for t in page.extract_tables():
+                hdr = next((i for i, r in enumerate(t) if r and (r[0] or "").strip() in POS_HEAD), None)
+                if hdr is None:
+                    continue
+                h = t[hdr]
+                groups = [j for j, c in enumerate(h) if (c or "").strip() in POS_HEAD and j + 2 < len(h)
+                          and (h[j + 1] or "").strip() in DESC_HEAD and (h[j + 2] or "").startswith("Material")]
+                for j in groups:
+                    pos, sub = None, 0
+                    for r in t[hdr + 1:]:
+                        if len(r) <= j + 2:
+                            pos = None
+                            continue
+                        c = r[j]
+                        if c is None and pos is not None:
+                            sub += 1
+                        elif c is not None and POSNUM.match(c.strip()):
+                            pos, sub = _pos(c.strip()), 1
+                        else:
+                            pos = None
+                            continue
+                        nums = [x.strip() for x in (r[j + 2] or "").split("\n") if x.strip()]
+                        if len(nums) != 2 or not MAT.match(nums[0]) or not sach(nums[1]):
+                            continue
+                        dl = (r[j + 1] or "").split("\n")
+                        out[(pi + 1, pos, sub)] = {"material_number": nums[0], "bpw_fzt_number": sach(nums[1]),
+                                                    "sach_printed": nums[1], "description": _norm(dl[0]),
+                                                    "extra": _norm(" ".join(dl[1:]))}
+    return out
+
+
+def read_subrows(path):
+    """Every ruled sub-row (merged Pos. cells included) read by both passes. Returns (rows, disagree, held)."""
+    a, held = _subrows_a(path)
+    b = _subrows_b(path)
+    rows, disagree = [], []
+    for k in sorted(set(a) | set(b), key=lambda k: (k[0], str(k[1]).zfill(6), k[2])):
+        ra, rb = a.get(k), b.get(k)
+        if ra and rb and all(ra[f] == rb[f] for f in ("material_number", "bpw_fzt_number", "sach_printed", "description", "extra")):
+            r = dict(ra)
+            m = REPL.search(r["description"])
+            if m:
+                r["replaced_by_pos"] = int(m.group(1))
+            rows.append(r)
+        elif ra or rb:
+            if not ra and any(hk["key"] == k for hk in held):
+                continue  # pass A already holds this sub-row's number cell
+            disagree.append({"key": k, "a": ra, "b": rb})
+    return rows, disagree, held
+
+
 if __name__ == "__main__":
     held = []
+    if "--subrows" in sys.argv:
+        sr, sd, sh = read_subrows(sys.argv[1])
+        print(json.dumps({"rows": sr, "disagree": sd, "held": sh}, ensure_ascii=False, indent=1))
+        sys.exit(0)
     if "--variants" in sys.argv:
         vr, vh = read_variants(sys.argv[1])
         print(json.dumps({"rows": vr, "held": vh}, ensure_ascii=False, indent=1))
