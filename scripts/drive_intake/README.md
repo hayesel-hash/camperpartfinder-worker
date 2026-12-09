@@ -4235,3 +4235,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Reimo 2023 chapters are registered and held). No `new` aftermarket_xref file or Michael CSV, no `claimed` rows; held xref backlog
   (97 files), staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and held replaces rows unchanged, with no new decision from
   Larry, so nothing is finishable; no held row waits only for a missing OEM part (item (e)). 0 files processed, 0 new parts, 0 new links.
+
+- 9 Dec ~19:19-19:30 UK run (session_017XuwiNTje99a8cMrwANkZv, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder, registered, claimed, read and HELD; nothing loaded.** "Arwinger - Thetford C400 C500 Bench Toilet
+  Cross-Brand Conversion Guide July 2024" (uploaded 19:18 UTC under laurencechayes@gmail.com, no Source log row) -> lane
+  `aftermarket_xref`, family `arwinger`, priority 1. Despite the title it is Arwinger's 3-page English "INSTALLATION INSTRUCTIONS -
+  Arwinger CassetteSeparationToilet for Thetford C400 Series and C500 Series" (Word -> PDF24, text layer, copying allowed): delivery
+  contents and steps in words only, no Arwinger article number and no Thetford part number on any page (text layer, p1 page image and
+  an OCR scan of all pages checked). Model-series replacement = fitment; same as the 3 Arwinger seat-kit sheets held 8 Dec. Results tab
+  row A1988. **Sheets note:** `append_values` on the Results tab finds the first table (A1:I472, there is an empty block after it) and
+  INSERTS a row at 473, shifting every later row down; this run moved it back with `moveDimension` (rows 473 -> end). Add rows at the
+  end with `update_spreadsheet` `appendDimension` + `update_values` on the new row (the grid ends at the last used row), not append.
+  **No new message from Michael** (latest still 366); wrote **379** (to Michael's AIs: the Arwinger upload has no part numbers; an
+  Arwinger price list / product page printing article numbers and the Thetford parts they replace would be loadable). Held xref
+  backlog (now 98 files with this one), staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows
+  unchanged, with no new decision from Larry. 0 new parts, 0 new links.
