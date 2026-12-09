@@ -3814,9 +3814,10 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 9 Dec ~11:19-12:05 UK run (session_017XuwiPh3MYGbNeVYMCgJ6J, :19): **nothing new in Drive** (only the Source log and Michael's Live Activity
   Log changed); **Michael's folder: no new message** (latest from Michael still 366) - wrote **374** (results notice: two optional uploads -
   an unrestricted Knott 2006 catalogue, any AL-KO source naming 372936 / 372937). Worked the whole priority-20 queue, then two held
-  fast-mover / toilet files that only needed a reader: **19 files - 10 done / covered, 6 held (2 of them partly loaded), 1 skipped, 2 reopened /
-  released; ~600 new parts (Webasto 441, AL-KO 58, Knott 29, Thetford 27), ~330 existing evidenced; 0 cross-maker links** (makers' own lists).
-  Results tab A1719:A1730 (+ legacy fridge rows). Drops under DH key `drops-2026-12-09-intake-ph3m-dh`.
+  fast-mover / toilet files that only needed a reader, then the two WoMoServ sheets: **18 files - 8 done (1 of them covered), 6 held (3 of
+  them partly loaded), 3 skipped, 1 opened and released; 555 new parts (Webasto 441, AL-KO 58, Knott 29, Thetford 27), ~325 existing
+  evidenced; 0 cross-maker links** (makers' own lists). Results tab A1719:A1734. Drops under DH key `drops-2026-12-09-intake-ph3m-dh`.
+  - WoMoServ S3 / S4 window spare-parts list and S3 brown -> grey pane sheet: skipped (WoMoServ stock numbers only, no maker number).
   - **`alko_catalogcreator.py` (new)**: AL-KO CATALOGcreator / TCPDF exports ("Item no. | Article no. | Description | Quantity | Unit | Remark"):
     pass A text lines, pass B words by header column (the title / date are drawn twice; pdfplumber merges them into doubled words such as
     "1122..1122..22002244" - dropped). Article numbers 6-10 digits; ETK0115-1 / 807073-1 / ETK0005 are catalogue groups (counted, never parts);
