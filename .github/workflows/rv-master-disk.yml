@@ -59,6 +59,7 @@ jobs:
       - name: Regression-test runner allocation circuit breaker
         run: python3 -m unittest -q test_runner_circuit_breaker
       - name: Process catalogue queue
+        id: process
         env:
           RV_WORKER: ${{ matrix.worker }}
         run: |
@@ -71,9 +72,11 @@ jobs:
           esac
           if grep -qE '"mode": "(batch|manifest)", "outcome"' "$RUNNER_TEMP/worker.log" 2>/dev/null; then
             echo "worked" > "$RUNNER_TEMP/worked.txt"
+            echo "worked=1" >> "$GITHUB_OUTPUT"
           fi
       - name: Record that this worker handled work
-        if: hashFiles(format('{0}/worked.txt', runner.temp)) != ''
+        # hashFiles() only sees the workspace, so it never matched a file in runner.temp.
+        if: steps.process.outputs.worked == '1'
         uses: actions/upload-artifact@v4
         with:
           name: worked-${{ matrix.worker }}
