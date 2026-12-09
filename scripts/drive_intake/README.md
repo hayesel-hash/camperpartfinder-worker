@@ -3604,7 +3604,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   answered by 370; 371 / 372 are ours) - no message written. Michael's Claude has not touched the register since 06:33 UTC. Priority 1 still
   empty of new files; worked priority 3: **18 files from Michael's folder - 6 done, 11 held, 1 skipped (+2 Nieper axle-catalogue splits
   claimed and released back to new); 353 new parts (226 Nieper, 62 LILIE, 45 Primus, 20 Dometic), 358 existing evidenced; 0 new
-  cross-maker links** (makers' own lists / labelled maker columns only). Results tab rows A1578:A1595. Rows written in SQL (no drops).
+  cross-maker links** (makers' own lists / labelled maker columns only). Results tab rows A1578:A1603. Rows written in SQL (no drops). Message 373 written.
   - **Frankana 2026 pp 306-317 / 318-328, Dometic 9-digit rule**: new source `frankana-freiko-ersatzteilkatalog-2026-dometic-drive-supplied`;
     pp 306-317 as second-maker rows on the Truma document 0ee78311 (drop_name `0ee7831101a5a7c0-dometic-9digit-rule`), pp 318-328 as its
     own supplied document d714803f (publisher Dometic). 38 ten-digit + 16 nine-digit rows loaded (20 new, 34 evidenced); 6 different-object
@@ -3624,6 +3624,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - **Nieper (new maker)**: 226 parts from the Original-Ersatzteile book 07F (brake-shoe sets, drums, bearings, seals, hubs, overrun parts);
     technical documentation 07F skipped (no part tables). Lead: L20 Knott-looking unlabelled numbers (see Readers).
   - Osculati RV Line addendum (4 splits) held for a multi-layout reader (low priority, some marine items).
+  - **Brakes hold released (39 AL-KO ETIs).** Michael's Claude had held ~40 AL-KO wheel-brake / overrun ETI sheets under the "standing
+    brakes hold (message 191)", which Larry's 8 Dec STANDING DECISIONS override (brake shoes / pads / discs and bearings are fast-movers; the
+    hydraulic-overrun "brakes or coupling side" question is moot). Every AL-KO ETI held only for that reason went back to `new` at priority 3;
+    files held for another reason too (811069 / 811354 / 811629, AL-KO 2021 SAP-matrix splits, Ultra-Fab, AL-KO African catalogue) got a note
+    that only the other reason remains. Message 373 tells Michael's AIs. 8 of them loaded at once with `alko_eti_sheet.py` unchanged
+    (811305, 811407, 811156, 811301, 811307, 811553, 811306, 811285): 253 rows, 9 new AL-KO parts, 244 evidenced; held as possible misprints
+    (not created): 287283 on 811306 (every other sheet: 247283) and 2182450003 on 811285 (others: 2182150003). Results tab A1596:A1603.
+    Run totals incl. these: 26 files (14 done, 11 held, 1 skipped), 362 new parts, 602 evidenced, 0 links. 31 released AL-KO ETIs remain `new`.
   - Still `new` at priority 3: dexter V1-24 (5), hrb heinemann (5), nieper axle catalogue (2), lider (2), trigano service (0), singles
     (wap, mecanorem, irmi fischbacher, multiroue, schuhknecht, keystone, coleman AC section Q, trailer enterprises, dexter and kodiak,
     nippon pieces fitment sheet, kama Alde list); priority 10: Powermax C091, Maypole C096 (2), bpw (2).
