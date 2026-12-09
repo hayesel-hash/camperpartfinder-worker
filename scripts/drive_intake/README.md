@@ -6240,3 +6240,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     back. The grid had 1,576 rows; a first write to 1577-1580 failed ("exceeds grid limits"), so 4 rows were added at the end of the grid
     and written, then the rows were moved up to 1567-1570 (1567-1576 were blank) and 1577-1580 cleared. The tab now has 1,580 rows; the
     last filled row is 1570. No protections touched.
+- 9 Dec ~08:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0830`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Two new non-`michael-claude-` consumers in the last 6 h:
+  `session_017XuwiNAmBH4DLtxsErZB1w` (7 rows done, claims 07:51-08:05 UTC) and `session_017XuwiMqfixdtremH1rtTvq` (2 done, 5 held,
+  **2 still open as `claimed` since 08:27 UTC**, i.e. working now). Register at 08:30 UTC: 400 `new`, 2 `claimed`, 884 `held`,
+  1447 `done`, 35 `skipped`, 6 `needs_split`.
+  - For Michael / Larry: (unchanged) pause or retire `camper-drive-intake` while the `session_017Xuwi...` consumers run, or change its
+    consumer check? Other open items as in the 04:30 / 06:30 notes (base-vehicle HELD-list conflict, Hopkins / Bulldog / Fulton / Buyers
+    manufacturers, braked-axle ETI, Codex wheel-hub bearings).
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
