@@ -3742,3 +3742,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Mistake caught and fixed in the same run: a register doc_sha256 was first written from a 16-character prefix padded by hand;
     always paste the full `sha256sum` output.
   - Still `new`: priority 20 - al-ko bpw (24 ETIs, alko_eti_parts_list.py), al-ko ETIs (14), truma (7), thetford (7), knott (3) ...
+
+- 9 Dec ~10:19-11:15 UK run (session_017XuwiLJ9NFQYWfgu6V51eb, :19): **nothing new in Drive** (newest items: the Source log, message 373 and
+  Michael's Live Activity Log); **Michael's folder: no new message** (latest from Michael is still 366, answered by 370) - no message written.
+  Priority 1-10 queues empty of new files; worked priority 20 (families truma, thetford, al-ko): **26 files - 25 done, 1 held (+4 opened and
+  released, 1 released unopened); 120 new parts (AL-KO 64, Truma 40, Thetford 16), ~470 existing evidenced; 0 cross-maker links** (makers'
+  own lists). All from Michael's folder; Results tab rows A1655:A1680. Drops under DH key `drops-2026-12-09-intake-lj9n-dh`.
+  - Truma: S 3002 / S 3002 P cover and roof-cowl TCPDF sheets (`truma_tcpdf_spare_list.py` as is, all known); **Camping World International
+    dealer catalogue 2017** read with `truma_dealer_catalogue.py` unchanged (the 2025 reader fits: 299 rows, 248 numbers, 35 new; new source
+    `truma-camping-world-dealer-catalogue-2017-drive-supplied`). Michael's "Truma - Spare Parts Catalogue - undated" (3 x 18 pp) is the
+    **same Grove-printed catalogue** loaded 27 Nov (c25d4160 / 1c289301): pp 001-018 done as a cross-check copy (nothing loaded); from
+    pp 019-036 / 037-054 only the 5 numbers the earlier load had not given (Boiler Gas pages, checked on page images).
+  - Thetford: SOV10 Duplex XL, SOH74 Caprice 0617, SOH70 Triplex 0326, SOP7 Midi Prima 3, SHB980 hob, service doors D2-D7, battery box.
+    **`thetford_cooker_lines.py` extended** (tests pass, outputs on the 4 other sheets unchanged): (1) a grey / struck number with no "not
+    available anymore" legend in the document is held instead of stopping the read (SOV10 0126 struck SSPA0993); (2) a table with two
+    "Spare part number" heads and no "Colours available" column (SOP7 0926) gets a virtual colours column. Held as contradictions: SSPA0560
+    printed "Light switch" on SOH70 (Oven lamp everywhere else); SSPA0321 printed for both grill and oven electrode. The service-door lock
+    housing matrix (26606 FAWO 1 / 26608 FAWO 2 / 26607 ZADI / 26621 West Alloy, one column per lock type under one shaded items-8-11 cell)
+    is read inconsistently by `thetford_eu_spare_list.py`: held.
+  - AL-KO ETIs (`alko_eti_sheet.py` unchanged): 811632, 811266, 811481, 811725, 811203, 811575, 811283, 811749, 811482, 811418 done (64 new);
+    look-alike check done in SQL with overlay() (no levenshtein in this DB). 811482 swaps 704407 (7x48) / 704408 (12x48) against 811749 and
+    the DB: those two rows not loaded. 811460 Rev B held (pass B finds 5 of 25 rows).
+  - **AL-KO CATALOGcreator exports (807073 V 161S, 807080 V 251S, 807081 V 251G, 811915 V PROFI 3500, dated 12.12.2024) released to `new`**:
+    not one-page ETIs but TCPDF exports with "Item no. | Article no. | Description | Quantity | Unit | Remark" (the Truma TCPDF layout plus a
+    Remark column). ETK0115-1 style refs are catalogue groups, not parts; Remark cells carry "Old material number: 02.5021.80.82" (same-maker
+    legacy-map leads). Next run: generalise `truma_tcpdf_spare_list.py` (AL-KO 6-10 digit numbers, Remark column) and read them.
+  - Sheets: the Results tab has exactly 1654 rows before this run, so `update_values` past the grid fails; `append_values` on
+    `'Results (Larry’s Claude)'!A1654` appended correctly at A1655.
+  - Still `new` at priority 20: al-ko bpw (24 ETIs, `alko_eti_parts_list.py`), the 4 CATALOGcreator files above, al-ko eti singles (811048,
+    811281, 811356, 811397, 811449, 811495), knott (3), clydesdale (2), lippert (2), c076 / c078 Webasto, indespension, leisure spares,
+    frankana Truma mover, al-ko france.

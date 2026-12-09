@@ -125,12 +125,14 @@ def read(words, rules, glyphs):
     yh = spare[0][1]
     spare = [w for w in spare if abs(w[1] - yh) < 3]
     colours = [w for w in words if w[4] == "Colours" and w[0] > spare[-1][2] and abs(w[1] - yh) < 3]
-    if not colours:
+    if not colours and len(spare) < 2:
         return None
     hdr_bot = max(w[3] for w in words if abs(w[1] - yh) < 30 and w[4] in ("number", "available", "Spare", "part", "Colours"))
     numx = [((w[0] + w[2]) / 2) for w in spare]
     desc_x0 = min(w[0] for w in words if w[1] > hdr_bot and ITEM.match(w[4]) is None and w[0] > 70 and w[2] < numx[0] - 40)
-    col_x = numx + [(colours[0][0] + colours[0][2]) / 2]
+    # Midi Prima 3 SOP7XXXX (0926) prints two "Spare part number" heads and no "Colours available" column: a virtual
+    # colours column one column-width further right keeps the column arithmetic (nothing is ever read from it)
+    col_x = numx + [(colours[0][0] + colours[0][2]) / 2 if colours else numx[-1] + (numx[-1] - numx[-2])]
     foot = max(w[1] for w in words if "anymore" in w[4]) if any("anymore" in w[4] for w in words) else 99999
 
     def col(w):
@@ -235,8 +237,12 @@ def main(pdf, outp, label):
             if r in rb[0]:
                 per.setdefault(r[0], []).append((i + 1,) + r)
         held += [{"page": i + 1, "number": n, "why": why} for n, why in ra[1] if (n, why) in rb[1]]
-    if not legend and any(r[4] for v in per.values() for r in v):
-        raise SystemExit("grey numbers without a legend")
+    if not legend:
+        # a grey / struck number with no "not available anymore" legend in the document (SOV10XXX 0126: struck
+        # "Grill pan SSPA0993" above "Grill pan + trivet SSPA0992") has no stated meaning: hold it, load the rest
+        for n in [n for n, v in per.items() if any(r[4] for r in v)]:
+            held.append({"page": per[n][0][0], "number": n, "why": "printed grey / struck through, no legend in the document"})
+            del per[n]
     rows, conflicts = [], []
     for n, occ in per.items():
         if n in one_pass:
