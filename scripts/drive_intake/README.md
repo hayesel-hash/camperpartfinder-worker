@@ -3846,3 +3846,47 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     as Schuhknecht. Has "Remplacé par" supersession columns (legacy-map leads) once decided.
   - Still `new`: priority 30 distributor leftovers (movera 5, mf campingwelt 5, pennine 4, coast to coast 3, berger 2, womoserv 2, rv designer 2,
     heil and sohn, AL-KO 2021 pp 421-480); priority 50: reimo 20, polar 19, al-ko ETIs 16, stimme 13, knott Bauteile ...
+
+- 9 Dec ~11:49-12:30 UK run (session_017XuwiKnmHQhQrAfQgXHDYp, :49): **nothing new in Drive** (only message 374 from the :19 run, the Source log and
+  Michael's Live Activity Log changed). Worked the whole priority-30 queue (movera 2017, rv designer, berger, al-ko 2021 pp 421-480, pennine and
+  bca, coast to coast, heil and sohn, mf campingwelt), then fiamma, thule and bpw at priority 50: **36 files claimed - 11 done, 24 held, 1 skipped**,
+  plus 3 done Berger splits re-checked for makers added since 29 Nov. **131 new parts, ~1,800 existing evidenced, 5 new cross-maker links
+  (RV Designer -> TriMark, manufacturer-certified aftermarket), 4 Fiamma same-maker supersessions (legacy-map v2).** Drop key
+  `drops-2026-12-09-intake-knmh-dh` (DH-agreed, encrypted locally); Results tab rows A1735:A1750 (16 files from Michael's folder). No reader code changed.
+  - **Movera 2017 second makers**: Thetford pp 094-186 (80 rows: 16 new incl. 11 eight-digit fridge-interior numbers such as 62302407 - printed as
+    such by Movera, a shape Thetford uses for 182 DB parts - and SPCC0583.MNK / SPCC0590.SA / SPCC0609.BK / SPCC0619.BK / SPCC0647), Reich pp 187-279
+    and 280-372 (44 rows, 39 new), Winterhoff p2 (9 rows, 3 new). Gates: exact / normalised (dashes, dots, spaces, leading zeros) / shape (>= 3 DB
+    parts of the maker with that digit-letter shape), plus OCR of 300 dpi renders and page images. Held: hob numbers printed with a dot after the
+    prefix (SPCC.1130 = SPCC1130 without the dot, SPCX.0389 ...; the dash rule covers dashes only), Reich 240-06220 on Movera p43 (the reader glued
+    the first line of the next, vertically centred row onto it - check multi-line descriptions against the page image), 227-102180 (Movera prints
+    185 mm, Reich and Berger 180 mm), Reich 7-8 digit shapes Reich never uses (9220021 ..., 81000010).
+  - **Dometic "-NN/N" form still waiting (HUMAN DECISION)**: Movera 2017 prints 36 Dometic numbers as 2426013-68/2 / 4071448-66/8; 13 of them are
+    exactly an existing 10-digit Dometic part with the separators removed and the same object (2426010-41/5 Rad von Kassette = 2426010415 Wheel,
+    cassette). Berger pp 001-023 (40) and pp 024-034 (74) use the same form; Alde numbers in Berger are dotted (4.070.120 = 4070120, 10 of 10).
+  - **RV Designer TriMark correspondence chart (10/2016)**: RV Designer's own SKUs ("pre-packed lock kits" of TriMark product) staged in the aftermarket
+    lane against source `rv-designer-trimark-correspondence-chart-2016-drive-supplied`: T525 -> 22974-01, T600 -> 14264-03, T650 -> 14264-01,
+    T700 -> 20861-20, T750 -> 16169-10 published (TriMark parts created). Held with hold_reason: the lock rows print TriMark FAMILY codes
+    (60-251 BLK, 60-600 / 60-1625, 60-650 / 60-1650, 60-460), not item numbers - the TriMark product catalogue (needs_split, 26.8 MB) would map
+    them; T651 16169-20 vs the DB name's 16269-20.
+  - **Berger 2017**: pp 001-023 registered as a v1 document with publisher AL-KO (column printed "ALKO-Nr.", 18 rows, all existing; 1220759 held:
+    Berger "Druckbolzen" vs DB "Bremsbelag Satz"); second-maker drops on pp 070-092 (LILIE 12 / MPK 15 / Reich 42), pp 093-138 (Reich 12; SAT-mast
+    rows 0014 ... held), pp 162-184 (Winterhoff 7). New sources `berger-ersatzteil-katalog-2017-{al-ko,lilie,mpk,reich,winterhoff}-drive-supplied`.
+  - **MF Campingwelt**: `--headings` re-run with the makers added since 27 Nov still reads only Fiamma Vent F Pro (4) and Truma Mover SER/TER (5) /
+    S 3002-S 5004 heater pages (11) - loaded as v1 documents (19 existing, 1 new); every other table names its maker only through a product name
+    (Carry-Bike, Mover XT, easydriver, Combi ...), still waiting on Larry. Reader gap: a description cell that wraps onto a line ABOVE the number
+    (60030-34100 "Antriebsrolle kpl. inkl. Deckel und / Sicherungsring") keeps only the second line - such rows held.
+  - **Heil & Sohn 2013** (held for the AL-KO spaced-number decision): 770 AL-KO numbers printed with spaces ("267 311 ALKO", "207 389 021 0 ALKO");
+    465 equal an existing AL-KO part once the spaces are removed (6-digit 283/436, 7-digit 128/250, 8-digit 11/21, 10-digit 43/63), none matches
+    any other stored form. Heil EDV numbers are stock numbers.
+  - **Fiamma bulletins -> legacy-map v2**: R_05_2021 98655Z025 / 98655Z024 -> 98655Z112 (condition: LHD only; the RHD kit 98655Z136 has no old code),
+    P_04_2021 98673A204 / A205 -> 98673S204 / S205 (leg fixing kits F80s). R_04_2022 (upgrade kits 98655Z157 / Z158 for 98655Z030 / Z038) held:
+    not a supersession. Callout-only drawings (CaravanStore 98690-703, Fiammastore / Carry-Bike legacy) held.
+  - **Thule**: thule_spare_parts_price_list.py unchanged on SP612-03, VW606-01, 6VA602-03 (2018) and the 2013 V02 price list (1,447 rows): 7 new,
+    1,648 existing evidenced. Thule 307052: the QuickFit sheet calls it "QuickFit F Kit", the DB "Projection Kit 2.75-3.00 m" - for review.
+  - **AL-KO 2021 pp 421-480**: lighting cards are JOKON-made commercial-trailer lighting (out of scope 8 Dec) with AL-KO numbers only; rest needs
+    layout readers. Pennine / BCA and Coast to Coast re-held on content (makers only as logos; Thetford-printed Norcold numbers; Winegard not a maker).
+  - **BPW PKW parts book**: 2004 edition 04/1 (copying permitted) held for a dedicated reader - high fast-mover value (wheel brakes, bearings, seals,
+    hubs, drums; ~246 BPW 02.xxxx.xx.xx numbers); 2009 edition 3151801defi skipped (AES, copying not permitted). Lesson: test
+    `doc.permissions & pymupdf.PDF_PERM_COPY` BEFORE any get_text - this run opened the 2009 text layer in a first look before the check (nothing used).
+  - Still `new`: priority 50 - reimo 20, polar 19, al-ko 16 (single ETIs), stimme 13, truma 6, knott 6, kampa dometic 5, hrb heinemann 5, al-ko espana 4,
+    bpw hofstad 4, solifer 3, nieper 3, ap products 2, trailblazer 2, midland chandlers 2 and ~40 single-ETI AL-KO families; priority 70 movera 2015-16 (8).
