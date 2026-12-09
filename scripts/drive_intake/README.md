@@ -3890,3 +3890,42 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     `doc.permissions & pymupdf.PDF_PERM_COPY` BEFORE any get_text - this run opened the 2009 text layer in a first look before the check (nothing used).
   - Still `new`: priority 50 - reimo 20, polar 19, al-ko 16 (single ETIs), stimme 13, truma 6, knott 6, kampa dometic 5, hrb heinemann 5, al-ko espana 4,
     bpw hofstad 4, solifer 3, nieper 3, ap products 2, trailblazer 2, midland chandlers 2 and ~40 single-ETI AL-KO families; priority 70 movera 2015-16 (8).
+
+- 9 Dec ~12:19-12:56 UK run (session_017XuwiKNwpEKoTqcFfUtAeV, :19): **nothing new in Drive** (only the Source log and Michael's Live
+  Activity Log changed; the new "TextBookFinder" folder is Michael's other project, not registered); **Michael's folder: no new message**
+  (latest from Michael still 366) - wrote **375** (results notice: what loads and what doesn't; HRB Section 01 original wanted). Priority
+  1-30 queues had no `new` files; worked priority 50 by family size: **91 files - 29 done (3 of them covered), 60 held, 2 skipped; 6 Knott
+  Bauteile splits claimed and put back. 157 new parts (Truma 135, AL-KO 22), ~720 existing evidenced; 0 cross-maker links** (makers' own
+  lists). All from Michael's folder; Results tab A1751:A1842. Drops under DH key `drops-2026-12-09-intake-knwp-dh`.
+  - **Reimo (20 chapters 2015-2025) and Stimme 2026 (13 splits, Spanish B2B distributor)**: shop article numbers only (Reimo Art.Nr.;
+    Stimme "ref." and 910xxx-xx / 960xxx-xx on the REPUESTOS TRUMA pages) - held, nothing for any lane. `first_look.py` plus a maker-number
+    shape scan (Dometic 9xxxxxxxxx, Truma 5-5, Seitz 9104...) settles these in minutes.
+  - **Polar 2020 / 2021 / 2022 / 2025 (19 splits) - HUMAN DECISION NEEDED (scope)**: SoliferPolar AB's own 6-digit numbers for everything
+    (Thetford N4170 fridge pages print Polar numbers or blanks; AL-KO brake gear under Polar numbers). Held like ECIM 2015 / Adria 2012:
+    should a caravan builder's own numbers become parts (several thousand builder-only parts, no alternatives)? The 3 Solifer files (same
+    company) are still `new` and will get the same answer.
+  - **AL-KO family (16)**: 12 ETIs loaded with `alko_eti_sheet.py` unchanged (20 new: 811389 drawbar sides 645151/2 + 570160/1 + 241194,
+    811499 ECS 692311 / 693823 / 693824 / 1361478, 811502 357864, 811218 394096, 811359 690736, 811480 649948, 811598 693306, 811638 Mammut
+    powerpack x6). Contradictions held: 701966 (DIN 980 vs DB 985), 702798 (DIN 125 vs DB 9021); o / oo / ooo markers on 811637 held like
+    * / + (scope-of-supply notes). Held for the spaced-number decision: AL-KO Hightech 2015, Sonderkatalog Fahrzeugbauer 04/2010 (2 splits;
+    pp 37-39 print **Stiefel-Nr. against AL-KO-Nr.** - a cross-maker lead once spaced numbers are settled). UK Chassis Handbook 2011 held
+    (prose, 6 numbers in running text).
+  - **12 single-ETI families 811009-811045 (old 161 S / 251 S overrun devices)**: pass B misses part of the right-hand tables, so only agreed
+    rows load (2 new: 299360, 424189). Reading the 12 sister sheets together exposed misprints, all held: 2217171001 / 217171001 (=
+    2171710001), "AM 9x1" for 375900, 703734 (= 703134 by name), 571813 (= 571873), 366461 (= 368461), 380285 printed iH 90:27 on 811010 (90:30
+    elsewhere), 700645 "DIN 980-V-10" vs DB DIN 6925-8, 702254 with 704095's name. **811021 Pos 15**: 6 numbers against 7 iH lines with
+    shifted baselines - the reader paired them wrongly, all 6 held (check multi-number Pos cells on page images).
+  - **Truma**: Camping World 2017 pp 077-152 (second half of the 6 Dec copy) with `truma_dealer_catalogue.py` unchanged - 71 new (gas valves,
+    regulators, burners, solar range); Dealer Catalogue 2025 splits pp 001-051 / 052-102 / 103-112 = covered (every number already from the
+    other split). **New reader `scripts/aftermarket_pdf/truma_part_no_info_list.py`** for the "Part No. | Product information" price lists
+    (Leisure Products July 2002): number alone in the left column, description from the same baseline; pass B clusters pdfplumber words by
+    `bottom` and splits at >12 pt gaps (right-hand pages run descriptions past x 400 - a fixed column cut dropped words). 328 rows, 64 new;
+    numbers printed with two descriptions held (20). New source `truma-leisure-products-2002-drive-supplied`. Mover SE/TE manual held
+    (running text only).
+  - **HRB Heinemann**: Sections 03 / 09 skipped (AES owner password); Section 01 "pp" splits held unread (re-saved splits of a section whose
+    siblings are all protected - same as Section 12).
+  - **Knott Bauteile 09-2024 (6 splits)**: `knott_autoflex_tables.py` with "Bestell-" accepted as the Article header reads 0 rows (its header
+    band needs ruled header cells; these are plain text) - back to `new`, needs its own reader.
+  - Lesson: a source `documents[].sha256` was first typed from memory and was wrong; fixed in the same run. Generate every hash in SQL from
+    `sha256sum` output (all 74 register hashes of this run were re-checked against the files).
+  - Still `new` at priority 50: kampa dometic 5, al-ko espana 4, bpw hofstad 4, knott 6, nieper 3, solifer 3, ~28 single AL-KO ETIs ...
