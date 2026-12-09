@@ -68,6 +68,9 @@ HOSTS.update(["www.lippert.com", "airstream.com"])
 # "Direct Replacement Chart" (manufacturer-certified aftermarket tier); etrailer is a retailer whose
 # "Replaces <brand> <number>" lines are kept only as the labelled seller-stated tier.
 HOSTS.update(["www.recpro.com", "recpro.com", "www.etrailer.com", "pantherrvproducts.com", "www.pantherrvproducts.com"])
+# Retailer "replaces" reader (Larry, 8 Dec 2026: "more replacements" option 4). Both robots.txt files allow
+# our crawler with no Crawl-delay for it (checked 8 Dec); statements are kept only as the retailer-stated tier.
+HOSTS.update(["rvtoiletparts.com", "www.rvtoiletparts.com", "www.rvupgradestore.com", "rvupgradestore.com"])
 # Airstream's own document list publishes its parts-book download links on its CMS asset host
 # ("private": false). Approved by Larry, 26 Nov 2026 ("process all Airstream catalogues").
 HOSTS.add("a-us.storyblok.com")

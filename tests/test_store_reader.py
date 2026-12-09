@@ -168,5 +168,100 @@ class RelatedProductsAltTest(unittest.TestCase):
         self.assertFalse([e for e in f["compat"] if e.startswith("ALT|")])
 
 
+# Retailer "replaces" reader (8 Dec 2026). Fixtures follow the layouts read on 8 Dec:
+# rvtoiletparts.com (BigCommerce spec list + prose) and rvupgradestore.com (Part Identification table).
+RVTP = """<html><head><meta property="og:title" content="Thetford 50559 Waste Holding Tank Flange"></head><body>
+<nav><a>Thetford</a><a>Replaces Thetford 99999 menu</a></nav>
+<div class="breadcrumbs"><a>Home</a> <a>Thetford</a></div>
+<h1 class="productView-title">Thetford 50559 Waste Holding Tank Flange (Replaces 33083) | White ABS | For Thetford Fiberglass Holding Tanks - SPECIAL ORDER</h1>
+<dl><dt>SKU:</dt><dd>50559</dd><dt>UPC:</dt><dd></dd><dt>Condition:</dt><dd>New</dd></dl>
+<div class="desc"><p>The Thetford 50559 supersedes the discontinued Thetford 33083 waste holding tank flange.</p>
+<ul><li>Direct replacement for discontinued Thetford 33083</li><li>Genuine Thetford OEM replacement part</li></ul>
+<ul><li>Manufacturer: Thetford</li><li>Part Number: 50559</li><li>Supersedes: 33083</li><li>Application: Connects waste valve to fiberglass holding tank</li></ul>
+<h3>Fits</h3><p>Fits Thetford fiberglass holding tanks. Replaces Thetford part 33083.</p></div>
+<h2>Recommended Products</h2>
+<div><a>Thetford 20063974 (Superseded by 50526) Portable Waste Holding Tank</a></div>
+<div><a>Thetford 12345 Seal - Replaces Thetford 31705</a></div>
+</body></html>"""
+
+RVUP = """<html><body>
+<h1>Suburban 521099 12V DC 3G DSI Fan Control Board for SF and NT Series RV Furnaces - NBK 20210</h1>
+<div>Part Number: 521099</div><div>Manufacturer: NBK Parts</div>
+<p>The 521099 (3G) replaces the earlier 520820 and 232613 boards across a wide range of Suburban SF and NT furnace models.</p>
+<p>Replaces Suburban OEM part numbers 520820 and 232613. It will NOT replace 24V AC control boards.</p>
+<h3>Part Identification</h3>
+<table><tr><td>Suburban OEM Part Number</td><td>521099</td></tr><tr><td>NBK Aftermarket Part Number</td><td>20210</td></tr>
+<tr><td>SKU</td><td>80-8552</td></tr><tr><td>Replaces (OEM)</td><td>520820, 232613</td></tr>
+<tr><td>Manufacturer</td><td>NBK Parts</td></tr><tr><td>OEM Brand</td><td>Suburban</td></tr></table>
+<h3>Fitment Notes</h3>
+<table><tr><td>Direct Replacement For</td><td>Suburban 520820 and 232613 boards</td></tr>
+<tr><td>Will NOT Replace</td><td>24V AC Suburban furnace boards</td></tr>
+<tr><td>Will NOT Replace</td><td>Atwood/Dometic furnace control boards</td></tr></table>
+<h2>Related Products</h2>
+<table><tr><td>Replaces (OEM)</td><td>8641</td></tr></table>
+<div>NBK Parts 21184 RV Gas Valve - Replaces Camco 8641, Robertshaw 110-507</div>
+</body></html>"""
+
+
+def rs(entries):
+    return sorted(tuple(e.split("|")[1:4]) for e in entries if e.startswith("RS|"))
+
+
+class RetailerStatements(unittest.TestCase):
+    def test_toilet_supersedes_field_agrees_with_prose(self):
+        f = sr.extract(RVTP, "https://rvtoiletparts.com/thetford-50559-waste-holding-tank-flange-replaces-33083/")
+        self.assertEqual((f["sku"], f["brand"]), ("50559", "Thetford"))
+        self.assertEqual(rs(f["compat"]), [("supersedes", "Thetford", "33083")])
+        self.assertTrue(all(e.startswith("RS|") for e in f["compat"]), f["compat"])  # no free sentences / menus
+
+    def test_recommended_products_never_read(self):
+        f = sr.extract(RVTP, "https://rvtoiletparts.com/x/")
+        self.assertFalse(any("31705" in e or "50526" in e or "99999" in e for e in f["compat"]))
+
+    def test_field_without_prose_agreement_is_dropped(self):
+        page = RVTP.replace("(Replaces 33083)", "").replace("Direct replacement for discontinued Thetford 33083", "Flange") \
+                   .replace("supersedes the discontinued Thetford 33083", "is a flange").replace("Replaces Thetford part 33083.", "")
+        f = sr.extract(page, "https://rvtoiletparts.com/x/")
+        self.assertEqual(rs(f["compat"]), [])
+
+    def test_sku_must_equal_part_number(self):
+        f = sr.extract(RVTP.replace("<dd>50559</dd>", "<dd>50560</dd>"), "https://rvtoiletparts.com/x/")
+        self.assertIsNone(f["sku"])
+        self.assertEqual(f["compat"], [])
+
+    def test_superseded_by_is_not_replaces(self):
+        page = RVTP.replace("Supersedes: 33083", "Superseded By: 33083")
+        f = sr.extract(page, "https://rvtoiletparts.com/x/")
+        self.assertEqual(rs(f["compat"]), [])
+
+    def test_aftermarket_board_oem_number_and_replaces(self):
+        f = sr.extract(RVUP, "https://www.rvupgradestore.com/Suburban-521099-3G-Fan-Control-Board-p/80-8552.htm")
+        self.assertEqual((f["sku"], f["brand"]), ("20210", "NBK Parts"))
+        self.assertEqual(rs(f["compat"]), [("oem_part_number", "Suburban", "521099"),
+                                           ("replaces", "Suburban", "232613"), ("replaces", "Suburban", "520820")])
+
+    def test_will_not_replace_and_related_products_ignored(self):
+        f = sr.extract(RVUP, "https://www.rvupgradestore.com/x-p/80-8552.htm")
+        joined = " ".join(f["compat"])
+        self.assertNotIn("8641", joined)
+        self.assertNotIn("24V", joined)
+        self.assertNotIn("Atwood", joined)
+
+    def test_fitment_only_page_gives_nothing(self):
+        page = ("<html><body><h1>Dometic 385311641 Water Valve Kit</h1><div>Manufacturer: Dometic</div><div>Part Number: 385311641</div>"
+                "<p>Fits Dometic 300, 310 and 320 toilets.</p><div>Application: 310 toilets</div></body></html>")
+        f = sr.extract(page, "https://rvtoiletparts.com/y/")
+        self.assertEqual((f["sku"], f["compat"]), ("385311641", []))
+
+    def test_or_alternatives_held(self):
+        page = RVTP.replace("Supersedes: 33083", "Supersedes: 33083 or 33084")
+        f = sr.extract(page, "https://rvtoiletparts.com/x/")
+        self.assertEqual(rs(f["compat"]), [])
+
+    def test_other_stores_unchanged(self):
+        f = sr.extract(RVUP, "https://pantherrvproducts.com/x/")
+        self.assertFalse(any(e.startswith("RS|") for e in f["compat"]))
+
+
 if __name__ == "__main__":
     unittest.main()
