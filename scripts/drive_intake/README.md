@@ -4000,3 +4000,38 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     translations, footnoted Remarks, "For heater" control-unit pages, "Ersatz für" replacement-heater pages = legacy-map v2 leads with
     old numbers printed without the revision letter).
 
+
+- 9 Dec ~13:49-14:30 UK run (session_017XuwiKzuY8LQX2da15Ky7h, :49): **nothing new in Drive** (only the Source log, Michael's Live Activity
+  Log, message 375 and Michael's "TextBookFinder" files - another project - changed). Every `new` file is priority 50+; worked the ~75
+  single-sheet AL-KO ETI families in Michael's folder with `alko_eti_sheet.py` unchanged, then AL-KO UK / Shop TFF / Solifer: **80 files
+  claimed - 71 done, 9 held; 110 new AL-KO parts, ~1,340 existing evidenced, 0 cross-maker links** (AL-KO's own numbers). Drop key
+  `drops-2026-12-09-intake-kzuy-dh` (DH-agreed, encrypted locally), 72 drops, source `alko-eti-spare-parts-sheets-drive-supplied` plus new
+  `alko-uk-accessory-leaflets-drive-supplied`. Results tab: 75 ETI rows landed at A398:A472 (see the Sheets note below), 5 more at A1939:A1943.
+  - **New check: `scripts/supplied/post_load_guard.sql`.** Agreeing passes prove the text was read correctly, not that the sheet is right. The
+    drops were built `unreviewed`, loaded, checked in SQL against the stored AL-KO parts (DIN norm / thread / NxN dimensions printed vs
+    stored, object-class keywords, one-edit look-alikes of every new number), contradicting rows set `held`, then documents marked
+    `reviewed` and published with `publish_supplied_document_v1`. ~110 rows held this way. Misprints it caught (all held): **ETI 811193**
+    prints its last number column one row low (page image: Pos 21 "Skt.-Schraube M12x105" has no number, 703134 sits against Anschlagplatte,
+    581699 against the washer, 370693 against "Scheibe" and 700140 below the table); **811145 / 811146** swap 704407 (7x48) and 704408 (12x48);
+    the sister sheets print 700645 / 704065 / 704089 / 371932 with DIN 980, 985, 6924 and 6925 nuts interchangeably; 370693 as 19,2x34x3 and
+    19,4x34x3; 375900 as AM 9x1 (AM 8x1 elsewhere); 371372 is "Profilring" on the older sheets and "Dämpfungsgummi" on the Excel-era ones (DB
+    has Profilring - all Dämpfungsgummi rows held, probably the same rubber ring: candidate for a quick human look); 2076810609 "Bolzen" vs DB
+    "Hex bolt m12x90". Look-alikes held (identical description, one digit from an existing part): 217834408 (21783408), 387760 (384760),
+    703356 (703556), 702645 (700645), 1362414 (1362413), 352447 (352445), 589123 (589122), 622392 (625392), 638671 (638674); the transposed
+    pair 220101 (ETI 811070) / 220110 (ETI 811071) both carry the name of existing 220100.
+  - New parts mostly from the winch sheets (811194 901 A: 29; 811439A 501: 14), DA II drawbar adapter 811451 (8), 811517 (6), 811243 /
+    811344 / 811375 (5 each).
+  - Held for an `alko_eti_sheet.py` extension: 811076 and 811152 (pass B / pdfplumber find_tables finds no table), 811201 and 811416 (neither
+    pass finds the grid), 811442 (1 row of 26 agrees - partly loaded).
+  - **AL-KO UK "Octagon Shock Absorbers" leaflet (02/03)**: Table 1 read twice + page image -> 4 new retro-fit damper kits 601204-601207 (colour
+    code + single / tandem axle weight band). AL-KO accessory for its own axle: no link.
+  - **Shop TFF** (17 pp): shop stock numbers 1-50-xxxxx only under ETI / Knott headings - held, nothing for any lane. **Solifer 1995 / 1996 /
+    1997**: builder's own NNNN-NNNN numbers in a poor OCR layer - held with Polar for the builder-numbers HUMAN DECISION; Solifer 1997 also
+    prints 35 Dometic numbers as NNNNNNN-NN/N (waiting on the Dometic -NN/N decision).
+  - **Sheets note:** `append_values` with range `A1` on the Results tab finds the table A1:A397 (rows 398-428 were blank) and INSERTS the new
+    rows there, pushing everything below down - nothing was overwritten, but this run's 75 ETI rows sit at A398:A472 and every older row below
+    moved down by 75 (the README row references for earlier runs are now 75 lower). Append with a range inside the bottom block (e.g. `A1930`)
+    to land at the true end.
+  - Still `new` at priority 50: knott 6 (Bauteile 09-2024, needs its own reader), al-ko espana 4, nieper 3, ap products 2, C093 Flair-It 3,
+    C094 Optronics, C095 LaSalle, cbs remorques, isabella, knott avonride, pongratz; priority 70: movera 2015-16 (8), prolux 6, accesorios quart 5,
+    kama fritid 4, valeryd 4, pennine 3; priority 90: 4 fitment / marine files.
