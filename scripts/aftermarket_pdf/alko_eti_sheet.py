@@ -21,6 +21,10 @@ vertical edges crossing the header row instead (row bands still from find_tables
 A header row with an empty description cell ("Pos. | | Material-Nr.", ETI 811544) is accepted when nothing is printed between
 the Pos and number header words and exactly two vertical rules lie between them (added 30 Nov 2026).
 Rows are kept only when both passes give the same (number, name).
+9 Dec 2026: pass A takes the table bottom from the outer borders as well as the description / number rule (ETI 811486 /
+811403: that rule is broken where a description spills into the number column); pass B merges the narrow spacer column of
+a double rule between Pos and Bezeichnung (ETI 811166-811168, _drop_spacer); a row whose ruled Pos cell holds two Pos
+numbers is held (_two_pos_guard).
 usage: python3 -I alko_eti_sheet.py <out.json> "<eti label>" <pdf> [<pdf> ...]
 """
 import hashlib, json, re, sys
@@ -200,13 +204,16 @@ def pass_a(page):
         if not (left and mid1 and mid2 and right):
             continue
         x0, xa, xb, x1 = max(left), max(mid1), max(mid2), min(right)
-        bottom = max(y1 for x, y0, y1 in V if abs(x - xb) < 1 and y0 - 1 <= t["y"] <= y1 + 1)
+        # table bottom: the lowest of the outer borders and the description / number rule that cross the header row.
+        # (ETI 811486 / 811403, 9 Dec 2026: the description / number rule is broken where a description spills into the
+        # number column - "ZUGSTANGE Ø10 (Länge bei Bestellung angeben)" - so that rule alone ended the table after 2 rows)
+        bottom = max(y1 for x, y0, y1 in V if any(abs(x - c) < 1 for c in (x0, xb, x1)) and y0 - 1 <= t["y"] <= y1 + 1)
         pmid = (x0 + xa) / 2
         ys = sorted({round(y, 1) for y, a, b in H if a - 1 <= pmid <= b + 1 and t["y"] < y <= bottom + 1})
         for ya, yb in zip(ys, ys[1:]):
             def cell(c0, c1):
                 return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
-            r, h = name_row(cell(xa, xb), cell(xb, x1))
+            r, h = _two_pos_guard(cell(x0, xa), *name_row(cell(xa, xb), cell(xb, x1)))
             out += r; held += h
     return out, held
 
@@ -218,7 +225,7 @@ def pass_b(pdf_path):
         pg = pdf.pages[0]
         words = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in pg.extract_words(x_tolerance=1.5, y_tolerance=2)]
         for t0 in pg.find_tables():
-            for rows in _column_groups(t0.rows, words):
+            for rows in _column_groups(_drop_spacer(t0.rows), words):
                 if not rows or len(rows[0].cells) != 3:
                     continue
                 hdr = clean(" ".join(w[4] for w in words if rows[0].cells[0] and _inside(w, rows[0].bbox)))
@@ -250,7 +257,7 @@ def pass_b(pdf_path):
                 for ya, yb in groups:
                     def cell(c0, c1):
                         return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
-                    r, h = name_row(cell(xa, xb), cell(xb, x1))
+                    r, h = _two_pos_guard(cell(xs[0][0], xa), *name_row(cell(xa, xb), cell(xb, x1)))
                     out += r; held += h
     return out, held
 
@@ -261,6 +268,44 @@ class _Row:
         live = [c for c in cells if c is not None]
         self.bbox = (min(c[0] for c in live), min(c[1] for c in live), max(c[2] for c in live), max(c[3] for c in live)) \
             if live else None
+
+
+def _two_pos_guard(pos_words, rows, held):
+    """A logical row whose Pos cell holds two Pos numbers (ETI 811166-811168: Pos 20 "Nachstellschraube (nur mit Pos 21)"
+    without a number and Pos 21 "Nachstellmutter kpl." 21873708 share one ruled cell) would name the number with both
+    descriptions -> every number of that row is held.  Added 9 Dec 2026."""
+    if len({w[4] for w in pos_words if re.match(r"^\d{1,3}[a-z]?$", w[4])}) < 2:
+        return rows, held
+    return [], held + [(n, "two Pos numbers in one ruled row", name) for n, name in rows]
+
+
+def _drop_spacer(rows):
+    """Euro Plus drive-axle sheets (ETI 811166 / 811167 / 811168, 9 Dec 2026) draw a double rule between Pos and Bezeichnung:
+    find_tables returns 4 cells per row - header [Pos, Bezeichnung, None, Material-Nr.], body [Pos, spacer (< 8 pt wide, the
+    gap between the two rules), Bezeichnung, Material-Nr.].  -> 3-cell rows (spacer merged into the description cell).
+    Anything else is returned unchanged."""
+    if not rows or len(rows[0].cells) != 4 or rows[0].cells[2] is not None or None in (rows[0].cells[0], rows[0].cells[1],
+                                                                                         rows[0].cells[3]):
+        return rows
+    body = rows[1:]
+    if not body or any(len(r.cells) != 4 for r in body):
+        return rows
+    if any(r.cells[1] is not None and r.cells[1][2] - r.cells[1][0] >= 8 for r in body):
+        return rows
+
+    def merge(a, b):
+        if a is None or b is None:
+            return a if b is None else b
+        return (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
+
+    h = rows[0].cells
+    out = [_Row([h[0], h[1], h[3]])]
+    for r in body:
+        c = r.cells
+        cells = [c[0], merge(c[1], c[2]), c[3]]
+        if any(x is not None for x in cells):
+            out.append(_Row(cells))
+    return out
 
 
 def _column_groups(rows, words):
