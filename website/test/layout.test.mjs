@@ -25,11 +25,11 @@ test('part page: own exact eBay listing gives the photo and a buy box; alternati
   const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [ebay(3, '17.00')]})], {listings: [ebay(1)]}), 'grote', '41160');
   assert.match(html, /<body class="light">/);
   assert.match(html, /<form class="hsearch-form" action="\/search\/" method="get" role="search">/);
-  assert.match(html, /<section class="buy-box original-shop product-card"><a class="pc-img" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"[^>]*><img [^>]*width="200"/);
-  assert.match(html, /<div class="pc-body"><h2>Buy Grote 41160<\/h2>/);
-  assert.match(html, /<p class="pc-price"><b>\$[0-9.]+<\/b>/);
-  assert.doesNotMatch(html, /class="thumb photo"/);
-  assert.match(html, /class="mini-ebay"[^>]*><img [^>]*>.*?<b>\$17\.00<\/b>/s);
+  // Standard cards (Larry, 9 Dec 2026): the main card holds the photo box, the part and where to buy it with the price.
+  assert.match(html, /<section class="pcard main hero"><div class="pc-head"><a class="thumb photo" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"[^>]*><img [^>]*width="96"/);
+  assert.match(html, /<section class="buy-box original-shop"><h2>Where to buy this exact part<\/h2>/);
+  assert.match(html, /<a class="buy ebay" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"[^>]*><span class="buy-where">[^<]*(<small>[^<]*<\/small>)?<\/span><b class="buy-price">\$[0-9.]+<\/b>/);
+  assert.match(html, /<article class="alt part-row pcard[^"]*"><div class="pc-head"><a class="thumb photo"[^>]*><img [^>]*>.*?<b class="buy-price">\$17\.00<\/b>/s);
   assert.ok(html.includes(EBAY_NOTE.replace(/’/g, '’')));
   assert.match(html, /As an eBay Partner, CamperPartFinder may be compensated/);
   assert.ok(!html.includes('"@type":"Product"'));
@@ -40,7 +40,7 @@ test('all direct replacements appear on the part page with the actual count', ()
   const html = renderPartPage(page(alts), 'grote', '41160');
   const shown = alts.filter((a) => html.includes('<h3>' + a.brand + ' ' + a.number + '</h3>'));
   assert.equal(shown.length, 6);
-  assert.match(html, /<h2>6 direct replacements<\/h2>/);
+  assert.match(html, /<h2>6 replacement parts<\/h2>/);
   assert.doesNotMatch(html, /2 more Truck-Lite references/);
   assert.match(html, /Grote 41160 has 6 documented alternatives from 2 brands\./);
   const search = renderSearchPage({parts: page(alts).parts}, '41160');
@@ -94,15 +94,15 @@ test('original offers lead and each replacement row has at most one eBay listing
   const duplicate = {...a, kind: 'supersession'};
   const kit = alt(5, 'Dometic', {kind: 'conversion_kit_replacement'});
   const html = renderPartPage(page([a, duplicate, alt(4), kit], {listings: [ebay(1), amazon]}), 'grote', '41160');
-  const original = html.match(/<section class="buy-box original-shop product-card">.*?<\/section>/s)[0];
-  const buttons = original.match(/<div class="part-offers">.*?<\/div>/s)[0]; // the photo links to eBay too; button order is what matters
+  const original = html.match(/<section class="buy-box original-shop">.*?<\/section>/s)[0];
+  const buttons = original.match(/<div class="part-offers">.*?<\/div>/s)[0];
   // An Amazon listing without a verified ASIN gets no button at all (exact product pages only).
   assert.doesNotMatch(html, /\/go\/amazon-uk\//);
   assert.match(buttons, /\/go\/ebay-us\//);
-  assert.ok(html.indexOf(original) < html.indexOf('<h2>2 direct replacements</h2>'));
-  const priced = html.match(/<article class="alt part-row"><div><div class="alt-head"><span class="tier">Manufacturer supersession<\/span>.*?<\/article>/s)[0];
-  assert.match(priced, /\/go\/ebay-us\/00000000-0000-4000-8000-000000000003\/[^>]*><img src="https:\/\/i\.ebayimg\.com\/images\/g\/x\/s-l225\.jpg"/);
-  assert.match(priced, /<b>\$17\.00<\/b>/);
+  assert.ok(html.indexOf(original) < html.indexOf('<h2>2 replacement parts</h2>'));
+  const priced = html.match(/<article class="alt part-row pcard"><div class="pc-head">(?:(?!<\/article>).)*?<span class="tier">Manufacturer supersession<\/span>.*?<\/article>/s)[0];
+  assert.match(priced, /<a class="thumb photo" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000003\/[^>]*><img src="https:\/\/i\.ebayimg\.com\/images\/g\/x\/s-l225\.jpg"/);
+  assert.match(priced, /<b class="buy-price">\$17\.00<\/b>/);
   assert.doesNotMatch(priced, /\/go\/ebay-uk\/|£8\.00/);
   assert.equal((html.match(/<h3>Truck-Lite TL3<\/h3>/g) || []).length, 1);
   assert.match(html, /<h3>Truck-Lite TL4<\/h3>/);
@@ -130,10 +130,10 @@ test('database Amazon offers render exact US links and use only the configured C
 test('product card: a part with no eBay photo shows a placeholder, no price, and the official Amazon badge', () => {
   const amazon = {store: 'amazon-us', host: 'www.amazon.com', asin: 'B000000001', checked_at: '2026-12-03T17:00:00Z'};
   const html = renderPartPage(page([alt(3, 'Truck-Lite')], {listings: [amazon]}), 'grote', '41160', 'example-camper-20');
-  const card = html.match(/<section class="buy-box original-shop product-card">.*?<\/section>/s)[0];
-  assert.match(card, /<div class="pc-img placeholder" aria-hidden="true"><svg/);
-  assert.doesNotMatch(card, /pc-price/);
-  assert.match(card, /<a class="btn amazon" href="\/go\/amazon-us\/[^"]+\/\?a=B000000001"[^>]*><img src="https:\/\/assets\.ads\.amazon\.com\/is\/image\/amazonads\/available-at-amazon-[^"]*" alt="Available at Amazon"/);
+  const card = html.match(/<section class="pcard main hero">.*?<\/section><\/section>/s)[0];
+  assert.match(card, /<div class="thumb" aria-hidden="true"><svg/);
+  assert.doesNotMatch(card, /buy ebay|class="buy-price">\$/);
+  assert.match(card, /<a class="buy btn amazon" href="\/go\/amazon-us\/[^"]+\/\?a=B000000001"[^>]*><span class="buy-where"><img src="https:\/\/assets\.ads\.amazon\.com\/is\/image\/amazonads\/available-at-amazon-[^"]*" alt="Available at Amazon"/);
   assert.doesNotMatch(card, /media-amazon|m\.media-amazon|Buy on Amazon US/);
 });
 
