@@ -3658,3 +3658,34 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     811408 (2051 assembly kit): only 1213889 is read; the other 19 lines print spaced numbers ("690 751", "218 737 00 03") - same as 811407.
   - Still `new` at priority 3 after these: 811826, 811530, 811652, 811409, 811332, 811275, 811260, 811531, 811403, 811060, 811579, 811486, 811167,
     811168, 811166 (al-ko); then dexter V1-24 (5), hrb heinemann (5), nieper (2), lider (2) and the singles.
+
+
+- 9 Dec ~09:19-10:05 UK run (session_017XuwiPuWCvHYHaNS9CKer5, :19): **nothing new in Drive** (only Michael's Live Activity Log changed); **Michael's
+  folder: no new message** (latest from Michael is still 366, answered by 370) - no message written. Took over the 8 claims the :49 run left (its DB
+  connector had stopped) and worked the rest of the priority-3 AL-KO brake / overrun ETIs: **29 files - 24 done, 4 held, 1 keystone held
+  (HUMAN DECISION NEEDED); 2 Nieper splits opened and put back at priority 50. 60 new parts (43 AL-KO, 17 Nieper), ~640 existing evidenced;
+  0 cross-maker links** (makers' own lists). Results tab rows A1612:A1639. 22 ETI drops under key `drops-2026-12-09-intake-puwc-dh` (DH exchange,
+  `scripts/supplied/dh_drop_key.py`), pushed to supplied-drops, fetched and ingested - far cheaper than pasting rows into SQL.
+  - **`alko_eti_sheet.py` extended** (commit 32c6808): pass A takes the table bottom from the outer borders (ETI 811486 / 811403: the description /
+    number rule is broken where "ZUGSTANGE Ø10 (Länge bei Bestellung angeben)" spills into the number column, so the left table stopped after 2 rows);
+    pass B merges the < 8 pt spacer column of a double rule between Pos and Bezeichnung (`_drop_spacer`, ETI 811166 / 811167 / 811168, held since
+    8 Dec "find_tables finds no table"); `_two_pos_guard` holds a row whose ruled Pos cell holds two Pos numbers (Pos 20 "Nachstellschraube (nur mit
+    Pos 21)" + Pos 21 21873708). Output unchanged on the 20 other sheets read this run; tests pass.
+  - Look-alikes held (not created): 123889 / 123890 "Bremsbackenset" on 811166 / 811168 - each sheet's own ACHTUNG note names the Bremsbacken-Set
+    1213889 / 1213890; **123890 already exists as an AL-KO part, created 8 Dec from sister sheet 811169 (same print) - review / withdraw**;
+    701261 "Kegelrollenlager 32007X" on 811168 (811166 / 811167 / 811169 print 700261). 811309 confirms 578825 = 140x5/M14x1,5 and 569775 =
+    140x5/M12x1,5 (569775 held: the right half of Pos 10 prints only "bis 750 kg - 140x5/M12x1,5"). 811060 = the copy loaded 7 Dec (same hash).
+    811408 / 811409 print spaced numbers ("690 751", "218 737 00 03") - only one row each is read.
+  - **Nieper axle catalogue 07F**: pp 001-033 are whole-axle order matrices (axle type x PCD x A / S / F, ~470 numbers; Knott wheel brakes named
+    as components); pp 034-059 pages 14-16 ("Original-Teile") loaded by hand from the page images with every number / M / Z value checked in both
+    text layers (17 new: 12 Bowden cables, 3 brake transmissions, brake-rod return, handbrake lever; source `nieper-axle-catalogue-07f-2026-drive-supplied`).
+    Both splits back to `new` at priority 50 for a matrix reader (not fast-mover lists).
+  - Held for matrix readers (no cross-maker statements): IRMI Fischbacher Reparaturliste 03/2025 (dealer; AL-KO / Knott brake matrices pp 8-11,
+    its bearing numbers 10018747-49 printed under both makers = dealer stock numbers); Lider SAV V5.0 (2 splits, same as the held 2020 edition:
+    Lider references only, the "Référence AL-KO" column holds axle types).
+  - **Keystone advisory 21-214 held - HUMAN DECISION NEEDED**: an RV builder's list of approved replacement regulators for the recalled Winn-Tec
+    6020 (~11 links). The only third-party tier publishes as "Distributor-stated"; Larry to say whether builder recall advisories go there.
+  - **Sheets gotcha**: `append_values` on `'Results (Larry’s Claude)'!A1` finds the table A1:I397 (rows 398-428 are blank) and INSERTS the rows at
+    398, shifting everything below. Fixed this run with one `moveDimension` (rows back to 1612-1634). Append to `'Results (Larry’s Claude)'!A<last row>`.
+  - Still `new` at priority 3: dexter V1-24 (5), hrb heinemann (5), mecanorem, schuhknecht, wap, multiroue, kama Alde list, trailer enterprises,
+    dexter and kodiak, coleman AC section Q, nippon pieces fitment sheet - all distributor / multi-layout catalogues needing new readers.
