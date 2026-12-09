@@ -4201,3 +4201,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Held staged rows re-checked against the settled decisions: the only "A or B" cells left are Grote heavy-truck lighting (out of scope,
     decision (d)); Dometic swap-guide Thetford models ("N4100E+", "N90 1P") and the Thetford conversion chart still wait on the format
     decision; nothing staged waits only for a missing part (item (e)).
+
+- 9 Dec ~17:19-17:35 UK run (session_017XuwiFYqUBvqX5PVvU2Kgs, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **4 new PDFs in Michael's folder, registered and left `new`; no new message from Michael** (latest still 366; no message written).
+  - **Cabby (Swedish caravan maker) lists, uploaded 17:16 UTC under laurencechayes@gmail.com, no Source log row** -> lane
+    `oem_parts_list`, family `cabby`, priority 50: Water Mixer Tap Numbered Replacement List, Awning Rail and Trim Numbered Replacement
+    List, S4 / S4.6 / D-Luxe Window and Glazing Parts 2000-2016, S4 / S4.6 / D-Luxe Blinds Flyscreens and Hardware 2000-2016. One-page
+    Excel exports with a good text layer; Cabby's own numbers only (15-1530NN taps, 05- / 07- trim, 08-2NNNNN and 2NNNNN windows / blinds).
+    "Ersätts med" / "ersatt med" are Cabby -> Cabby supersessions (legacy-map v2 when parts lists resume), "Passar" model years are
+    fitment; no window / blind / tap maker is named, so no cross-maker statement. The window and blind files are size x model-year
+    matrices (a cell-position reader is needed); the tap and awning files are label / column lists.
+  - Nothing else workable for cross-maker links: no `new` aftermarket_xref file or Michael CSV; held xref backlog unchanged since the
+    16:49 re-check (all wait on Larry, a better copy or a page naming the maker); staged rows unchanged (94 brand-less Dinosaur ignitor,
+    226 fits_model). 0 new parts, 0 new links.
