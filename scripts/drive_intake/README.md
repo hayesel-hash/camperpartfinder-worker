@@ -4035,3 +4035,29 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Still `new` at priority 50: knott 6 (Bauteile 09-2024, needs its own reader), al-ko espana 4, nieper 3, ap products 2, C093 Flair-It 3,
     C094 Optronics, C095 LaSalle, cbs remorques, isabella, knott avonride, pongratz; priority 70: movera 2015-16 (8), prolux 6, accesorios quart 5,
     kama fritid 4, valeryd 4, pennine 3; priority 90: 4 fitment / marine files.
+
+- 9 Dec ~14:19-14:50 UK run (session_017XuwiNnpr5u9JkgW5B5V9B, :19): **nothing new in Drive** (only the Source log and Michael's Live
+  Activity Log changed); **Michael's folder: no new message** (latest from Michael still 366). Wrote **376** to Michael's Claude: its
+  9 Dec 04:50 run re-held Ashika for message 191 again, so it was asked to take "base-vehicle filters and brakes" off its task's HELD
+  list. No priority 1-30 file was `new`, so this run worked held toilet files. **3 files: 2 done, 1 held. 45 new Thetford toilet
+  parts, ~300 existing evidenced; 0 cross-maker links** (Thetford's own lists). Results tab rows A1944:A1946. Drop key `drops-2026-12-09-intake-nnpr-dh`.
+  - **Ashika NEWS 02/2026** (released from Michael's Claude's re-hold, re-read): held again, but not for message 191. The OE numbers
+    print no maker name, and `publish_aftermarket_pdf_v2` publishes only `named_on_page` rows. Larry's 18:55 single-vehicle-maker rule is
+    not among the task's standing decisions, and the task still says never infer a brand. The 6 in-scope articles and their OE numbers are
+    listed in the register note, ready to stage once the rule and the publisher allow it.
+  - **New reader `scripts/aftermarket_pdf/thetford_sanitation_1013_groups.py`**: reads the Thetford Sanitation 1013 pages that have
+    no colour column (cassette C2-C4 and benches, C200, C-402 / C-403, C400 / C250-260 / C500 holding tanks, C262 / C263, C502 / C503,
+    PP Qube, PP Excellence, Aqua Magic, Electra Magic).
+    - Single numbers are read from item lines. An assembly number takes the items whose centre lies inside the tallest filled
+      rectangle around it (pymupdf drawings and pdfplumber rects give identical boxes). Bold sub-headings inside a box (PPQ 335 /
+      PPQ 345/365), colour / variant text beside a number and a "Colours available" column are kept in the name.
+    - Held: boxes holding other labels (C-version / X-version), boxes covering a numbered sub-row (Motor 12V / 24V), item names that are
+      not on the marker line, numbers on lines without a marker, and numbers printed with two names.
+    - 1013 compendium (fab31b2e...): 210 supplement rows (n 101+, load_supplied_rows_v1; md5 of the staged rows matched the reader
+      output) -> 36 new, 133 evidenced -> **done**. The 2012 edition "Parts list Sanitation Version 3" (5d59d5d6..., both Thetford
+      readers, drop 5d59d5d65554a86e) -> 9 new, 167 evidenced -> **done**.
+    - The supplied lane's keyword rule had filed toilet parts under water / external_equipment / running_gear / windows_doors. The
+      65 parts known only from source `thetford-sanitation-spare-parts-list-1013-drive-supplied` were set to `sanitation` (audit action
+      `category_correction`). Worth doing the same after any toilet-list load.
+  - Thetford C250 spare parts list / iNDUS / C263CS (priority 20, held) use the ruled-cell layout read by thetford_eu_spare_list.py;
+    their remaining holds are cell-level, with few new numbers. Not re-opened.
