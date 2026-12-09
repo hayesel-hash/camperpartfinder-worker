@@ -23,6 +23,10 @@ import pymupdf
 
 NUM = re.compile(r"^(?=.*\d)[A-Z0-9][A-Z0-9./-]{3,19}$")
 POS = re.compile(r"^\d{1,3}$")
+# 9 Dec 2026: English Knott sheets (Trailer Lowering Systems) head the table "Pos | Description | Part Nº"; their
+# "order separately" rows print length templates (404137.XXX, 33921-1.XX) - never part numbers.
+DESC_HEAD = ("Bezeichnung", "Description")
+TEMPLATE = re.compile(r"(?:\.X+|X{2,})$")
 
 
 def norm(s):
@@ -37,11 +41,12 @@ def tables(words, width):
         if w[4] != "Pos":
             continue
         cy = (w[1] + w[3]) / 2
-        bez = [v for v in words if v[4] == "Bezeichnung" and abs((v[1] + v[3]) / 2 - cy) <= 3 and v[0] > w[0]]
+        bez = [v for v in words if v[4] in DESC_HEAD and abs((v[1] + v[3]) / 2 - cy) <= 3 and v[0] > w[0]]
         if not bez:
             continue
         b = min(bez, key=lambda v: v[0])
-        best = [v for v in words if v[4].startswith("Bestell") and v[0] > b[0] and abs((v[1] + v[3]) / 2 - cy) <= 8]
+        best = [v for v in words if (v[4].startswith("Bestell") or v[4] == "Part") and v[0] > b[0]
+                and abs((v[1] + v[3]) / 2 - cy) <= 8]
         if not best:
             continue
         n = min(best, key=lambda v: v[0])
@@ -64,7 +69,7 @@ def read(words, width):
             if w[0] < x_desc - 2 and POS.match(w[4]):
                 cy = (w[1] + w[3]) / 2
                 nums = [v for v in inside if v[0] >= x_num - 14 and abs((v[1] + v[3]) / 2 - cy) <= 2.5]
-                if len(nums) == 1 and NUM.match(nums[0][4]):
+                if len(nums) == 1 and NUM.match(nums[0][4]) and not TEMPLATE.search(nums[0][4]):
                     anchors.append([cy, w[4], nums[0][4], []])
         if not anchors:
             continue
