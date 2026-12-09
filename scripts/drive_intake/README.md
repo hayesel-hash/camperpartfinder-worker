@@ -4214,3 +4214,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Nothing else workable for cross-maker links: no `new` aftermarket_xref file or Michael CSV; held xref backlog unchanged since the
     16:49 re-check (all wait on Larry, a better copy or a page naming the maker); staged rows unchanged (94 brand-less Dinosaur ignitor,
     226 fits_model). 0 new parts, 0 new links.
+
+- 9 Dec ~17:49-17:58 UK run (:49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 17:19 run (only Michael's Live Activity
+  Log changed; the 4 Cabby lists were already registered and stay `new`). No `new` aftermarket_xref file or Michael CSV, no `claimed`
+  rows; held xref backlog (97 files) and staged rows (94 brand-less Dinosaur ignitor, 226 fits_model; 539 held replaces rows) unchanged
+  since the 16:49 / 17:19 re-checks, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
