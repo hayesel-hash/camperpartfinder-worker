@@ -6185,3 +6185,32 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - For Michael / Larry: (unchanged) pause or retire `camper-drive-intake`, or change its consumer check? Other open items as in the 8 Dec
     20:30 note.
   - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 9 Dec ~04:30-04:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0430`). Checks: no
+  claims at all in the last 6 h (the other consumers' last update was 8 Dec 22:16 UTC), none open, so the run went ahead.
+  - **Registered 0**: no PDF created or modified under Michael's folder or the RV Parts Finder root since 6 Dec 13:28 UTC; the newest 5
+    are all registered.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held (1 partly loaded), 0 skipped. 8 rows loaded, 8 new parts
+    (4 Peterson Manufacturing, 4 Optronics), 0 existing evidenced, 0 links, 0 legacy-map rows.**
+    - Autodist 2016 Trailer Catalog splits pp 001-083, 084-167, 168-250 (released 8 Dec under the distributor decision): bytes and sha
+      equal to the register (db43484f..., 2b5c90a1..., c7871c0a...), copy allowed. New reader
+      `scripts/aftermarket_pdf/autodist_maker_column_tables.py` (test `tests/test_autodist_maker_column_tables.py`) reads only tables with
+      a MANUFACTURER column, where PART # is the named maker's own number. Run over all 250 pages: found on split 2 PDF p51 only (printed
+      p134, 4-/5-wire flat connectors): pass A 19, pass B 19, 19 agree, 19/19 checked on a 110 dpi render (number, length, maker, price).
+      (Split 2 p52: pass B 1 spurious row, pass A 0, nothing taken.) Loaded through the supplied lane called directly: document 2b5c90a1...
+      publisher Peterson Manufacturing (source `autodist-trailer-catalogue-2016-peterson-drive-supplied`, PM5400B / PM5400A / PM5401 / PM5425)
+      plus maker rows for Optronics (source `autodist-trailer-catalogue-2016-optronics-drive-supplied`, OP242 / OP250 / OP252 / OP255);
+      both sources kind `distributor_catalogue`, printed publisher Autodist. No exact or punctuation-insensitive match existed for any of the 8.
+      **Held:** 11 Hopkins rows (648015 648035 648115 648135 648145 647115 648245 648255 648265 647905 647915): Hopkins is not in
+      `rv_private.manufacturers`. Splits 1 and 3 have no MANUFACTURER-column tables; their maker numbers sit under maker-named product headings
+      (Bulldog, Fulton, Buyers, Titan; not manufacturers in the DB) or in unnamed MFG # columns beside Autodist stock numbers (never parts);
+      Hopkins pages in split 2 name the maker only by a logo image. All 3 splits held for a heading-paired reader.
+    - Ashika brake catalogue 02-2026 (aftermarket_xref, priority 1): held again, not read (existing sha kept). This task's HELD list still
+      holds base-vehicle filters and brakes (message 191), but the README STANDING DECISIONS (8 Dec) and the register notes say Larry released
+      them on 29 Nov / 8 Dec.
+  - For Michael / Larry: (1) **base-vehicle conflict**: update the scheduled task's HELD list if the 8 Dec STANDING DECISIONS stand, or this
+    schedule will keep claiming and re-holding the priority-1 base-vehicle files. (2) Add manufacturer **Hopkins** (Hopkins Manufacturing /
+    Hopkins Towing Solutions: which name?) so the 11 held rows can load; also Bulldog / Fulton / Buyers for the Autodist heading blocks.
+    (3) (unchanged) whether this schedule should run alongside the `session_017Xuwi...` consumers; the braked-axle ETI question (27 sheets).
+  - Register after the run: 415 `new`, 0 `claimed`, 882 `held`, 1436 `done`, 35 `skipped`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_autodist_maker_column_tables.py tests/test_handoff_run1_readers.py`: 10 passed.
+  - Results tab: rows 1563-1566 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
