@@ -3984,9 +3984,10 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 9 Dec ~13:19-14:10 UK run (session_017XuwiMFTAvG2cZ59EaA75Z, :19): **nothing new in Drive** (only the Source log and message 375
   changed; "TextBookFinder" is Michael's other project); **Michael's folder: no new message** (latest from Michael still 366) - no
   message written. Every `new` file is priority 50+, while 30+ priority-3 fast-mover heater lists sat held for reader fixes, so this run
-  worked those: **14 files claimed - 9 done (3 of them covered duplicates), 5 held (C032 / C033 partly loaded; C053 / C055 put back);
-  plus 6 done Webasto lists re-read for supplements. ~271 new parts (Webasto 108 + supplements, Eberspächer 103), ~400 existing
-  evidenced; 0 cross-maker links** (makers' own lists). Drop key `drops-2026-12-09-intake-mfta-dh` (DH-agreed).
+  worked those: **14 files claimed - 10 done (C028 / C029 covered by C023; C048 same pages as C047), 4 held (C032 / C033 partly
+  loaded; C053 / C055 put back); plus 6 done Webasto lists re-read for supplements (C050 / C054 / C061 / C069 / C072 / C073: 60 rows,
+  32 new). 243 new parts (Webasto 140, Eberspächer 103), ~400 existing evidenced; 0 cross-maker links** (makers' own lists).
+  Batch-100 files are not logged in the Source log Results tab (precedent: only files from Michael's shared folder). Drop key `drops-2026-12-09-intake-mfta-dh` (DH-agreed).
   - Webasto (source `webasto-spare-parts-lists-drive-supplied`): C047 Air Top 2000 ST / STC 10/2022 (100 rows, 64 new), C048 (same
     pages, 100 evidenced), C066 Thermo 50 (26, 12 new; 1322451A held: "Fuel hose 4.5x10.5" vs DB "Øi.7.5/Øa.12.5"), C070 Thermo Pro 50
     Eco / Thermo Top Pro 50 04/2025 (37, 18 new), C071 Thermo Pro 50 Eco 09/2022 (33, 14 new; 9026491B / 1323324A held for the
