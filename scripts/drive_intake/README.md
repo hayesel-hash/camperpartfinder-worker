@@ -3636,3 +3636,25 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (wap, mecanorem, irmi fischbacher, multiroue, schuhknecht, keystone, coleman AC section Q, trailer enterprises, dexter and kodiak,
     nippon pieces fitment sheet, kama Alde list); priority 10: Powermax C091, Maypole C096 (2), bpw (2).
 
+
+- 9 Dec ~08:49-09:30 UK run (session_017XuwiLwtFW6sdN3cNd1zHN, :49): **nothing new in Drive** (newest items: message 373 and the Source log, both
+  from the :19 run). Worked the released AL-KO brake / overrun ETIs (family `al-ko`, priority 3) with `alko_eti_sheet.py` unchanged: **8 files done
+  (all from Michael's folder); 7 new AL-KO parts, 219 existing evidenced; 0 cross-maker links.** Results tab rows A1604:A1611. Rows written in SQL.
+  - Done: 811225 (42 rows; new brake drums 362064 / 362142), 811310 (38), 811527 (36), 811528 (36), 811535 (28; new 1222636 ball coupling AK 351,
+    648509 Zugbuegel), 811622 (29), 811688 (17; new DIN hardware 703425 / 703452 / 706131); 811612 = the file michael-claude loaded on 6 Dec (same
+    SHA-256, nothing new). 811225, 811535, 811622 checked on rendered page images.
+  - Held as look-alikes / contradictions (not created): 238260002 on 811225 (= 2382610002 without its '1'; the cover plate is 2382610002 on four
+    sister sheets and in the DB); 272660004 on 811535 (sister sheets: 2172660004); Gabelkopf 647188 (811535) vs 6471888 (811622), neither in the DB;
+    704089 on 811535 (named "6KT MUTTER M16x100 DIN 931", copied from the bolt line; DB and 811622: M16 DIN 985).
+  - **Open clean-up (the DB connector stopped on a confirmation question for a delete and was not used again this run):** the English ETI 811310
+    gives 578825 as "140x5/M12x1,5"; the German 811309 (Rev B, 2011) and the DB give 578825 = 140x5 M14x1,5 and 569775 = 140x5/M12x1,5, so the
+    811310 line is a misprint. Its evidence row is still attached: withdraw identity_evidence for evidence 9ccd9463-bbd4-453b-a1b1-b559778a6ab7
+    (part a40ca51e = AL-KO 578825), delete that evidence row, and set supplied_document_rows_v1 (doc a1b2af32..., number 578825) to `held`.
+  - **Claimed but not loaded (claims lapse after 3 h, ~12:15 UK; the next run can re-claim them):** 811709, 811309, 811962, 811408, 811731, 811661,
+    811308, 811003. All eight read with both passes agreeing (33 / 37 / 39 / 1 / 20 / 30 / 29 / 32 rows for 811003 / 811308 / 811309 / 811408 /
+    811661 / 811709 / 811731 / 811962). Numbers new to the DB: 1361010 (811308 Bremstrommel kpl. 140x5/M12x1,5), 1369193 / 1369194 (811661 axle
+    pipe with stub L / R), 706315 (811661 DIN 6912 M12x30), 1732674 (811962 ET-set stub axle Oe39 M22 - distinct from 1732672 Oe34). Hold 569775 on
+    811309: right-hand Pos 10 continues "Bremstrommel kpl." from the left column, so the reader names it only "bis 750 kg - 140x5/M12x1,5".
+    811408 (2051 assembly kit): only 1213889 is read; the other 19 lines print spaced numbers ("690 751", "218 737 00 03") - same as 811407.
+  - Still `new` at priority 3 after these: 811826, 811530, 811652, 811409, 811332, 811275, 811260, 811531, 811403, 811060, 811579, 811486, 811167,
+    811168, 811166 (al-ko); then dexter V1-24 (5), hrb heinemann (5), nieper (2), lider (2) and the singles.
