@@ -337,3 +337,43 @@ body.ps-open{overflow:hidden}
 .ps-app{display:flex;width:100%;align-items:center;justify-content:center;background:#fff!important;color:#14181f!important;border:2px solid #0d0d0d;border-radius:999px;padding:10px 18px;margin-top:10px;font-weight:800;font-size:1rem;cursor:pointer}
 .ps-again{display:block;width:100%;background:#fff!important;color:#14181f!important;border:1px solid #d5d9e0;border-radius:999px;padding:11px 16px;margin-top:10px;font-weight:700;cursor:pointer}
 .ps-list{list-style:none;padding:0;margin:8px 0 0}.ps-list li{border:1px solid #e3e6eb;border-radius:10px;margin:6px 0}.ps-list a{display:block;padding:10px 12px;color:#14181f;font-weight:650;text-decoration:none}.ps-list a:hover{background:#f5f6f8}
+/* Part page cards (Larry, 9 Dec 2026): one standard rounded card for the part and for each replacement,
+   one standard 96px photo box (photo or same-size placeholder), one standard full-width buy button. */
+body.light .pcard,body.light .alt.pcard,body.light .pcard.main.hero{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+body.light .pcard.main.hero{margin-top:10px;border:2px solid #d6dbe3}
+body.light .alt.pcard.best{border:2px solid var(--good)}
+body.light .pc-head{display:flex;gap:14px;align-items:center}
+body.light .pc-id{min-width:0;flex:1;overflow-wrap:anywhere}
+body.light .pcard .thumb,body.light .pcard .thumb.photo{position:relative;width:96px;height:96px;flex:none;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:var(--bg);overflow:hidden;display:grid;place-items:center;color:var(--muted);text-decoration:none}
+body.light .pcard .thumb img,body.light .pcard .thumb.photo img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+body.light .pcard .thumb .cap,body.light .pcard .thumb.photo .cap{position:absolute;left:0;right:0;bottom:0;display:block;font-size:9px;line-height:1.5;padding:0 3px;text-align:center;background:rgba(255,255,255,.9);color:var(--muted)}
+body.light .pcard h1{font-size:1.35rem;margin:0;line-height:1.2;letter-spacing:-.01em}
+body.light .pcard h3{font-size:1.1rem;margin:0;line-height:1.25}
+body.light .pcard .name,body.light .pcard .what{color:var(--muted);font-size:.95rem;margin:3px 0 0;line-height:1.3}
+body.light .pcard .count{margin:8px 0 0;font-size:.95rem;color:var(--ink)}
+body.light .pcard .count b{display:inline-block;min-width:1.5em;text-align:center;background:var(--accent);color:#fff;border-radius:8px;padding:1px 7px;margin-right:3px;font-size:1rem}
+body.light .pcard .badge{margin:0 0 4px}
+body.light .pcard .save{display:inline-block;margin-top:4px;color:var(--good);font-weight:700;font-size:.8rem}
+body.light .pcard .buy-box{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;margin:14px 0 0;background:none}
+body.light .pcard .buy-box h2{font-size:.95rem;margin:0 0 8px}
+body.light .pcard .part-offers,body.light .pcard .original-shop .part-offers{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px;max-width:none}
+body.light .pcard .buy-box .part-offers{margin-top:0}
+body.light .buy,body.light .part-offers .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%;min-height:52px;padding:8px 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:1rem;line-height:1.2}
+body.light .buy.ebay{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+body.light .buy.btn.amazon{background:#fff;color:var(--ink);border:1px solid var(--line)}
+body.light .buy:hover,body.light .buy:focus-visible{filter:brightness(.96)}
+body.light .buy-where{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+body.light .buy-where small{font-size:.78rem;font-weight:600;opacity:.9}
+body.light .buy-price{font-size:1.15rem;white-space:nowrap}
+body.light .buy.btn.amazon img{width:96px;height:auto;display:block}
+body.light .buy.btn.amazon .buy-price{font-size:.88rem;color:var(--muted)}
+body.light .pcard .fits{font-size:.85rem;color:#3a4553;margin:10px 0 0;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.light .pcard .src{font-size:.75rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
+body.light .pc-nobuy{font-size:.85rem;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px;margin:12px 0 0;line-height:1.4}
+body.light .pcard .paid{margin:8px 0 0;font-size:.72rem}
+body.light .answer,body.light.part-page .answer{font-size:.92rem;color:#3a4553;margin:2px 4px 16px;line-height:1.5}
+@media(max-width:560px){body.light .pcard,body.light .alt.pcard,body.light .pcard.main.hero{padding:14px}body.light .pc-head{gap:12px}body.light .pcard .thumb,body.light .pcard .thumb.photo{width:84px;height:84px}body.light .pcard h1{font-size:1.2rem}}
+@media(min-width:700px){body.light .pcard .part-offers,body.light .pcard .original-shop .part-offers{max-width:440px}}
+body.light .buy.store{background:#fff;color:var(--ink);border:1px solid var(--line)}body.light .buy.store .buy-price{font-size:.88rem;color:var(--muted)}
+body.light .alt.pcard.seller{border-style:dashed}body.light .pcard .tier{margin:0 0 4px}
+body.light .pcard.main.hero .identity{margin:10px 0 0}

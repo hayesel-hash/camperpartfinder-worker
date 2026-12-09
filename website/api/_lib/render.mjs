@@ -162,8 +162,19 @@ const isAmazon = (l) => /^amazon(?:-|$)/.test(l.store) && /^(www\.)?amazon\.(com
 // the badge; it is Amazon's own artwork, unaltered, served from Amazon's brand-asset CDN, linking through our tagged link.
 // If the image fails to load the link falls back to the words "Available at Amazon".
 export const AMAZON_BADGE_SRC = 'https://assets.ads.amazon.com/is/image/amazonads/available-at-amazon-us-stacked-logo-rgb-squid-ink?scl=1&fmt=png-alpha';
-const amazonBadge = (href) => '<a class="btn amazon" href="' + esc(href) + '" rel="nofollow sponsored noopener" target="_blank" aria-label="Buy on Amazon">'
-  + '<img src="' + esc(AMAZON_BADGE_SRC) + '" alt="Available at Amazon" width="110" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(\'Available at Amazon\')"></a>';
+const amazonBadge = (href) => '<a class="buy btn amazon" href="' + esc(href) + '" rel="nofollow sponsored noopener" target="_blank" aria-label="Buy on Amazon">'
+  + '<span class="buy-where"><img src="' + esc(AMAZON_BADGE_SRC) + '" alt="Available at Amazon" width="110" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(\'Available at Amazon\')"></span>'
+  + '<b class="buy-price">See price</b></a>';
+// Part-page cards (Larry, 9 Dec 2026, same as BoatPartMatch): every card has one standard photo box (the matched eBay
+// listing photo, or a same-size placeholder) and one standard full-width buy button per shop.
+const PHOTO_ICON = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
+function photoBox(listing, partId, alt) {
+  if (listing && ebayImage(listing)) {
+    return '<a class="thumb photo" href="' + goHref(listing, partId) + '" rel="' + goRel(listing) + '" target="_blank" title="Photo from an eBay listing for this part">'
+      + '<img src="' + esc(listing.image_url) + '" alt="' + esc(alt) + '" width="96" height="96" loading="lazy"><span class="cap">eBay photo</span></a>';
+  }
+  return '<div class="thumb" aria-hidden="true">' + PHOTO_ICON + '<span class="cap">No photo</span></div>';
+}
 function compactOffers(partId, listings, original = false, amazonUsTag = '') {
   const ls = usable(partId, listings, Infinity);
   const ebay = ls.find((l) => l.marketplace === true && ebayImage(l)) || ls.find((l) => l.marketplace === true);
@@ -177,12 +188,12 @@ function compactOffers(partId, listings, original = false, amazonUsTag = '') {
     : '';
   const amazonLink = amazonUrl ? amazonBadge(amazonUrl) : '';
   const price = ebay ? money(ebay.price, ebay.currency) : '';
-  const ebayLink = ebay ? '<a class="' + (original ? (directUs ? 'btn ghost' : 'btn primary') : 'mini-ebay') + '" href="' + goHref(ebay, partId)
-    + '" rel="' + goRel(ebay) + '" target="_blank">'
-    + (!original && ebayImage(ebay) ? '<img src="' + esc(ebay.image_url) + '" alt="" width="44" height="44" loading="lazy">' : '')
-    + '<span><span>Buy on ' + esc(ebay.seller || 'eBay') + '</span>' + (price ? ' <b>' + esc(price) + '</b>' : '')
-    + (ebay.condition ? '<small>' + esc(ebay.condition) + '</small>' : '') + '</span></a>' : '';
-  const links = (original ? amazonLink + ebayLink : ebayLink + amazonLink) + listingButtons(partId, other);
+  const ebayLink = ebay ? '<a class="buy ebay" href="' + goHref(ebay, partId) + '" rel="' + goRel(ebay) + '" target="_blank">'
+    + '<span class="buy-where">Buy on ' + esc(ebay.seller || 'eBay') + (ebay.condition ? '<small>' + esc(ebay.condition) + '</small>' : '') + '</span>'
+    + (price ? '<b class="buy-price">' + esc(price) + '</b>' : '') + '</a>' : '';
+  const sellers = usable(partId, other).map((l) => '<a class="buy store" href="' + goHref(l, partId) + '" rel="' + goRel(l) + '" target="_blank">'
+    + '<span class="buy-where">View at ' + esc(l.seller || l.store) + '<small>Seller’s product page</small></span><b class="buy-price">Check price</b></a>').join('');
+  const links = amazonLink + ebayLink + sellers;
   return {ebay, html: links ? '<div class="part-offers">' + links + '</div>' : ''};
 }
 export const LISTING_NOTE = 'Seller links open that seller’s product page for exactly this part number. We have not checked price or stock.';
@@ -219,8 +230,15 @@ function altCard(self, a, seed = null, compact = false, amazonUsTag = '') {
     + (notes.length ? '<ul class="notes">' + notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '')
     + (a.statement ? '<details><summary>Printed statement in the source</summary><p class="quote">' + esc(a.statement) + '</p>'
       + (a.publisher_caveat ? '<p class="muted small">Publisher’s caveat: ' + esc(a.publisher_caveat) + '</p>' : '') + '</details>' : '');
-  return '<article class="alt' + (isSeller(a) ? ' seller' : '') + (compact ? ' part-row' : '') + '">'
-    + (compact ? '<div>' + heading + evidence + '</div>' + buy : heading
+  if (compact) {
+    const own = usable(a.part_id, listings, Infinity);
+    const pic = own.find((l) => l.marketplace === true && ebayImage(l));
+    return '<article class="alt part-row pcard' + (isSeller(a) ? ' seller' : '') + '"><div class="pc-head">' + photoBox(pic, a.part_id, a.brand + ' ' + a.number)
+      + '<div class="pc-id"><span class="tier">' + esc(tierLabel(a)) + '</span><h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div></div>'
+      + (buy || '<p class="pc-nobuy">No verified listing to buy yet.</p>') + evidence + '</article>';
+  }
+  return '<article class="alt' + (isSeller(a) ? ' seller' : '') + '">'
+    + (compact ? '' : heading
       + (price ? '<div class="price"><b>' + esc(price.text) + '</b><span class="muted small">' + esc(price.seller + (price.condition ? ' · ' + price.condition : '')) + '</span></div>' : '')
       + evidence + (buy ? '<div class="buy">' + buy + '</div>' : '')) + '</article>';
 }
@@ -236,6 +254,15 @@ function section(title, intro, self, alts, opts = {}) {
     + (showCount ? '<small>' + esc(plural(alts.length, 'part', 'parts')
       + (groups.size > 1 ? ' · ' + plural(groups.size, 'brand', 'brands') : '')) + '</small>' : '') + '</div>'
     + (intro ? '<p class="muted small">' + esc(intro) + '</p>' : '');
+  // Compact cards with every row shown (the direct-replacement list): parts you can buy first, cheapest eBay price
+  // first, then the rest in their usual order (Larry, 9 Dec 2026).
+  if (compact && !perBrand) {
+    const rows = entries.flatMap(([, list]) => [...list].sort((x, y) => hasBuy(y) - hasBuy(x) || itemRank(seed, x) - itemRank(seed, y) || String(x.number).localeCompare(String(y.number))));
+    const cost = (a) => { const b = bestPrice(a.listings); const l = b && (a.listings || []).find((x) => x && x.marketplace === true && money(x.price, x.currency) === b.text);
+      return l ? Number(l.price) * (l.currency === 'GBP' ? 1.27 : l.currency === 'EUR' ? 1.08 : 1) : Infinity; };
+    const ranked = rows.map((a, i) => ({a, i})).sort((x, y) => (cost(x.a) - cost(y.a)) || (hasBuy(y.a) - hasBuy(x.a)) || x.i - y.i).map((x) => x.a);
+    return html + ranked.map((a) => altCard(self, a, seed, compact, amazonUsTag)).join('') + '</section>';
+  }
   for (const [brand, list] of entries) {
     const sorted = [...list].sort((x, y) => hasBuy(y) - hasBuy(x) || itemRank(seed, x) - itemRank(seed, y) || String(x.number).localeCompare(String(y.number)));
     const shown = perBrand ? sorted.slice(0, perBrand) : sorted;
@@ -310,7 +337,7 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + (canonical ? '<meta property="og:url" content="' + esc(canonical) + '">' : '')
     + '<meta property="og:image" content="' + ORIGIN + '/img/hero-800.jpg"><meta name="twitter:card" content="summary_large_image">'
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261208l">'
+    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261209a">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
     + '</head><body class="light"><header>' + LOGO + HEADER_SEARCH + '</header>'
@@ -384,24 +411,18 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
   const own = compactOffers(first.part_id, first.listings, true, amazonUsTag);
   const photo = own.ebay && ebayImage(own.ebay) ? own.ebay : null;
   const nDirect = directReplacements(first.alternatives).length;
-  // The photo now leads the product card below; the header keeps the plain part icon.
-  const thumb = '<div class="thumb" aria-hidden="true">' + PART_ICON + '</div>';
-  body += '<section class="hero">' + thumb + '<div><h1>' + esc(label) + '</h1>' + (nameLine ? '<p class="name">' + nameLine + '</p>' : '')
-    + (nDirect ? '<p class="count">' + esc(plural(nDirect, 'direct replacement', 'direct replacements')) + '</p>' : '')
-    + identityLine(first) + sisterLine(first) + '</div></section>';
-  if (own.html) {
-    // Product card (owner request 7 Dec 2026): photo, name, price and buy buttons. Photo and price come only from
-    // the matched eBay listing (licensed via the eBay API); Amazon gets its official badge, never a product photo or price.
-    const priceText = own.ebay ? money(own.ebay.price, own.ebay.currency) : '';
-    const img = photo
-      ? '<a class="pc-img" href="' + goHref(photo, first.part_id) + '" rel="' + goRel(photo) + '" target="_blank"><img src="' + esc(photo.image_url) + '" alt="' + esc(label) + '" width="200" height="200" loading="lazy"></a>'
-      : '<div class="pc-img placeholder" aria-hidden="true">' + PART_ICON + '</div>';
-    body += '<section class="buy-box original-shop product-card">' + img + '<div class="pc-body"><h2>Buy ' + esc(label) + '</h2>'
-      + (first.name ? '<p class="pc-name">' + esc(first.name) + '</p>' : '')
-      + (priceText ? '<p class="pc-price"><b>' + esc(priceText) + '</b> <span class="muted small">' + esc((own.ebay.seller || 'eBay') + (own.ebay.condition ? ' · ' + own.ebay.condition : '')) + '</span></p>' : '')
-      + own.html + (photo ? '<p class="muted small pc-cap">Photo: ' + esc(photo.seller || 'eBay') + ' listing</p>' : '')
-      + '<p class="muted small">' + esc(listingNote(first.listings, amazonUsTag)) + '</p></div></section>';
-  }
+  // One rounded card says what the page is about (Larry, 9 Dec 2026): photo (matched eBay listing only, licensed via
+  // the eBay API; Amazon gets its official badge, never a photo or price), part number, name, how many replacements,
+  // then where to buy this exact part with the price.
+  const countLine = nDirect ? plural(nDirect, 'replacement part', 'replacement parts') : '';
+  const [countN, ...countWords] = countLine.split(' ');
+  body += '<section class="pcard main hero"><div class="pc-head">' + photoBox(photo, first.part_id, label) + '<div class="pc-id"><h1>' + esc(label) + '</h1>'
+    + (nameLine ? '<p class="name">' + nameLine + '</p>' : '')
+    + (countLine ? '<p class="count"><b>' + esc(countN) + '</b> ' + esc(countWords.join(' ')) + '</p>' : '')
+    + '</div></div>' + identityLine(first)
+    + (own.html ? '<section class="buy-box original-shop"><h2>Where to buy this exact part</h2>' + own.html
+      + '<p class="paid">' + esc(listingNote(first.listings, amazonUsTag)) + '</p></section>' : '')
+    + '</section>' + sisterLine(first);
   body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
 
   for (const p of parts) {
@@ -410,7 +431,7 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
     const opts = {seed, fullSearch, compact: true, amazonUsTag};
     const direct = directReplacements(alts);
     if (parts.length > 1) body += '<h2 class="sub-part">' + esc(self) + (p.name ? ' · ' + esc(p.name) : '') + '</h2>';
-    body += section(plural(direct.length, 'direct replacement', 'direct replacements'), null, self, direct, {...opts, perBrand: 0, showCount: false});
+    body += section(plural(direct.length, 'replacement part', 'replacement parts'), null, self, direct, {...opts, perBrand: 0, showCount: false});
     body += section('Conversion kits (not a direct swap)', 'These replace the original only with the kit and conditions shown.', self, alts.filter(isKitForward), opts);
     body += section('Same standard designation', 'Parts both makers catalogue under the same industry-standard designation. Brand quality is not asserted to be equal.', self, alts.filter(isEquivalent), opts);
     body += reverseList(self, alts.filter(isReverse));
