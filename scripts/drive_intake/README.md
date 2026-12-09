@@ -3810,3 +3810,38 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     or Bradley numbers despite the Drive titles).
   - Still `new` at priority 20: the 4 AL-KO CATALOGcreator exports (generalise `truma_tcpdf_spare_list.py`), knott (3), c076 / c078 Webasto,
     frankana Truma mover, al-ko france 2012.
+
+- 9 Dec ~11:19-12:05 UK run (session_017XuwiPh3MYGbNeVYMCgJ6J, :19): **nothing new in Drive** (only the Source log and Michael's Live Activity
+  Log changed); **Michael's folder: no new message** (latest from Michael still 366) - wrote **374** (results notice: two optional uploads -
+  an unrestricted Knott 2006 catalogue, any AL-KO source naming 372936 / 372937). Worked the whole priority-20 queue, then two held
+  fast-mover / toilet files that only needed a reader: **19 files - 10 done / covered, 6 held (2 of them partly loaded), 1 skipped, 2 reopened /
+  released; ~600 new parts (Webasto 441, AL-KO 58, Knott 29, Thetford 27), ~330 existing evidenced; 0 cross-maker links** (makers' own lists).
+  Results tab A1719:A1730 (+ legacy fridge rows). Drops under DH key `drops-2026-12-09-intake-ph3m-dh`.
+  - **`alko_catalogcreator.py` (new)**: AL-KO CATALOGcreator / TCPDF exports ("Item no. | Article no. | Description | Quantity | Unit | Remark"):
+    pass A text lines, pass B words by header column (the title / date are drawn twice; pdfplumber merges them into doubled words such as
+    "1122..1122..22002244" - dropped). Article numbers 6-10 digits; ETK0115-1 / 807073-1 / ETK0005 are catalogue groups (counted, never parts);
+    item labels may carry a letter (16A). Remarks kept verbatim in the row text; "Old material number: 02.5021.80.82" is NOT loaded as a legacy
+    pair (the remark does not name the old number's brand; 02.5022.17.13 -> 706354 is already published from the BPW ETIs). Done: 807073,
+    807080, 807081, 811915 and 807113 (was held "4-page English layout" - same exports). Held: 372936 / 372937 (807080 p11 prints Ø35 / Ø40,
+    the DB has them swapped), 690182 ("Pressure pad" vs DB "Clamp welded").
+  - **`webasto_accessories_matrix.py` (new)**: Webasto Accessories Catalog 2016/2017 (C076, Butler Technik copy): product title bar + variant rows
+    (spec, heater-model marks, order number) + numberless block lines ("block also notes"); marks kept as "[marked for: ...]" (fitment only).
+    Pass A spans / pass B pdfplumber words + chars; a number and its spec share a baseline only to ~0.1 pt, so events are clustered before
+    sorting; zero-width break characters after "-" and "/" normalised. 518 rows, 441 new Webasto parts; 3 numbers unread, 1319441A held
+    ("Hot air elbow" in the exhaust table vs DB "Exhaust Elbow 90°"). New source `webasto-accessories-catalog-2016-2017-drive-supplied`.
+    C078 (vehicle heating / AC product catalogue 2016) held at priority 50: units + vehicle installation-kit matrices, multi-layout.
+  - **`knott_pos_tables.py`** takes the English "Pos | Description | Part Nº" header; length templates (404137.XXX, 33921-1.XX) never read.
+    Knott Trailer Lowering Systems pp 001-035: 29 new (hydraulic kit components); pp 036-047 held (axle matrices); Knott Trailer Technology
+    01-2006 skipped (copy-protected); Knott Bauteile 09-2024 opened and released (two-line "Bestell- / nummer" header: extend
+    knott_autoflex_tables.py first).
+  - **`thetford_sanitation_1013.py` (new, toilets)**: Sanitation 1013 Porta Potti layout only (bold item markers; Single / Assembly / colour columns
+    from the header words; pdfplumber word bottoms of the bold marker sit 1.7 pt above the rest, so lines group within 2.5 pt): 71 rows,
+    20 new Thetford parts; file stays held (partly loaded) for the Assembly column (shaded-box spans) and the other layouts.
+  - **`thetford_legacy_fridge_list.py` (new, fridge service parts)**: legacy refrigeration list, rows centred on the item number; only single
+    6-digit numbers loaded; 8-digit colour forms (62302607 Light grey) held for Larry's colour-suffix decision; rows mixing variant lines held.
+    Both splits read (82 rows, 7 new). 623023 held ("Fin clip (6x)" vs DB "(3x)").
+  - Frankana Truma Mover pages = printed pp 94-105 of the 2020 / 2021 editions already loaded: covered, nothing new.
+  - **AL-KO France 2012 held - HUMAN DECISION NEEDED**: AL-KO's own catalogue prints numbers spaced ("207 389 06 01", 393 of 402); same question
+    as Schuhknecht. Has "Remplacé par" supersession columns (legacy-map leads) once decided.
+  - Still `new`: priority 30 distributor leftovers (movera 5, mf campingwelt 5, pennine 4, coast to coast 3, berger 2, womoserv 2, rv designer 2,
+    heil and sohn, AL-KO 2021 pp 421-480); priority 50: reimo 20, polar 19, al-ko ETIs 16, stimme 13, knott Bauteile ...
