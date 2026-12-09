@@ -4250,3 +4250,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Arwinger price list / product page printing article numbers and the Thetford parts they replace would be loadable). Held xref
   backlog (now 98 files with this one), staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows
   unchanged, with no new decision from Larry. 0 new parts, 0 new links.
+
+- 9 Dec ~19:49-20:05 UK run (session_017XuwiPetdBas37WdA1ecUn, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 19:19
+  run (only message 379, the Source log and Michael's Live Activity Log changed; no PDF or CSV created anywhere after the Arwinger upload
+  at 19:18 UTC). No `new` aftermarket_xref file, no Michael CSV ever registered, no `claimed` rows. Held xref backlog (98 files) re-read:
+  every hold is a content reason or a Larry decision (bearing / seal short forms, TRP, Rulquin, Robertshaw / Fasco, gas springs,
+  copy-protected Dexter, WFCO sharper copy, UES same-maker renumbering); none waits only for a reader. Gas-spring lists (Lucas / Monroe):
+  no Stabilus / Lesjofors part is in the DB, so even a yes would add no camper link today. 539 held replaces rows: none waits only for
+  a missing OEM part (item (e)); 94 brand-less Dinosaur ignitor and 226 fits_model staged rows unchanged. Item (d) distributor splits
+  (Valeryd, Quart, Pennine) were all scanned at 16:19 / 16:49 with no replaces statements. The retailer reader migration
+  `20261209140000_store_retailer_statements_rs_v1` is still unapplied (waiting for Larry). 0 files processed, 0 new parts, 0 new links.
