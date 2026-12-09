@@ -267,6 +267,20 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   never linked.
 - `scripts/aftermarket_pdf/lilie_product_cards.py` (9 Dec): pass B's white-text test ignores non-numeric (pattern / separation)
   colour values - the 2021 "Systemlösungen" catalogue crashed on them; 2025 output unchanged.
+- `scripts/aftermarket_pdf/wap_spare_parts.py` (9 Dec :49) — WAP Fahrzeugtechnik spare parts catalogue 03/2015: odd-page tables
+  "Pos. | Bezeichnung / Bemerkung | Artikel-Nr. x k" under a grey variant header ("W 184 RS | 4x100 - ET 35 | ..."). Pass A
+  pymupdf spans, pass B pdfplumber chars; cells classified by font (German bold, EN / FR oblique, "Pos. (..)" bold); a row runs
+  from a bold German line to the next. Every number token in the Artikel-Nr. area is a row (column applicability NOT stored: a
+  centred number cannot be told from a middle-column one without the cell rules). Guards: numbers above the first name
+  (dimension sub-rows, p65) hold the page; more numbers than columns holds the row; a double space inside a span (symbol missing
+  from the text layer: the square-section sign on p67) holds the row; touching cells of different fonts are joined (upright "L"
+  + oblique "inkage", p65). Test: `tests/test_wap_dexter_genuine_readers.py`.
+- `scripts/aftermarket_pdf/dexter_v124_genuine_tables.py` (9 Dec :49) — Dexter V1-24 tables under GENUINE DEXTER / DEXTER
+  headings INCLUDING the LEFT-HAND / RIGHT-HAND tables (" - LH" / " - RH") and attribute-only tables (no DESCRIPTION column:
+  "MODEL: DX8.5L; CAPACITY: 8.5K ..."), which `dexter_v124_tables.py` skips. Columns are bands halfway between header cells;
+  PART # token must be in the bold "Black" face (pymupdf truncates the font name to "...-Blac"). Dexter full forms only
+  (K23-312-00, D099-384-00, 013-044-00, HAP-161-01); short forms (23-312, 99-184-24) held. Supplements to an existing document
+  use n 500+ (see the 9 Dec :49 note).
 
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
@@ -3695,3 +3709,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     398, shifting everything below. Fixed this run with one `moveDimension` (rows back to 1612-1634). Append to `'Results (Larry’s Claude)'!A<last row>`.
   - Still `new` at priority 3: dexter V1-24 (5), hrb heinemann (5), mecanorem, schuhknecht, wap, multiroue, kama Alde list, trailer enterprises,
     dexter and kodiak, coleman AC section Q, nippon pieces fitment sheet - all distributor / multi-layout catalogues needing new readers.
+
+- 9 Dec ~09:49-10:30 UK run (session_017XuwiPE7s5rgESZ5SgYSMB, :49): **nothing new in Drive** (no PDF / CSV created or modified since 8 Dec
+  18:00 UTC; only the Source log, message 373 and Michael's Live Activity Log changed). Worked the whole priority-3 queue (19 files, all
+  distributor / multi-layout catalogues) and priority 10, then 4 priority-20 AL-KO ETIs: **26 files - 6 done, 17 held, 3 skipped (copy-
+  protected); 302 new parts (279 WAP, 22 Dexter, 1 AL-KO), 123 existing evidenced; 0 cross-maker links.** Results tab rows A1640:A1654
+  (Michael's-folder files only). Drops under DH key `drops-2026-12-09-intake-pe7s-dh`.
+  - **WAP (new maker)**: WAP Fahrzeugtechnik's own spare parts catalogue 03/2015 (Michael's folder) - drop fd70409181d3bae9, 279 new parts
+    (brake-shoe / drum / bearing / hub / adjustment kits for W 184-235 RS and WS 245 / 284 brakes, swing arms, overrun-hitch spares).
+    Held: 15 numbers with two names, 10 p67 rows with a missing symbol, p64 / p65 (cables, linkage) layouts.
+  - **Dexter V1-24**: pp 130-193 and pp 259-322 were already supplied documents (27 Nov) though the register said new. New reader adds
+    LH / RH and attribute-only tables: 22 new Dexter parts (actuators D099- / D068-, BrakeRite K68-001-00, HDSS hanger kits HAP-) as
+    rows n 500+ of document 1dbbed82; 32 evidence rows each for c648ce65 (pp 130-193) and new document 1727da7b (pp 194-258). The
+    supplement drops were re-queued under their old names after checking raw.githubusercontent.com served the new bytes. pp 323-387
+    and 452-516: no Dexter-headed tables (held: per-row maker support).
+  - **Copy protection**: HRB Heinemann sections 10, 11 and 13 forbid copying (owner password) -> skipped, not read. **Section 12 (2
+    splits) HELD - HUMAN DECISION**: the splits carry no protection but have stripped metadata; the sister sections are protected, so the
+    original Section 12 most likely was too and reading the split would go round the restriction. Larry to confirm / supply an
+    unrestricted original.
+  - Held with content reasons after the 8 Dec blanket release (the old tier wording is no longer a reason, the content rules are):
+    Coleman section Q (remaining numbers: two names / malformed / multi-line), Trailer Enterprises section B and C (no maker per row,
+    fitment charts), Multiroue (own refs only), Mecanorem (own refs in free text boxes; p26 AL-KO / Kober kit N° columns unlabelled),
+    Schuhknecht (AL-KO numbers printed SPACED "122 12 85" - same open question as Trigano's dotted AL-KO numbers; some cable lengths
+    differ from AL-KO's list), KAMA Alde list (only "KAMA Nr" OA / * codes: 62 of 109 equal an Alde part without prefix and dash -
+    HUMAN DECISION: a Kama code rule like the Thetford dash rule?), NPS horse-trailer lining sheet (Knott brake TYPE 20-2425/1 =
+    fitment), Maypole Leisure & Automotive 2019 (2 splits: no cross-reference tables; product tiles).
+  - **PowerMax product cross-reference 2026 (C091)**: image-only (Canva), OCR needed. Valuable: PowerMax converters vs WFCO / IOTA /
+    Progressive Dynamics / Parallax / Todd, water pumps vs Shurflo / Seaflo / Valterra. Quick tesseract passes disagree (IQ4 / 1Q4,
+    S / 5); next run: an OCR reader like dometic_ocr_number_matrix.py with per-cell image checks; "A / B" cells stay held.
+  - AL-KO ETIs: 811274 / 811245 done with alko_eti_sheet.py unchanged (1 new: 1350804); 811298 held (pass B finds no table);
+    807113 held (4-page English layout).
+  - Mistake caught and fixed in the same run: a register doc_sha256 was first written from a 16-character prefix padded by hand;
+    always paste the full `sha256sum` output.
+  - Still `new`: priority 20 - al-ko bpw (24 ETIs, alko_eti_parts_list.py), al-ko ETIs (14), truma (7), thetford (7), knott (3) ...
