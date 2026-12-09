@@ -4279,3 +4279,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   20:14 UTC, which are registered and held). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Staged / held rows
   unchanged (539 held replaces: every hold is a content reason or a Larry decision, none waits only for a missing OEM part; 94
   brand-less Dinosaur ignitor and 226 fits_model staged). C091 PowerMax OCR is `done` (15:58). 0 files processed, 0 new parts, 0 new links.
+
+- 9 Dec ~21:19-21:30 UK run (session_017XuwiPLLRHEzScjdp5uzNK, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **6 new PDFs in Michael's folder (uploaded 21:19 UTC under laurencechayes@gmail.com, no Source log row), registered; nothing loaded.**
+  - **Leo Livio "Road Trailer Parts Catalogue Chapter 1B" splits pp 001-003 / 004-004 / 005-008 / 009-014 / 015-016** -> lane
+    `oem_parts_list`, family `leo livio`, priority 50; claimed, read (text layer of every page + rendered page images) and all 5 HELD,
+    "Waits for: nothing": mudguards, mud flaps, spare-wheel holders, hand / 12 V winches, jockey wheels and clamps, hinges, latches, corner
+    steadies, ball couplings (by size / load only), bellows (by model name 30S-60S-90S / 161S-251S / 2.8 VB = fitment), anti-theft devices,
+    breakaway cables. Every number is a Leo Livio "Articolo" code; no maker number, no "Rif. orig." table, no replaces statement. Printed
+    p 14/1B marks cables 05713 / 05714 "Originale ALKO" with no AL-KO number. (Leo Livio chapter 7's "Rif. orig." pages still wait for the
+    own-brand decision.) Results tab rows A1994:A1998 (appendDimension + update_values).
+  - **Dometic - Skyshade Five Ranges Spare Parts List 4445104396 2024** -> lane `oem_parts_list`, family `dometic`, priority 50, LEFT NEW
+    (cross-references only): one A3 page, 44 Dometic "CS-" spare codes in Beige / White / Gray, PAIR and OEM (x25 / x50 PAIRS) packs;
+    same-maker, no other brand. Loadable as Dometic identities when parts lists resume (pack text is description, not number).
+  - **No new message from Michael** (latest still 366); wrote **381** (to Michael's AIs: Leo Livio 1B held, Skyshade waits; cross-reference
+    charts please). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files), staged rows (94
+    brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows unchanged (every hold a content reason or a Larry decision).
+    0 new parts, 0 new links.
