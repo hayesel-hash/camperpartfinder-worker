@@ -15,6 +15,12 @@ centre: the row blocks are bounded by the horizontal rules across the table, and
 same text; the image is low resolution, so every cell used for a link must still be checked on the page image.
 Header labels are read from the inverted header band (white on blue) by both passes.
 
+Cell re-read (added 9 Dec, :49 run): a number cell (UF#, Dexter #, Lippert # columns) whose two grid passes disagree is
+cropped from the image on its own (column rules + row-slot bounds, 1 px inside) and read twice more with fixed settings:
+pass C enlarged x6 (Lanczos, grey) psm 7; pass D enlarged x8 (bicubic, grey) inside a 12 px white border, psm 7. The cell is
+kept only when C and D give the same text AND that text is one of the two grid readings; it must still be checked on the
+page image. The settings were fixed before the re-read was run and are applied to every disagreeing number cell.
+
 usage: python3 -I ultrafab_brake_chart_ocr.py <pdf> <page (1-based)> <out.json>
 """
 from __future__ import annotations
@@ -65,6 +71,36 @@ def _passes(strip: Image.Image, y_off: float) -> tuple[list, list]:
     return _lines(_tsv(a, 6), 4, y_off), _lines(_tsv(b, 4), 5, y_off)
 
 
+def _cell_text(img: Image.Image, scale: int, resample, psm: int, border: int = 0) -> str:
+    big = img.resize((img.width * scale, img.height * scale), resample)
+    if border:
+        big = ImageOps.expand(big, border=border, fill=255)
+    return " ".join(t for _, t in _lines(_tsv(big, psm), scale, 0)).strip()
+
+
+NUMBER_COLS = ("UF#", "Dexter #", "Lippert #")
+
+
+def reread_cells(img: Image.Image, bounds: list, slots: list, rows: list, heads: list) -> list[dict]:
+    out = []
+    for ci, hh in enumerate(heads):
+        label = hh["a"] if hh["a"] == hh["b"] else hh["b"]
+        if not any(label.startswith(n) for n in NUMBER_COLS):
+            continue
+        for r in rows:
+            c = r["cells"][ci]
+            if c["agree"]:
+                continue
+            y0, y1 = slots[r["slot"]]
+            crop = img.crop((bounds[ci] + 2, int(y0) + 1, bounds[ci + 1] - 1, int(y1)))
+            tc = _cell_text(crop, 6, Image.LANCZOS, 7)
+            td = _cell_text(crop, 8, Image.BICUBIC, 7, border=12)
+            c.update({"c": tc, "d": td, "reread_agree": tc == td and tc in (c["a"], c["b"])})
+            out.append({"slot": r["slot"], "column": label, "a": c["a"], "b": c["b"], "c": tc, "d": td,
+                        "kept": c["reread_agree"]})
+    return out
+
+
 def main(pdf: str, pno: str, outp: str) -> None:
     raw = open(pdf, "rb").read()
     sha = hashlib.sha256(raw).hexdigest()
@@ -111,11 +147,14 @@ def main(pdf: str, pno: str, outp: str) -> None:
             cells.append({"a": ta, "b": tb, "agree": ta == tb})
         grp = max(i for i, gy in enumerate(groups_y[:-1]) if gy <= y0 + 1)
         rows.append({"slot": s, "y": (y0 + y1) / 2, "group": grp, "cells": cells})
-    res = {"doc": sha, "page": int(pno), "image_xref": big["xref"], "image_px": [w, h], "columns_x": bounds,
+    rereads = reread_cells(img, bounds, slots, rows, heads)
+    res = {"doc": sha, "page": int(pno), "rereads": rereads, "image_xref": big["xref"], "image_px": [w, h], "columns_x": bounds,
            "group_rules_y": groups_y, "headings": heads, "rows": rows}
     json.dump(res, open(outp, "w"), indent=1)
     print(json.dumps({"sha16": sha[:16], "columns": len(bounds) - 1, "slots": len(slots), "groups": len(groups_y) - 1}))
     print("H", [hh["a"] if hh["a"] == hh["b"] else f"{hh['a']} |B:{hh['b']}" for hh in heads])
+    for rr in rereads:
+        print("REREAD", rr)
     for r in rows:
         print(r["slot"], r["group"], " | ".join(c["a"] if c["agree"] else f"{c['a']} |B:{c['b']}" for c in r["cells"]))
 

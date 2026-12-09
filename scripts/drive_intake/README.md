@@ -4180,3 +4180,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     the damper pages pdf 27 / 29 have a "Marca" column with AL-KO / Knott-Avonride identities next to ACCQ own-brand rows, no
     replaces wording), Pennine Leisure Supplies Product Catalogue 2026 pp 001-070 (PLS stock codes, no cross-references).
   - 0 new parts, 0 new links.
+
+- 9 Dec ~16:49-17:15 UK run (session_017XuwiPL1KgxHJGrH8jrSTP, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** (only the Source log
+  and Michael's Live Activity Log changed). No `new` aftermarket_xref file or Michael CSV; every held xref file and Michael CSV re-checked -
+  all still wait on Larry, a better copy or a page naming the maker, except the Ultra-Fab OCR rows below. **1 file worked (Ultra-Fab, held
+  -> new -> held with p50 complete). 3 new cross-maker links, 1 new part (Ultra-Fab 48-979225); all 3 OEM brake assemblies (Lippert
+  122451, Lippert 298279, Dexter K23-447-00) gained their first alternative.** Results tab row A1973.
+  - **`ultrafab_brake_chart_ocr.py` reader extension `reread_cells`**: a number cell (UF# / Dexter # / Lippert #) whose two grid passes
+    disagree is cropped on its own and read twice more with settings fixed in advance (C: x6 Lanczos psm 7; D: x8 bicubic + 12 px white
+    border psm 7); kept only when C = D and the text equals one of the grid readings, then checked on the page image. All 3 disagreeing
+    cells were kept (48-979225 vs 48979225; 122451 vs 122454; 298279 vs 2298279) and image-checked at x3; re-staged and published with
+    `publish_aftermarket_pdf_v2` (qualifiers.reading records the re-read). Lippert 122451 / 298279 moved external_equipment ->
+    running_gear (audit `category_correction`). The 7-digit self-adjusting Lippert cells published earlier (1222583, 1224503, 1222593,
+    1224513) were re-checked on the image: printed that way. The same idea does NOT cover cells where both grid passes agree on a misread
+    (PowerMax 2026 "SES6FR" vs image SE96FR stays held).
+  - **Item (d) scan of the unscanned distributor splits** (not claimed, left `new`, notes added): Valeryd Product Catalogue 2026 (4 splits:
+    own Art. no. with a "Fits" column = maker + brake / axle / coupling MODEL IDs, fitment only), Accesorios Quart pp 086-340 (Quart stock
+    codes; pp 256-340 "Marca" tables are maker-labelled identity rows), Pennine Leisure Supplies pp 071-180 (PLS stock codes; "Replacement"
+    only in product names). No statement that one maker's part replaces another's in any of them.
+  - Held staged rows re-checked against the settled decisions: the only "A or B" cells left are Grote heavy-truck lighting (out of scope,
+    decision (d)); Dometic swap-guide Thetford models ("N4100E+", "N90 1P") and the Thetford conversion chart still wait on the format
+    decision; nothing staged waits only for a missing part (item (e)).
