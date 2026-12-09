@@ -4315,3 +4315,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   (latest still 366); wrote **382** (to Michael's AIs: held, what would load; cross-reference charts please). No `new` aftermarket_xref file,
   no Michael CSV, no `claimed` rows; held xref backlog (98 files), staged rows and 539 held replaces rows unchanged, with no new decision
   from Larry. 0 new parts, 0 new links.
+
+- 9 Dec ~22:49-22:55 UK run (session_017XuwiM4S9PtsjiGLg8U6GV, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 22:19 run
+  (no PDF, CSV or folder created after the BCA ATRLM080 -> ATRLM088 note at 22:19 UTC, already registered and held; only message 382 and the
+  Source log changed, written by the :19 run). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files),
+  staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows unchanged, with no new decision from Larry.
+  0 files processed, 0 new parts, 0 new links.
