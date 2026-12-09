@@ -4065,8 +4065,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 9 Dec ~14:49-15:25 UK run (session_017XuwiNHrKEmuLYbPW7x6Ac, :49): **nothing new in Drive** (only message 376, the Source log and Michael's
   Live Activity Log / TextBookFinder files changed). No `new` file was below priority 50, so this run took the priority-50 families with
   cross-maker potential first. **12 files claimed: 6 done (incl. Michael's AP Products CSV), 4 held, 1 skipped, 2 released to `new`.
-  62 new AP Products -> Suspa replacement links; 1,086 new parts (AP Products 62, Suspa 62, Optronics 148, Isabella 161, Flair-It 491 +
-  the 62 Suspa OEM parts counted above), 74 existing Optronics parts evidenced from Optronics' own catalogue.** Drop key
+  62 new AP Products -> Suspa replacement links; 924 new parts (AP Products 62, Suspa 62, Optronics 148, Isabella 161, Flair-It 491),
+  74 existing Optronics parts evidenced from Optronics' own catalogue.** Drop key
   `drops-2026-12-09-intake-nhrk-dh` (DH-agreed, encrypted locally); drops 57f4eef7713b9ebb (Optronics), df33acef471889f4 (Isabella),
   20ee0718a95fab52 (Flair-It Part 05). Results tab rows A1947:A1952 (appended with range `A1940`; the grid ended at row 1946, so
   `update_values` past it fails).
