@@ -4296,3 +4296,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     charts please). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files), staged rows (94
     brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows unchanged (every hold a content reason or a Larry decision).
     0 new parts, 0 new links.
+
+- 9 Dec ~21:49-21:55 UK run (session_017XuwiLNXqSwY9LtNBrLXG, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 21:19 run
+  (no PDF, CSV or folder created after the 6 Michael-folder PDFs at 21:19 UTC, all registered: 5 Leo Livio 1B splits held, Dometic Skyshade
+  list left new; only message 381, the Source log and Michael's Live Activity Log changed). No `new` aftermarket_xref file, no Michael CSV,
+  no `claimed` rows. Held xref backlog (98 files), staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows
+  unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
