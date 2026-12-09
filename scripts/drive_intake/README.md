@@ -3933,8 +3933,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
 - 9 Dec ~12:49-13:30 UK run (session_017XuwiPQhMBCxPzmdjWQgD3, :49): **nothing new in Drive** (only the Source log, message 374 and Michael's Live
   Activity Log changed; a "TextBookFinder" folder Michael created at 11:38 UTC is another project, not registered). The :19 run (KNwp) was working
   the single AL-KO ETIs, so this run took the other priority-50 families from Michael's folder: **22 files claimed + 3 held Hofstad files re-read:
-  14 done (5 of them covered duplicates), 8 held; 99 new parts (Bergstrom 32, Enduro 25, Aspöck 10, AL-KO 5, Knott 3, Winterhoff 1, REMIS 1),
-  ~480 existing evidenced; 0 cross-maker links** (makers' own numbers / distributor-printed maker numbers only). Drop key
+  14 done (5 of them covered duplicates), 8 held; 77 new parts (Bergstrom 32, Enduro 25, Aspöck 10, AL-KO 5, Knott 3, Winterhoff 1, REMIS 1),
+  ~430 existing evidenced; 0 cross-maker links** (makers' own numbers / distributor-printed maker numbers only). Drop key
   `drops-2026-12-09-intake-pqhm-dh`; Results tab rows A1843:A1863.
   - **Duplicates (check bytes against done rows first)**: "Trailblazer RV dealer catalogue - Section K ... year unknown" and "... Water Heaters and
     Appliances pp 309-321" are byte-identical to the Section K / Major Appliances PDFs read on 8 Dec; **"RV Products - Hardware 4" is mis-titled - it
