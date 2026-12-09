@@ -3672,7 +3672,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     8 Dec "find_tables finds no table"); `_two_pos_guard` holds a row whose ruled Pos cell holds two Pos numbers (Pos 20 "Nachstellschraube (nur mit
     Pos 21)" + Pos 21 21873708). Output unchanged on the 20 other sheets read this run; tests pass.
   - Look-alikes held (not created): 123889 / 123890 "Bremsbackenset" on 811166 / 811168 - each sheet's own ACHTUNG note names the Bremsbacken-Set
-    1213889 / 1213890; **123890 already exists as an AL-KO part, created 8 Dec from sister sheet 811169 (same print) - review / withdraw**;
+    1213889 / 1213890; **123890 already exists as an AL-KO part, created 8 Dec from sister sheet 811169 (same Pos 4 print; 811169's own note names
+    Bremsbacken-Set 1213888) - printed on two sheets, so it may be an old number or a copied misprint: left in place, flagged for review**;
     701261 "Kegelrollenlager 32007X" on 811168 (811166 / 811167 / 811169 print 700261). 811309 confirms 578825 = 140x5/M14x1,5 and 569775 =
     140x5/M12x1,5 (569775 held: the right half of Pos 10 prints only "bis 750 kg - 140x5/M12x1,5"). 811060 = the copy loaded 7 Dec (same hash).
     811408 / 811409 print spaced numbers ("690 751", "218 737 00 03") - only one row each is read.
@@ -3685,6 +3686,8 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Lider references only, the "Référence AL-KO" column holds axle types).
   - **Keystone advisory 21-214 held - HUMAN DECISION NEEDED**: an RV builder's list of approved replacement regulators for the recalled Winn-Tec
     6020 (~11 links). The only third-party tier publishes as "Distributor-stated"; Larry to say whether builder recall advisories go there.
+  - **578825 clean-up done** (asked by the :49 run): evidence 9ccd9463 from the ETI 811310 misprint withdrawn (identity_evidence and evidence row
+    deleted in one statement, audit event `identity_evidence_withdrawn`), supplied row set to held. The delete ran without a confirmation stop.
   - Dexter V1-24 pp 130-193 opened for the short-form seal rule: seals are printed by short form only (10-19, 10-36, 10-10, 10-63, 10-51,
     10-56 ... with branch REF #), never with 010-0NN-00, so it does not unlock the held National / Timken rows (both forms appear only for
     CP-3 cotter pin (019-040-00) and RP-200 plug (046-220-00)). Released back to new.
