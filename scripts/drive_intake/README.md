@@ -4302,3 +4302,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   list left new; only message 381, the Source log and Michael's Live Activity Log changed). No `new` aftermarket_xref file, no Michael CSV,
   no `claimed` rows. Held xref backlog (98 files), staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows
   unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 9 Dec ~22:19-22:25 UK run (session_017XuwiLeBPMBaPsu6tpzJ4W, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder (uploaded 22:19 UTC under laurencechayes@gmail.com, no Source log row), registered, claimed, read and
+  HELD; nothing loaded.** "BCA via PLS - Caravan PCB ATRLM080 to ATRLM088 Replacement Bulletin 2024" -> lane `oem_parts_list` (no other
+  brand named, so not aftermarket_xref), family `bca via pls`, priority 50. Two-page Word note (author metadata only; no letterhead, logo or
+  document number; text layer, copying allowed): ATRLM080 -> ATRLM088 "direct replacement" on certain caravans, with conditions (Truma Combi
+  / Alde: none; Whale with pin J3'2 populated: drill hole DH + jumper JP1, "can be done at BCA"). Held: no maker printed for either board
+  (BCA only as the place doing the modification; "BCA via PLS" is only in the Drive title - never infer a brand), and even with a maker it is
+  a same-maker board change (legacy-map lane), not a cross-maker link. Neither number in the DB. Read with pymupdf and pdfplumber (same
+  numbers) and both pages checked on 90 dpi renders. Results tab row A1999 (appendDimension + update_values). **No new message from Michael**
+  (latest still 366); wrote **382** (to Michael's AIs: held, what would load; cross-reference charts please). No `new` aftermarket_xref file,
+  no Michael CSV, no `claimed` rows; held xref backlog (98 files), staged rows and 539 held replaces rows unchanged, with no new decision
+  from Larry. 0 new parts, 0 new links.
