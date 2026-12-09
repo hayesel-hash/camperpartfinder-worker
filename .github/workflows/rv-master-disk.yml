@@ -1,6 +1,9 @@
 name: RV master catalogue disk worker
 on:
   workflow_dispatch:
+  # Runs on its own (Larry, 8 Dec 2026: automate ingestion). Public repo, so Actions minutes are free.
+  schedule:
+    - cron: "7,37 * * * *"
 permissions:
   contents: read
   id-token: write
@@ -56,12 +59,56 @@ jobs:
       - name: Regression-test runner allocation circuit breaker
         run: python3 -m unittest -q test_runner_circuit_breaker
       - name: Process catalogue queue
+        id: process
         env:
           RV_WORKER: ${{ matrix.worker }}
         run: |
+          set -o pipefail
           case "$RV_WORKER" in
             discover) python3 scripts/rv_master_disk.py --discovery-only ;;
-            acquire) python3 scripts/rv_master_disk.py --manifest-only ;;
-            extract-*) python3 scripts/rv_master_disk.py --batch-only ;;
+            acquire) python3 scripts/rv_master_disk.py --manifest-only | tee "$RUNNER_TEMP/worker.log" ;;
+            extract-*) python3 scripts/rv_master_disk.py --batch-only | tee "$RUNNER_TEMP/worker.log" ;;
             *) exit 1 ;;
           esac
+          if grep -qE '"mode": "(batch|manifest)", "outcome"' "$RUNNER_TEMP/worker.log" 2>/dev/null; then
+            echo "worked" > "$RUNNER_TEMP/worked.txt"
+            echo "worked=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Record that this worker handled work
+        # hashFiles() only sees the workspace, so it never matched a file in runner.temp.
+        if: steps.process.outputs.worked == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: worked-${{ matrix.worker }}
+          path: ${{ runner.temp }}/worked.txt
+          retention-days: 1
+  # GitHub's own schedule fires this repo's crons only every few hours, so a successful
+  # matrix that still found work launches the next one itself. It stops when the extract
+  # workers find nothing to do, or when any worker fails (the capacity dispatcher's
+  # circuit breaker then decides). Larry, 8 Dec 2026: automate ingestion.
+  relaunch:
+    needs: ingest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Launch the next matrix if this one processed batches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # Job logs are not readable with the run token (the 22:00 run counted 0 although the
+          # acquire worker readied 7 catalogues), so each worker that handled work uploads a
+          # tiny "worked-<worker>" artifact instead.
+          worked="$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?per_page=50" --jq '[.artifacts[] | select(.name | startswith("worked-"))] | length')"
+          echo "Workers that handled batches or manifests in this run: $worked"
+          if [ "$worked" -gt 0 ]; then
+            gh workflow run rv-master-disk.yml --repo "$REPO" --ref main
+            echo "Next matrix dispatched"
+          else
+            echo "Queue empty; waiting for the scheduled run"
+          fi

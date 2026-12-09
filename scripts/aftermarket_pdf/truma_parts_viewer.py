@@ -5,7 +5,8 @@ the top of the next).
 
 Pass A: text-line order (Pos line, optional prefix line, "<suffix>  <description>" line, information lines until the
 next Pos). Pass B: row bands from the horizontal rules and column edges from the vertical rules (pymupdf drawings),
-word boxes assigned to cells. Placeholder number 00000-00001 ("not available") is skipped and counted. The
+word boxes assigned to cells. Placeholder numbers 00000-0000N ("not available", "is no longer required") are skipped
+and counted. Page furniture (Page / "pagina N van M", "Truma/<SECTION>/..." breadcrumb, http(s) URL, date) is ignored. The
 Information cell is kept in brackets after the description ("Exchange Control unit SR (when returning ...)").
 Only rows on which both passes agree are kept.
 
@@ -17,7 +18,7 @@ import pymupdf
 POS = re.compile(r"^\d{2}[a-z]?$")
 PRE = re.compile(r"^\d{5}-$")
 SUF = re.compile(r"^(\d{3,5})\s+(.*)$")
-PLACEHOLDER = "00000-00001"
+PLACEHOLDER = re.compile(r"^00000-\d{5}$")  # 00000-00001 "not available", 00000-00004 "is no longer required"
 
 
 def norm(t):
@@ -33,8 +34,11 @@ def pass_a(doc):
     rows, carry = [], None
     for pno, page in enumerate(doc, 1):
         L = [l.rstrip() for l in page.get_text().splitlines()]
-        L = [l for l in L if l.strip() and not l.startswith("Page ") and "Truma/MANOEUVRING" not in l
-             and not l.startswith("http://") and not re.match(r"^\d{1,2}-\d{1,2}-\d{4}$", l.strip())]
+        # page furniture: "Page 1 of 3" / Dutch "pagina 1 van 3", the breadcrumb "Truma/<SECTION>/...", the viewer URL
+        # (http or https) and the print date
+        L = [l for l in L if l.strip() and not l.startswith("Page ") and not re.match(r"^pagina \d+ van \d+\s*$", l.strip())
+             and not l.startswith("Truma/") and not re.match(r"^https?://", l.strip())
+             and not re.match(r"^\d{1,2}-\d{1,2}-\d{4}$", l.strip())]
         k = 0
         cur = None
         while k < len(L):
@@ -143,7 +147,7 @@ def main(pdf, outp, section):
     seen, lines, placeholders, dup = {}, [], [], []
     n_on_page = {}
     for pg, pos, num, desc in keep:
-        if num == PLACEHOLDER:
+        if PLACEHOLDER.match(num):
             placeholders.append({"page": pg, "pos": pos, "text": desc}); continue
         if num in seen:
             if seen[num] != desc:

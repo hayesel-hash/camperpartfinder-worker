@@ -182,6 +182,8 @@ def pass_b(pl_page, page_no):
         if c is None:
             return False
         c = tuple(c) if isinstance(c, (list, tuple)) else (c,)
+        if not all(isinstance(v, (int, float)) for v in c):  # pattern / separation colour names (2021 catalogue): not white
+            return False
         return all(abs(v - 1) < 0.02 for v in c) and len(c) in (1, 3) or (len(c) == 4 and all(abs(v) < 0.02 for v in c))
 
     # group words into lines by baseline (bottom within 1.2) and x-adjacency (gap < 6)

@@ -4,12 +4,14 @@ Part no. | Description | Beschreibung | Description | Descrizione | Beskrivning"
 Teile zum Heizgerät / ...") sit on the drawing page before the table.
 
 Pass A: text-line order: Pos line, one glyph line per marked version (blank cells write nothing), the part number,
-then the English description line. Pass B: word boxes: number under "Part no.", English words between the first
+then the English description line(s): lines that follow and start inside the English column (x0 of the dict line
+between the "Description" and "Beschreibung" header lines) are its wrapped continuation. Pass B: word boxes: number under "Part no.", English words between the first
 "Description" header and "Beschreibung" whose centre lies in the row band (half-way to the neighbouring rows; cells are
 vertically centred), glyphs on the number's line mapped to the nearest rotated version header.
 A row is kept only when both passes give the same Pos, number, English description and number of marks. The versions
 marked (from pass B, checked against the header names read in pass A) are appended as " [models: ...]" when not all
-are marked. Section = English part of the last chapter heading.
+are marked. Section = English part of the nearest chapter heading above the row (on this or an earlier page;
+headings below the last row of a table page are footnotes and ignored).
 Output: supplied-documents JSON (rows page|n|number|description|section).
 usage: python3 -I webasto_spare_parts_list.py <pdf> <out.json>"""
 import hashlib, json, re, sys
@@ -37,12 +39,41 @@ def header_a(L):
     return k, names
 
 
+def text_lines(page):
+    """text lines in get_text() order with the x0 and y0 of each line (dict layer)"""
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        for ln in b.get("lines", []):
+            t = norm("".join(s["text"] for s in ln["spans"]))
+            if t:
+                out.append((t, ln["bbox"][0], ln["bbox"][1]))
+    if not out:  # a page without a dict layer (test fixtures of word boxes): plain lines, positions unknown
+        out = [(norm(l), None, None) for l in page.get_text().splitlines() if norm(l)]
+    return out
+
+
+def headings(page):
+    """chapter headings on the page as (y0, English name), from the dict text lines"""
+    TL = text_lines(page)
+    txt, starts, o = "", [], 0
+    for t, x, y in TL:
+        starts.append(len(txt)); txt += t + "\n"
+    out = []
+    for m in CHAPTER.finditer(txt):
+        i = max(k for k, st in enumerate(starts) if st <= m.start(2))
+        out.append((TL[i][2], norm(m.group(2))))
+    return out
+
+
 def pass_a(page):
-    L = [norm(l) for l in page.get_text().splitlines()]
-    L = [l for l in L if l]
+    TL = text_lines(page)
+    L = [t for t, x, y in TL]
     k, names = header_a(L)
     if k is None:
         return [], names
+    # English column: from the first "Description" header line to the "Beschreibung" header line (x0 of the lines)
+    en_x = next((x for t, x, y in TL if t == "Description"), None)
+    de_x = next((x for t, x, y in TL if t == "Beschreibung"), None)
     rows = []
     while k < len(L):
         if POS.match(L[k]):
@@ -50,7 +81,12 @@ def pass_a(page):
             while j < len(L) and L[j] == GLYPH:
                 marks += 1; j += 1
             if j + 1 < len(L) and NUM.match(L[j]):
-                rows.append((L[k], L[j], L[j + 1], marks)); k = j + 2; continue
+                en, e = [L[j + 1]], j + 2
+                # wrapped English text: further lines that start inside the English column
+                while (en_x is not None and de_x is not None and e < len(L) and en_x - 3 <= TL[e][1] < de_x - 3
+                       and not NUM.match(L[e])):
+                    en.append(L[e]); e += 1
+                rows.append((L[k], L[j], norm(" ".join(en)), marks)); k = e; continue
         k += 1
     return rows, names
 
@@ -94,7 +130,7 @@ def pass_b(page):
                     key=lambda w: (round(w[3]), w[0]))
         g = [w for w in W if w[4] == GLYPH and abs((w[1] + w[3]) / 2 - y) < 3 and pos_h[2] < w[0] < part_h[0]]
         marked = sorted({min(range(len(cxs)), key=lambda i: abs(cxs[i] - (w[0] + w[2]) / 2)) for w in g})
-        rows.append(((pos[0] if pos else "?"), n[4], norm(" ".join(w[4] for w in en)), len(g), tuple(marked)))
+        rows.append(((pos[0] if pos else "?"), n[4], norm(" ".join(w[4] for w in en)), len(g), tuple(marked), n[1]))
     return rows, names
 
 
@@ -105,28 +141,36 @@ def main(pdf, outp):
         raise SystemExit("copy/extraction not permitted by the PDF's owner password: not read")
     rows, diffs, sections, unread, chapter = [], [], {}, [], ""
     for i, p in enumerate(d):
-        for m in CHAPTER.finditer(p.get_text()):
-            chapter = norm(m.group(2))
+        hs = headings(p)
         a, names_a = pass_a(p)
         b, names_b = pass_b(p)
         if not a and not b:
+            for y, h in hs:
+                chapter = h
             continue
+        # a heading applies to the rows below it; one below the last row is a footnote ("1 The coloured parts differ ...")
+        last_y = max(r[5] for r in b) if b else 1e9
+        hs = sorted((y, h) for y, h in hs if y < last_y)
+        carried = chapter
         if names_a != names_b:
             diffs.append({"page": i + 1, "names_a": names_a, "names_b": names_b}); continue
-        bk = {(r[0], r[1], r[2], r[3]): r[4] for r in b}
+        bk = {(r[0], r[1], r[2], r[3]): (r[4], r[5]) for r in b}
         good = [r for r in a if r in bk]
         if len(good) != len(a) or len(good) != len(b):
             diffs.append({"page": i + 1, "only_a": [r for r in a if r not in bk][:4],
                           "only_b": [r[:4] for r in b if r[:4] not in set(a)][:4]})
         kept = {r[1] for r in good}
         unread += [{"page": i + 1, "number": r[1]} for r in b if r[1] not in kept]
-        if chapter not in sections.values():
-            sections[str(len(sections) + 1)] = chapter
-        code = next(k for k, v in sections.items() if v == chapter)
         for n, r in enumerate(good, 1):
-            marked = bk[r]
+            marked, ry = bk[r]
+            chapter = next((h for y, h in reversed(hs) if y < ry), carried)
+            if chapter not in sections.values():
+                sections[str(len(sections) + 1)] = chapter
+            code = next(k for k, v in sections.items() if v == chapter)
             mods = "" if len(marked) == len(names_b) else " [models: " + ", ".join(names_b[x] for x in marked) + "]"
             rows.append((i + 1, n, r[1], r[2] + mods, code))
+        for y, h in hs:
+            chapter = h
     seen, lines = set(), []
     for pg, n, num, desc, code in rows:
         if num in seen:

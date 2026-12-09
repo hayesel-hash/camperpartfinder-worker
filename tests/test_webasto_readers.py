@@ -20,7 +20,7 @@ class FakePage:
         if kind == "words":
             return [tuple(w) for w in self.p["words"]]
         if kind == "dict":
-            return self.p["dict"]
+            return self.p.get("dict", {"blocks": []})  # fixtures saved before 8 Dec have no dict layer
         return self.p.get("text", "")
 
 

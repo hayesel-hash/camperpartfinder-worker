@@ -8,8 +8,10 @@ layouts (argument 3):
   alde_sv       Alde Swedish one-page "Reservdelar till Alde Compact 3030" sheet (InDesign 2023): a description
                 (optionally "<callout>.") followed by "Art. nr. NNNNNNN" / "Art.nr. NNNNNNN".
   pls_table     PLS spare-parts table (Word 2025): Picture No | PLS Part No | Dometic Part No[/Number] | Description.  Only the
-                column headed with the maker's name ("Dometic Part No") is read as a part number (distributor-catalogue
-                rule); the PLS column is the seller's own code and is never a part.  "S/O" cells are not numbers.
+                column headed with the maker's name ("Dometic Part No", "MPK Part Number") is read as a part number
+                (distributor-catalogue rule); the PLS column is the seller's own code and is never a part.  "S/O" cells
+                are not numbers.  A cell holding several maker numbers ("280.22B / 320.22B / 400.21B") is not read (held).
+                A page with no header that directly follows a table page continues that table (Heki 4 Plus p5).
 
 Pass A: pymupdf text lines in reading order.  Pass B: pdfplumber words placed by x position under the header words.
 Rows are kept only when both passes give the same number and description.
@@ -29,22 +31,23 @@ def clean(s):
 
 
 # ---------------------------------------------------------------- seitz_dok_de
-POS = re.compile(r"^\d{2}$")
-BG = re.compile(r"^BG (\d{3,5})$")
+POS = re.compile(r"^\d{1,2}$")  # 1-digit Pos (SK3 DOK 1002) added 8 Dec 2026
+BG = re.compile(r"^BG ?(\d{3,5})$")  # "BG 2331" (2009 sheets) and "BG1118" (SK3 / SK4 2009 print)
+PACK = ("VEP", "VPE", "VE")  # pack-unit header: Mini-Heki S "VEP", SK3 "VPE", SkyView "VE"
 
 
 def seitz_a(page):
     lines = [clean(l) for l in page.get_text().splitlines()]
     lines = [l for l in lines if l]
-    try:
-        start = lines.index("VEP") + 1
-    except ValueError:
+    hdr = [i for i, l in enumerate(lines) if l in PACK and i > 0 and lines[i - 1] == "BG"]
+    if not hdr:
         return []
+    start = hdr[0] + 1
     rows, pos, desc = [], None, []
     for l in lines[start:]:
         if l.startswith("Bei Ersatzteilbestellungen"):
             break
-        m = re.match(r"^(\d{2})\s+(.*)$", l)
+        m = re.match(r"^(\d{1,2})\s+(.*)$", l)
         if POS.match(l):
             pos, desc = l, []
             continue
@@ -56,7 +59,7 @@ def seitz_a(page):
             rows.append((pos, "BG" + b.group(1), " ".join(desc)))
             desc = []
             continue
-        if re.match(r"^\d+ (Stck|Satz)\.?$", l):
+        if re.match(r"^\d+ ?(Stck|Satz|m)\.?$", l):
             continue
         desc.append(l)
     return rows
@@ -64,10 +67,11 @@ def seitz_a(page):
 
 def seitz_b(ppage):
     words = ppage.extract_words(keep_blank_chars=False, use_text_flow=False)
-    head = {w["text"]: w for w in words if w["text"] in ("Benennung", "BG", "VEP") and w["top"] < 200}
-    if len(head) < 3:
+    head = {w["text"]: w for w in words if w["text"] in ("Benennung", "BG") + PACK and w["top"] < 400}
+    pack = [k for k in PACK if k in head]
+    if not ("Benennung" in head and "BG" in head and pack):
         return []
-    bg_x, vep_x, top = head["BG"]["x0"] - 20, head["VEP"]["x0"] - 15, head["Benennung"]["bottom"]
+    bg_x, vep_x, top = head["BG"]["x0"] - 20, head[pack[0]]["x0"] - 15, head["Benennung"]["bottom"]
     body = [w for w in words if w["top"] > top + 1]
     lines = {}
     for w in body:
@@ -142,31 +146,53 @@ def alde_a_lines(lines):
 
 # ---------------------------------------------------------------- pls_table
 DOM = re.compile(r"^\d{10}$")
-PIC = re.compile(r"^\d{1,2}[A-Z]?$")  # picture numbers; Heki 3 Plus prints sub-items 9A / 9B / 13A
+PIC = re.compile(r"^\d{1,2}[A-Za-z]?$")  # picture numbers; Heki 3 Plus prints 9A / 9B / 13A, the MPK sheets 1a / 5a
 # the maker-number column header; the undated Mini Heki Plus sheet (30 Nov 2026) prints just "Dometic No"
 PLS_DOM_HEADERS = ("Dometic Part No", "Dometic Part Number", "Dometic No")
+# MPK rooflight sheets (PLS, July 2025): "MPK Part Number" (one line, or "MPK Part" / "Number"); MPK numbers as MPK prints
+# them in its own lists already in the database: 4903.52, 4801.11S, 290.52VB, 4750.22PW, 4903PW150, 8000.4
+PLS_MPK_HEADERS = ("MPK Part Number", "MPK Part")
+MPK = re.compile(r"^\d{3,4}(?:\.\d{1,2}[A-Z]{0,3}|[A-Z]{1,3}\d{1,3})$")
+PLS_CARRY = {}  # pass name -> (page index, maker regex[, column x]) of the last page that printed the table header
+
+
+def pls_maker(lines):
+    if any(h in lines for h in PLS_DOM_HEADERS):
+        return DOM
+    if any(h in lines for h in PLS_MPK_HEADERS):
+        return MPK
+    return None
 
 
 def pls_a(page):
     lines = [clean(l) for l in page.get_text().splitlines()]
     lines = [l for l in lines if l]
-    if not any(h in lines for h in PLS_DOM_HEADERS):
-        return []
-    i = lines.index("Description") + 1
+    num = pls_maker(lines)
+    if num is not None:
+        PLS_CARRY["a"] = (page.number, num)
+        i = lines.index("Description") + 1
+    else:
+        prev = PLS_CARRY.get("a")
+        if not prev or prev[0] != page.number - 1:
+            return []
+        num = prev[1]
+        i = next((k for k, l in enumerate(lines) if PIC.match(l)), len(lines))
+        PLS_CARRY["a"] = (page.number, num)
+    DOM_OR = num
     rows = []
     while i + 3 < len(lines) + 1:
         if not PIC.match(lines[i]):
             break
         pic, own, j = lines[i], lines[i + 1], i + 2
         both = own.split()
-        if len(both) == 2 and DOM.match(both[1]) and not DOM.match(both[0]):
+        if len(both) == 2 and DOM_OR.match(both[1]) and not DOM_OR.match(both[0]):
             own, dom = both  # seller code and Dometic number on one text line (Mini Heki Plus sheet, row 8)
         else:
             dom, j = lines[i + 2], i + 3
         desc = []
         while j < len(lines) and not PIC.match(lines[j]):
             desc.append(lines[j]); j += 1
-        if DOM.match(dom):
+        if DOM_OR.match(dom):
             rows.append((pic, dom, clean(" ".join(desc))))
         i = j
     return rows
@@ -176,13 +202,35 @@ def pls_b(ppage):
     """Rows = the bands between the table's horizontal hairline rects (Word cell borders), not text lines: a wrapped
     description is vertically centred in its cell, so its first line sits nearer the row above."""
     words = ppage.extract_words()
-    hdr = [w for w in words if w["text"] in ("Dometic", "Description", "PLS")]
-    if not any(w["text"] == "Dometic" for w in hdr):
-        return []
-    dom_x = min(w["x0"] for w in hdr if w["text"] == "Dometic") - 10
-    desc_x = min(w["x0"] for w in hdr if w["text"] == "Description") - 10
-    top = max(w["bottom"] for w in hdr)
-    rules = sorted({round(r["top"], 1) for r in ppage.rects if r["height"] < 2 and r["width"] > 3 and r["top"] > top - 2})
+    # header words = the words on the header row of the topmost "Description" (descriptions may say "MPK ...", and a
+    # two-line "MPK Part / Number" header cell is centred on that row)
+    descs = sorted([w for w in words if w["text"] == "Description"], key=lambda w: w["top"])
+    hdr = []
+    if descs:
+        yc = (descs[0]["top"] + descs[0]["bottom"]) / 2
+        # a two-line maker header ("MPK Part" / "Number", MPK 42 sheet) starts up to ~25 pt above the "Description" line
+        hdr = [w for w in words if -30 < (w["top"] + w["bottom"]) / 2 - yc < 10]
+    maker = next((m for m in ("Dometic", "MPK") if any(w["text"] == m for w in hdr)), None)
+    if maker:
+        num = DOM if maker == "Dometic" else MPK
+        dom_x = min(w["x0"] for w in hdr if w["text"] == maker) - 10
+        desc_x = min(w["x0"] for w in hdr if w["text"] == "Description") - 10
+        top = max(w["bottom"] for w in hdr)
+    else:
+        prev = PLS_CARRY.get("b")
+        if not prev or prev[0] != ppage.page_number - 1:
+            return []
+        num, dom_x, desc_x, top = prev[1], prev[2], prev[3], None
+    PLS_CARRY["b"] = (ppage.page_number, num, dom_x, desc_x)
+    if top is None:
+        # continuation page: the first row's top border was drawn on the page before, so its band starts at its first word
+        body = [w for w in words if w["text"].strip()]
+        if not body:
+            return []
+        top = min(w["top"] for w in body) - 1
+        rules = sorted({round(r["top"], 1) for r in ppage.rects if r["height"] < 2 and r["width"] > 3} | {round(top, 1)})
+    else:
+        rules = sorted({round(r["top"], 1) for r in ppage.rects if r["height"] < 2 and r["width"] > 3 and r["top"] > top - 2})
     bands = [(a, b) for a, b in zip(rules, rules[1:]) if b - a > 5]
     rows = []
     for a, b in bands:
@@ -190,7 +238,7 @@ def pls_b(ppage):
         pic = [w["text"] for w in ws if w["x1"] < dom_x - 80 and PIC.match(w["text"])]
         dom = clean(" ".join(w["text"] for w in ws if dom_x <= w["x0"] < desc_x))
         desc = clean(" ".join(w["text"] for w in ws if w["x0"] >= desc_x))
-        if len(pic) == 1 and DOM.match(dom):
+        if len(pic) == 1 and num.match(dom):
             rows.append((pic[0], dom, desc))
     return rows
 

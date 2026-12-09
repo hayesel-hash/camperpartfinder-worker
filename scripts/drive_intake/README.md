@@ -35,9 +35,33 @@ Folders watched (Drive folder ids):
   (attributed, kind `distributor_catalogue`); distributor stock numbers are never parts; a distributor's statement that one
   maker's part replaces another goes to the distributor-stated tier (`publish_distributor_pdf_v1`); parts whose only links are
   distributor-stated get site pages. Never hold a file "for the third-party tier decision": it has been made. Marine-only is out.
-- **Still waiting on Larry (keep held, do not re-ask every run):** Trigano Service "X" stock codes; Dometic 9-digit vs 10-digit
-  numbers; Thetford dashed colour suffixes (623026-07); Dexter short-form seal numbers; Apuljack "or" alternatives;
-  heavy-truck / commercial-vehicle scope. Copy-protected PDFs are never bypassed.
+- **Onan Green Label (8 Dec 18:45).** Load the Onan numbers in guide F-1061 as Onan identities (supplied lane, two agreeing
+  passes); strip the superscript service-interval letters by FONT SIZE (140-2105C -> 140-2105); hold any number whose letter
+  cannot be separated by font; generator models are description / fitment only. Done 8 Dec :49 run (`onan_green_label.py`).
+- **Dometic 9-digit numbers (8 Dec 18:45).** A 9-digit Dometic number is the same part as an existing 10-digit Dometic part ONLY
+  when exactly one 10-digit Dometic part in the database starts with those 9 digits AND its description names the same object
+  (any language): add the file as identity evidence to that part, printed form kept in the row text. Otherwise hold the row.
+  Never add or guess a 10th digit; never create a 9-digit part that duplicates a 10-digit one. (SeaLand's own 9-digit scheme,
+  loaded earlier, has no 10-digit counterparts.)
+- **Dexter short-form seals (8 Dec 18:45).** A Dexter short form (102, 10-51, 10063, P1019 ...) printed in a National, Timken or
+  other guide may be mapped to Dexter's full number (010-0NN-00) ONLY where a Dexter-published document (in the database or the
+  file being read) prints both forms for the same seal; record it as the mapping evidence. None known as of 8 Dec (Dexter's
+  2018 seal chart prints full numbers only).
+- **Grote combination cells (8 Dec 18:45, already applied).** "A + B" Fit & Function cells -> replaces_with_kit (first number =
+  replacement, the rest = kit parts); cells starting / ending with "+" / "&" or holding anything but clean numbers stay held.
+- **Thetford dashed numbers (decided 8 Dec 22:45).** A Thetford number printed with a dash by a distributor (Frankana 07331-68) is
+  the same part as an existing Thetford part ONLY when removing the dash gives exactly that part's number (0733168): add the file as
+  identity evidence to that part, printed form kept in the row text. No exact match -> keep held; never create a dashed duplicate.
+  Release the 130 Frankana rows held for this. (Colour suffixes such as 623026-07 are not covered: still held.)
+- **Trigano Service "X" references (decided 8 Dec 22:45): stock codes, never parts.** X + 6 digits (X814457) are Trigano's own stock
+  references, treated like a distributor's stock numbers. "X + a maker number" rows stay held; labelled maker columns (REF AL-KO)
+  load as usual.
+- **"Or" alternatives (decided 8 Dec 22:45).** A cell that says "A or B" (or "alternatively") loads each number as a separate
+  alternative with the same relation and qualifiers. Plain lists, combinations ("A + B", "A/B") and unlabelled several-number cells
+  stay held. Applies to the Apuljack "or" rows.
+- **Heavy-truck / commercial-vehicle lighting (decided 8 Dec 22:45): out of scope.** The ~3,200 bare truck-lighting pairs stay out.
+- **Still waiting on Larry (keep held, do not re-ask every run):** Thetford colour suffixes (623026-07); Fiamma trailing-dash and
+  Frankana other number formats. Copy-protected PDFs are never bypassed.
 
 ## Decisions from Larry, 27 Nov 2026 ~12:40 ("yes to all")
 - **Peterson / Grote truck-lighting interchanges are in scope.** Published 27 Nov ~13:00 as manufacturer-certified aftermarket
@@ -201,6 +225,31 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   version columns with square glyphs | Part no. | Description in 5 languages; Air Top Evo 40/55, Thermo Top Evo 4/5/5+).
   English description only; rows whose English text wraps are held (pass A reads one line). Source
   `webasto-spare-parts-lists-drive-supplied`.
+- `scripts/aftermarket_pdf/webasto_dbw_list.py` (8 Dec) — older Webasto five-language Distiller lists (DBW 2010/2012
+  Sensoric 70975E, DBW 2020/300/350 709 76C, BBW/DBW 46, Air Top 2000 S 70958G, Air Top 24/32 709 60D, Air Top 3500/5000
+  70946F): Pos | Stück | Bestell-Nr. | A/N | Benennung | Description over Désignation | Denominazione over Benämning |
+  Bemerkungen. Numbers printed in digit groups ("425 060", "157 06B", "13 007 44A") stored unspaced = Webasto's own form
+  (24 of them already in the DB unspaced under the same names); printed form kept "[printed 425 060]". German added
+  "[DE: ...]" when it has a digit or a second line (sizes / voltages / heater model the English omits); "DBW 2012.21"
+  remarks kept "[remark: ...]", "fig. 3" dropped; any other remark, a note in the row band ("ersetzbar durch Pos. 20",
+  "paarweise austauschen"), a Description cell of 3+ lines or another number holds the row. Group headings
+  ("Teile für Heizgerät / parts for heater / ...") = section, carried across pages. Pass A pymupdf words, pass B
+  pdfplumber words (German compared as a sorted word list without "•"). Test `tests/test_webasto_dbw_list.py`.
+  "Ersatz für / replacement for <old>" remarks (e.g. 13 007 44A for 359 939) are same-maker legacy-map v2 leads, held.
+- `scripts/aftermarket_pdf/webasto_bilingual_list.py` (8 Dec) — Webasto German / English InDesign CS5 lists (HL 90 70962F):
+  Pos | Stück (12V / 24V sub-columns) | Bestell-Nr. | Benennung | Description | Bemerkung. Cells are vertically centred:
+  bands run half-way to the neighbouring numbers. "[n]" remarks replaced by the footnote text; "[models: 24V]" when not
+  every version has a quantity; group labels printed across the columns ("Steckhülsengehäuse / Plug connector:")
+  prefixed to the English of the rows below. Held: notes across the table, remarks naming another item / Pos. or a
+  replacement ("Ersatz für / replacement for 348 45A" - legacy-map v2 lead), remarks cut by merged cells.
+- `webasto_spare_parts_list.py` extended 8 Dec: pass A reads dict lines with x0, so wrapped English cells are joined
+  (they were held before); section = nearest chapter heading ABOVE the row (headings later in the text stream but higher
+  on the page, e.g. Thermo 90 ST p4; table footnotes "1 The coloured parts differ ..." no longer become sections).
+  Regression: C050 / C054 / C072 re-read - no loaded row changed, 28 wrapped rows added as n 1xx supplements.
+- `espar_airtronic_parts_list.py` extended 8 Dec: optional 4th argument "<first>-<last>" = parts-list pages of another
+  Espar manual of the same layout (no Airtronic cover rows); header line must hold "Number" (not the rotated
+  "Description & Part #'s" title); refs up to 3 digits; "Serial N°:____" form lines skipped. Airtronic D2/D4 manual
+  re-read: rows identical. Used for the Espar D12W manual (C002, pp 43-47).
 - `scripts/aftermarket_pdf/webasto_word_spare_list.py` — Webasto North-America bilingual Word spare parts lists (Air Top
   2000 STC): find_tables cells mapped to header columns by x (find_tables splits columns oddly under rotated headers);
   checked by "every number on the page is a row, inside a Notes cell or in a footnote sentence" + page image. No unit test
@@ -229,6 +278,19 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   flag, pass B pdfplumber words (fontname) merged per baseline and header column. A bold line with no number is a group heading added to
   the rows under it that share its first two words; packing quantity dropped; running-text numbers not read (test:
   `tests/test_truma_accessory_table.py`, source `truma-control-panel-generation-2002-drive-supplied`).
+
+- `scripts/aftermarket_pdf/kama_primus_columns.py` (9 Dec) — Kama Fritid's Primus heater lists with a labelled "Primus nr" column
+  (pages printed rotated 90 degrees): pass A pymupdf words in unrotated space (columns = y bands from the header labels), pass B
+  pdfplumber upright words; "Utgått" status word kept in the name; KAMA GPS- / G02- numbers are stock codes, never parts; a number
+  under several heater lists becomes one row naming every model; two names -> held. Page image of the Primus 2450 list checked.
+- `scripts/aftermarket_pdf/nieper_spare_parts.py` (9 Dec) — NIEPER-Achsen "Original-Ersatzteile / Original spare parts" (07F):
+  "Nr. | Bezeichnung / Description | Anz. | Art.-Nr. | Preis" tables ("Art.nr." on the overrun-device pages); rows by baseline in
+  both passes (pymupdf / pdfplumber words), wrapped names joined, "-" item rows (Bremsbackensatz je Achse) read, "-" Art.-Nr. held;
+  name = bilingual description + "[assembly heading, page code; +N more assemblies]". The L20 page "Ersatzteile für
+  Knott-Auflaufeinrichtungen" prints an UNLABELLED second number (69 0001 09 ...) inside the description cell: left in the text,
+  never linked.
+- `scripts/aftermarket_pdf/lilie_product_cards.py` (9 Dec): pass B's white-text test ignores non-numeric (pattern / separation)
+  colour values - the 2021 "Systemlösungen" catalogue crashed on them; 2025 output unchanged.
 
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
@@ -375,6 +437,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - `scripts/aftermarket_pdf/truma_parts_viewer.py` — Truma dealer parts-viewer printouts (Pos. | No. | Description |
     Information; number wrapped in its cell "60030-" / "88700", rows broken across pages; row bands from the drawn rules;
     placeholder 00000-00001 skipped). First use: Mover SR from 09/2011.
+  - `scripts/aftermarket_pdf/eberspaecher_ersatzteilliste.py` — older Eberspächer 4-language "Ersatzteilliste / Parts list /
+    Reservdelar / Pièces de rechange" (Bild-Nr. | Stückzahl | pro VE | Benennung DE/EN/SV/FR stacked | variant cell | Bestell-Nr. |
+    heater dot columns). Header keyed on the English line ("Designation" + "Order No." + "For heater"/"Aggregat"); numbers and
+    designation lines read as separate columns of an item; EN = 2nd of the 4 language lines after joining wraps (lower-case / "(" /
+    thread-size starts, lines ending "," "-" "/" or in mit / und / für ...); "Pipe / Rör / Collier" compact lines; items whose block is
+    not 4 lines, or whose EN line has ä/ö/ü/å, are not loaded. Variant cell (12 V / 20 V / 24 V / Ø 60 / 0,6 m) kept; heater lists
+    beside a number -> "for heaters ...". English-only prints (no "Benennung" anywhere) take the whole block. Pass A pymupdf
+    characters (rawdict) joined by gap > 6.5 pt (some prints put a whole row in one span); pass B pdfplumber words (off-page words
+    dropped). Any number on a row the passes read differently is not loaded at all. Spaced numbers -> dotted (Larry 27 Nov).
+    Prints where pdfplumber loses letters ("Desgnaton", "enennung" - C015, C023/C028/C029, C034) have no second pass: held.
   - `scripts/aftermarket_pdf/eberspacher_spare_parts_list.py` — Eberspaecher SPARE PARTS LIST (Airtronic S3/M3, Airtronic 2 NA):
     number -> designation block of its item starting at or above it ("Blower 24 V ..." starts on the first 24 V number);
     pdfplumber lower-cases some UniversNext capitals ("order", "m3") -> rows compared case-folded; size/variant-line numbers
@@ -6249,3 +6321,305 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     consumer check? Other open items as in the 04:30 / 06:30 notes (base-vehicle HELD-list conflict, Hopkins / Bulldog / Fulton / Buyers
     manufacturers, braked-axle ETI, Codex wheel-hub bearings).
   - No tests run (no code change). Results tab not written (run stopped before any claim).
+
+- 8 Dec ~18:49-19:20 UK run (session_017XuwiNDQRJ1ZDvYAKbVVL2, :49): **nothing new in Drive** since the :19 run's registration (no PDF / CSV
+  created or modified after 17:30 UTC; Michael's folder: only messages 367-370 and the Source log). Worked the priority-1 queue: **34 files - 10
+  done, 23 held, 1 skipped; 103 new parts (62 Cummins Onan, 26 Dometic, 10 MPK, 5 SKF), 63 existing parts evidenced, 5 new cross-maker links
+  (SKF seal replaces Dexter seal - fast-movers) + 2 existing links evidenced.** DH key `drops-2026-12-08-intake-ndqr-dh`. Results tab rows
+  A1437:A1460 (24 rows for Michael's-folder files; the tab's last row was 1436).
+  - **SKF Seals Master Interchange 457012 (2010, 444 pp, letter-spaced numbers)**: pdf p127 DEXTER rows read twice (pymupdf lines with single
+    letter spaces removed / pdfplumber words) and checked on the page image; 7 rows staged and published (source
+    `skf-seals-master-interchange-457012-2010-drive-supplied`): new links 010-010-00 -> SKF 21353, 010-019-00 -> 17144, 010-036-00 -> 22573,
+    010-040-00 -> 19220, 010-060-00 -> 14824; 010-051-00 -> 28758 / 010-056-00 -> 31281 evidence the 2015 links. Held: "01005503" (shape),
+    Dexter short forms (8 Dec rule), heavy-truck / industrial rows. Timken SIG 2003 seal guide: its 12 DEXTER rows are all short forms -> held.
+    NOTE for Larry: the 27 Nov SKF 2015 load published Dexter "1056" and "1005503" as Dexter numbers, before the short-form rule.
+  - Thetford_General_spares.pdf (Grove print) was back at `new`: same file as drop e83e283aedc10388 (329 rows already published); the remaining
+    ~335 multi-row-cell numbers still need the reader extension -> re-held.
+  - **New reader `scripts/aftermarket_pdf/onan_green_label.py`** (test `tests/test_onan_green_label.py`): Cummins Onan Green Label guide
+    (bulletin 5544159 / F-1061). Pass A pymupdf spans, pass B pdfplumber chars; 8 pt number runs vs 4.7 pt superscript letters (letters
+    dropped by size only); columns by header centre; two-line model names joined; a number must have an Onan shape (NNN-NNNN[-NN],
+    A0NNXNNN). Held cells: "122-08004" (7x, shape; maybe 122-0800 + note 4), "147-0860I" (letter at full size), 167-0241 / 167-0272 printed
+    under Fuel Filter on NH RV rows. Drop 0528eadebc8cab72, source `cummins-onan-green-label-guide-drive-supplied`: **62 new Onan parts**
+    (filters, plugs, maintenance kits). The OnaMax / OnaFresh chemicals block is not read.
+  - **`short_parts_sheets.py pls_table` extended** (test +1): "MPK Part Number" header (one line or "MPK Part" / "Number"), MPK number
+    shape, lower-case picture numbers (1a), header row found from the topmost "Description" (descriptions say "MPK ..."), and a
+    header-less page directly after a table page continues it (Heki 4 Plus p5; its first row's band starts at its first word). Drops
+    6c23292dcf9196e8 (Midi Heki crank, 21 rows, 8 new), 95a380576180c60a (Heki 4 PLUS, 35 rows, 18 new) on
+    `pls-heki-rooflight-service-parts-dometic-drive-supplied`; a532d05a24915739 / 0ae7f18641446e22 / 31790c773175ae6b (MPK 48P, 28/32/40,
+    42: 24 rows, 10 new) on new source `pls-mpk-rooflight-service-parts-drive-supplied`. Multi-number cells held.
+  - **Dometic 9-digit rule applied** to the CTS4110 Parts Web exports 921000749 (Dutch) / 921000771 (German): two passes (text lines;
+    words by header column PartNo | Pos | Qty | Name | Specification) agree on all 52 rows; 19 rows matched by hand to the single 10-digit
+    Dometic part starting with the same 9 digits and naming the same object (e.g. 242601571 cassette kompleet -> 2426015711) and loaded as
+    evidence with "[printed as 242601571 ...]" in the row text (drops c789e1a443db2207, 5987b38a2afa015b, new source
+    `dometic-parts-web-toilet-lists-drive-supplied`); 33 rows held (no 10-digit part). The unbranded Leisure Spares "CTW4050" sheet prints
+    10-digit forms of some of them (2426017154, 2426014870, 2426015810 ...) but names no maker -> held.
+  - Held / skipped this run: 8 Reimo "Numbered Parts" chapters (Reimo article numbers only; Thetford spares under Reimo codes); 3 Arwinger
+    conversion instructions (no part numbers); 2 KAMA Fritid toilet lists ("KPP-" dealer codes); 2 Leisure Spares toilet lists (no maker
+    named); Dometic Seitz DOK 1007 ("BG 63" vs the DB's zero-padded BG0067 form - padding not guessed; BG1097 ready); Bower 2021 / 2025
+    taper-bearing interchanges (Class 4-8 truck sets: heavy-truck scope); Dinosaur SR1 (model fitment only); Dinosaur P-246 Plus
+    (copy-protected -> skipped); Butler Technik Eberspächer upgrade guide (distributor's same-maker old -> new heater paths with refit
+    conditions: HUMAN DECISION NEEDED on the lane); Dometic renew-kit pictorial sheet. `dexter-axle-seal-replacement-cross-reference-chart.pdf`
+    is byte-identical to the 2018 "Branded Mirror" copy already published (done as duplicate) and prints no short forms.
+  - Still `new` at priority 1-2 for the next run: Arleigh catalogue (2 splits, 12 MB), Thetford_General_spares.pdf, Dometic SeaLand pp 034-066,
+    Trailblazer Section L, Abyss cooker parts, NSK / SKF bearing + seal / Timken bearing + seal interchanges, HELLA Pagid, Errevi, Bosch,
+    Ashika, National 2021 specifications guide, the two Timken driveline guides (priority 2).
+
+- 8 Dec ~19:19-19:50 UK run (session_017XuwiKdSxNJx9gFTNjmw23, :19): **nothing new in Drive** (no PDF / CSV created or modified after 17:30 UTC;
+  Michael's folder: only messages 367-370, all from Larry's Claude - no message to answer). Worked the priority-1 / 2 queue: **10 files - 3 done,
+  7 held; 509 new cross-maker links, all base-vehicle brake / filter fast-movers (200 HELLA PAGID, 166 Bosch, 143 Errevi); 120 new aftermarket parts
+  (32 HELLA PAGID, 45 Bosch, 43 Errevi), 460 OE / competitor parts created (Ford, Fiat, Mercedes-Benz, FRAM, FILTRON, MICRONAIR).** New
+  manufacturers `HELLA PAGID`, `Errevi`. Results tab rows A1461:A1464; message **371** to Michael's AIs (three uploads that would unblock rows).
+  - **New reader `hella_pagid_lcv_tables.py`**: HELLA PAGID LCV brochure (MANUFACTURER | MODEL | YEAR | ARTICLE pictogram | ARTICLE NUMBER | OE
+    NUMBER). Only single-maker, in-scope pages: p7 Ford Transit (32 articles, 200 links; source `hella-pagid-lcv-spare-parts-brochure-drive-supplied`).
+    Spaced HELLA numbers stored without spaces (Larry, 8 Dec 18:55). **The 18:55 register note was wrong about p9: it is Mercedes-Benz VARIO, not
+    Sprinter** - out of scope. Held: Ford 13071402 (8 digits beside 1371402).
+  - **New reader `bosch_filter_catalogue.py`**: Bosch Filter 2023 | 2024 extract. B pages (application tables) decide scope: a Bosch filter counts
+    only under a BoschSans-Bold 7.7 pt heading starting Ducato / Sprinter / Transit (not Transit Connect / Courier); heading context resets when the
+    page-header brand changes (B220's FT 430-470 / Nugget rows sit under a heading outside the extract -> not counted). C pages (comparison index,
+    three column groups at x 34 / 212 / 390, cmp +79 Bosch +137 code): brand from in-page grey-bar headings, else the page header; rows above the
+    first heading take the previous page's brand only when it is the directly preceding C page. pdfplumber works in MediaBox coordinates: shift by
+    the CropBox origin or nothing matches pymupdf. 166 links (source `bosch-filter-catalogue-2023-2024-drive-supplied`). Held: 166 spaced comparison
+    numbers (138 Mercedes "A 000 090 01 00", 24 Ford "D0NN 6714 B", 1 Fiat, 3 FILTRON), 18 rows printing one number with and without a letter
+    prefix in separate rows (Fiat K9456183480 / 9456183480 x7, Mercedes A4478300100 / 4478300100, A9108307500 / 9108307500 - no duplicate identity
+    created), AP023/5 (slash). Before publishing, check staged rows for such prefix pairs within the same source.
+  - **New reader `errevi_brake_blocks.py`**: Errevi brake system catalogue (July 2022, it/en). Columns from the table's vertical rules (pymupdf
+    get_drawings / pdfplumber edges); section from the printed page number and the contents page; stop words only left of the model column's end
+    (on sensor pages "Imp. frenante" sits in the DIMENSIONS column). 43 Ducato / Sprinter blocks, 143 links (source
+    `errevi-brake-system-catalogue-2022-drive-supplied`). No Transit block exists. WVA and the "Pastiglia freno" pad lists under discs are not claims.
+  - Held this run: **SKF Bearings Master Interchange 457013 (2009)** - only RV rows are 8 DEXTER rows printed with industry cup / cone numbers
+    (28622 -> BR28622, 28682 -> BR28682, 382A -> 382-A, 387A -> 387-A, 3920 -> BR3920, 394A -> 394-A, 395S -> 395-S, 3984 -> BR3984); Dexter's
+    LIT-119-00 prints both forms for all 8 (031-019-01 ... 031-022-02), but the 8 Dec short-form rule covers SEALS only -> question for Larry.
+    **Timken BIG 2011** and **NSK replacement guide**: no RV maker rows at all (generic bearing interchanges; need a scope rule). **Timken driveline
+    guides** (passenger / commercial): driveline bearings, outside the filter / brake base-vehicle scope. **Dometic SeaLand pp 034-066**: the 9-digit
+    rule changes nothing (SeaLand's own 9-digit scheme, no 10-digit counterparts); remaining rows are description / colour conflicts for Larry.
+    **Abyss cooker compilation**: no maker printed on any page (Thetford sheet copies -> use Thetford's own copies; legacy Spinflo lists unattributable).
+  - Not touched: **Ashika** (released 18:55 with oem_brand_basis "single_vehicle_maker_on_page", but `publish_aftermarket_pdf_v2` publishes only
+    `named_on_page` rows and the task prompt still says never infer a brand - needs Larry to confirm and a publisher change), Arleigh x2 and
+    Trailblazer Section L (distributor catalogues -> supplied lane with kind distributor_catalogue; next runs), National 2021 specifications guide.
+
+- 8 Dec ~19:49-20:30 UK run (session_017XuwiMDPeVCgjXbYBinZxC, :49): **nothing new in Drive** (no PDF / CSV created or modified after 18:30 UTC; only
+  message 371 and the Source log). Worked priority 1 -> 3 (plus the held Trailblazer I / K, re-opened for the new reader): **23 files - 20 done,
+  3 held; 218 new parts (130 Thetford incl. 122 Spinflo-brand cooker service parts, 45 AL-KO brake / axle, 23 Camco, 10 Ventmate, 10 National seals),
+  544 existing parts evidenced; 0 new cross-maker links** (none of these files states a maker-numbered replacement). DH key
+  `drops-2026-12-08-intake-mdpe-dh`. Results tab rows A376:A397 (the tab's append lands after row 375, as for the 18:19 run).
+  - **New reader `scripts/aftermarket_pdf/midland_chandlers_blocks.py`** (test `tests/test_distributor_block_readers.py`): Midland Chandlers (Arleigh
+    Group) Equipment Catalogue Issue 24 product blocks (Bold 8 pt title / Light 7 pt description / Bold 8 pt stock code). A maker number only where the
+    block title starts with the maker or the nearest Medium 10-12 pt heading above names it ("Thetford / Spinflo - Cocina Cooker"); numbers from the
+    title bracket, "<maker> Part Number:" / "Reference/Manufacturer Number:" lines and "Comprises:" components. pymupdf lines mix the Bold 11 tab and
+    the Medium 10 heading in one line: split spans by kind. Loaded Thetford only (source `midland-chandlers-equipment-catalogue-24-thetford-drive-supplied`,
+    distributor_catalogue): split 1 pdf pp 165-174 toilet spares (5 new, 47 evidenced), split 2 pdf pp 176-185 Spinflo cooker spares (122 new, 44
+    evidenced). Held: dashed colour forms, 0752478 (look-alike of 752478), numbers printed with two component names, unused shapes. Alde spares in the
+    same split print dashed forms of existing undashed Alde parts (1900-523 = DB 1900523) and one title / reference mismatch - not loaded (format rule).
+  - **New reader `scripts/aftermarket_pdf/trailblazer_blocks.py`** (same test file): the "distributor multi-column reader" the Trailblazer sections
+    waited for. Maker only from the NEAREST product heading above the row that overlaps it horizontally (Helvetica-Narrow-Bold >= 9.5 pt) and starts
+    with a DB maker name / alias; headings naming no maker (BLADEX, POLYETHYLENE ...) attribute nothing. Pass A pairs stock -> "#" number by pymupdf
+    text-block order, pass B by geometry (same baseline, close, no other stock number between; or next line within 14 pt); rows the passes disagree
+    on are dropped - this caught the cross-column pairings. Sections L, H, I, K loaded (one source per maker `trailblazer-rv-catalogue-<maker>-drive-supplied`,
+    second-maker drops `<sha16>-<maker>`): Camco 23 new, Ventmate 10 new, Thetford 3 new, the rest evidence (Valterra 26, Atwood/Dometic 4, RV Designer,
+    SHURflo). **Held: Heng's and new Ventline rows** - their blocks mix makers (Ventmate 69284 / 65484 and a Ventline-style BVC0468-01 under Heng's
+    headings, RV Designer H710 under Ventline) and both makers have too few DB parts for the shape gate: a per-row page-image check is needed before
+    loading. Makers not in the DB (Duraflex, Teknor Apex, Bri-Rus, Zebra, CP / JR Products, Fan-Tastic, Jensen ...) not loaded.
+  - **New reader `scripts/aftermarket_pdf/national_trailer_seals.py`**: National 430-SB (Feb 2021) - only the 22 seals of the Light Trailer Bearing and
+    Seal Guide (pdf p12), with their "Seals by Part Number" specs (the by-specification pages print 3 values and are skipped; pdfplumber puts the inch
+    line ~6 pt above the number's baseline). 10 new National seals, 8 evidenced; 370014A / 370219A / 370450A / 470350 held (no spec row). Axle makers
+    are description only. The other ~3,000 National rows wait for the same scope rule as the Timken BIG / NSK guides.
+  - AL-KO ETI wheel-brake sheets with `alko_eti_sheet.py` unchanged: 811230, 811303, 811304, 811333, 811455, 811620, 811671, 811959, 811001, 811002,
+    811159, 811169, 811294 (45 new, 378 evidenced). **811166 / 811167 / 811168 (Euro Plus drive axle) held: pdfplumber find_tables finds no table**,
+    pass A reads 41-44 rows - needs a second pass on pdfplumber edges.
+  - Ashika still not loaded (single-vehicle-maker attribution needs Larry's rule in the task prompt and a publisher change). Arleigh's marine
+    "replaces" lines (Jabsco impellers, Fram filters) are out of scope.
+
+- 8 Dec ~20:19-20:50 UK run (session_017XuwiKcTRgjXnbV96K42Fb, :19): **nothing new in Drive** (no PDF / CSV created or modified after 19:00 UTC;
+  Michael's folder: only message 371 and the Source log; no message to answer). Priority 1 had only Ashika left (not touched, same reason as the
+  :49 run), so the run worked priority-3 fast-mover / rooflight OEM lists: **41 files - 34 done, 7 held; 328 new parts, ~770 existing evidenced;
+  63 new BPW -> AL-KO renumbering links (legacy-map v2, wheel-brake / handbrake spares) + 1 Truma supersession; 0 aftermarket / kit links.**
+  DH key `drops-2026-12-08-intake-kcvt-dh`. Results tab rows A1487:A1527 (written with update_values after the last used row 1486).
+  - **Truma (12 done)**: `truma_parts_viewer.py` extended (Dutch "pagina N van M", "Truma/<SECTION>/" breadcrumb, https URL; every 00000-0000N
+    placeholder skipped - "00000-00004 is no longer required" was read as a part before), `truma_pos_art_sheet.py` accepts Pos "x" (parts without
+    illustration), `truma_tcpdf_spare_list.py` unchanged. 28 new Truma parts, 437 evidenced. Legacy-map v2: 34020-04900 (O-ring, used up to
+    12/09) -> 34020-55000 (form seal), printed in the Information cell of the Combi 4 / 4 E / 6 / 6 E / D 6 prints.
+  - **AL-KO BPW ETI 827070-827089 (11 done)**: `alko_eti_parts_list.py` (+ `--variants`) unchanged; payload `supplied-drops/legacy-ab9f82b281205ea3.b64`
+    (11 documents, 224 map rows decrypted server-side): 213 staged / published -> 63 claims, 124 new parts, 302 evidenced. Gate holds: 02.3310.04.00
+    (4018618 / 701422), 02.5022.07.82 (706745 here vs 706869), 706884 (02.5078.10.00 here vs 02.5271.19.42 in the DB), 4014906 (02.3722.25.01 and
+    02.3722.29.01). 827082 (Peitz R 234-76) prints Peitz-style 10.30.nnnnnn numbers in the BPW-FZT column: not a Sach-Nr. shape, not loaded.
+  - **MPK (6 done, 5 held)**: new readers `mpk_spare_matrix.py` (Model 42 / 44 / 46 spare-parts colour matrix, Jan 2011: 47 new) and
+    `mpk_extras_table.py` (Designation | Article No. tables in instructions; neighbouring text column skipped; DE and EN must give the same
+    numbers): Model 29 accessories, VisionStar L / L LED adapter frames and seal sets 7503.11 / -75 / -150, VisionStar M seals 4903.11 / -75 / -150;
+    opening mechanism 750.23 from the sheet title. 58 new MPK parts. Held: "440.52 VB-3" (two pieces); the five Product Catalogue 2025-2026 splits
+    (whole-rooflight order codes in colour matrices: need a catalogue matrix reader, low priority).
+  - **Dometic Seitz (5 done, 2 held)**: `seitz_spare_parts.py` unchanged for C2 / C2Z (22 new), Heki 4 DOK 1094 (28 new), ROLF 1333 DOK 1089 (23 new;
+    3 rows differing by a space before a bracket held); `short_parts_sheets.py seitz_dok_de` extended (pack header VE / VPE as well as VEP, BG with
+    or without the space, 1-digit Pos) for SkyView DOK 1130 (41 new; BG2285 held) and SK3 DOK 1002 (3 new; BG1118 two texts, BG0005 held).
+    **SK4 DOK 1022 / SK5 DOK 1149 held**: pdfplumber pass finds no header on these prints (pass A reads 4 / 7 rows) - next reader fix.
+  - Still `new` for the next runs: Ashika (priority 1, needs the single-vehicle-maker rule in the task prompt + a publisher change), then priority 3:
+    al-ko (8), frankana freiko (6), dexter (5), hrb heinemann (5), nieper / osculati / autodist (4 each), trigano service / kama fritid / alde (3) ...
+
+- 8 Dec ~20:49-21:20 UK run (session_017XuwiLJoJnpfuk9vRhrrbq, :49): **nothing new in Drive** (no PDF / CSV created or modified after 19:00 UTC;
+  Michael's folder: only message 371 and the Source log). Priority 1 had only Ashika (not touched, same reason as the 19:49 / 20:19 runs), so the run
+  worked priority 3: **38 files - 31 done, 7 held; 172 new parts (79 AL-KO, 78 Dometic, 14 Eberspächer, 1 Thetford), ~830 existing evidenced; 1 new
+  AL-KO supersession (legacy-map v2: 1250098 -> 204549 handbrake lever, ETI 811311 change 16151) + 2 existing supersessions evidenced (358893 ->
+  702126, 604103 -> 604104); 0 new cross-maker or conversion-kit links** (none of these files states a maker-to-maker replacement). DH key
+  `drops-2026-12-08-intake-ljoj-dh`. Results tab rows A1528:A1559 (32 files from Michael's folder; written with update_values after row 1527).
+  - **AL-KO ETIs (25 done)** with `alko_eti_sheet.py` unchanged (priority-3 wheel-brake / overrun / coupling sheets incl. the single-file families
+    "al-ko eti 8115xx"): 811576, 811603, 811753, 811596, 811233, 811199, 811549, 811222, 811126, 811415, 811420, 811452, 811476, 811522A, 811550,
+    811577, 811587, 811593, 811605, 811647, 811253, 811311, 811414, 811447, 811478 (source `alko-eti-spare-parts-sheets-drive-supplied`).
+    811447 (BT 16250 torsion axle) prints most numbers with spaces ("704 759", "690 807", "208 167 00 02") or as L-codes: 20 rows held.
+    811522A change note "BOWDENZUG GEÄNDERT WAR 1221291" names no new number: not staged. The register's `family` splits these sheets into
+    "al-ko" (titles "AL-KO - ...") and one family per file ("AL-KO ETI 8115xx - ..."): claim both.
+  - **Thetford N3145 / N4175 fridge lists (2 done)**: `thetford_eu_spare_list.py` + `thetford_eu_cell_guard.py` unchanged; kit cells over items 1-4
+    (626985 / 691468 by production date) read correctly (checked on the page image). 1 new Thetford part.
+  - **`dometic_spare_parts_list.py` extended for German prints** (test +2): "Explosionszeichn Nr.:", Matrix table with "Modell" and no ProdDatum value
+    (letter | PNC | ELC | model), header "Pos | ET-Nr. | Matrix | Beschreibung". Dometic Germany RM6401L Ersatzteilliste 599508547 (2009; the fridge
+    brand printed is Electrolux, publisher and number scheme Dometic): 105 rows, **78 new Dometic fridge parts** (source `dometic-spare-parts-lists-drive-supplied`).
+  - **New reader `scripts/aftermarket_pdf/dometic_parts_web9.py`**: Dometic Parts Web exports with 9-digit numbers (RMS8400 / RMS8401 fridges 2018;
+    the CTS4110 toilet exports have the same layout). Both passes agree on all rows. 9-digit rule applied row by row: 37 + 31 rows loaded as evidence
+    for the single 10-digit Dometic part naming the same object (new source `dometic-parts-web-refrigerator-lists-drive-supplied`); 292408220 "mantle
+    cooker" held (DB 2924082205 is "Sleeve, insulation"); 26 / 35 other 9-digit numbers held (no 10-digit part).
+  - **Eberspächer Batch-100 C-files**: C042 Airtronic S2 / M2 list with `eberspacher_spare_parts_list.py` (65 rows, 14 new; the 7 cover-page heater rows
+    left out: the cover has two order-number columns, "Order No." and "Order No. incl. EasyStart Pro", and the reader puts the first into the name -
+    fix before loading them). **Held for a reader: C005 / C008 / C010 / C011** - the older Eberspächer 4-language "Ersatzteilliste" (Bild-Nr. |
+    Stückzahl pro Gerät / pro VE | Benennung DE/EN/SV/FR | Bestell-Nr. | one dot column per heater; spaced numbers -> dotted form per Larry 27 Nov;
+    several numbers per item with a 12 V / 24 V variant column; translations interleaved with the number lines). Most of the ~40 Espar C0xx parts lists
+    in the Batch-100 folder probably share it: a reader for this layout unlocks the family. C001 (B1L / D1L, Butler Technik copy) is a Paper Capture
+    scan -> OCR needed.
+  - Held: **Genfitt 2020** (Irish distributor; CODE = stock numbers, "OE REF" maker numbers named only in branded headings: ~40 Bradley / Knott /
+    Avonride / AL-KO identities, no cross-maker links possible; reader pattern midland_chandlers_blocks.py); **Dometic Service Top-Ten 599 4724-45**
+    (numbers printed "292 6528-10/6"; 26 of 115 exist as the joined 10 digits - same format question as Berger "2412137-00/8").
+
+- 8 Dec ~21:19-21:55 UK run (session_017XuwiNs7K67t7QrqQezpZ3, :19): **nothing new in Drive** (no PDF / CSV created or modified after 19:45 UTC; only
+  the Source log and Michael's "RV Parts Finder — Live Activity Log" doc in the root folder, which is not a message; Michael's folder: no new message,
+  371 is the latest). Priority 1 had only Ashika (not touched, same reason as the earlier runs), so the run worked the priority-3 heater lists of the
+  Batch-100 folder (C-files): **56 files - 28 done, 28 held; 585 new parts (538 Eberspächer, 47 Webasto), 728 existing evidenced; 0 new cross-maker
+  links** (parts lists only). DH key `drops-2026-12-08-intake-ns7k-dh`; 17 drops (source `eberspacher-spare-parts-lists-drive-supplied` /
+  `webasto-spare-parts-lists-drive-supplied`). C-files are not from Michael's shared folder: no Results-tab rows.
+  - **New reader `eberspaecher_ersatzteilliste.py`** (see Readers): released and loaded C005 / C011 (held 20:49 for it), plus C003, C004, C012, C016,
+    C021, C022, C025, C045 (V7S, English-only print). Existing `eberspacher_spare_parts_list.py` unchanged for C035, C036, C038, C043 (C043 = the S3 /
+    M3 / L3 list already loaded 27 Nov: evidence only). Existing `webasto_spare_parts_list.py` unchanged for C050 (Air Top 3500 / 5000 ST), C054 and C072 (Thermo Pro 90).
+    C074 is byte-identical to the Thermo Top Evo list loaded 27 Nov (done, nothing added).
+  - **Duplicates marked done, not loaded again** (same list, different file bytes; rows compared): C008 / C010 = C005 (25 2069 95 12 95); C024 / C027
+    = C022 (20 1820 95 15 06); C026 = C025 (25 2009 95 11 85); C037 / C041 = C043 part rows; C039 / C040 = C038; C052 = C050.
+  - **The pass-A switch to characters (rawdict)** was regression-checked on the 9 Ersatzteilliste drops loaded before it: no loaded row changes; it
+    additionally agrees on 3 C004 connector rows and 1 C016 fuse row (not loaded yet - a follow-up drop can add them).
+  - Held: OCR needed (Paper Capture scans) C006, C007, C009, C013, C014, C018; pdfplumber loses letters (no second pass) C015, C023, C028, C029, C034;
+    Hydronic II C 12 V / 24 V order-number columns C032 / C033; German-only 2-page list C031; **C017 E-Airtronic EHV (2025): new "8399 34017887" number
+    scheme and every page says "THIS NOTICE IS CONFIDENTIAL, NO DISEMINATION IS PERMITED" - question for Larry**; Webasto: C047 / C048 (two-line
+    rotated version headers - reader fix), C053 / C055 (InDesign CS5 layout; C053's "Ersatz für / Replacement for" heater table is a legacy-map v2
+    candidate), C046 / C049 / C051 / C056 / C057 (older 5-language one-line designations, spaced 6-digit numbers "447 056"), C066 / C071
+    (Thermo 50 / Thermo Pro 50: webasto_spare_parts_list.py pass B returns no rows), C070 (pass B finds no version-header names), C075 (Distiller 7).
+  - Still `new` at priority 3 for the next runs: Eberspächer C002, C020, C030, C044; Webasto C058-C065, C067-C069, C073 (try `webasto_spare_parts_list.py` /
+    `webasto_word_spare_list.py` first); then frankana freiko (6), hrb heinemann (5), dexter (5), nieper / osculati / autodist (4 each) ...
+
+
+- 8 Dec ~21:49-22:20 UK run (session_017XuwiKER71ib8pxweUaqqq, :49): **nothing new in Drive** (no PDF / CSV created or modified after 20:30 UTC;
+  Michael's folder: only message 372 written by the :19 run and the Source log). Priority 1 still only Ashika (not touched - same reason as the
+  earlier runs). Worked the priority-3 Batch-100 heater lists (Webasto C-files, then Eberspächer C002 / C020 / C030) and re-checked the held
+  Webasto lists, then the Alde family: **23 files - 16 done (incl. 3 duplicates), 7 held, plus 3 supplements to lists loaded earlier today; 846
+  new parts (Webasto 733, Eberspächer 112, Alde 1), 252 existing evidenced; 0 new cross-maker links** (makers' own parts lists). DH key `drops-2026-12-08-intake-ker7-dh`. C-files are not from Michael's
+  shared folder: no Results-tab rows.
+  - New readers `webasto_dbw_list.py`, `webasto_bilingual_list.py`; `webasto_spare_parts_list.py` and `espar_airtronic_parts_list.py` extended
+    (see Readers).
+  - Done: C061 Dual Top series (60 rows), C069 Thermo 90 ST (85), C073 Thermo Top C/E/P/Z (53) with webasto_spare_parts_list.py; C058 DBW
+    2010/2012 (84), C059 DBW 2020/300/350 (124), C064 Air Top 24/32 (104) and the held C046 Air Top 2000 S (131), C049 Air Top 3500/5000 (56),
+    C056 / C057 BBW/DBW 46 (37 / 83) with webasto_dbw_list.py; C065 HL 90 (70) with webasto_bilingual_list.py; C002 Espar D12W manual (131) with
+    espar_airtronic_parts_list.py 43-47. Supplements (n 1xx) to the loaded C050 (10 rows), C054 (5), C072 (13) via load_supplied_rows_v1 +
+    publish_supplied_document_v1. Duplicates (done, nothing new): C067 = the 70972F list loaded 6 Dec (same SHA-256), C068 = C067 except the
+    cover title, C051 = C049 except the cover title.
+  - Held: C062 HL 100 and C063 Air Top 18 (Paper Capture scans: OCR / text-layer copy needed); C060 Dual Top Evo / RHA 2013 (one five-language
+    cell per row, English lacks the model: reader needed); C053 = C055 Air Top Evo 3900/5500 (German line + run-on EN/FR/IT/SV paragraph:
+    reader needed; heater "Ersatz für" table = legacy-map v2 lead); C020 Eberspächer product-information catalogue (accessory order-number
+    tables: reader needed); **C030 D5WZ Mercedes factory-installation sheet: Eberspächer number next to the Mercedes-Benz number for each heater
+    part - HUMAN DECISION for Larry (outside the approved filter / brake base-vehicle scope).**
+  - Legacy-map v2 leads seen (same maker, not loaded): Webasto "Ersatz für / replacement for" remarks in C046 / C049 / C056 / C057 / C058 / C059
+    / C064 / C065 (e.g. 1300744A for 359939, 97704A for 34845A, 70948A for 157895) and the Air Top Evo heater table in C053.
+  - Alde (Michael's folder; Results tab rows A1560:A1562): Compact 3000 92x-94x handbook V-3000 41 done with `alde_service_parts.py` (extended:
+    one-line mixed-case headings "5:1 Article Numbers for Exploded Diagram" / "6:0 Spare parts"): 51 of 52 numbers already in the DB, 1 new.
+    Swedish No 23 edition (2 splits) held: 484 numbers, 368 in the DB; `alde_catalogue_blocks.py` needs "Art. nr" + Swedish headings.
+  - Still `new` at priority 3: hrb heinemann (10), frankana freiko (7), kama fritid (7), nieper (5), dexter (5), osculati / autodist (4), ...
+
+- 9 Dec ~07:49-08:45 UK run (session_017XuwiNAmBH4DLtxsErZB1w, :49): **nothing new in Drive** (no PDF / CSV created or modified after 8 Dec 20:00 UTC;
+  Michael's folder: only the Source log; Michael's Claude claimed / held Autodist, Codex, Ashika and closed Cheval Liberté / BS Center between 04:30 and
+  06:33 UTC). First run after Larry's 8 Dec 22:45 decisions: **7 files done (all from Michael's folder); 2 new cross-maker toilet links; 74 new Dometic
+  parts; 355 existing parts evidenced (325 Thetford, 30 Dometic).** Results tab rows A1571:A1577. No reader changes, no drops pushed (rows written in SQL).
+  - **"Or" rule**: Apuljack AE-FI-00003 (held 2 Dec) "This replaces the Thetford boards with the part number 50569 or 42775" -> 2 rows staged and
+    published (assertions 8932 / 8933, source `apuljack-ae-fi-00003-thetford-c250-reed-sensor-drive-supplied`); Thetford 50569 / 42775 created from
+    Apuljack's statement, SEN-APU-001-NE new. The Apuljack readers live on branch `claude/handoff-intake-rwa-2026-12-02`, not main: the sentence
+    was read inline (pymupdf / pdfplumber) and checked on a render.
+  - **Thetford dashed-number rule** (all three Frankana editions): 2020 pp 129-170 - the 107 held rows of drop 925f87a40fa59c89 updated in place
+    (number = undashed, description + "[printed as 07331-68; Thetford dashed-number rule ...]", status staged) -> 101 evidenced, 6 held; 2021 pp 087-172 -
+    109 dashed rows re-read with `frankana_hersteller_tables.py ... 2021` and added to `supplied_document_maker_rows_v1` (drop_name
+    `8c9bdf5eabb04c28-thetford-dash-rule`) -> 101 evidenced, 8 held; 2023/24 pp 137-182 - 130 dashed rows -> 123 evidenced, 7 held. Only an exact
+    match on a published Thetford part with variant '' counts; 0 new parts.
+  - **Careful when adding rows to an existing supplied document**: the old drops numbered `n` differently from today's reader output, so 36 of the
+    first insert's (page, n) keys collided and `on conflict do nothing` dropped them silently. Re-inserted with `n + 500`. Check inserted counts
+    against the rows you meant to add.
+  - **Dometic 9-digit rule** on the four 2023/24 Dometic sections: of 291 nine-digit rows only 35 have exactly one 10-digit Dometic part with the same
+    first 9 digits; 30 name the same object and were loaded as evidence (printed form kept); 5 held as different objects (241275730 door lock vs
+    "operation knob", 289037121 door lock vs "door lock, freezer compartment", 241207510 top shelf vs "middle", 241227340 snap latch vs "trigger",
+    292349921 "Gasanzeige" vs "Dial, gas"). The 74 ten-digit Dometic numbers in the same sections loaded normally (look-alike gate clean; no existing
+    9-digit Dometic part with the same first 9 digits). New source `frankana-freiko-ersatzteilkatalog-2023-2024-dometic-drive-supplied`; document
+    30ace3bd (pp 274-318) registered in `supplied_documents_v1` with publisher Dometic.
+  - **Trigano Service "X" decision** noted on all 95 held Trigano files (X + 6 digits = stock codes; X + maker number stays held - nothing else to load).
+    The two 2026 Exterior Equipment chapters (pp 010-019, pp 029-038) went back to `new` for their REF AL-KO tables (dotted AL-KO numbers 1.730.538:
+    check how the DB stores AL-KO numbers before loading).
+  - Still `new` at priority 3 for the next runs: frankana freiko 2026 pp 306-317 / 318-328 (Dometic 9-digit rule), hrb heinemann (5), dexter (5),
+    nieper / osculati (4), trigano service (5 incl. the 2 above) ...; priority 10: Powermax 2026 product cross-reference (C091) and Maypole (C096).
+
+- 9 Dec ~08:19-08:55 UK run (session_017XuwiMqfixdtremH1rtTvq, :19): **nothing new in Drive** (no PDF / CSV created or modified after the :49
+  run's check; only the Source log and Michael's Live Activity Log changed). **Michael's folder: no new message** (latest from Michael is 366,
+  answered by 370; 371 / 372 are ours) - no message written. Michael's Claude has not touched the register since 06:33 UTC. Priority 1 still
+  empty of new files; worked priority 3: **18 files from Michael's folder - 6 done, 11 held, 1 skipped (+2 Nieper axle-catalogue splits
+  claimed and released back to new); 353 new parts (226 Nieper, 62 LILIE, 45 Primus, 20 Dometic), 358 existing evidenced; 0 new
+  cross-maker links** (makers' own lists / labelled maker columns only). Results tab rows A1578:A1603. Rows written in SQL (no drops). Message 373 written.
+  - **Frankana 2026 pp 306-317 / 318-328, Dometic 9-digit rule**: new source `frankana-freiko-ersatzteilkatalog-2026-dometic-drive-supplied`;
+    pp 306-317 as second-maker rows on the Truma document 0ee78311 (drop_name `0ee7831101a5a7c0-dometic-9digit-rule`), pp 318-328 as its
+    own supplied document d714803f (publisher Dometic). 38 ten-digit + 16 nine-digit rows loaded (20 new, 34 evidenced); 6 different-object
+    nine-digit rows held (same five judgements as the :49 run where they recur, plus 241208200 "Gitterhalter" vs DB "Sicherung, Gitter");
+    116 nine-digit numbers with no 10-digit part held (incl. 16 fridge heating elements 2890815xx - a Dometic 10-digit list for RM heating
+    elements would unlock them); 8-digit 17375413 held. "Positionierung | Farbe" header-split pages (Gitterrost) still disagree between
+    passes - reader fix for later.
+  - **Trigano dotted AL-KO numbers - question for Larry**: the REF AL-KO / Réf. Al-Ko columns (2026 Exterior pp 010-019 / 029-038 and the
+    2015 Reich movers chapter) print every AL-KO number with dots (357.048, 1.730.538, 208.880.040.3, 228.747.000.5); the DB stores AL-KO
+    numbers undotted (3,618 plain 6-7-digit parts). 117 distinct dotted numbers, 53 exist undotted with matching names. No standing rule maps
+    them (the Thetford dash rule is Thetford-only), so all three files are held. Trigano Dometic 2021 pp 001-009 (X + Dometic number) and the
+    2020 legacy fridge-model table: held (decision (b) / model-level, distributor-stated).
+  - **LILIE 2021 "Systemlösungen"** (LILIE's own; 2 splits): 386 rows loaded (62 new, 324 evidenced) with `lilie_product_cards.py`; boat,
+    solar-pump / module and mixed-brand camping-accessory pages not read (a LILIE # number on another maker's product is a stock number).
+  - **Primus (new maker)** from Kama Fritid's "Primus nr" column (45 new heater service parts). Kama 08003 (GPS- codes only) and Kama BPW
+    16004 (CB- codes = Kama prefix + BPW-looking number, no BPW column) held.
+  - **Nieper (new maker)**: 226 parts from the Original-Ersatzteile book 07F (brake-shoe sets, drums, bearings, seals, hubs, overrun parts);
+    technical documentation 07F skipped (no part tables). Lead: L20 Knott-looking unlabelled numbers (see Readers).
+  - Osculati RV Line addendum (4 splits) held for a multi-layout reader (low priority, some marine items).
+  - **Brakes hold released (39 AL-KO ETIs).** Michael's Claude had held ~40 AL-KO wheel-brake / overrun ETI sheets under the "standing
+    brakes hold (message 191)", which Larry's 8 Dec STANDING DECISIONS override (brake shoes / pads / discs and bearings are fast-movers; the
+    hydraulic-overrun "brakes or coupling side" question is moot). Every AL-KO ETI held only for that reason went back to `new` at priority 3;
+    files held for another reason too (811069 / 811354 / 811629, AL-KO 2021 SAP-matrix splits, Ultra-Fab, AL-KO African catalogue) got a note
+    that only the other reason remains. Message 373 tells Michael's AIs. 8 of them loaded at once with `alko_eti_sheet.py` unchanged
+    (811305, 811407, 811156, 811301, 811307, 811553, 811306, 811285): 253 rows, 9 new AL-KO parts, 244 evidenced; held as possible misprints
+    (not created): 287283 on 811306 (every other sheet: 247283) and 2182450003 on 811285 (others: 2182150003). Results tab A1596:A1603.
+    Run totals incl. these: 26 files (14 done, 11 held, 1 skipped), 362 new parts, 602 evidenced, 0 links. 31 released AL-KO ETIs remain `new`.
+  - Still `new` at priority 3: dexter V1-24 (5), hrb heinemann (5), nieper axle catalogue (2), lider (2), trigano service (0), singles
+    (wap, mecanorem, irmi fischbacher, multiroue, schuhknecht, keystone, coleman AC section Q, trailer enterprises, dexter and kodiak,
+    nippon pieces fitment sheet, kama Alde list); priority 10: Powermax C091, Maypole C096 (2), bpw (2).
+
+
+- 9 Dec ~08:49-09:30 UK run (session_017XuwiLwtFW6sdN3cNd1zHN, :49): **nothing new in Drive** (newest items: message 373 and the Source log, both
+  from the :19 run). Worked the released AL-KO brake / overrun ETIs (family `al-ko`, priority 3) with `alko_eti_sheet.py` unchanged: **8 files done
+  (all from Michael's folder); 7 new AL-KO parts, 219 existing evidenced; 0 cross-maker links.** Results tab rows A1604:A1611. Rows written in SQL.
+  - Done: 811225 (42 rows; new brake drums 362064 / 362142), 811310 (38), 811527 (36), 811528 (36), 811535 (28; new 1222636 ball coupling AK 351,
+    648509 Zugbuegel), 811622 (29), 811688 (17; new DIN hardware 703425 / 703452 / 706131); 811612 = the file michael-claude loaded on 6 Dec (same
+    SHA-256, nothing new). 811225, 811535, 811622 checked on rendered page images.
+  - Held as look-alikes / contradictions (not created): 238260002 on 811225 (= 2382610002 without its '1'; the cover plate is 2382610002 on four
+    sister sheets and in the DB); 272660004 on 811535 (sister sheets: 2172660004); Gabelkopf 647188 (811535) vs 6471888 (811622), neither in the DB;
+    704089 on 811535 (named "6KT MUTTER M16x100 DIN 931", copied from the bolt line; DB and 811622: M16 DIN 985).
+  - **Open clean-up (the DB connector stopped on a confirmation question for a delete and was not used again this run):** the English ETI 811310
+    gives 578825 as "140x5/M12x1,5"; the German 811309 (Rev B, 2011) and the DB give 578825 = 140x5 M14x1,5 and 569775 = 140x5/M12x1,5, so the
+    811310 line is a misprint. Its evidence row is still attached: withdraw identity_evidence for evidence 9ccd9463-bbd4-453b-a1b1-b559778a6ab7
+    (part a40ca51e = AL-KO 578825), delete that evidence row, and set supplied_document_rows_v1 (doc a1b2af32..., number 578825) to `held`.
+  - **Claimed but not loaded (claims lapse after 3 h, ~12:15 UK; the next run can re-claim them):** 811709, 811309, 811962, 811408, 811731, 811661,
+    811308, 811003. All eight read with both passes agreeing (33 / 37 / 39 / 1 / 20 / 30 / 29 / 32 rows for 811003 / 811308 / 811309 / 811408 /
+    811661 / 811709 / 811731 / 811962). Numbers new to the DB: 1361010 (811308 Bremstrommel kpl. 140x5/M12x1,5), 1369193 / 1369194 (811661 axle
+    pipe with stub L / R), 706315 (811661 DIN 6912 M12x30), 1732674 (811962 ET-set stub axle Oe39 M22 - distinct from 1732672 Oe34). Hold 569775 on
+    811309: right-hand Pos 10 continues "Bremstrommel kpl." from the left column, so the reader names it only "bis 750 kg - 140x5/M12x1,5".
+    811408 (2051 assembly kit): only 1213889 is read; the other 19 lines print spaced numbers ("690 751", "218 737 00 03") - same as 811407.
+  - Still `new` at priority 3 after these: 811826, 811530, 811652, 811409, 811332, 811275, 811260, 811531, 811403, 811060, 811579, 811486, 811167,
+    811168, 811166 (al-ko); then dexter V1-24 (5), hrb heinemann (5), nieper (2), lider (2) and the singles.

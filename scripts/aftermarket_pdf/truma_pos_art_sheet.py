@@ -25,7 +25,7 @@ import sys
 import pdfplumber
 import pymupdf
 
-POS = re.compile(r"^\d{2}[a-z]?$")
+POS = re.compile(r"^(\d{2}[a-z]?|x)$")  # "x" = part without illustration ("Beipack ... ohne Abbildung"), 8 Dec 2026
 ART = re.compile(r"^\d{5}-(\d{5}|\d{2})$")
 PLACEHOLDER = re.compile(r"^00000-\d{5}$")
 FOOT = re.compile(r"^(Page|file://|\d{1,2}-\d{1,2}-\d{4}$)")

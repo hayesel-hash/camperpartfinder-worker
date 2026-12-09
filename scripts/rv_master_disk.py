@@ -1357,7 +1357,7 @@ def adaptive_page(page,p,adapter,family_profile=None,authority="manufacturer"):
     return list(chosen.values()),{"page":p,"generated_strategies":strategies,"signals":page_layout_signals(page),"words":len(page.get_text("words")),"methods":{k:len(v) for k,v in methods.items()},"errors":errors,"failure_class":("parser_error" if errors else "image_only" if not page.get_text("words") else "unrecognised_layout") if not chosen else None,"unique":len(chosen),"profiles":family_templates(page,p) if chosen else [],"layout":"parts" if chosen else "unresolved" if re.search(r"part\s*(?:no\.?|number|#)|spare parts|repair parts|kit no\.",page.get_text(),re.I) else "other"}
 
 
-FINISH_PAYLOAD_LIMIT = 1_500_000  # the gateway answered 413 Payload Too Large on 1 Dec 2026 (extract-1)
+FINISH_PAYLOAD_LIMIT = 380_000  # rv-master-disk-gateway rejects bodies over 400,000 chars (413); 1.5 MB still failed on 7 Dec 2026
 
 
 def fit_finish_payload(outcome, details, limit=FINISH_PAYLOAD_LIMIT):

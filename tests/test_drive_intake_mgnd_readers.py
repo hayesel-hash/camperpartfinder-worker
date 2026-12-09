@@ -67,3 +67,8 @@ def test_component_chart_colour_columns_and_shared_cells():
 def test_truma_viewer_row_text():
     assert tpv.row_text("Control unit SR ", "") == "Control unit SR"
     assert tpv.row_text("Fuse holder", "without fuse") == "Fuse holder (without fuse)"
+
+
+def test_truma_parts_viewer_placeholders_and_dutch_furniture():
+    assert tpv.PLACEHOLDER.match("00000-00001") and tpv.PLACEHOLDER.match("00000-00004")
+    assert not tpv.PLACEHOLDER.match("34020-00004")
