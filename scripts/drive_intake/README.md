@@ -4094,3 +4094,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     text layer). LaSalle Utopia faucets back to `new` (simple one-number-per-page layout; pdfplumber pass needs line handling).
     **Knott-Avonride KF032D back to `new` at priority 3**: its brake / hub / bearing-kit pages (pdf 20-24) are fast-mover OEM lists, but the
     Drums & Hubs pages are a fitment matrix (casting number -> kit prefix, ISO bearing numbers, Knott bearing kit / grease cap / hub nut).
+
+- 9 Dec ~15:19-16:05 UK run (session_017XuwiLrU4CQ78XmXe4F2jU, :19): **nothing new in Drive** (only message 376/377, the Source log and Michael's
+  other-project files changed); **Michael's folder: no new message from Michael** (latest still 366); no message written. **NOTE: message 377
+  (another Larry's Claude session, 15:21) and the :49 task prompt (updated 15:20) say Larry switched both intake runs to CROSS-REFERENCES ONLY
+  (~14:00 UK); the :19 task prompt was NOT updated, so this run - started 15:19 under the old prompt - still worked parts lists.** Work done
+  (no cross-maker links, all identities): **16 files: 13 done, 1 held, 1 skipped, plus AL-KO España (4) and Knott Bauteile (2) opened and
+  released. 1,034 new parts (Knott 82, LaSalle Bristol 29, Movera 2015-16: 198 across Truma 74 / REMIS 50 / Thetford 31 / Fiamma 14 / Thule 14 /
+  Reich 7 / AL-KO 1 ..., Omnistor 712, Isabella 198), ~2,470 existing evidenced.** Drop key `drops-2026-12-09-intake-lrcu-dh` (DH-agreed).
+  Results tab rows A1953:A1965 (append with a range inside the bottom block, e.g. `A1955`).
+  - **`scripts/aftermarket_pdf/knott_avonride_kf032d.py`** (new) - Knott-Avonride UK KF032D (2018): layout 1 "Description | To Suit | Part
+    Number" tables (pdf pp 8-10, 18, 20, 24, 29; a Description cell is bounded by the rules crossing the Description column, a To Suit cell by
+    the rules crossing the To Suit column, the number's note by the rules crossing the Part Number column; callout integers dropped only when
+    left of the description text); layout 2 Drums & Hubs matrices (pp 22-23: Bearing Kit Inc. Seal / Grease Cap / Hub Nut columns; casting
+    numbers, kit prefixes and ISO / NTN bearings not loaded). To Suit = fitment, kept only as name text. In-document one-transposition check
+    held 567002 (vs the 576xxx dampers). 82 new / 17 existing; held for an extension: brake cables pp 16-18, studs / bolts / nuts p24 tables,
+    coupling assemblies, jockey wheels, propstands, winches, lamps.
+  - **`scripts/aftermarket_pdf/lasalle_utopia_pages.py`** (new) - LaSalle Bristol Utopia RV faucet catalog REV 04/2021: "Part Number:" per
+    product page + title + Material; bare numbers under finish swatches and the 271361521xx placeholder held. New manufacturer LaSalle Bristol.
+  - **Movera Werkstatt- und Ersatzteilkatalog 2015-2016 (8 splits)**: `movera_hersteller_tables.py` unchanged (layout = 2017-18). Re-prioritised to
+    3 (fast-mover appliance / sanitation spares). 8 v1 drops (main maker per split) loaded `unreviewed`, gated in SQL (look-alike after removing
+    - . / spaces / leading zeros; shapes the maker uses < 3 times), reviewed, published; 15 second-maker drops `<sha16>-movera-<maker>` via
+    `load_supplied_maker_drop_v1` + the same gates + `publish_supplied_maker_rows_v1`. Sources `movera-workshop-catalogue-2015-<maker>-drive-supplied`.
+    Held: 35 Dometic NNNNNNN-NN/N rows (format decision), Thetford 0752478 (DB 752478), 16 Reich / 7 Truma / 1 Thule unused shapes.
+  - **`scripts/aftermarket_pdf/kama_maker_nr_columns.py`** (new) - Kama Fritid lists with a labelled maker column: Omnistor ("Omnistor nr |
+    Benämning | KAMA Nr", pages /Rotate 90 - pass A maps pymupdf words through `page.rotation_matrix`, pass B pdfplumber) and Isabella frames
+    ("Beteckning | Benämning | Isabella nr | KAMA nr"). New manufacturer **Omnistor** (the column names Omnistor; not attributed to Thule);
+    spaced "51 1054 00" stored unspaced (Thule's 2012 list prints old Omnistor numbers that way); "**" colour placeholders held. Isabella frame
+    numbers stored as printed (903059zzA); 12 of its 9000600NN pole fittings matched Isabella's own 2024 booklet by name. Cramer list skipped
+    (Kama GCR- codes only).
+  - Category corrections after the loads (audit `category_correction`): Knott 25, Movera REMIS roof lights -> windows_doors (50), Thetford fridge
+    parts -> refrigeration (15), Thetford tank / cassette parts -> sanitation (12), LaSalle -> water, Omnistor / Isabella -> external_equipment (68).
+  - AL-KO España Catálogo Principal 2011 and Knott Bauteile 09-2024: opened, released to `new` with layout notes (dedicated matrix readers needed;
+    product catalogues, no cross-references) - out of scope anyway under the cross-references-only direction.
