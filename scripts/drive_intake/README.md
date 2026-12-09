@@ -4321,3 +4321,15 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Source log changed, written by the :19 run). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files),
   staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows unchanged, with no new decision from Larry.
   0 files processed, 0 new parts, 0 new links.
+
+- 9 Dec ~23:19-23:30 UK run (session_017XuwiPL43cDZzyAMRZMtjs, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder (uploaded 23:13 UTC under laurencechayes@gmail.com, no Source log row), registered and LEFT NEW; nothing
+  loaded.** "Fiamma - F45s Ducato Jumper Boxer H2 Adapter Kits 98655Z200 98655Z201" -> lane `oem_parts_list`, family `fiamma`, priority 50
+  (12-page installation instructions Q0_IS_98690A200_revA, text layer, copying allowed, sha cbe6bf65...). Kits 98655Z201 (F45s 320 L2 H2;
+  F45s 400 L4 H2 = 2x) and 98655Z200 (F45s 370 L3 H2) for Ducato / Jumper / Boxer > 06; package contents are lettered pieces A-I (UNI / DIN /
+  ISO fasteners, no Fiamma numbers). Same maker, no other brand, no replaces statement; vehicles / awning lengths = fitment. Read with pymupdf
+  and pdfplumber (only those two numbers) and p1 checked on a render. Neither kit number in the DB (other 98655Z kits are); two Fiamma
+  identities when parts lists resume. Results tab row A2000 (appendDimension + update_values). **No new message from Michael** (latest still
+  366); no message written (nothing for his AIs to fix; 377 / 378 / 381 / 382 already ask for cross-reference charts). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files), staged rows (94 brand-less Dinosaur ignitor,
+  226 fits_model) and 539 held replaces rows unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
