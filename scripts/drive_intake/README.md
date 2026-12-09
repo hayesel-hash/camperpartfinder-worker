@@ -3774,3 +3774,39 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     `'Results (Larry’s Claude)'!A1654` appended correctly at A1655.
   - Still `new` at priority 20: al-ko bpw (24 ETIs, `alko_eti_parts_list.py`), the 4 CATALOGcreator files above, knott (3), clydesdale (2), lippert (2), c076 / c078 Webasto, indespension, leisure spares,
     frankana Truma mover, al-ko france (the single-ETI families are now empty).
+
+- 9 Dec ~10:49-11:30 UK run (session_017XuwiKNkv8TZM4FCfsscbt, :49): **nothing new in Drive** (only the Source log and Michael's Live Activity
+  Log changed since the :19 run; no PDF / CSV created or modified). Priority 1-10 queues empty of new files; worked priority 20 (al-ko bpw,
+  lippert, leisure spares, clydesdale, indespension - all from Michael's folder): **32 files - 22 done (+2 assembly overviews done with
+  nothing to load), 5 held, 3 skipped; 173 new verified BPW -> AL-KO links (legacy renumbering), 342 new parts (171 AL-KO, 171 BPW),
+  ~620 existing part links evidenced; 0 aftermarket / kit links.** Results tab rows A1687:A1718. Key `drops-2026-12-09-intake-knnb-dh`.
+  - **AL-KO BPW ETI 827010-827106 (24 files)**: `alko_eti_parts_list.py` **extended with `--subrows` / `read_subrows()`** (commit 258557d):
+    the PAV SR / ZAAQ / ZAV sheets print one Item cell over several ruled sub-rows (827094 Item 441: EM150R-A 1860781 / WW300-H GA_B
+    1860815); read() lost them because the Item label sits mid-cell. Pass A cuts pymupdf words by the drawn horizontal rules (a rule
+    across the Pos. column ends the item, one across only description + number ends a sub-row; the header's bottom rule runs ~0.5 pt
+    above its last word, hence `hb - 3`); pass B reads pdfplumber's None Pos. cell as the merged-cell continuation. It reproduces every
+    row read() agreed on; the run used subrows + read() + `--variants` (deduped per sheet on material + Part-No.). 827094 (both
+    tables) and 827105-1 checked row by row on page images. 577 rows (481 staged, 96 held with hold_reason) sent as ONE encrypted
+    payload `supplied-drops/legacy-4376a655f82414d6.b64` (decrypted server-side with jsonb_to_recordset into legacy_number_map_v1,
+    SHA-256 of the plain JSON compared), 22 `legacy_map_documents_v1` rows, `publish_legacy_number_map_v2` per sheet (0 held by it).
+    827103 / 827105 (assembly overviews) point only to their -1 / -2 sheets.
+  - **Gates that held pairs**: a number printed with two partners in the batch, in the DB map, or on ETI 827002-827005 (re-read this
+    run with the new reader for the check only - the 30 Nov holds of those sheets were never inserted as held rows, so their conflicts
+    are invisible in the DB: 1860788, 02.1801.74.10 (1861423 / 1860797), 02.3301.03.02 (706972 / 4018314), 03.311.20.38.0, 02.1011.37.00,
+    706325, 02.1201.02.12, 03.340.11.11.0, 02.3310.04.00, 4014906, 706745 / 706869); and pairs whose descriptions conflict across
+    sheets or with the DB part (numeric-token check: 1860782 EM150R-B vs -D, 1860817 GA 2200 vs 3000, 4014782, 4015154, 4015516 printed
+    for two bearings on one sheet, 4018009, 4018576, 705427 10.9 vs 8.8, 705521 VM12 vs VM14, 4003206 black vs galv, 4018376, 4014959,
+    706396 / 706459 vs the DB part, 706946, 4018078). The held rows are now IN legacy_number_map_v1 (status held), so later gates see them.
+  - Not read: "no longer / no more available" cells, Pos. cells that are not one item ("448 a/b", "445 / 446"), capital-letter items
+    (444A / 445A on 827105-1 - POSNUM takes lower case only), two numbers in one unruled cell (827092 items 462 / 463 / 491).
+  - **Kwikee -> LCI (HUMAN DECISION NEEDED)**: Lippert CCD-0001828 (Kwikee step identification and replacement) and the Kwikee kit #867
+    manual print every number as "Kwikee <n> LCI <n>" / Kwikee Part Number | LCI Part Number - Lippert renumbering the Kwikee range, a
+    legacy-map v2 source like BPW -> AL-KO. Kwikee is not a DB maker (open since 28 Nov): both held until Larry says whether Kwikee is
+    added as a legacy brand. Kit #867 prints 909530000 for three items (copy errors - gates would hold them).
+  - Held: Leisure Spares RM7605L list (single "LS PART NUMBER" column: 65 Dometic-shaped numbers, 27 already Dometic parts, mixed with LS
+    codes) and Leisure Spares trade catalogue 2015 (retailer codes) - brand would be inferred, same as CTW4050 / VT2500. Indespension Knott
+    coupling guide 2020 (own CP / ISCP numbers by Knott coupling type = fitment; matrix reader + Indespension maker needed).
+  - Skipped: Clydesdale CLY 760 1300 / 2500 / 3-400 cable-drum trailer parts lists (Clydesdale's own spaced "ZZ 640 4007" codes; no Knott
+    or Bradley numbers despite the Drive titles).
+  - Still `new` at priority 20: the 4 AL-KO CATALOGcreator exports (generalise `truma_tcpdf_spare_list.py`), knott (3), c076 / c078 Webasto,
+    frankana Truma mover, al-ko france 2012.
