@@ -3915,7 +3915,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     2171710001), "AM 9x1" for 375900, 703734 (= 703134 by name), 571813 (= 571873), 366461 (= 368461), 380285 printed iH 90:27 on 811010 (90:30
     elsewhere), 700645 "DIN 980-V-10" vs DB DIN 6925-8, 702254 with 704095's name. **811021 Pos 15**: 6 numbers against 7 iH lines with
     shifted baselines - the reader paired them wrongly, all 6 held (check multi-number Pos cells on page images).
-  - **Truma**: Camping World 2017 pp 077-152 (second half of the 6 Dec copy) with `truma_dealer_catalogue.py` unchanged - 71 new (gas valves,
+  - **Truma**: Camping World 2017 pp 077-152 (second half of the pp 001-076 copy loaded earlier) with `truma_dealer_catalogue.py` unchanged - 71 new (gas valves,
     regulators, burners, solar range); Dealer Catalogue 2025 splits pp 001-051 / 052-102 / 103-112 = covered (every number already from the
     other split). **New reader `scripts/aftermarket_pdf/truma_part_no_info_list.py`** for the "Part No. | Product information" price lists
     (Leisure Products July 2002): number alone in the left column, description from the same baseline; pass B clusters pdfplumber words by
