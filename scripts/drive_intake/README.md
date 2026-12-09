@@ -4230,7 +4230,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   cross-maker links; please send cross-reference charts). Held xref backlog, staged rows and the 6 `needs_split` parts lists unchanged,
   with no new decision from Larry. 0 new parts, 0 new links.
 
-- 9 Dec ~18:49-18:58 UK run (session_017XuwiJ72qLUxMhEPnEPGiQ-49, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 18:19
+- 9 Dec ~18:49-18:58 UK run (session_017XuwiLjPfW77eqah2J72ia, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 18:19
   run (only message 378 and the Source log changed, both written by the :19 run; no PDF or CSV created anywhere since 18:15 UTC; the 14
   Reimo 2023 chapters are registered and held). No `new` aftermarket_xref file or Michael CSV, no `claimed` rows; held xref backlog
   (97 files), staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) and held replaces rows unchanged, with no new decision from
