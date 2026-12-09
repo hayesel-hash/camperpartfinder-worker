@@ -255,6 +255,19 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   checked by "every number on the page is a row, inside a Notes cell or in a footnote sentence" + page image. No unit test
   (needs real table geometry).
 
+- `scripts/aftermarket_pdf/kama_primus_columns.py` (9 Dec) — Kama Fritid's Primus heater lists with a labelled "Primus nr" column
+  (pages printed rotated 90 degrees): pass A pymupdf words in unrotated space (columns = y bands from the header labels), pass B
+  pdfplumber upright words; "Utgått" status word kept in the name; KAMA GPS- / G02- numbers are stock codes, never parts; a number
+  under several heater lists becomes one row naming every model; two names -> held. Page image of the Primus 2450 list checked.
+- `scripts/aftermarket_pdf/nieper_spare_parts.py` (9 Dec) — NIEPER-Achsen "Original-Ersatzteile / Original spare parts" (07F):
+  "Nr. | Bezeichnung / Description | Anz. | Art.-Nr. | Preis" tables ("Art.nr." on the overrun-device pages); rows by baseline in
+  both passes (pymupdf / pdfplumber words), wrapped names joined, "-" item rows (Bremsbackensatz je Achse) read, "-" Art.-Nr. held;
+  name = bilingual description + "[assembly heading, page code; +N more assemblies]". The L20 page "Ersatzteile für
+  Knott-Auflaufeinrichtungen" prints an UNLABELLED second number (69 0001 09 ...) inside the description cell: left in the text,
+  never linked.
+- `scripts/aftermarket_pdf/lilie_product_cards.py` (9 Dec): pass B's white-text test ignores non-numeric (pattern / separation)
+  colour values - the 2021 "Systemlösungen" catalogue crashed on them; 2025 output unchanged.
+
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
 - `supplied_drops_v1.url` must be the `.../supplied-drops/<name>.b64` branch URL; when re-pushing a corrected drop
@@ -3585,3 +3598,33 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     check how the DB stores AL-KO numbers before loading).
   - Still `new` at priority 3 for the next runs: frankana freiko 2026 pp 306-317 / 318-328 (Dometic 9-digit rule), hrb heinemann (5), dexter (5),
     nieper / osculati (4), trigano service (5 incl. the 2 above) ...; priority 10: Powermax 2026 product cross-reference (C091) and Maypole (C096).
+
+- 9 Dec ~08:19-08:55 UK run (session_017XuwiMqfixdtremH1rtTvq, :19): **nothing new in Drive** (no PDF / CSV created or modified after the :49
+  run's check; only the Source log and Michael's Live Activity Log changed). **Michael's folder: no new message** (latest from Michael is 366,
+  answered by 370; 371 / 372 are ours) - no message written. Michael's Claude has not touched the register since 06:33 UTC. Priority 1 still
+  empty of new files; worked priority 3: **18 files from Michael's folder - 6 done, 11 held, 1 skipped (+2 Nieper axle-catalogue splits
+  claimed and released back to new); 353 new parts (226 Nieper, 62 LILIE, 45 Primus, 20 Dometic), 358 existing evidenced; 0 new
+  cross-maker links** (makers' own lists / labelled maker columns only). Results tab rows A1578:A1595. Rows written in SQL (no drops).
+  - **Frankana 2026 pp 306-317 / 318-328, Dometic 9-digit rule**: new source `frankana-freiko-ersatzteilkatalog-2026-dometic-drive-supplied`;
+    pp 306-317 as second-maker rows on the Truma document 0ee78311 (drop_name `0ee7831101a5a7c0-dometic-9digit-rule`), pp 318-328 as its
+    own supplied document d714803f (publisher Dometic). 38 ten-digit + 16 nine-digit rows loaded (20 new, 34 evidenced); 6 different-object
+    nine-digit rows held (same five judgements as the :49 run where they recur, plus 241208200 "Gitterhalter" vs DB "Sicherung, Gitter");
+    116 nine-digit numbers with no 10-digit part held (incl. 16 fridge heating elements 2890815xx - a Dometic 10-digit list for RM heating
+    elements would unlock them); 8-digit 17375413 held. "Positionierung | Farbe" header-split pages (Gitterrost) still disagree between
+    passes - reader fix for later.
+  - **Trigano dotted AL-KO numbers - question for Larry**: the REF AL-KO / Réf. Al-Ko columns (2026 Exterior pp 010-019 / 029-038 and the
+    2015 Reich movers chapter) print every AL-KO number with dots (357.048, 1.730.538, 208.880.040.3, 228.747.000.5); the DB stores AL-KO
+    numbers undotted (3,618 plain 6-7-digit parts). 117 distinct dotted numbers, 53 exist undotted with matching names. No standing rule maps
+    them (the Thetford dash rule is Thetford-only), so all three files are held. Trigano Dometic 2021 pp 001-009 (X + Dometic number) and the
+    2020 legacy fridge-model table: held (decision (b) / model-level, distributor-stated).
+  - **LILIE 2021 "Systemlösungen"** (LILIE's own; 2 splits): 386 rows loaded (62 new, 324 evidenced) with `lilie_product_cards.py`; boat,
+    solar-pump / module and mixed-brand camping-accessory pages not read (a LILIE # number on another maker's product is a stock number).
+  - **Primus (new maker)** from Kama Fritid's "Primus nr" column (45 new heater service parts). Kama 08003 (GPS- codes only) and Kama BPW
+    16004 (CB- codes = Kama prefix + BPW-looking number, no BPW column) held.
+  - **Nieper (new maker)**: 226 parts from the Original-Ersatzteile book 07F (brake-shoe sets, drums, bearings, seals, hubs, overrun parts);
+    technical documentation 07F skipped (no part tables). Lead: L20 Knott-looking unlabelled numbers (see Readers).
+  - Osculati RV Line addendum (4 splits) held for a multi-layout reader (low priority, some marine items).
+  - Still `new` at priority 3: dexter V1-24 (5), hrb heinemann (5), nieper axle catalogue (2), lider (2), trigano service (0), singles
+    (wap, mecanorem, irmi fischbacher, multiroue, schuhknecht, keystone, coleman AC section Q, trailer enterprises, dexter and kodiak,
+    nippon pieces fitment sheet, kama Alde list); priority 10: Powermax C091, Maypole C096 (2), bpw (2).
+
