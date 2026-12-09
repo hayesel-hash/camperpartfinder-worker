@@ -299,6 +299,16 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   PART # token must be in the bold "Black" face (pymupdf truncates the font name to "...-Blac"). Dexter full forms only
   (K23-312-00, D099-384-00, 013-044-00, HAP-161-01); short forms (23-312, 99-184-24) held. Supplements to an existing document
   use n 500+ (see the 9 Dec :49 note).
+- `scripts/aftermarket_pdf/powermax_ocr_xref.py` (9 Dec :49) — PowerMax "PRODUCT Cross Reference" 2026 (C091, Canva export, the
+  table is an embedded ~152 dpi image). Cells = connected near-white regions of a 300 dpi render; brand headings = green regions
+  (one heading row per block); a cell takes the heading holding >= 85 % of its width. Pass A 600 dpi grey psm 7 (--dpi 600), pass B
+  300 dpi x3 Lanczos psm 7 (--dpi 900). The passes can AGREE on a misread (5 read as S: "PMTS-SOLK", 9 as S: "SES6FR"), so every
+  staged cell is also checked on the page image; crops go to the optional crop_dir.
+- `scripts/aftermarket_pdf/ultrafab_brake_chart_ocr.py` (9 Dec :49) — Ultra-Fab Professional Catalogue May 2025 p50 "Brake
+  Application Chart" (embedded 678x405 JPEG, ~90 dpi). Columns = vertical rules found in the image, row blocks = full-width rules
+  (each block = Left line over Right line); each column strip OCR'd by pass A x4 Lanczos psm 6 and pass B x5 Lanczos psm 4 (a
+  thresholded pass B misread the JPEG far more often). Header labels read from the inverted blue band. Same reader pattern should
+  fit other small raster charts (grid from rules, per-column strips).
 
 ## Drop mechanics (learned 27 Nov)
 - `supplied_document_rows_v1.number` must match `^[A-Za-z0-9][A-Za-z0-9./-]{1,39}$` (no spaces).
@@ -4127,3 +4137,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     parts -> refrigeration (15), Thetford tank / cassette parts -> sanitation (12), LaSalle -> water, Omnistor / Isabella -> external_equipment (68).
   - AL-KO España Catálogo Principal 2011 and Knott Bauteile 09-2024: opened, released to `new` with layout notes (dedicated matrix readers needed;
     product catalogues, no cross-references) - out of scope anyway under the cross-references-only direction.
+
+- 9 Dec ~15:49-16:30 UK run (session_017XuwiKH3sTHNwG2fgsrGcd, :49, first run under Larry's CROSS-REFERENCES ONLY direction):
+  **nothing new in Drive** (only messages 376 / 377, the Source log and Michael's Live Activity Log / other-project files changed). No
+  `new` aftermarket_xref file or Michael CSV, so this run worked held image-only charts (item (c)). **2 files: 1 done, 1 held (partly
+  published). 33 new cross-maker links (29 Ultra-Fab brake, 4 PowerMax); 23 new parts (Ultra-Fab 19, PowerMax 2, Dexter 2);
+  30 existing camper parts gained their first alternative (27 Dexter / Lippert brake assemblies, WFCO WF-9560-AD-MBA, Progressive
+  Dynamics PD4560CSV, Valterra P25201).** Results tab row A1966 (Ultra-Fab; C091 is not from Michael's folder).
+  - **PowerMax PRODUCT Cross Reference 2026 (C091)** -> done. Source `powermax-product-cross-reference-2026-drive-supplied` (newer edition
+    of `powermax-converter-cross-reference`). 19 pairs staged (both passes agree + image check), 15 published: new PM3-50-60MBA -> WFCO
+    WF-9560/AD-MBA (matched WF-9560-AD-MBA) and PD4560CSV; water pump PMWP3G-12V -> Seaflo SFDP1-030-045-33 and Valterra P25201; 11
+    confirm older claims. Held: /AD/LiS and PD4575/90 (unsafe format, as before), Shurflo 4008-101-A/E65 and 4008-171-A/E65 (slash
+    shorthand), Lippert "Flow Max 3G" names, Seaflo SE96FR (both passes read SES6FR), the "PMDP 30/50" distribution-panel row (PowerMax
+    number with a space and slash). Not staged: 5/S misreads (PM3-55LK, the MBALK column, PMTS-xxLK, IOTA DLS-xx-IQ4, 7445,
+    PD-5110010QV - all published from the older text-layer chart), "A / B" cells, generator block (whole portable generators, "2500W -
+    72010" cells). 8 PD Inteli-Power panels moved body_trim -> external_equipment.
+  - **Ultra-Fab Professional Catalogue May 2025** -> held, partly published. p50 "Perfect replacement brakes for most popular
+    manufacturers": new manufacturer **Ultra-Fab**, source `ultra-fab-professional-catalogue-2025-drive-supplied`; 29 links published
+    (19 Dexter K23-xxx-00 brake assemblies, 10 Lippert brake assemblies; side, size, capacity, adjuster type, Bulk as qualifiers);
+    Dexter K23-422-00 / K23-423-00 created as named; 18 linked brake assemblies moved to running_gear. Held: Lippert 122451 and 298279,
+    UF 48-979225 (passes disagree). Not loaded: Redneck (EB01-), Axle Teknology (B..E-) and TRP (BK-) columns - TRP's BK-8KE-01 / -02
+    match TRP International's own numbers and descriptions in the DB, but "TRP" -> TRP International is a brand mapping for Larry
+    (~12 more links if yes). p45 bug-screen chart still waits on Larry (hedged caveat).
+  - Reviewed and left held (no settled question): the bearing interchanges (Bower, ConMet, SKF master, Timken, NSK: heavy-truck scope
+    / bearing short-form rule), Timken seal guide (no Dexter document with both seal forms), Robertshaw / Fasco / Keystone (questions for
+    Larry), Apuljack (code conflicts / slash shorthand / brand not printed), Dometic TCK conversion manuals (no part numbers), Tamarri
+    (no Knott numbers), Genfitt / Heil / RWA (identities or spacing decision), WFCO 2026 raster (2025 sheet already covers it).
+    Staged-but-unpublishable: 94 `dinosaur-xref-ignitor` rows (brand not named on the page).
+
