@@ -49,9 +49,19 @@ Folders watched (Drive folder ids):
   2018 seal chart prints full numbers only).
 - **Grote combination cells (8 Dec 18:45, already applied).** "A + B" Fit & Function cells -> replaces_with_kit (first number =
   replacement, the rest = kit parts); cells starting / ending with "+" / "&" or holding anything but clean numbers stay held.
-- **Still waiting on Larry (keep held, do not re-ask every run):** Trigano Service "X" stock codes; Thetford dashed colour
-  suffixes (623026-07); Fiamma and Frankana number-format questions; Apuljack "or" alternatives; several-numbers-in-one-cell
-  alternatives; heavy-truck / commercial-vehicle scope. Copy-protected PDFs are never bypassed.
+- **Thetford dashed numbers (decided 8 Dec 22:45).** A Thetford number printed with a dash by a distributor (Frankana 07331-68) is
+  the same part as an existing Thetford part ONLY when removing the dash gives exactly that part's number (0733168): add the file as
+  identity evidence to that part, printed form kept in the row text. No exact match -> keep held; never create a dashed duplicate.
+  Release the 130 Frankana rows held for this. (Colour suffixes such as 623026-07 are not covered: still held.)
+- **Trigano Service "X" references (decided 8 Dec 22:45): stock codes, never parts.** X + 6 digits (X814457) are Trigano's own stock
+  references, treated like a distributor's stock numbers. "X + a maker number" rows stay held; labelled maker columns (REF AL-KO)
+  load as usual.
+- **"Or" alternatives (decided 8 Dec 22:45).** A cell that says "A or B" (or "alternatively") loads each number as a separate
+  alternative with the same relation and qualifiers. Plain lists, combinations ("A + B", "A/B") and unlabelled several-number cells
+  stay held. Applies to the Apuljack "or" rows.
+- **Heavy-truck / commercial-vehicle lighting (decided 8 Dec 22:45): out of scope.** The ~3,200 bare truck-lighting pairs stay out.
+- **Still waiting on Larry (keep held, do not re-ask every run):** Thetford colour suffixes (623026-07); Fiamma trailing-dash and
+  Frankana other number formats. Copy-protected PDFs are never bypassed.
 
 ## Decisions from Larry, 27 Nov 2026 ~12:40 ("yes to all")
 - **Peterson / Grote truck-lighting interchanges are in scope.** Published 27 Nov ~13:00 as manufacturer-certified aftermarket
