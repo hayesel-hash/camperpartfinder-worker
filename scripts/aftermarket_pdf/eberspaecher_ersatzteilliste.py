@@ -258,8 +258,29 @@ def lines_b(ppage, crop_dy=0.0, crop_dx=0.0):
     return group(spans)
 
 
+def ocr_page_text(page, dpi=400):
+    """tesseract text of the page image (400 dpi, German + English models) - for --pass-b=ocr-confirm"""
+    import os, subprocess, tempfile
+    f = os.path.join(tempfile.mkdtemp(), "p.png")
+    page.get_pixmap(dpi=dpi).save(f)
+    return subprocess.run(["tesseract", f, "-", "--psm", "6", "-l", "deu+eng"], capture_output=True, text=True).stdout
+
+
+def ocr_confirmed(r, ocr):
+    """a pass-A row counts as read from the page image when the image text holds its order number (digits and dots only,
+    spaces ignored: tesseract drops the digit-group spaces) and its English designation (letters only, case ignored)"""
+    digits = re.sub(r"[^0-9.]", "", ocr)
+    letters = re.sub(r"[^a-z]", "", ocr.casefold())
+    num = re.sub(r"[^0-9.]", "", r["printed"])
+    en = re.sub(r"[^a-z]", "", r["en"].casefold())
+    var = re.sub(r"[^0-9]", "", r["var"])
+    return num in digits and en in letters and (not var or var in re.sub(r"[^0-9]", "", ocr))
+
+
 def name(r):
-    d = r["en"] + (", " + r["var"] if r["var"] else "")
+    # the variant is not repeated when the English designation already ends with it ("Water pump, 12 V" + "12 V", C032)
+    dup = r["var"] and r["en"].replace(" ", "").endswith(r["var"].replace(" ", ""))
+    d = r["en"] + (", " + r["var"] if r["var"] and not dup else "")
     return f"{d} (printed {r['printed']})"
 
 
@@ -272,7 +293,15 @@ def main(pdf, outp, section):
     for i in range(d.page_count):
         pa, pb = d[i], pl.pages[i]
         ca, a, pa_prob = rows_for(i + 1, lines_a(pa), pa.rect.height, en_only)
-        cb, b, pb_prob = rows_for(i + 1, lines_b(pb), float(pb.height), en_only)
+        if PASS_B == "ocr-confirm":
+            # pdfplumber loses letters on some prints (C015 / C023 / C034): pass B = the pass-A rows whose number and
+            # English designation are both found in tesseract text of the 400 dpi page image; the rest are not loaded
+            cb, b, pb_prob = ca, [], []
+            if ca is not None and a:
+                ocr = ocr_page_text(pa)
+                b = [r for r in a if ocr_confirmed(r, ocr)]
+        else:
+            cb, b, pb_prob = rows_for(i + 1, lines_b(pb), float(pb.height), en_only)
         if ca is None and cb is None:
             continue
         table_pages.append(i + 1)
@@ -312,5 +341,9 @@ def main(pdf, outp, section):
                       "problems": len(problems), "unread": unread[:12]}, ensure_ascii=False)[:6000])
 
 
+PASS_B = "pdfplumber"
 if __name__ == "__main__":
+    # optional 4th argument "--pass-b=ocr-confirm": second check from the page image instead of pdfplumber (see main)
+    if len(sys.argv) > 4 and sys.argv[4] == "--pass-b=ocr-confirm":
+        PASS_B = "ocr-confirm"
     main(sys.argv[1], sys.argv[2], sys.argv[3])

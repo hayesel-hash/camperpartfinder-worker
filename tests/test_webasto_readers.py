@@ -63,5 +63,32 @@ class WebastoSparePartsListTest(unittest.TestCase):
         self.assertEqual([names_b[i] for i in bk["9029414A"][4]], ["40B 12V STD", "55B 12V STD"])
 
 
+class WebastoSparePartsListHeaderVariantsTest(unittest.TestCase):
+    """9 Dec extension: two-level version headers (Air Top 2000 ST / STC: "Air Top" / "2000 ST" over rotated "Petrol" /
+    "Diesel") and rotated labels ending at the Pos. line with an extra "For Heater" column (Thermo Pro 50 Eco)."""
+
+    def test_two_level_header(self):
+        p3, _ = pages("webasto_spare_parts_twolevel_forheater_p3.json")
+        a, names_a = ws.pass_a(p3)
+        b, names_b = ws.pass_b(p3)
+        self.assertEqual(names_a, ["Air Top 2000 ST Petrol", "Air Top 2000 ST Diesel", "Air Top 2000 STC Petrol", "Air Top 2000 STC Diesel"])
+        self.assertEqual(names_a, names_b)
+        self.assertEqual(sorted(a), sorted(r[:4] for r in b))
+        bk = {r[1]: r for r in b}
+        self.assertEqual([names_b[i] for i in bk["1302771B"][4]], ["Air Top 2000 ST Petrol"])
+        self.assertEqual([names_b[i] for i in bk["9032296C"][4]], ["Air Top 2000 STC Diesel"])
+
+    def test_for_heater_column(self):
+        _, p3 = pages("webasto_spare_parts_twolevel_forheater_p3.json")
+        a, names_a = ws.pass_a(p3)
+        b, names_b = ws.pass_b(p3)
+        self.assertEqual(names_a, ["TP50E", "TTP50"])
+        self.assertEqual(names_a, names_b)
+        self.assertIn(("1", "9026492C", "Thermo Pro 50 Eco Standard 24 V Diesel [for heater: 1327211]", 1), a)
+        self.assertEqual(sorted(a), sorted(r[:4] for r in b))
+        # the heater numbers of the For Heater column are never read as part numbers
+        self.assertNotIn("1327211", [r[1] for r in a + b])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -246,6 +246,24 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   (they were held before); section = nearest chapter heading ABOVE the row (headings later in the text stream but higher
   on the page, e.g. Thermo 90 ST p4; table footnotes "1 The coloured parts differ ..." no longer become sections).
   Regression: C050 / C054 / C072 re-read - no loaded row changed, 28 wrapped rows added as n 1xx supplements.
+- `webasto_spare_parts_list.py` extended 9 Dec (fast-mover heater lists C047 / C048 / C066 / C070 / C071 that were held): version
+  headers may be two-level (horizontal group lines "Air Top" / "2000 ST" over rotated "Petrol" / "Diesel" -> "Air Top 2000 ST Petrol";
+  pass A uses the dict-line direction, pass B tells rotated word boxes by shape / identical stacked x extents), rotated labels may end
+  at the "Pos." line (Thermo Pro 50: TP50E / TTP50) or be absent (Thermo 50, Thermo Pro 50 Eco: no marks, no "[models]"); a
+  "For Heater" column is kept as "[for heater: 1327211]" ("fits all ..." cells restate the marks and are dropped; heater numbers are
+  never read as parts); row bands come from the table's horizontal rules when the page has drawings (tall cells: vertically centred
+  numbers, top-aligned Pos.), half-way bands otherwise; 5-digit+letter numbers (84883A, 98234B) are read; a number with a glued
+  footnote marker ("1326524A[1]") loads with "[note: <English footnote>]" (first " / " segment). Regression on C050 / C054 / C061 /
+  C069 / C072 / C073: no loaded row changed, 60 rows added (supplement drops n 201+). Tests `tests/test_webasto_readers.py` (fixture
+  `webasto_spare_parts_twolevel_forheater_p3.json`). Page footnotes with no marker on any row ("[1] Valid for heaters 9025827A and
+  9025827B" / "[2] Valid from heater 9025827C", C071 p4) are not attributed: hold the rows they could apply to.
+- `eberspaecher_ersatzteilliste.py` extended 9 Dec: optional 4th argument `--pass-b=ocr-confirm` for prints whose pdfplumber text
+  loses letters (C015 D8LC, C023 / C028 / C029 Hydronic S-Geräte, C034 Hydronic M II): the second check keeps a pass-A row only when
+  tesseract text (deu+eng, psm 6) of the 400 dpi page image holds its order number (digit groups joined, tesseract drops the spaces)
+  and its English designation (letters only); unconfirmed rows are reported in `diffs` and not loaded. Also: the variant is no longer
+  repeated when the English designation already ends with it ("Water pump, 12 V, 12 V", C032). Still not read by this reader: decimal
+  item numbers with underlined "includes: Item ..." links (C032 kits "1.1 Jacket and heat exchanger kit"), several designations under
+  one item (C032 item 15 fuse inserts - joined, held), small-print German running into the variant cell (C015 "mit Anschlussteilen").
 - `espar_airtronic_parts_list.py` extended 8 Dec: optional 4th argument "<first>-<last>" = parts-list pages of another
   Espar manual of the same layout (no Airtronic cover rows); header line must hold "Number" (not the rotated
   "Description & Part #'s" title); refs up to 3 digits; "Serial N°:____" form lines skipped. Airtronic D2/D4 manual
@@ -3962,3 +3980,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Still `new` at priority 50: knott 6 (Bauteile 09-2024, needs its own reader), al-ko espana 4, nieper 3, solifer 3, ap products 2, ~45 single
     AL-KO ETIs (the :19 run is on them), pongratz, shop tff, cbs remorques, knott avonride, isabella, al-ko uk, C093 Flair-It (3), C094 Optronics,
     C095 LaSalle; priority 70: movera 2015-16 (8), prolux 6, accesorios quart 5, kama fritid 4, valeryd 4, pennine 3.
+
+- 9 Dec ~13:19-14:10 UK run (session_017XuwiMFTAvG2cZ59EaA75Z, :19): **nothing new in Drive** (only the Source log and message 375
+  changed; "TextBookFinder" is Michael's other project); **Michael's folder: no new message** (latest from Michael still 366) - no
+  message written. Every `new` file is priority 50+, while 30+ priority-3 fast-mover heater lists sat held for reader fixes, so this run
+  worked those: **14 files claimed - 9 done (3 of them covered duplicates), 5 held (C032 / C033 partly loaded; C053 / C055 put back);
+  plus 6 done Webasto lists re-read for supplements. ~271 new parts (Webasto 108 + supplements, Eberspächer 103), ~400 existing
+  evidenced; 0 cross-maker links** (makers' own lists). Drop key `drops-2026-12-09-intake-mfta-dh` (DH-agreed).
+  - Webasto (source `webasto-spare-parts-lists-drive-supplied`): C047 Air Top 2000 ST / STC 10/2022 (100 rows, 64 new), C048 (same
+    pages, 100 evidenced), C066 Thermo 50 (26, 12 new; 1322451A held: "Fuel hose 4.5x10.5" vs DB "Øi.7.5/Øa.12.5"), C070 Thermo Pro 50
+    Eco / Thermo Top Pro 50 04/2025 (37, 18 new), C071 Thermo Pro 50 Eco 09/2022 (33, 14 new; 9026491B / 1323324A held for the
+    unattached page footnotes). Not read: A0078300661 / A0078300761 (Mercedes-Benz OE heater numbers, C047 p14).
+  - Eberspächer (source `eberspacher-spare-parts-lists-drive-supplied`) with `--pass-b=ocr-confirm`: C015 D8LC (66, 27 new), C023
+    Hydronic S-Geräte (105, 27 new; C028 / C029 = same list, covered), C034 Hydronic M II (65, 28 new; the six-number "Control box /
+    Combustion air blower" cell on p3 not confirmed - check by hand), C032 Hydronic II C (49, 21 new; kits and fuse inserts still held,
+    C033 = same list).
+  - C053 / C055 Air Top Evo 3900 / 5500 (9019314D) re-opened and put back: layout notes in the register (bold German + " / "
+    translations, footnoted Remarks, "For heater" control-unit pages, "Ersatz für" replacement-heater pages = legacy-map v2 leads with
+    old numbers printed without the revision letter).
+
