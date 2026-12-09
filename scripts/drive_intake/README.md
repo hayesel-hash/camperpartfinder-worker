@@ -4165,3 +4165,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (no Knott numbers), Genfitt / Heil / RWA (identities or spacing decision), WFCO 2026 raster (2025 sheet already covers it).
     Staged-but-unpublishable: 94 `dinosaur-xref-ignitor` rows (brand not named on the page).
 
+
+- 9 Dec ~16:19-16:45 UK run (session_017XuwiKkZavQPqyi9P6awiE, :19; worked under Larry's CROSS-REFERENCES ONLY direction of ~14:00 UK
+  although the :19 task prompt still lacks it): **nothing new in Drive** (only the Source log changed) and **no new message from Michael**
+  (latest still 366; no message written). Every held aftermarket_xref file was re-checked: all still wait on a Larry decision or a better
+  copy (copy-protected Dexter bulletins, heavy-truck bearings, Dexter short forms, Keystone builder advisory, Robertshaw / Fasco brand
+  questions, TRP REF#, Rulquin, Ellebi, Eberspächer distributor upgrade guide, N3000 bulletin authorship), so nothing was finishable.
+  No staged rows waiting only for a part (the 320 staged rows are fits_model or the unreviewed brand-less Dinosaur ignitor page).
+  - **ProLux "Abschleppideen" 2024/2025 (6 splits, Michael's folder) -> skipped**: an Austrian tow-truck / vehicle-recovery equipment
+    catalogue (workwear, beacons, jump-starters, dollies, winches), not trailer running gear despite the file titles. Its only trailer
+    spares (split pp 256-298, pdf pp 5-6) are ProLux stock numbers with "passend für ALKO Typ 2050/2051 / Knott Typ 20-2425" fitment.
+    Results tab rows A1967:A1972.
+  - Looked at for cross-references only and left `new` (notes added): Accesorios Quart pp 001-085 and 341-376 (Quart "Ref." stock codes;
+    the damper pages pdf 27 / 29 have a "Marca" column with AL-KO / Knott-Avonride identities next to ACCQ own-brand rows, no
+    replaces wording), Pennine Leisure Supplies Product Catalogue 2026 pp 001-070 (PLS stock codes, no cross-references).
+  - 0 new parts, 0 new links.
