@@ -4061,3 +4061,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
       `category_correction`). Worth doing the same after any toilet-list load.
   - Thetford C250 spare parts list / iNDUS / C263CS (priority 20, held) use the ruled-cell layout read by thetford_eu_spare_list.py;
     their remaining holds are cell-level, with few new numbers. Not re-opened.
+
+- 9 Dec ~14:49-15:25 UK run (session_017XuwiNHrKEmuLYbPW7x6Ac, :49): **nothing new in Drive** (only message 376, the Source log and Michael's
+  Live Activity Log / TextBookFinder files changed). No `new` file was below priority 50, so this run took the priority-50 families with
+  cross-maker potential first. **12 files claimed: 6 done (incl. Michael's AP Products CSV), 4 held, 1 skipped, 2 released to `new`.
+  62 new AP Products -> Suspa replacement links; 1,086 new parts (AP Products 62, Suspa 62, Optronics 148, Isabella 161, Flair-It 491 +
+  the 62 Suspa OEM parts counted above), 74 existing Optronics parts evidenced from Optronics' own catalogue.** Drop key
+  `drops-2026-12-09-intake-nhrk-dh` (DH-agreed, encrypted locally); drops 57f4eef7713b9ebb (Optronics), df33acef471889f4 (Isabella),
+  20ee0718a95fab52 (Flair-It Part 05). Results tab rows A1947:A1952 (appended with range `A1940`; the grid ended at row 1946, so
+  `update_values` past it fails).
+  - **`scripts/aftermarket_pdf/ap_products_suspa_struts.py`** - AP Products Hardware Catalog 2019, printed p.24 "Gas Struts & Accessories":
+    AP's own Part# (010-NNN) printed beside "Suspa No." (C-16-NNNNN[A]); two passes (pymupdf / pdfplumber words) agree on 63 rows = 62
+    pairs; matched Michael's Claude CSV exactly (the CSV had been held since 30 Nov waiting for this PDF). Aftermarket lane, publisher AP
+    Products (classifier: manufacturer_certified_aftermarket_claim), new manufacturers AP Products and Suspa; force / stroke / extended
+    length / stud and the decoded Fit Chart applications are qualifiers (fitment only). p.5 "Will replace Trimark 060-0600 and 060-0650"
+    (013-257 block, per the page image - the text layer interleaves it with the Bauer Vise Lock) staged as held: TriMark 0X0-NNNN are
+    product-family codes, as with the RV Designer chart.
+  - **`scripts/aftermarket_pdf/optronics_catalog_blocks.py`** - Optronics "Vehicular Lighting Products" 2011: 11 pt bold blue number +
+    10 pt description per item, 14 pt block headings, up to three item columns; the catalogue's own index (pdf pp 30-31) is pass C
+    (every loaded number must be there at the matching printed page). pdfplumber splits words at the fl / fi ligatures, so the passes are
+    compared whitespace-free. 74 of its numbers were in the DB only "as named in" the Peterson / Grote interchanges. Marine-only items
+    (docking / deck flood lights, marine outlets) held as out of scope.
+  - **`scripts/aftermarket_pdf/isabella_spare_blocks.py`** - Isabella spare parts booklet 2024: 9000NNNNN numbers (two spans joined) +
+    the UK line of each six-language block; size notes kept. New manufacturer Isabella.
+  - **`scripts/aftermarket_pdf/flairit_pex_tables.py`** - Flair-It PEX catalogue (C093 splits): BULK / BARCODED / BAGGED ... DESCRIPTION
+    ... BAG / CASE tables read by cell order (header labels are not aligned with their cells); bulk and barcoded numbers are separate
+    orderable items. Part 05 loaded (491 new, catalogue misprints held: 06916 / 06917 RED-BLUE swap between printed pp 15 and 19, 06902
+    printed for 3/8 and 1/2 inch, 4-digit 6859-6861). Parts 03 and 04 held: passes disagree on the Speedpush / tool / Ecopoly pages.
+  - **Category after supplied loads**: the keyword rule filed 20 Optronics "submersible" lights under water and 221 Isabella / Flair-It
+    parts under heating / windows_doors / body_trim etc.; corrected (audit `category_correction`). Worth checking after every load.
+  - Pongratz July 2023 skipped (Pongratz stock numbers only; AL-KO / Knott parts named without numbers). CBS Remorques 2010 held (damaged
+    text layer). LaSalle Utopia faucets back to `new` (simple one-number-per-page layout; pdfplumber pass needs line handling).
+    **Knott-Avonride KF032D back to `new` at priority 3**: its brake / hub / bearing-kit pages (pdf 20-24) are fast-mover OEM lists, but the
+    Drums & Hubs pages are a fitment matrix (casting number -> kit prefix, ISO bearing numbers, Knott bearing kit / grease cap / hub nut).
