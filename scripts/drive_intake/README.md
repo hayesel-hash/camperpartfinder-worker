@@ -3929,3 +3929,36 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Lesson: a source `documents[].sha256` was first typed from memory and was wrong; fixed in the same run. Generate every hash in SQL from
     `sha256sum` output (all 74 register hashes of this run were re-checked against the files).
   - Still `new` at priority 50: kampa dometic 5, al-ko espana 4, bpw hofstad 4, knott 6, nieper 3, solifer 3, ~28 single AL-KO ETIs ...
+
+- 9 Dec ~12:49-13:30 UK run (session_017XuwiPQhMBCxPzmdjWQgD3, :49): **nothing new in Drive** (only the Source log, message 374 and Michael's Live
+  Activity Log changed; a "TextBookFinder" folder Michael created at 11:38 UTC is another project, not registered). The :19 run (KNwp) was working
+  the single AL-KO ETIs, so this run took the other priority-50 families from Michael's folder: **22 files claimed + 3 held Hofstad files re-read:
+  14 done (5 of them covered duplicates), 8 held; 99 new parts (Bergstrom 32, Enduro 25, Aspöck 10, AL-KO 5, Knott 3, Winterhoff 1, REMIS 1),
+  ~480 existing evidenced; 0 cross-maker links** (makers' own numbers / distributor-printed maker numbers only). Drop key
+  `drops-2026-12-09-intake-pqhm-dh`; Results tab rows A1843:A1863.
+  - **Duplicates (check bytes against done rows first)**: "Trailblazer RV dealer catalogue - Section K ... year unknown" and "... Water Heaters and
+    Appliances pp 309-321" are byte-identical to the Section K / Major Appliances PDFs read on 8 Dec; **"RV Products - Hardware 4" is mis-titled - it
+    is the Trailblazer Section K file** (same SHA-256); the two "Midland Chandlers ... Issue 24" splits are re-saves of the Arleigh splits (same size
+    / different hash for pp 001-201, all 201 pages' text layers identical in both). C100 Ventline 2011 (batch-100 folder) = the held "Ventline Dexter"
+    catalogue (held with it). A query joining `new` rows to non-new rows on `bytes` finds such cases in one go.
+  - **Hofstad Lett katalog 2026 (4 splits)** read with `hofstad_maker_rows.py` unchanged; Knott v1 drops + AL-KO / WAP / Winterhoff / Aspöck
+    second-maker drops (new sources `hofstad-light-trailer-catalogues-{wap,winterhoff,aspock}-drive-supplied`). The 2023 / 2024 files (held for
+    "makers not in the DB") were re-read and finished the same way. **Attribution trap: rows "BPW S 2005-7 RASK | 4018192", "BPW S 2504-7 RASK |
+    4018193", "BPW S1704-7 RASK | 4018195" name the BPW brake, but the numbers are existing AL-KO brake-shoe kits** (AL-KO took over the BPW light-axle
+    parts range; 40xxxxx are AL-KO numbers) - never load them as BPW, and check every maker-named row of this reader against the DB before
+    publishing (BPW's DB shapes are dotted: 02.xxxx.xx.xx, 03.xxx.xx.xx.x, 4x.xx.xxx.xxx). Also held: "WAP Påløp" 2501295 / 2501287 (table headed
+    "komplett påløp Knott" with Bradley rows carrying AL-KO-shaped numbers), Peitz rows, Aspöck 58-240-527 (misprint shape), "Aspøck" (Danish
+    spelling) rows not read. New-number names carry the other printed cells of the row (passer til, size, length) - page images checked.
+  - **REMIS Ersatzteilkatalog 2025** (German): `header_table_parts.py <pdf> <out> Artikelnummer Beschreibung Bild` - 285 numbers, 284 existing, 1 new.
+  - **New reader `scripts/aftermarket_pdf/enduro_brochure.py`** (test `tests/test_enduro_brochure.py`): Enduro product brochure 08/2025 ("Art.-Nr."
+    inside running text). Model code alone kept, short labels take the line above, pages that never name ENDURO skipped (p18 is a PROUSER battery -
+    another brand). Product names written from the printed product heading of each block (pp 15-17, 21 checked on images). 25 new Enduro parts.
+  - **New maker `Bergstrom`** (Dirna Bergstrom, Madrid): EVER evaporative cooler spare parts F-4239-00 - English page with `header_table_parts.py
+    Code Spare`, the same 33 codes on all five language pages; 32 new.
+  - Held: **Winterhoff 09/2011** (tables headed "Artikel-Nr.      Artikel-Bez." in ONE span with page-specific columns - extend
+    `winterhoff_article_tables.py`: header alias + split the joined span; ~300 numbers, Winterhoff has 22 DB parts); **Kampa Dometic awnings 2020**
+    (5 splits: product cards "Model No. AA3001" + tech-data matrices "Model no. AW1008 / Ref. no. 9120000029" - needs a column-matrix reader; Kampa
+    codes only as the description of the Dometic Ref. no., never a link).
+  - Still `new` at priority 50: knott 6 (Bauteile 09-2024, needs its own reader), al-ko espana 4, nieper 3, solifer 3, ap products 2, ~45 single
+    AL-KO ETIs (the :19 run is on them), pongratz, shop tff, cbs remorques, knott avonride, isabella, al-ko uk, C093 Flair-It (3), C094 Optronics,
+    C095 LaSalle; priority 70: movera 2015-16 (8), prolux 6, accesorios quart 5, kama fritid 4, valeryd 4, pennine 3.
