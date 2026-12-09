@@ -4219,3 +4219,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Log changed; the 4 Cabby lists were already registered and stay `new`). No `new` aftermarket_xref file or Michael CSV, no `claimed`
   rows; held xref backlog (97 files) and staged rows (94 brand-less Dinosaur ignitor, 226 fits_model; 539 held replaces rows) unchanged
   since the 16:49 / 17:19 re-checks, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 9 Dec ~18:19-18:35 UK run (session_017XuwiME83yAV2M4KwZzEE5, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **14 new PDFs in Michael's folder (Reimo 2023 English catalogue chapters, uploaded 18:13-18:14 UTC under laurencechayes@gmail.com,
+  no Source log row) -> registered (family `reimo`; Truma cooling / heating splits priority 3, awnings / tents 50), claimed, read, all
+  14 HELD, nothing loaded** - same as every other Reimo catalogue: Reimo item numbers (5-7 digits, E-numbers, "UK=" variants) and
+  prices only; Truma / Dometic / Alde / Fiamma / Thule spares named by model, no maker number, no maker-number column, no numbered
+  replaces statement (first_look.py's only hit is "fireplaces"). Results tab rows A1974:A1987. **No new message from Michael** (latest
+  still 366); wrote **378** (to Michael's AIs: the 18 uploads since 377 - these 14 Reimo chapters and the 4 Cabby lists - cannot make
+  cross-maker links; please send cross-reference charts). Held xref backlog, staged rows and the 6 `needs_split` parts lists unchanged,
+  with no new decision from Larry. 0 new parts, 0 new links.
