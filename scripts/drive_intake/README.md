@@ -3557,3 +3557,31 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     one-line mixed-case headings "5:1 Article Numbers for Exploded Diagram" / "6:0 Spare parts"): 51 of 52 numbers already in the DB, 1 new.
     Swedish No 23 edition (2 splits) held: 484 numbers, 368 in the DB; `alde_catalogue_blocks.py` needs "Art. nr" + Swedish headings.
   - Still `new` at priority 3: hrb heinemann (10), frankana freiko (7), kama fritid (7), nieper (5), dexter (5), osculati / autodist (4), ...
+
+- 9 Dec ~07:49-08:45 UK run (session_017XuwiNAmBH4DLtxsErZB1w, :49): **nothing new in Drive** (no PDF / CSV created or modified after 8 Dec 20:00 UTC;
+  Michael's folder: only the Source log; Michael's Claude claimed / held Autodist, Codex, Ashika and closed Cheval Liberté / BS Center between 04:30 and
+  06:33 UTC). First run after Larry's 8 Dec 22:45 decisions: **7 files done (all from Michael's folder); 2 new cross-maker toilet links; 74 new Dometic
+  parts; 355 existing parts evidenced (325 Thetford, 30 Dometic).** Results tab rows A1571:A1577. No reader changes, no drops pushed (rows written in SQL).
+  - **"Or" rule**: Apuljack AE-FI-00003 (held 2 Dec) "This replaces the Thetford boards with the part number 50569 or 42775" -> 2 rows staged and
+    published (assertions 8932 / 8933, source `apuljack-ae-fi-00003-thetford-c250-reed-sensor-drive-supplied`); Thetford 50569 / 42775 created from
+    Apuljack's statement, SEN-APU-001-NE new. The Apuljack readers live on branch `claude/handoff-intake-rwa-2026-12-02`, not main: the sentence
+    was read inline (pymupdf / pdfplumber) and checked on a render.
+  - **Thetford dashed-number rule** (all three Frankana editions): 2020 pp 129-170 - the 107 held rows of drop 925f87a40fa59c89 updated in place
+    (number = undashed, description + "[printed as 07331-68; Thetford dashed-number rule ...]", status staged) -> 101 evidenced, 6 held; 2021 pp 087-172 -
+    109 dashed rows re-read with `frankana_hersteller_tables.py ... 2021` and added to `supplied_document_maker_rows_v1` (drop_name
+    `8c9bdf5eabb04c28-thetford-dash-rule`) -> 101 evidenced, 8 held; 2023/24 pp 137-182 - 130 dashed rows -> 123 evidenced, 7 held. Only an exact
+    match on a published Thetford part with variant '' counts; 0 new parts.
+  - **Careful when adding rows to an existing supplied document**: the old drops numbered `n` differently from today's reader output, so 36 of the
+    first insert's (page, n) keys collided and `on conflict do nothing` dropped them silently. Re-inserted with `n + 500`. Check inserted counts
+    against the rows you meant to add.
+  - **Dometic 9-digit rule** on the four 2023/24 Dometic sections: of 291 nine-digit rows only 35 have exactly one 10-digit Dometic part with the same
+    first 9 digits; 30 name the same object and were loaded as evidence (printed form kept); 5 held as different objects (241275730 door lock vs
+    "operation knob", 289037121 door lock vs "door lock, freezer compartment", 241207510 top shelf vs "middle", 241227340 snap latch vs "trigger",
+    292349921 "Gasanzeige" vs "Dial, gas"). The 74 ten-digit Dometic numbers in the same sections loaded normally (look-alike gate clean; no existing
+    9-digit Dometic part with the same first 9 digits). New source `frankana-freiko-ersatzteilkatalog-2023-2024-dometic-drive-supplied`; document
+    30ace3bd (pp 274-318) registered in `supplied_documents_v1` with publisher Dometic.
+  - **Trigano Service "X" decision** noted on all 95 held Trigano files (X + 6 digits = stock codes; X + maker number stays held - nothing else to load).
+    The two 2026 Exterior Equipment chapters (pp 010-019, pp 029-038) went back to `new` for their REF AL-KO tables (dotted AL-KO numbers 1.730.538:
+    check how the DB stores AL-KO numbers before loading).
+  - Still `new` at priority 3 for the next runs: frankana freiko 2026 pp 306-317 / 318-328 (Dometic 9-digit rule), hrb heinemann (5), dexter (5),
+    nieper / osculati (4), trigano service (5 incl. the 2 above) ...; priority 10: Powermax 2026 product cross-reference (C091) and Maypole (C096).
