@@ -4578,3 +4578,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   since 07:21 UTC (new 51: oem_parts_list / fitment, left new). Held xref backlog (98), needs_split (6) and aftermarket assertions (539
   held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor) unchanged, with no new decision from Larry. 0 files processed,
   0 new parts, 0 new links.
+
+- 10 Dec ~11:49-11:55 UK run (session_017XuwiPW63XnVo93GCQtMn7, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 11:19
+  run (no PDF, CSV or folder created after the Nordelettronica NE196 -> NE356 leaflet at 07:10 UTC; only Michael's Live Activity Log
+  (11:35 UTC) and his two UK-schools Google Docs in an unrelated folder changed). No `new` aftermarket_xref file, no Michael CSV, no
+  `claimed` rows, no register row touched since 07:21 UTC. Item (c) spot-checked: C091 PowerMax is done; Ashika still waits on Larry
+  adding the single-vehicle-maker-on-page rule (publisher accepts named_on_page only); Bower bearings are Class 4-8 truck (the 8 Dec
+  decision covers truck lighting only); Arwinger / Dinosaur SR1 wait for numbered maker documents. Held xref backlog (98), needs_split (6)
+  and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 6,787 replaces / 219
+  replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
