@@ -4713,3 +4713,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   log at 18:22 UTC and a Garden Part Match message doc in an unrelated folder; no new CamperPartMatch / aftermarket / catalogue folder). No
   `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539
   held, 320 staged, 7,006 published) unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~19:19-19:40 UK run (session_017XuwiLoyzUJFQWVYFt924u, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder** (uploaded 19:12 UTC under laurencechayes@gmail.com; no Source log row): "Polyplastic by Lippert - Windows
+  and Roof Vents Numbered Replacement Parts Catalogue 2023" (16 pp, 4.2 MB, sha aa452b48...) registered as `oem_parts_list` priority 3
+  (pp 10-15 = replacement parts: rubber window profiles, catches, catch pads, stays), family `polyplastic by lippert`, LEFT NEW after a first
+  look: Lippert 10-digit numbers only, no replaces / equivalent wording; 103 of its 116 numbers are already published Lippert parts from
+  "Lippert - European OEM Caravan Components Catalogue 2026 - pp 184-244" (same table style, `lippert_catalogue_tables.py --eu2026`); 13 are
+  not yet parts (listed in the register note). None is wanted by a held or staged row. **Also held** the only other `new` non-parts-list file,
+  C044 Eberspächer / Butler Technik "Installation Instructions Plus - EasyStart / Altitude kit" (116 pp, sha 23051568..., registered 8 Dec
+  from Michael's GPT Batch 100 folder, `fitment_guide`): controller-to-heater compatibility = fitment; Eberspächer numbers only; no replaces
+  wording. Results tab rows A2022:A2023. No new message from Michael (latest still 366; newest doc in the folder is our 382; none written).
+  No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539
+  held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry. 1 file
+  processed (held), 0 new parts, 0 new links.
