@@ -4434,3 +4434,9 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   scope, Dexter short forms with no Dexter both-forms document, TRP REF# columns, UES legacy-number check with Michael); aftermarket
   assertions unchanged (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226 fits_model). 0 files processed, 0 new parts,
   0 new links.
+
+- 10 Dec ~04:19-04:25 UK run (session_017XuwNpYhB2N4XMUuhp5Ja9, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 03:49 run (no file created after the Flojet 81000-384 2012 sheet at 03:11 UTC, nothing modified
+  after 03:40 UTC). **No new message from Michael** (latest still 366; latest ours 382); none written. No `new` aftermarket_xref file,
+  no Michael CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), aftermarket assertions (539 held replaces, 94 staged
+  brand-less Dinosaur ignitor, 226 fits_model) unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
