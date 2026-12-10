@@ -4670,3 +4670,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Michael's Live Activity Log at 16:39 UTC). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched
   since 07:21 UTC. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged, 7,006 published) unchanged,
   with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~17:19-17:30 UK run (session_017XuwiLGd6asw49jJ9vMxUS, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 17:11-17:12 UTC under laurencechayes@gmail.com; no Source log row), both registered as
+  `oem_parts_list` priority 3 (OEM lists of fridge service parts, as RMS8400 / 8401), family `dometic`, LEFT NEW after a first look
+  (doc_sha256 written): "Dometic - RM4211 Numbered Refrigerator Spare Parts SKU 9105701007 October 2014" (8 pp, sha 9a2bdbe0...) and
+  "Dometic - RML8551 MES4 Numbered Refrigerator Parts 921078121 921078278 October 2014" (10 pp, sha b74a5db5...). Both are Dometic
+  Australia (dometic.com.au) Word-2010 exploded-view lists with a text layer, copying allowed: drawing pages + "Item No / Description"
+  tables, Dometic numbers only, no replaces / equivalent wording, so no cross-maker link. Several numbers are printed with 9 digits
+  (295123810, 921078763 ...) or 8 (29520220): the 8 Dec Dometic 9-digit rule applies when parts lists resume. None of their 87 numbers is
+  wanted by a held or staged aftermarket, distributor or seller row. Results tab rows A2019:A2020. No new message from Michael (latest
+  still 366; newest doc in the folder is our 382; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held
+  xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged, 7,006 published) unchanged, with no new decision
+  from Larry. 0 files processed, 0 new parts, 0 new links.
