@@ -4781,3 +4781,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   changed since 9 Dec 19:22 UTC; Ultra-Fab p45 / TRP column and the Ashika single-vehicle-maker rule still wait on Larry, Arwinger C400 /
   C500 still has no numbers. Held xref backlog (98), needs_split (6) and aftermarket assertions unchanged, with no new decision from Larry.
   0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~22:19-22:30 UK run (session_017XuwiKLNYKGeqdc5Bdrrnp, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **3 new PDFs in Michael's folder** (uploaded 22:17 UTC under laurencechayes@gmail.com; no Source log rows): "BCA Group - Products
+  Catalogue Edition 14 2024" pp 001-016 / 017-032 / 033-048 (BCA Leisure Ltd's own 48-page 12 V / 230 V electrical catalogue, complete -
+  p48 is the back cover; shas 5cdbcaeb... / 4a83f6cb... / 23a71d16...), registered as `oem_parts_list` priority 50, family `bca group`,
+  and LEFT NEW after a first look (`first_look.py`: text layers, copying allowed, no maker-number column or replaces wording): BCA product
+  codes only ("CODE - description", ~200 codes such as 16BCA0003X, 901201, PO114, 659300; codes and descriptions are free-placed and
+  sometimes on separate lines, so a loader needs position pairing + render checks). It does NOT print what the held BCA-related xref files
+  wait for (no PS301 / PS306 for Apuljack AE-UI-00004, no 27B / 27S panels for AE-UI-00008 / -00021, only ATRLMM089B - not ATRLM080 /
+  ATRLM088 - for the BCA via PLS bulletin). Results tab rows A2032:A2034 (append with a range inside the block, e.g. `A2027`). No new
+  message from Michael (latest still 366; newest doc in the folder is our 382; none written - 377 / 378 already ask for charts). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held,
+  320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry. 0 files
+  processed into the database, 0 new parts, 0 new links.
