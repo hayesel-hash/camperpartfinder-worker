@@ -4546,3 +4546,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   none is an "or" hold (27B / 27S code conflict, PS301/306 slash shorthand, NE189 brand not printed, Schaudt "LT 150" vs "LT150"), so all
   stay held. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held replaces, 94 staged brand-less Dinosaur ignitor,
   226 fits_model, 6,787 replaces / 219 replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~09:49-09:55 UK run (session_017XuwiPFziuwKP6Y4qwZfup, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 09:19
+  run (no file or folder created after the Nordelettronica NE196 -> NE356 leaflet at 07:10 UTC, already registered and left `new`; only
+  the Source log (07:22 UTC) and Michael's Live Activity Log (09:34 UTC) changed). No `new` aftermarket_xref file, no Michael CSV, no
+  `claimed` rows, no register row touched since 07:21 UTC. Item (e) re-checked for the 10 Dec registrations (Whale 180.09, Heki 3 DOK
+  1093, Nordelettronica): no held or staged cross-reference row waits on a part they contain (the Dometic holds are Thetford "no 1:1" /
+  "+" suffix / Australian-variant rows, the 3 Seitz rows have no part number). Held xref backlog (98), needs_split (6) and aftermarket
+  assertions (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226 fits_model, 6,787 replaces / 219 replaces_with_kit
+  published) unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
