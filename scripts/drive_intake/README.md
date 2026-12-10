@@ -4340,3 +4340,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   assertion row waits on the Fiamma kits 98655Z200 / 98655Z201, so (e) does not apply. Held xref backlog (98 files), staged rows (94
   brand-less Dinosaur ignitor, 226 fits_model) and 539 held replaces rows unchanged, with no new decision from Larry. 0 files processed,
   0 new parts, 0 new links.
+
+- 10 Dec ~00:19-00:30 UK run (session_017XuwiLXpPZNZ1xnGi1Gw96, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder (uploaded 00:19 UTC under laurencechayes@gmail.com, no Source log row), registered and LEFT NEW; nothing
+  loaded.** "AL-KO - V 251S and 251G Overrun Device Variant Catalogue 499716 DE April 2018" -> lane `oem_parts_list`, family `al-ko`, priority
+  50 (8-page product leaflet "Auflaufeinrichtung V 251S und 251G - neue Generation", Ausgabe DE 04/2018, text layer, copying allowed, sha
+  1db08d11...). 21 complete overrun devices by Bestell-Nr. "1 731 xxx" (pp 4-7) with weight range, nose load, mounting, "Kombinierbar mit AL-KO
+  Radbremse" (1637 / 2051, 2361, 3062 / 3081 = fitment) and fitted coupling AK 270 / AK 301. Same maker, no other brand, no replaces or old ->
+  new statement. Read with pymupdf and pdfplumber (same 21 numbers) and p4 checked on a render. **All 21 are already published AL-KO parts**
+  from the 2021 English edition 499717b (source `alko-overrun-device-catalogues-drive-supplied`), so when parts lists resume it only adds
+  German-edition identity evidence. Results tab row A2001 (appendDimension + update_values). **No new message from Michael** (latest still
+  366); no message written (nothing for his AIs to fix; 377 / 378 / 381 / 382 already ask for cross-reference charts). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files), staged rows (94 brand-less Dinosaur ignitor,
+  226 fits_model) and 539 held replaces rows unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
