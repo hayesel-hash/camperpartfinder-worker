@@ -4475,3 +4475,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   both-forms document, TRP REF# columns, Robertshaw residential HVAC, UES legacy numbers, Ultra-Fab TRP column, Apuljack code
   conflicts, copy-protected Dexter bulletins, WFCO sharper copy). Aftermarket assertions unchanged (539 held replaces, 94 staged
   brand-less Dinosaur ignitor, 226 fits_model). 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~06:19-06:35 UK run (session_017XuwiPhqEpN8nrCGnbhNxK, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 06:10 / 06:12 UTC under laurencechayes@gmail.com; no Source log row), registered as
+  `oem_parts_list` priority 3 and LEFT NEW after a first look (no new message from Michael, latest still 366; none written). Neither
+  unlocks a held or staged cross-reference row (checked aftermarket_assertions_v1, distributor_oem_assertions_v6,
+  seller_stated_replacements_v1, manufacturer_replacement_assertions_v6), so item (e) does not apply.
+  - "Whale - Watermaster External Caravan Water System Service Kits 180.09 V6-02" (125,481 bytes, sha 82b48a0f...; PageMaker 7, 2003):
+    Watermaster instructions, models EL8810 / EL9210 / EL8814 / EL9214, adaptors WU1215 / WX1509, p6 service kits AK8834 (O-rings
+    702.53 x2, 753.34, 753.15, 753.29) and AS5005 (both already Whale parts). Family `whale`.
+  - "Dometic Seitz - Heki 3 and Heki 3 Plus Numbered Parts DOK 1093 Revision 090803 German" (2,044,375 bytes, sha d52e0027...; 2009):
+    German edition of DOK 1093, Art. 1336; p4 BG 1274-1279 (already Dometic parts), pp 5-6 frames with the same "Standardfarbe /
+    EDV-Nr." colour table (09 / 25) as the two held DOK1093 copies, so they wait for the same colour-coded Seitz base-number rule.
+    Family `dometic seitz`.
+  - Results tab rows A2016:A2017 (`append_values` with range `A2015`). No `new` aftermarket_xref file, no Michael CSV, no `claimed`
+    rows; held xref backlog, needs_split (6) and aftermarket assertions unchanged, with no new decision from Larry. 0 files processed,
+    0 new parts, 0 new links.
