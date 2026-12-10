@@ -4491,3 +4491,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   - Results tab rows A2016:A2017 (`append_values` with range `A2015`). No `new` aftermarket_xref file, no Michael CSV, no `claimed`
     rows; held xref backlog, needs_split (6) and aftermarket assertions unchanged, with no new decision from Larry. 0 files processed,
     0 new parts, 0 new links.
+
+- 10 Dec ~06:49-06:55 UK run (session_017XuwiPAmCLWSxSxUzkniX6, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 06:19
+  run (no file or folder created after the German Heki 3 DOK 1093 at 06:12 UTC, already registered; only the Source log and Michael's
+  Live Activity Log changed). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files) re-checked
+  for item (c): Ultra-Fab (p45 bug-screen caveat, TRP column), Arwinger C400 / C500 and Dinosaur SR1 (no numbered counterpart), Genfitt
+  / Movera / Heil und Sohn (distributor identity tables, out of scope), Tamarri (size-level fitment), Maypole 2019 (no OE tables),
+  TRP REF# columns, Robertshaw, Bower / Timken / National, UES all still wait on Larry, Michael or a missing document. Aftermarket
+  assertions unchanged (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226 fits_model). 0 files processed, 0 new parts,
+  0 new links.
