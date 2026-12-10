@@ -4426,3 +4426,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     366); no message written (377 / 378 / 381 / 382 already ask for cross-reference charts). No `new` aftermarket_xref file, no Michael
     CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), staged rows and held replaces rows unchanged, with no new decision
     from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~03:49-03:55 UK run (session_017XuwiKhMc5auQAVn8CW57y, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 03:19
+  run (no PDF, CSV or folder created anywhere after the two Flojet 81000-384 sheets at 03:09 / 03:11 UTC, both already registered and
+  left new; only the Source log and Michael's Live Activity Log changed). No `new` aftermarket_xref file, no Michael CSV, no `claimed`
+  rows. Held xref backlog (98 files) unchanged and still waiting on Larry (Robertshaw residential-HVAC scope, Bower / Timken heavy-truck
+  scope, Dexter short forms with no Dexter both-forms document, TRP REF# columns, UES legacy-number check with Michael); aftermarket
+  assertions unchanged (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226 fits_model). 0 files processed, 0 new parts,
+  0 new links.
