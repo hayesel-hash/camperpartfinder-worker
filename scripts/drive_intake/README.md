@@ -4570,3 +4570,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   register row touched since 07:21 UTC. Held xref backlog, needs_split (6) and aftermarket assertions (539 held replaces, 94 staged
   brand-less Dinosaur ignitor, 226 fits_model, 6,787 replaces / 219 replaces_with_kit published) unchanged, with no new decision from
   Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~11:19-11:25 UK run (session_017XuwiKM8Rg9Rtkduawm7Tx, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 10:49 run (no PDF, CSV or folder created or modified in the intake folders after 10:00 UTC; the only
+  new Drive files are Michael's two UK-schools Google Docs in an unrelated folder). No new message from Michael (latest still 366; newest
+  doc in the folder is our 382; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched
+  since 07:21 UTC (new 51: oem_parts_list / fitment, left new). Held xref backlog (98), needs_split (6) and aftermarket assertions (539
+  held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor) unchanged, with no new decision from Larry. 0 files processed,
+  0 new parts, 0 new links.
