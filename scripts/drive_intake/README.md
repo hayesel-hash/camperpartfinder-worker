@@ -4522,3 +4522,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   WFCO p30 image; Dometic 2019 V2 pp 2-7 are same-maker only. Item (d): Pennine, Valeryd, Accesorios Quart, Bakker already looked at
   9-10 Dec (stock codes / fitment, no replaces wording). Aftermarket assertions unchanged (539 held replaces, 94 staged brand-less
   Dinosaur ignitor, 226 fits_model); needs_split 6. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~08:19-08:25 UK run (session_017XuwiLK4BwyuaG17e24Fnr, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 07:49 run (no file or folder created after the Nordelettronica NE196 -> NE356 leaflet at 07:10 UTC,
+  already registered and left `new`; only the Source log changed, 07:22 UTC). No new message from Michael (latest still 366; none
+  written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched by another session since 07:21.
+  Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226
+  fits_model, 6,787 replaces / 219 replaces_with_kit published) unchanged, with no new decision from Larry. 0 files processed, 0 new
+  parts, 0 new links.
