@@ -4587,3 +4587,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   decision covers truck lighting only); Arwinger / Dinosaur SR1 wait for numbered maker documents. Held xref backlog (98), needs_split (6)
   and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 6,787 replaces / 219
   replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~12:19-12:25 UK run (session_017XuwiMN6GxWeMVm92f4wRv, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 11:49 run (no file or folder created anywhere after 11:30 UTC; in the intake folders nothing created
+  after the Nordelettronica NE196 -> NE356 leaflet at 07:10 UTC; only Michael's Live Activity Log (11:35 UTC) changed). No new message
+  from Michael (latest still 366; newest doc in the folder is our 382; none written). No `new` aftermarket_xref file, no Michael CSV, no
+  `claimed` rows, no register row touched since 07:21 UTC. Re-checked the Dometic TCK T2 / T3 / T4 dry-separation conversion-kit splits
+  under the toilet priority: still nothing publishable (the manual prints no Dometic kit number and no Thetford part number; model-level
+  conversion only). Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94
+  brand-less Dinosaur ignitor, 6,787 replaces / 219 replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
