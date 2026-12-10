@@ -4531,7 +4531,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   fits_model, 6,787 replaces / 219 replaces_with_kit published) unchanged, with no new decision from Larry. 0 files processed, 0 new
   parts, 0 new links.
 
-- 10 Dec ~08:49-08:55 UK run (session_017XuwiLzVHN25hsu9kwc6dM, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 08:19
+- 10 Dec ~08:49-08:55 UK run (session_017XuwiL2VHN25hsu9kwc6dM, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 08:19
   run (no file or folder created after the Nordelettronica NE196 -> NE356 leaflet at 07:10 UTC, already registered and left `new`; only
   the Source log (07:22 UTC) and Michael's Live Activity Log (08:28 UTC) changed). No `new` aftermarket_xref file, no Michael CSV, no
   `claimed` rows, no register row touched since 08:15 UTC. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held
