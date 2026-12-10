@@ -4818,3 +4818,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Michael CSV, no `claimed` rows. Held xref backlog (98, unchanged since 9 Dec 19:22 UTC), needs_split (6) and aftermarket assertions
   (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry.
   0 files processed into the database, 0 new parts, 0 new links.
+
+- 10 Dec ~23:49-23:55 UK run (session_017XuwiP1xNxsb1HHYGHcwyk, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 23:19
+  run (the only file created anywhere in Drive after 23:05 UTC is "Dometic Seitz - Heki 2 de Luxe Rooflight Numbered Spare Parts DOK1118
+  December 2005" in Michael's folder, already registered by the :19 run as `oem_parts_list` priority 3 and left new - out of scope while
+  cross-references only; the only other changes are Michael's Live Activity Log at 23:36 UTC and our Results row in the Source log at
+  23:22 UTC; no new CamperPartMatch / aftermarket / catalogue folder, no new CSV). No `new` aftermarket_xref file, no Michael CSV, no
+  `claimed` rows. Item (c) re-checked: no held xref file changed since 9 Dec 19:22 UTC; Ultra-Fab p45 / TRP column still wait on Larry,
+  Maypole 2019 parts 02 / 03 hold no cross-reference tables, UES Hardware is a same-maker old -> new list (not cross-maker, and waits on
+  Michael's OK), Movera Hersteller-Nr. tables are distributor identity tables (out of scope). Held xref backlog (98), needs_split (6) and
+  aftermarket assertions (539 held, 320 staged, 7,006 published) unchanged, with no new decision from Larry. 0 files processed, 0 new
+  parts, 0 new links.
