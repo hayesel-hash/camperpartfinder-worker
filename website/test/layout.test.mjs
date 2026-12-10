@@ -160,3 +160,13 @@ test('compact layout: glowing Cheapest card, answer after buyable cards, sharper
   assert.ok(plain.indexOf('<p class="answer">') < plain.indexOf('<article'));
   assert.doesNotMatch(plain, /pcard best|Cheapest first/);
 });
+
+test('Amazon Associates line sits at the foot of the page; no filler sentence (Larry, 10 Dec 2026)', () => {
+  const amz = {host: 'www.amazon.com', store: 'amazon-us', seller: 'Amazon US', market: 'US', asin: 'B00ABCDEFG'};
+  const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [ebay(3, '17.00'), amz]})]), 'grote', '41160', 'camperpartmatch-20');
+  const note = html.indexOf('As an Amazon Associate we earn from qualifying purchases.');
+  assert.equal((html.match(/As an Amazon Associate/g) || []).length, 1);
+  assert.ok(note > html.indexOf('class="fitment"'), 'after the compatibility note');
+  const bare = renderPartPage(page([]), 'grote', '41160');
+  assert.doesNotMatch(bare.slice(bare.indexOf('<main')), /See the sourced cross-references/);
+});

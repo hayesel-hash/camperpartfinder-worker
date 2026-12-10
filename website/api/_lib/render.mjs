@@ -204,12 +204,14 @@ function compactOffers(partId, listings, original = false, amazonUsTag = '') {
 }
 export const LISTING_NOTE = 'Seller links open that seller’s product page for exactly this part number. We have not checked price or stock.';
 export const EBAY_NOTE = 'eBay listings are matched to this exact brand and part number. Price and condition were checked when shown and can change. eBay links are affiliate links: we may earn a commission, at no extra cost to you.';
-export function listingNote(listings, amazonUsTag = '') {
+export const AMAZON_NOTE = 'As an Amazon Associate we earn from qualifying purchases.';
+const hasAmazonTagged = (ls, amazonUsTag) => ls.some((l) => l && isAmazon(l) && /^[A-Z0-9]{10}$/.test(l.asin || '') && amazonUsTag);
+export function listingNote(listings, amazonUsTag = '', withAmazon = true) {
   const ls = Array.isArray(listings) ? listings : [];
   const notes = [];
   if (ls.some((l) => l && l.marketplace === true)) notes.push(EBAY_NOTE);
   if (ls.some((l) => l && l.marketplace !== true && !isAmazon(l))) notes.push(LISTING_NOTE);
-  if (ls.some((l) => l && isAmazon(l) && /^[A-Z0-9]{10}$/.test(l.asin || '') && amazonUsTag)) notes.push('As an Amazon Associate we earn from qualifying purchases.');
+  if (withAmazon && hasAmazonTagged(ls, amazonUsTag)) notes.push(AMAZON_NOTE);
   return notes.join(' ');
 }
 // The cheapest exact eBay listing for a part (for the price column on a card).
@@ -430,13 +432,15 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
     + (countLine ? '<p class="count"><b>' + esc(countN) + '</b> ' + esc(countWords.join(' ')) + '</p>' : '')
     + '</div></div>' + identityLine(first)
     + (own.html ? '<section class="buy-box original-shop"><h2>Where to buy this exact part</h2>' + own.html
-      + '<p class="paid">' + esc(listingNote(first.listings, amazonUsTag)) + '</p></section>' : '')
+      + (listingNote(first.listings, amazonUsTag, false) ? '<p class="paid">' + esc(listingNote(first.listings, amazonUsTag, false)) + '</p>' : '') + '</section>' : '')
     + '</section>' + sisterLine(first);
   // Compact layout (Larry, 10 Dec 2026, same as BoatPartMatch): when a replacement can be bought, the answer moves below
   // the cards so the cheapest card fits the first phone screen; it stays on the page word for word.
   const buyable = (l) => l && (l.marketplace === true || (isAmazon(l) && /^[A-Z0-9]{10}$/.test(l.asin || '')));
   const answerBelow = parts.some((p) => directReplacements(p.alternatives).some((a) => (a.listings || []).some(buyable)));
-  const answerHtml = '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
+  // A page with nothing to summarise shows no filler sentence (Larry, 10 Dec 2026, same as BoatPartMatch).
+  const fillerAnswer = visibleAnswer === 'See the sourced cross-references for ' + label + '.';
+  const answerHtml = fillerAnswer ? '' : '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
   if (!answerBelow) body += answerHtml;
 
   for (const p of parts) {
@@ -453,7 +457,9 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
   }
   const replacementListings = allAlts.flatMap((a) => (a.listings || []).filter((l) => l && (!isSeller(a) || !isAmazon(l))));
   const replacementNotes = listingNote(
-    replacementListings.filter((l) => l && (l.marketplace === true || isAmazon(l))), amazonUsTag);
+    replacementListings.filter((l) => l && (l.marketplace === true || isAmazon(l))), amazonUsTag, false);
+  // The Amazon Associates statement sits low on the page, with the other small print (Larry, 10 Dec 2026).
+  const amazonNote = hasAmazonTagged([...(first.listings || []), ...replacementListings], amazonUsTag);
   if (answerBelow) body += answerHtml;
   if (replacementNotes) body += '<p class="paid">' + esc(replacementNotes) + '</p>';
 
@@ -464,6 +470,7 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
   body += '<p class="fitment"><strong>Check compatibility before buying.</strong> A catalogue cross-reference does not guarantee fit for every vehicle, model, year or serial number, and CamperPartFinder has not independently verified fitment. Open the cited source to confirm.</p>';
   const updated = dateLabel(data.last_changed);
   if (updated) body += '<p class="muted small updated">Cross-references on this page last changed <time datetime="' + esc(isoDate(data.last_changed)) + '">' + esc(updated) + '</time>.</p>';
+  if (amazonNote) body += '<p class="paid">' + AMAZON_NOTE + '</p>';
 
   const iso = isoDate(data.last_changed);
   const verifiedAmazon = (first.listings || []).some((l) => l && isAmazon(l) && l.checked_at);
