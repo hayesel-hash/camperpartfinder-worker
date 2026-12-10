@@ -4631,3 +4631,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   07:21 UTC. Re-read the held xref notes that mention readers (Maypole 2019, Dinosaur SR1, UES Hardware, RWA Lagerhaus): all still wait
   on a different reader with no cross-references, a numbered maker document, or Michael's / Larry's OK. Held xref backlog (98),
   needs_split (6) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~14:49-14:55 UK run (session_017XuwiQ5puZjpXtpNbbVA7n, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 14:19
+  run (nothing created or modified in the four intake folders, Michael's folder or the RV Parts Finder root after 11:00 UTC except
+  Michael's Live Activity Log at 14:32 UTC; the only other new Drive files are TextBookFinder sheets in unrelated folders). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched since 07:21 UTC. Item (c) re-read for held files
+  waiting on a reader / OCR (Robertshaw, Tamarri, UES Hardware, RWA Lagerhaus, Movera, TRP, Timken / National): all still wait on
+  Larry's or Michael's call, a numbered maker document, or are distributor identity tables (out of scope). Held xref backlog (98),
+  needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 6,787 replaces /
+  219 replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
