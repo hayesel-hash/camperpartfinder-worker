@@ -4734,3 +4734,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   is our Results row in the Source log at 19:23 UTC; no new CamperPartMatch / aftermarket / catalogue folder). No `new` aftermarket_xref
   file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged, 7,006
   published) unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~20:19-20:30 UK run (session_017XuwiKnJFygqNCeuyx6Y3R, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **5 new PDFs in Michael's folder** (uploaded 20:16 UTC under laurencechayes@gmail.com; no Source log rows), all registered and LEFT NEW as
+  `oem_parts_list` priority 50 after a first look (text layers, copying allowed, no replaces / equivalent wording, no cross-maker link):
+  two single AL-KO ETI sheets, family `al-ko` (layout = `alko_eti_sheet.py`): **811371 Rev A** hydraulic repeater (14 drawing numbers, 10
+  already parts; the "cylinder conversion" is AL-KO's own short 195 mm -> long 235 mm brake-cylinder note with pos 1, 3, 5, 8 - same maker,
+  no separate old / new numbers, so not a legacy-map row either) and **811326 Rev A** E.C.N. corner steady (11 numbers; spare key printed
+  as *****; 690699 already exists under a non-AL-KO manufacturer id - check on load); and three Dometic Parts Web exports (Stimulsoft,
+  21/09/2021), family `dometic`: **RevoZip 200 / 350 / 400 bag awnings** (9103104298 / ...302 / ...303; 15 Dometic 10-digit numbers each,
+  44560006xx poles + 44560012xx fittings, none yet parts). None of their numbers is wanted by a held or staged aftermarket or seller row.
+  Results tab rows A2024:A2028 (the grid ends at the last row, so use `append_values` with a range inside the block, e.g. `A2020`).
+  No new message from Michael (latest still 366; newest doc in the folder is our 382; none written). No `new` aftermarket_xref file, no
+  Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model
+  + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry. 0 files processed into the database,
+  0 new parts, 0 new links.
