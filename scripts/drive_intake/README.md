@@ -4500,3 +4500,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   TRP REF# columns, Robertshaw, Bower / Timken / National, UES all still wait on Larry, Michael or a missing document. Aftermarket
   assertions unchanged (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226 fits_model). 0 files processed, 0 new parts,
   0 new links.
+
+- 10 Dec ~07:19-07:30 UK run (session_017XuwiMwhN2ixd6jusPWaiY, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder** (uploaded 07:10 UTC under laurencechayes@gmail.com; no Source log row), registered as `oem_parts_list`
+  priority 50, family `nordelettronica`, LEFT NEW after a first look (doc_sha256 written). No new message from Michael (latest still 366;
+  none written).
+  - "Nordelettronica - NE196 to NE356 Caravan Fuse Board Conversion 95.0001.309 Rev 0" (1,000,336 bytes, sha ac4e6f14...; Acrobat image
+    conversion 13 May 2025, camping-car-plus.com watermark, copying allowed): cover "NE196 DERIVATOR REPLACEMENT WITH THE NE356 DERIVATOR"
+    is image-only (text layer = OCR, footer "NE196->NE356 95.0001.309 Rev. 0"); p2 wiring differences; p3 adapter wiring "cod 000.403.99
+    supplied for the modification" only if the alternator signal is used without the key signal. Same maker, no other brand: legacy-map v2
+    candidate (conditional adapter as qualifier) when parts lists resume, not a cross-maker link. NE196 / NE356 / 000.403.99 not in the DB;
+    no held or staged cross-reference needs them (Apuljack NE183 / -M8 / -T56 rows all published). Checked on 110 dpi renders.
+  - Results tab row A2018 (`append_values` with range `A2015`). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; held xref
+    backlog (98), needs_split (6) and aftermarket assertions (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226 fits_model)
+    unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
