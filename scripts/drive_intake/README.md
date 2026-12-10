@@ -4695,3 +4695,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   document, on a sharper WFCO page 30, or is copy-protected / a distributor identity table. Needs_split (6) and aftermarket assertions
   (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged. 0 files processed, 0 new parts,
   0 new links.
+
+- 10 Dec ~18:19-18:35 UK run (session_017XuwiNqBj2M5wqQM3D1h41, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder** (uploaded 18:13 UTC under laurencechayes@gmail.com; no Source log row): "Knott - ETS Plus Retrofit Kit
+  Fitment Knott and AL-KO 208997.002 Version 10 EN" (52 pp, 8.2 MB, sha 3c9e3a6c...) registered as `fitment_guide` priority 90 and
+  **HELD**: it is Knott GmbH's ETS Plus installation / operating manual; its only tables (pp 12-13) pick the ETS Plus variant (-001...-008
+  for Knott wheel brakes, -101...-108 for AL-KO wheel brakes 1637 / 2051 / 2361) by trailer weight = fitment of a retrofit add-on; no order
+  numbers, no replaces wording. Results tab row A2021. No message written (nothing Michael's AIs can fix that helps the cross-reference focus;
+  377 / 378 already ask for charts). No new message from Michael (latest still 366; newest doc in the folder is our 382). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held,
+  320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry. 0 files
+  processed into the database, 0 new parts, 0 new links.
