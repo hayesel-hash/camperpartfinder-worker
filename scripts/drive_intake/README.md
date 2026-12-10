@@ -4466,3 +4466,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     family `solifer`, left NEW (same series as the 1995-1997 books held for the builder-numbers HUMAN DECISION).
   - No other new file anywhere; no Michael CSV; no other `new` xref; no `claimed` rows. Held xref backlog (98), needs_split (6) and
     aftermarket assertions unchanged, with no new decision from Larry. 0 new parts, 0 new links.
+
+- 10 Dec ~05:49-05:55 UK run (session_017XuwiLaAnH2xTFLnN9xcbr, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 05:19
+  run (no file or folder created after the Slapvagnshuset 2014 price list at 05:13 UTC, all 7 of that batch already registered; only
+  the Source log and Michael's Live Activity Log changed). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows (register:
+  1715 done, 994 held, 58 skipped, 48 new out-of-scope lanes, 6 needs_split). Held xref backlog (98 files) re-read: every note still
+  waits on Larry, Michael or a missing document (heavy-truck / commercial-vehicle bearing scope, Dexter short forms with no Dexter
+  both-forms document, TRP REF# columns, Robertshaw residential HVAC, UES legacy numbers, Ultra-Fab TRP column, Apuljack code
+  conflicts, copy-protected Dexter bulletins, WFCO sharper copy). Aftermarket assertions unchanged (539 held replaces, 94 staged
+  brand-less Dinosaur ignitor, 226 fits_model). 0 files processed, 0 new parts, 0 new links.
