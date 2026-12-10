@@ -4555,3 +4555,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   "+" suffix / Australian-variant rows, the 3 Seitz rows have no part number). Held xref backlog (98), needs_split (6) and aftermarket
   assertions (539 held replaces, 94 staged brand-less Dinosaur ignitor, 226 fits_model, 6,787 replaces / 219 replaces_with_kit
   published) unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~10:19-10:25 UK run (session_017XuwiMsUcJqtNkYhtRQkpX, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 09:49 run (no PDF, CSV or folder created after the Nordelettronica NE196 -> NE356 leaflet at 07:10 UTC;
+  only Michael's Live Activity Log (09:34 UTC) and an unrelated doc in another project folder changed). No new message from Michael
+  (latest still 366; newest doc in the folder is our 382; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed`
+  rows, no register row touched since 07:21 UTC (new 51: all oem_parts_list / fitment, left new under the cross-references-only
+  direction). Held xref backlog, needs_split (6) and aftermarket assertions unchanged, with no new decision from Larry. 0 files
+  processed, 0 new parts, 0 new links.
