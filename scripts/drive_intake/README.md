@@ -4366,3 +4366,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), staged rows (94 brand-less
   Dinosaur ignitor, 226 fits_model) and 539 held replaces rows unchanged, with no new decision from Larry. 0 files processed, 0 new parts,
   0 new links.
+
+- 10 Dec ~01:49-02:00 UK run (session_017XuwiLzt5QPxbj4MXhz3ez, :49, CROSS-REFERENCES ONLY): **3 new PDFs in Michael's folder
+  (uploaded 01:20-01:21 UTC under laurencechayes@gmail.com, just after the 01:19 run; no Source log row), registered and LEFT NEW;
+  nothing loaded.**
+  - **"KAMA Fritid - Thetford Cassette Porta Potti and Permanent Toilet Numbered Spares 2015"** -> lane `oem_parts_list`, family
+    `kama fritid`, priority 1 (sanitation); sha 4a44894d... 77 pp English Thetford spare-parts list printed by KAMA (Bullzip, 31 Jul 2015;
+    text layer good except the p1 index, private-font garble; copying allowed): Porta Potti 145-365, Aqua / Electra Magic, cassette C2-C500
+    exploded views, item | name | Thetford number printed BARE (07331, 12901, 16175, 23721 ...) with colour codes on a separate line
+    (44 / 68 / 79) and a few dashed colour forms (21458-74, 23722-74 = open colour-suffix question). Thetford only, no other brand, no
+    replaces / equivalent statement ("produced before / after <date>" = fitment). Unlike KAMA's KPP- lists (held), loadable as Thetford
+    identities (distributor_catalogue) when parts lists resume. No held / staged assertion waits on a Thetford toilet spare, so (e) does
+    not apply.
+  - **"Winterhoff AL-KO - Complete Numbered Parts Catalogue 499634 IT 2017 - pp 001-026 / 027-052"** -> lane `oem_parts_list`, family
+    `winterhoff al-ko`, priority 50; sha 26e6662c... / 900033e7... Winterhoff's own Italian 2017 catalogue (www.winterhoff.de, InDesign,
+    copying allowed): jockey wheels, props, cranks, WW couplings, WS 3000 / 3500, tailgate locks; every article "Codice 1860908 (W 6050)"
+    = 7-digit group code + old Winterhoff W number (133 pairs; 6 of the 7-digit codes are existing AL-KO parts). Same maker / group, no
+    other brand, no replaces statement: a same-maker renumbering for the legacy-map lane when parts lists resume, no cross-maker link.
+  - first_look.py: no label hits in any of the three; KAMA file also grepped for ersätt / replac / supersed / other brands (none).
+    Results tab rows A2002:A2004 (appendDimension + update_values, status "skipped" = left new). No `new` aftermarket_xref file, no
+    Michael CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), staged rows (94 brand-less Dinosaur ignitor, 226
+    fits_model) and 539 held replaces rows unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
