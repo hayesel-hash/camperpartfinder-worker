@@ -4648,3 +4648,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Michael (latest still 366; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched since
   07:21 UTC. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less
   Dinosaur ignitor, 6,787 replaces / 219 replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~15:56-16:00 UK run (session_017XuwiM3dX5hi3iE1cEQmAT, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 15:19
+  run (nothing created or modified in the four intake folders or Michael's folder after 10:00 UTC; no PDF or CSV anywhere in Drive after
+  the Nordelettronica NE196 -> NE356 leaflet at 07:10 UTC, already registered; the only new Drive files are TextBookFinder sheets / docs and
+  two Garden Part Match message docs in unrelated folders; no new CamperPartMatch / aftermarket / catalogue folder). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched since 07:21 UTC. Held xref backlog (98), needs_split
+  (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with
+  no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
