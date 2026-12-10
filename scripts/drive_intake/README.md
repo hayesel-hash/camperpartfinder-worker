@@ -4772,3 +4772,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held,
   320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry. 0 files
   processed into the database, 0 new parts, 0 new links.
+
+- 10 Dec ~21:49-21:55 UK run (session_017XuwiNZ3caVycWuMBCDjD6, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 21:19
+  run (the only files created anywhere in Drive after 21:10 UTC are the three AL-KO ETI sheets 811576 Rev D / 811726 Rev A / 811827 Rev A
+  in Michael's folder, already registered by the :19 run as `oem_parts_list` priority 2-3 and left new - out of scope while
+  cross-references only; the only other change is our Results rows in the Source log at 21:23 UTC; no new CamperPartMatch / aftermarket /
+  catalogue folder, no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Item (c) re-checked: no held xref file
+  changed since 9 Dec 19:22 UTC; Ultra-Fab p45 / TRP column and the Ashika single-vehicle-maker rule still wait on Larry, Arwinger C400 /
+  C500 still has no numbers. Held xref backlog (98), needs_split (6) and aftermarket assertions unchanged, with no new decision from Larry.
+  0 files processed, 0 new parts, 0 new links.
