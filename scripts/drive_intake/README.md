@@ -4758,3 +4758,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   no numbers on either side; C092 Dinosaur SR1 - model-level fitment only; Bower bearing interchanges - Class 4-8 truck scope) still wait
   on a numbered document or on Larry. Held xref backlog (98), needs_split (6) and aftermarket assertions unchanged, with no new decision
   from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~21:19-21:30 UK run (session_017XuwiPtb8xNcKW4XsyPsnd, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **3 new PDFs in Michael's folder** (uploaded 21:15-21:16 UTC under laurencechayes@gmail.com; no Source log rows), all single-page AL-KO
+  ETI sheets (layout = `alko_eti_sheet.py`), registered as `oem_parts_list` **priority 3** (fast-movers: brake jaw sets, bearings, shaft
+  seals, hubs), family `al-ko`, and LEFT NEW after a first look (text layers, copying allowed, AL-KO numbers only, no replaces / equivalent
+  wording): **811576 Rev D** Euro1 2361 drive-axle wheel brake (sha 46bb6716...; Rev C already done; all 38 numbers already AL-KO parts;
+  "ROLLER BEARING LM501349/310" is AL-KO's description of its own 705764, not a replacement claim), **811726 Rev A** German 375 kg
+  waterproof compact-bearing hub (sha c38cbcd2...; 13 numbers, 9 not yet parts; "ERSETZEN" = one-use self-locking nut warning) and
+  **811827 Rev A** Hymer Secure Euro1 2361 AAA wheel brake (sha f00e17d1...; 50 numbers, 7 not yet parts). None of their numbers is wanted
+  by a held or staged aftermarket row. Results tab rows A2029:A2031 (append with a range inside the block, e.g. `A2025`). No new message
+  from Michael (latest still 366; newest doc in the folder is our 382; none written - 377 / 378 already ask for charts). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held,
+  320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry. 0 files
+  processed into the database, 0 new parts, 0 new links.
