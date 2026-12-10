@@ -4683,3 +4683,15 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   still 366; newest doc in the folder is our 382; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held
   xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged, 7,006 published) unchanged, with no new decision
   from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~17:49-17:55 UK run (session_017XuwiM9gQozSEoZFthH4gw, :49, CROSS-REFERENCES ONLY): **nothing new to register** since the 17:19
+  run (the only PDFs created anywhere in Drive after 16:30 UTC are the two Dometic Australia RM4211 / RML8551 parts lists the :19 run
+  registered as `oem_parts_list` priority 3, left new - out of scope while cross-references only, and none of their numbers is wanted by a
+  held or staged row; the other new files are Michael's TextBookFinder / maths-board sheets and docs in an unrelated folder, plus his Live
+  Activity Log at 17:35 UTC and our Results rows in the Source log at 17:22 UTC). No `new` aftermarket_xref file, no Michael CSV, no
+  `claimed` rows. Item (c) re-checked: C091 PowerMax was finished 9 Dec; every held xref file (98) still waits on Larry (heavy-truck /
+  generic-bearing scope, Ashika single-vehicle-maker brand basis not in the publisher, hedged Ultra-Fab p45 caveat, TRP REF# / TRP column,
+  Robertshaw / Camco residential scope, distributor same-maker upgrade paths, builder recall advisories), on Michael, on a numbered maker
+  document, on a sharper WFCO page 30, or is copy-protected / a distributor identity table. Needs_split (6) and aftermarket assertions
+  (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged. 0 files processed, 0 new parts,
+  0 new links.
