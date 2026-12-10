@@ -4622,3 +4622,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   maker document (Arwinger, Dinosaur SR1, Knaus Tabbert / REICH). Item (e): no held or staged aftermarket row waits for a missing OEM
   part. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less
   Dinosaur ignitor, 6,787 replaces / 219 replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~14:19-14:25 UK run (session_017XuwiLcUSS2QRd9QHEo2Er, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 13:49 run (nothing created or modified in the four intake folders or Michael's folder after 12:00 UTC;
+  the only new Drive files are Michael's TextBookFinder docs / sheets / mockup in an unrelated folder, plus his Live Activity Log at
+  13:35 UTC; no new CamperPartMatch / aftermarket / catalogue folder). No new message from Michael (latest still 366; newest doc in the
+  folder is our 382; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched since
+  07:21 UTC. Re-read the held xref notes that mention readers (Maypole 2019, Dinosaur SR1, UES Hardware, RWA Lagerhaus): all still wait
+  on a different reader with no cross-references, a numbered maker document, or Michael's / Larry's OK. Held xref backlog (98),
+  needs_split (6) unchanged. 0 files processed, 0 new parts, 0 new links.
