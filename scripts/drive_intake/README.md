@@ -4387,3 +4387,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     Results tab rows A2002:A2004 (appendDimension + update_values, status "skipped" = left new). No `new` aftermarket_xref file, no
     Michael CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), staged rows (94 brand-less Dinosaur ignitor, 226
     fits_model) and 539 held replaces rows unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~02:19-02:30 UK run (session_017XuwiMUjJvnvUgP3hq5Z6W, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder (uploaded 02:16 UTC under laurencechayes@gmail.com, no Source log row), registered and LEFT NEW;
+  nothing loaded.** "Bakker Trailer Parts - Running Gear and Caravan Components Catalogue January 2015" -> lane `oem_parts_list`, family
+  `bakker trailer parts`, priority 50; sha a1696d66... 118 pp Dutch dealer catalogue (Excel 2013 export, text layer pp 1-67, pp 68-118
+  blank, copying allowed): Artikel | Art.nr | Omschrijving (NL/EN/DE/FR); every Art.nr is a Bakker stock number (never parts). Maker names
+  only as product names / fitment: Radex lamp types in brackets (2800/10, 5500/10, 6400/13), Aspock Multicom I-V (no numbers), bellows and
+  brake cables by axle maker (pp 64-65), brake-shoe sets by brake MODEL (AL-KO 1635/1636/1637, Knott 16-1365 / 20-2425-1, BPW S2005-7,
+  Peitz R234-76; p66 checked on a render). first_look.py: no label hits; no replaces statement, no maker-number column. When parts lists
+  resume, at most Radex lamp identities (slash-suffix form to check). Results tab row A2005 (appendDimension + update_values, "skipped" =
+  left new). **No new message from Michael** (latest still 366); no message written (377 / 378 / 381 / 382 already ask for cross-reference
+  charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), staged rows
+  and held replaces rows unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
