@@ -4452,3 +4452,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   vehicle = those vans' filters and brakes only). None of the numbers is a part in the DB or in any held / staged assertion. Results tab
   row A2008. No other new file anywhere; no Michael CSV; no other `new` xref; aftermarket assertions unchanged (539 held replaces,
   94 staged brand-less Dinosaur ignitor, 226 fits_model). 0 new parts, 0 new links.
+
+- 10 Dec ~05:19-05:35 UK run (session_017XuwiMkrzUMn1Sh5Hnr9HP, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **8 new PDFs in Michael's folder** (uploaded 05:09-05:13 UTC under laurencechayes@gmail.com; no new message from Michael, latest still
+  366; none written). Results tab rows A2009:A2015 (`append_values` with range `A2008` / `A2009` grows the sheet by itself).
+  - "Slapvagnshuset IGAS - Numbered Trailer Brake Axle and Coupling Replacements - August 2014" (452,574 bytes, sha a2fc0e29...):
+    registered `aftermarket_xref`, priority 1 by title, family `slapvagnshuset igas`; claimed and **SKIPPED**: it is Släpvagnshuset i
+    Nykvarn AB's 43-page "Prislista" (BL Administration 2014.1.215, 5 Apr 2014; checked on rendered pp 1 and 34), columns ProdId |
+    Beskrivning | Pris 1 only. ProdIds are the shop's stock IDs (10-digit 0203113400-style, P-, K-, S-codes); "ERS. M." / "ERSATT AV" /
+    "SE" notes point stock ID -> stock ID with no maker on either side. AL-KO / Knott / BPW / Peitz / Avonride / IFOR W / Schlegl /
+    IGASS appear only inside descriptions, mostly with brake / axle types (Knott 20-2425/1, BPW S2005-7 = fitment). Nothing attributable.
+  - Solifer factory spare-parts books 1998-1999 (2 splits), 2000, 2001, 2002, 2003-2004: registered `oem_parts_list`, priority 50,
+    family `solifer`, left NEW (same series as the 1995-1997 books held for the builder-numbers HUMAN DECISION).
+  - No other new file anywhere; no Michael CSV; no other `new` xref; no `claimed` rows. Held xref backlog (98), needs_split (6) and
+    aftermarket assertions unchanged, with no new decision from Larry. 0 new parts, 0 new links.
