@@ -4596,3 +4596,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   under the toilet priority: still nothing publishable (the manual prints no Dometic kit number and no Thetford part number; model-level
   conversion only). Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94
   brand-less Dinosaur ignitor, 6,787 replaces / 219 replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~12:49-12:55 UK run (session_017XuwiKzUFQxXvwDdzhM4CR, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 12:19
+  run (no file or folder created anywhere after 11:30 UTC; nothing created or modified in the four intake folders; only Michael's Live
+  Activity Log (12:36 UTC, outside the intake folders) changed). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no
+  register row touched since 07:21 UTC. The three aftermarket_xref holds updated in the last 24 h (Arwinger Thetford C400/C500, Ultra-Fab
+  cross-reference tables, Ashika Ducato/Transit/Sprinter) keep their hold reasons, with no new decision from Larry. Held xref backlog (98),
+  needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor) unchanged. 0 files
+  processed, 0 new parts, 0 new links.
