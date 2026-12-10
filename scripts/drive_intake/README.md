@@ -4657,7 +4657,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with
   no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
 
-- 10 Dec ~16:19-16:25 UK run (session_017XuwiNZ8qLUxMhEPnEPGiQ, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+- 10 Dec ~16:19-16:25 UK run (session_017XuwiN5TSNmpnBLUGuEaQg, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
   **nothing new in Drive** since the 15:49 run (no PDF, CSV or folder created or modified anywhere in Drive after 12:00 UTC; the only new
   docs are a TextBookFinder note and two Garden Part Match message docs in unrelated folders, plus Michael's Live Activity Log at 15:31 UTC).
   No new message from Michael (latest still 366; newest doc in the folder is our 382; none written). No `new` aftermarket_xref file, no
