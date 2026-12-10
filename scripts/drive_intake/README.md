@@ -4440,3 +4440,15 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   after 03:40 UTC). **No new message from Michael** (latest still 366; latest ours 382); none written. No `new` aftermarket_xref file,
   no Michael CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), aftermarket assertions (539 held replaces, 94 staged
   brand-less Dinosaur ignitor, 226 fits_model) unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~04:49-04:58 UK run (session_017XuwiMNqBLPAtzVy9cTYyc, :49, CROSS-REFERENCES ONLY): **1 new PDF in Michael's folder**
+  (uploaded 04:20 UTC under laurencechayes@gmail.com, just after the 04:19 run's check; no Source log row): "ING Bearing - DU34640037
+  Wheel Bearing Numbered Cross-Reference Datasheet" (60,574 bytes, sha 91853873...). Registered lane `aftermarket_xref`, priority 1
+  (fast-mover cross-reference: bearing), family `ing bearing`; claimed and **SKIPPED as out of scope**. It is a 2-page web product
+  sheet printed to PDF (WPS Writer, 2 Apr 2021; text checked on a rendered page): ING 34 x 64 x 37 mm wheel bearing, "Also known as"
+  Koyo DAC3464W-5 2RSCS44, SKF BA2B 309726A / 309726 DA, NSK 34BWD11, NTN DE0737LLCS38;5C, SNR GB10884, plus five brand-less numbers
+  (328100, 328104, 90065431, 90279331, 2108-3103020; brand never inferred). Applications are passenger cars only (Opel / Chevrolet,
+  VW Golf I / Jetta / Scirocco / Caddy, Lada Samara, Daewoo, Kia): no caravan / trailer axle, no Ducato / Transit / Sprinter (base
+  vehicle = those vans' filters and brakes only). None of the numbers is a part in the DB or in any held / staged assertion. Results tab
+  row A2008. No other new file anywhere; no Michael CSV; no other `new` xref; aftermarket assertions unchanged (539 held replaces,
+  94 staged brand-less Dinosaur ignitor, 226 fits_model). 0 new parts, 0 new links.
