@@ -4795,3 +4795,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held,
   320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry. 0 files
   processed into the database, 0 new parts, 0 new links.
+
+- 10 Dec ~22:49-22:55 UK run (session_017XuwiNC3bT4gpDJ1zXsG8m, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 22:19
+  run (the only files created anywhere in Drive after 22:10 UTC are the three "BCA Group - Products Catalogue Edition 14 2024" splits in
+  Michael's folder, already registered by the :19 run as `oem_parts_list` priority 50 and left new - out of scope while cross-references
+  only; the only other changes are Michael's Live Activity Log at 22:33 UTC and our Results rows in the Source log at 22:23 UTC; no new
+  CamperPartMatch / aftermarket / catalogue folder, no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows.
+  Item (c) re-checked against the full held list: no held xref file changed since 9 Dec 19:22 UTC; every remaining hold is a Larry
+  question (Timken / NSK generic-bearing scope, Dexter short forms, N3000 bulletin authorship, heavy-truck scope), copy protection, or a
+  document with no numbers on one side (Arwinger C400 / C500, Dometic TCK T2-T4 kits, Tamarri / Knott, Knaus Tabbert / REICH). Held xref
+  backlog (98), needs_split (6) and aftermarket assertions unchanged. 0 files processed, 0 new parts, 0 new links.
