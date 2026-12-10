@@ -4400,3 +4400,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   left new). **No new message from Michael** (latest still 366); no message written (377 / 378 / 381 / 382 already ask for cross-reference
   charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), staged rows
   and held replaces rows unchanged, with no new decision from Larry. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~02:49-02:55 UK run (session_017XuwiKrsqNv9Kob2qpLFVz, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 02:19
+  run (no PDF, CSV or folder created anywhere after the Bakker Trailer Parts 2015 catalogue at 02:16 UTC, already registered and left
+  new; only the Source log and Michael's Live Activity Log changed). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows.
+  Held xref backlog (98 files) re-checked: the 3 notes naming a reader / OCR are settled or out of scope (Dometic fridge chart pp 2-7 =
+  same-maker old -> new model with a wording question; Movera pp 106-132 = distributor identity tables; Ultra-Fab p50 finished, p45 and
+  the TRP column wait on Larry). 539 held replaces rows (largest groups: Grote several-number / combination cells, Thetford model
+  shorthand, Gwaza reference-only OE numbers) and staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) unchanged; none waits
+  only for a missing OEM part (item (e)). 0 files processed, 0 new parts, 0 new links.
