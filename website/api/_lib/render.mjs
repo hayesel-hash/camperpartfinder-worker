@@ -168,10 +168,16 @@ const amazonBadge = (href) => '<a class="buy btn amazon" href="' + esc(href) + '
 // Part-page cards (Larry, 9 Dec 2026, same as BoatPartMatch): every card has one standard photo box (the matched eBay
 // listing photo, or a same-size placeholder) and one standard full-width buy button per shop.
 const PHOTO_ICON = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
+// eBay serves each listing photo at several sizes (…/s-l225.jpg, …/s-l500.jpg): sharp phone screens get the 500px
+// version of the same photo through srcset (Larry, 10 Dec 2026, same as BoatPartMatch).
+function sharper(url) {
+  const u = String(url || '');
+  return /^https:\/\/i\.ebayimg\.com\/.*\/s-l\d+\.(jpg|jpeg|png|webp)$/i.test(u) ? ' srcset="' + esc(u.replace(/\/s-l\d+\.(jpg|jpeg|png|webp)$/i, '/s-l500.$1')) + ' 2x"' : '';
+}
 function photoBox(listing, partId, alt) {
   if (listing && ebayImage(listing)) {
     return '<a class="thumb photo" href="' + goHref(listing, partId) + '" rel="' + goRel(listing) + '" target="_blank" title="Photo from an eBay listing for this part">'
-      + '<img src="' + esc(listing.image_url) + '" alt="' + esc(alt) + '" width="96" height="96" loading="lazy"><span class="cap">eBay photo</span></a>';
+      + '<img src="' + esc(listing.image_url) + '"' + sharper(listing.image_url) + ' alt="' + esc(alt) + '" width="96" height="96" loading="lazy"><span class="cap">eBay photo</span></a>';
   }
   return '<div class="thumb" aria-hidden="true">' + PHOTO_ICON + '<span class="cap">No photo</span></div>';
 }
@@ -219,7 +225,7 @@ function altNumber(a) {
   return /^\/parts\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(String(a.page_url || '')) ? '<a href="' + esc(a.page_url) + '">' + label + '</a>' : label;
 }
 
-function altCard(self, a, seed = null, compact = false, amazonUsTag = '') {
+function altCard(self, a, seed = null, compact = false, amazonUsTag = '', best = false) {
   const notes = restrictionNotes(a);
   const listings = isSeller(a) ? (a.listings || []).filter((l) => l && !isAmazon(l)) : a.listings;
   const buy = compact ? compactOffers(a.part_id, listings, false, amazonUsTag).html : listingButtons(a.part_id, listings);
@@ -233,8 +239,8 @@ function altCard(self, a, seed = null, compact = false, amazonUsTag = '') {
   if (compact) {
     const own = usable(a.part_id, listings, Infinity);
     const pic = own.find((l) => l.marketplace === true && ebayImage(l));
-    return '<article class="alt part-row pcard' + (isSeller(a) ? ' seller' : '') + '"><div class="pc-head">' + photoBox(pic, a.part_id, a.brand + ' ' + a.number)
-      + '<div class="pc-id"><span class="tier">' + esc(tierLabel(a)) + '</span><h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div></div>'
+    return '<article class="alt part-row pcard' + (isSeller(a) ? ' seller' : '') + (best ? ' best' : '') + '"><div class="pc-head">' + photoBox(pic, a.part_id, a.brand + ' ' + a.number)
+      + '<div class="pc-id">' + (best ? '<span class="badge">Cheapest</span>' : '') + '<span class="tier">' + esc(tierLabel(a)) + '</span><h3>' + altNumber(a) + '</h3>' + (a.name ? '<p class="what">' + esc(a.name) + '</p>' : '') + '</div></div>'
       + (buy || '<p class="pc-nobuy">No verified listing to buy yet.</p>') + evidence + '</article>';
   }
   return '<article class="alt' + (isSeller(a) ? ' seller' : '') + '">'
@@ -261,7 +267,10 @@ function section(title, intro, self, alts, opts = {}) {
     const cost = (a) => { const b = bestPrice(a.listings); const l = b && (a.listings || []).find((x) => x && x.marketplace === true && money(x.price, x.currency) === b.text);
       return l ? Number(l.price) * (l.currency === 'GBP' ? 1.27 : l.currency === 'EUR' ? 1.08 : 1) : Infinity; };
     const ranked = rows.map((a, i) => ({a, i})).sort((x, y) => (cost(x.a) - cost(y.a)) || (hasBuy(y.a) - hasBuy(x.a)) || x.i - y.i).map((x) => x.a);
-    return html + ranked.map((a) => altCard(self, a, seed, compact, amazonUsTag)).join('') + '</section>';
+    // The cheapest priced card is highlighted (glowing green "Cheapest" card, Larry, 10 Dec 2026, same as BoatPartMatch).
+    const cheapest = ranked.find((a) => cost(a) < Infinity) || null;
+    if (cheapest) html = html.replace('</h2></div>', '</h2><small>Cheapest first</small></div>');
+    return html + ranked.map((a) => altCard(self, a, seed, compact, amazonUsTag, a === cheapest)).join('') + '</section>';
   }
   for (const [brand, list] of entries) {
     const sorted = [...list].sort((x, y) => hasBuy(y) - hasBuy(x) || itemRank(seed, x) - itemRank(seed, y) || String(x.number).localeCompare(String(y.number)));
@@ -324,7 +333,7 @@ export function injectTracker(html) {
   return at < 0 ? s : s.slice(0, at) + TRACKER_SCRIPT + s.slice(at);
 }
 
-export function shell({title, description, canonical, body, jsonld = [], robots = 'index,follow', alternate = null, wide = false}) {
+export function shell({title, description, canonical, body, jsonld = [], robots = 'index,follow', alternate = null, wide = false, bodyClass = ''}) {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>' + esc(title) + '</title>'
@@ -337,10 +346,10 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
     + (canonical ? '<meta property="og:url" content="' + esc(canonical) + '">' : '')
     + '<meta property="og:image" content="' + ORIGIN + '/img/hero-800.jpg"><meta name="twitter:card" content="summary_large_image">'
     + (alternate ? '<link rel="alternate" type="application/json" href="' + esc(alternate) + '">' : '')
-    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261209a">'
+    + '<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css?v=20261210a">'
     + jsonld.map((o) => '<script type="application/ld+json">' + json(o) + '</script>').join('')
     + VERCEL_ANALYTICS
-    + '</head><body class="light"><header>' + LOGO + HEADER_SEARCH + '</header>'
+    + '</head><body class="light' + (bodyClass ? ' ' + esc(bodyClass) : '') + '"><header>' + LOGO + HEADER_SEARCH + '</header>'
     + '<main class="part-page' + (wide ? ' wide' : '') + '">' + body + '</main>' + FOOTER + TO_TOP + (body.includes('btn amazon') ? AMAZON_MARKET_SCRIPT : '') + TRACKER_SCRIPT + '</body></html>';
 }
 // Floating "back to top" button (Larry, 8 Dec 2026): appears once the visitor has scrolled down a screen.
@@ -423,7 +432,12 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
     + (own.html ? '<section class="buy-box original-shop"><h2>Where to buy this exact part</h2>' + own.html
       + '<p class="paid">' + esc(listingNote(first.listings, amazonUsTag)) + '</p></section>' : '')
     + '</section>' + sisterLine(first);
-  body += '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
+  // Compact layout (Larry, 10 Dec 2026, same as BoatPartMatch): when a replacement can be bought, the answer moves below
+  // the cards so the cheapest card fits the first phone screen; it stays on the page word for word.
+  const buyable = (l) => l && (l.marketplace === true || (isAmazon(l) && /^[A-Z0-9]{10}$/.test(l.asin || '')));
+  const answerBelow = parts.some((p) => directReplacements(p.alternatives).some((a) => (a.listings || []).some(buyable)));
+  const answerHtml = '<p class="answer">' + esc(tellSpaces(visibleAnswer, seed)) + '</p>';
+  if (!answerBelow) body += answerHtml;
 
   for (const p of parts) {
     const self = p.manufacturer + ' ' + p.number;
@@ -440,6 +454,7 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
   const replacementListings = allAlts.flatMap((a) => (a.listings || []).filter((l) => l && (!isSeller(a) || !isAmazon(l))));
   const replacementNotes = listingNote(
     replacementListings.filter((l) => l && (l.marketplace === true || isAmazon(l))), amazonUsTag);
+  if (answerBelow) body += answerHtml;
   if (replacementNotes) body += '<p class="paid">' + esc(replacementNotes) + '</p>';
 
   const cat = first.category_slug && SLUG.test(first.category_slug) && first.category_label
@@ -466,7 +481,7 @@ export function renderPartPage(data, brandSlug, numberSlug, configuredTag = '') 
       {'@type': 'ListItem', position: 3, name: first.number, item: canonical}]},
   ];
   return shell({title, description, canonical, body, jsonld, robots: data.index_hold === true ? 'noindex,follow' : 'index,follow',
-    alternate: '/api/lookup/?part=' + encodeURIComponent(first.number) + '&manufacturer=' + encodeURIComponent(brandSlug)});
+    alternate: '/api/lookup/?part=' + encodeURIComponent(first.number) + '&manufacturer=' + encodeURIComponent(brandSlug), bodyClass: 'compact'});
 }
 
 // Cheap photo search (7 Dec 2026): ChatGPT opens in a new tab with the prompt filled in; the visitor attaches the photo there.

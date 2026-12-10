@@ -23,7 +23,7 @@ test('eBay buttons: exact listings only, priced, sponsored, through /go/', () =>
 
 test('part page: own exact eBay listing gives the photo and a buy box; alternatives show price; disclosure shown', () => {
   const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [ebay(3, '17.00')]})], {listings: [ebay(1)]}), 'grote', '41160');
-  assert.match(html, /<body class="light">/);
+  assert.match(html, /<body class="light compact">/);
   assert.match(html, /<form class="hsearch-form" action="\/search\/" method="get" role="search">/);
   // Standard cards (Larry, 9 Dec 2026): the main card holds the photo box, the part and where to buy it with the price.
   assert.match(html, /<section class="pcard main hero"><div class="pc-head"><a class="thumb photo" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000001\/"[^>]*><img [^>]*width="96"/);
@@ -100,7 +100,7 @@ test('original offers lead and each replacement row has at most one eBay listing
   assert.doesNotMatch(html, /\/go\/amazon-uk\//);
   assert.match(buttons, /\/go\/ebay-us\//);
   assert.ok(html.indexOf(original) < html.indexOf('<h2>2 replacement parts</h2>'));
-  const priced = html.match(/<article class="alt part-row pcard"><div class="pc-head">(?:(?!<\/article>).)*?<span class="tier">Manufacturer supersession<\/span>.*?<\/article>/s)[0];
+  const priced = html.match(/<article class="alt part-row pcard(?: best)?"><div class="pc-head">(?:(?!<\/article>).)*?<span class="tier">Manufacturer supersession<\/span>.*?<\/article>/s)[0];
   assert.match(priced, /<a class="thumb photo" href="\/go\/ebay-us\/00000000-0000-4000-8000-000000000003\/[^>]*><img src="https:\/\/i\.ebayimg\.com\/images\/g\/x\/s-l225\.jpg"/);
   assert.match(priced, /<b class="buy-price">\$17\.00<\/b>/);
   assert.doesNotMatch(priced, /\/go\/ebay-uk\/|£8\.00/);
@@ -143,4 +143,20 @@ test('no Amazon button without a verified ASIN, wherever the listing comes from'
   const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [badAsin]})], {listings: [noAsin]}), 'grote', '41160', 'example-camper-20');
   const main = html.match(/<main.*<\/main>/s)[0]; // the page script mentions /go/amazon/ for click tracking only
   assert.doesNotMatch(main, /\/go\/amazon|amazon\.com\/(dp|s)|Available at Amazon|As an Amazon Associate/);
+});
+
+test('compact layout: glowing Cheapest card, answer after buyable cards, sharper eBay photo (Larry, 10 Dec 2026)', () => {
+  const html = renderPartPage(page([alt(3, 'Truck-Lite', {listings: [ebay(3, '17.00')]}), alt(4, 'Optronics', {listings: [ebay(4, '12.00')]}), alt(5, 'Peterson')]), 'grote', '41160');
+  assert.match(html, /<body class="light compact">/);
+  assert.match(html, /<h2>3 replacement parts<\/h2><small>Cheapest first<\/small>/);
+  assert.equal((html.match(/class="alt part-row pcard best"/g) || []).length, 1);
+  const best = html.match(/<article class="alt part-row pcard best">.*?<\/article>/s)[0];
+  assert.match(best, /<span class="badge">Cheapest<\/span>/);
+  assert.match(best, /\$12\.00/);
+  assert.ok(html.indexOf('<p class="answer">') > html.lastIndexOf('<article'), 'answer follows the cards');
+  assert.match(html, /srcset="https:\/\/i\.ebayimg\.com\/images\/g\/x\/s-l500\.jpg 2x"/);
+  // Nothing to buy: the answer stays above the cards and no card is highlighted.
+  const plain = renderPartPage(page([alt(5, 'Peterson')]), 'grote', '41160');
+  assert.ok(plain.indexOf('<p class="answer">') < plain.indexOf('<article'));
+  assert.doesNotMatch(plain, /pcard best|Cheapest first/);
 });
