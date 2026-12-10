@@ -4805,3 +4805,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   question (Timken / NSK generic-bearing scope, Dexter short forms, N3000 bulletin authorship, heavy-truck scope), copy protection, or a
   document with no numbers on one side (Arwinger C400 / C500, Dometic TCK T2-T4 kits, Tamarri / Knott, Knaus Tabbert / REICH). Held xref
   backlog (98), needs_split (6) and aftermarket assertions unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~23:19-23:30 UK run (session_017XuwiPkH5eFJg2g71sxWP7, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder** (uploaded 23:10 UTC under laurencechayes@gmail.com; no Source log row): "Dometic Seitz - Heki 2 de
+  Luxe Rooflight Numbered Spare Parts DOK1118 December 2005" (sha 34067232..., 6 pp, English DOK1118 / 051220, Art. 1335), registered as
+  `oem_parts_list` priority 3 (windows / rooflights promoted 8 Dec 18:30, as for Heki 4 / C2 / SkyView), family `dometic seitz`, and LEFT
+  NEW after a first look (text layer, copying allowed, Dometic Seitz numbers only, no replaces wording). Same shape as the done Heki 2
+  Legacy list: ZUB1347-ZUB1351 and FM0082 (printed "FM 82") already parts; the rest are colour-coded base numbers (570E.., 590 E ..,
+  580E..) and colour-suffixed forms (580 E 0225, 580E3525, ZB102625) that wait for the colour-code rule (Heki 1 / 2 / 3), plus 580E12L7.
+  No held, staged or seller row wants any of its numbers. Results tab row A2035 (append with a range inside the block, e.g. `A2030`).
+  No new message from Michael (latest still 366; newest doc in the folder is our 382; none written). No `new` aftermarket_xref file, no
+  Michael CSV, no `claimed` rows. Held xref backlog (98, unchanged since 9 Dec 19:22 UTC), needs_split (6) and aftermarket assertions
+  (539 held, 320 staged = 226 fits_model + 94 brand-less Dinosaur ignitor, 7,006 published) unchanged, with no new decision from Larry.
+  0 files processed into the database, 0 new parts, 0 new links.
