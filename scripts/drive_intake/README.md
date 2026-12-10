@@ -4612,3 +4612,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   register row touched since 07:21 UTC. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged = 226
   fits_model + 94 brand-less Dinosaur ignitor, 6,787 replaces / 219 replaces_with_kit published) unchanged. 0 files processed, 0 new
   parts, 0 new links.
+
+- 10 Dec ~13:49-13:55 UK run (session_017XuwiKHrVRPZNMwNGni7iX, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 13:19
+  run (no PDF, CSV or folder created or modified in the four intake folders or Michael's folder after 12:30 UTC; the only new Drive files
+  are Michael's TextBookFinder docs / sheets / mockup in an unrelated folder, plus his Live Activity Log at 13:35 UTC). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row touched in the last 3 h. Item (c) re-checked: every held
+  aftermarket_xref file still waits on Larry (heavy-truck / generic-bearing scope, Dexter short forms for bearings, base-vehicle gas
+  springs, Ashika single-vehicle-maker rule, Eberspacher distributor same-maker upgrades, Ultra-Fab p45 / TRP column) or on a numbered
+  maker document (Arwinger, Dinosaur SR1, Knaus Tabbert / REICH). Item (e): no held or staged aftermarket row waits for a missing OEM
+  part. Held xref backlog (98), needs_split (6) and aftermarket assertions (539 held, 320 staged = 226 fits_model + 94 brand-less
+  Dinosaur ignitor, 6,787 replaces / 219 replaces_with_kit published) unchanged. 0 files processed, 0 new parts, 0 new links.
