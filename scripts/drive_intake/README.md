@@ -4409,3 +4409,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   the TRP column wait on Larry). 539 held replaces rows (largest groups: Grote several-number / combination cells, Thetford model
   shorthand, Gwaza reference-only OE numbers) and staged rows (94 brand-less Dinosaur ignitor, 226 fits_model) unchanged; none waits
   only for a missing OEM part (item (e)). 0 files processed, 0 new parts, 0 new links.
+
+- 10 Dec ~03:19-03:35 UK run (session_017XuwiLeC8Lu9RWzHFyABdT, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder (uploaded 03:09 / 03:11 UTC under laurencechayes@gmail.com, no Source log row), registered and LEFT
+  NEW; nothing loaded.** Both are Flojet's 4-page owner / service sheet 81000-384 for the Triplex 3426 / 3526 / 3626 water pumps -> lane
+  `oem_parts_list`, priority 3 (fast-mover: pump spares), families `flojet` and `flojet xylem` (generated from the title).
+  - "Flojet - Triplex ... Numbered Pump Service Parts Manual 81000-384 Rev E 2010" (sha c32c6b34..., QuarkXPress 8, 1 Sep 2010) and
+    "Flojet Xylem - Triplex ... Pump Service Parts and Slide Clips 81000-384 Rev E March 2012" (sha 86bf4ce2..., QuarkXPress 9.1): model
+    table (R3426144 / R3426148 / R3426344 / R3426348 / R3526144 / R3626344), p3 service table by series column (pressure switch 2091025 /
+    2091050 / 2091040, pumphead 20406045A-20406048A, check valve 20407034, 2012 adds slide clips 21000407A), strainers 1740002 / 04 / 12 /
+    14, port fittings 20381000-010 (2012 prints them dashed, 20381-000). Already published: the 20381xxx fittings, 20407034, 21000407A.
+    **The 2012 model table prints 03526144 where 2010 prints R3526144** (checked on a 200 dpi render of 2012 p1): check against another
+    Flojet source before loading either form. Flojet only, no other brand, no replaces statement (first_look.py: no label hits); no held
+    or staged assertion names Flojet or these numbers, so (e) does not apply.
+  - Results tab rows A2006:A2007 (appendDimension + update_values, "skipped" = left new). **No new message from Michael** (latest still
+    366); no message written (377 / 378 / 381 / 382 already ask for cross-reference charts). No `new` aftermarket_xref file, no Michael
+    CSV, no `claimed` rows. Held xref backlog (98 files), needs_split (6), staged rows and held replaces rows unchanged, with no new decision
+    from Larry. 0 files processed, 0 new parts, 0 new links.
