@@ -1,5 +1,5 @@
--- Expose only already-verified GB rows; no queue, price, policy or eBay changes.
--- Existing grants and token check remain unchanged. No tags are stored in the database.
+-- Serve verified GB exact-part offers while retaining legacy US priority.
+-- Existing grants and token check remain unchanged; no queue, price, policy or eBay changes.
 begin;
 set local lock_timeout = '3s';
 CREATE OR REPLACE FUNCTION rv_private.cpf_listings_json_v1(p_part_id uuid)
@@ -19,19 +19,7 @@ AS $function$
       'store','amazon-uk','seller','Amazon UK','host','www.amazon.co.uk',
       'market','GB','asin',a.asin,'checked_at',a.verified_at)
     from rv_private.cpf_amazon_products a
-    where a.part_id=p_part_id and a.market='GB' and a.verified_at is not null and a.asin ~ '^[A-Z0-9]{10},jsonb_build_object('store','amazon-us','seller','Amazon US',
-      'host','www.amazon.com','market','US','asin',l.asin)
-    from rv_private.cpf_amazon_legacy l where l.part_id=p_part_id
-      and not exists (select 1 from rv_private.cpf_amazon_products a where a.part_id=p_part_id and a.market='US')
-    union all
-    select case when l.store like 'ebay-%' then 2 else 3 end,l.store,
-      jsonb_build_object('store',l.store,'seller',l.seller,'title',l.title,
-        'host',substring(l.url from '^https://([^/:]+)'),'marketplace',l.store like 'ebay-%',
-        'price',l.price,'currency',l.currency,'condition',l.condition,'image_url',l.image_url,
-        'checked_at',case when l.store like 'ebay-%' then l.fetched_at end)
-    from rv_private.site_listings_v1 l where l.part_id=p_part_id
-  ) x
-$function$
+    where a.part_id=p_part_id and a.market='GB' and a.verified_at is not null and a.asin ~ '^[A-Z0-9]{10}$'
     union all
     select 1,'amazon-us',jsonb_build_object('store','amazon-us','seller','Amazon US',
       'host','www.amazon.com','market','US','asin',l.asin)
@@ -58,14 +46,7 @@ begin
   if p_store = 'amazon-uk' then
     select 'https://www.amazon.co.uk/dp/' || a.asin into v_url
     from rv_private.cpf_amazon_products a
-    where a.part_id=p_part_id and a.market='GB' and a.verified_at is not null and a.asin ~ '^[A-Z0-9]{10}
-  if v_url is null then return jsonb_build_object('error', 'not_found'); end if;
-  insert into rv_private.site_clicks_daily_v1 (day, store, part_id, agent, origin, country, n)
-  values (current_date, rv_private.cpf_label_v1(p_store), p_part_id, rv_private.cpf_label_v1(p_agent),
-          rv_private.cpf_label_v1(p_origin, 12), coalesce(nullif(upper(left(regexp_replace(coalesce(p_country, ''), '[^A-Za-z]', '', 'g'), 2)), ''), '--'), 1)
-  on conflict (day, store, part_id, agent, origin, country) do update set n = rv_private.site_clicks_daily_v1.n + 1;
-  return jsonb_build_object('url', v_url);
-end $function$
+    where a.part_id=p_part_id and a.market='GB' and a.verified_at is not null and a.asin ~ '^[A-Z0-9]{10}$'
     order by a.verified_at desc, a.asin limit 1;
   else
     select l.url into v_url from rv_private.site_listings_v1 l where l.store = p_store and l.part_id = p_part_id;
