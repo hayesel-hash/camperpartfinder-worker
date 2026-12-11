@@ -73,7 +73,14 @@ export default async function handler(request, response) {
   let data;
   try { data = await rpc('cpf_go_v1', {p_token: token, p_store: store, p_part_id: part, p_agent: v.agent, p_origin: v.origin, p_country: v.country}); }
   catch { return send(response, 503, 'text/plain; charset=utf-8', 'no-store', 'Unavailable', noindex); }
-  const target = data?.url ? withAffiliate(data.url, process.env) : null;
+  let target = data?.url ? withAffiliate(data.url, process.env) : null;
+  if (store === 'amazon-uk' && target) {
+    // Only a UK product supplied by the exact-part lookup can be tagged.
+    if (!/^https:\/\/www\.amazon\.co\.uk\/dp\/[A-Z0-9]{10}$/.test(target)) {
+      return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
+    }
+    target += '?tag=camperpartmatch-21';
+  }
   const amazonStore = /^amazon(?:-|$)/.test(store);
   const exactAmazonProduct = /^https:\/\/(?:www\.)?amazon\.(?:com|co\.uk)\/(?:dp|gp\/product)\/[A-Z0-9]{10}(?:[/?#]|$)/;
   if (!target || (amazonStore && !exactAmazonProduct.test(target))) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
