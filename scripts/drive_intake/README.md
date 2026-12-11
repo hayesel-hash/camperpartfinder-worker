@@ -5332,3 +5332,10 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   single-vehicle-maker-on-page OE-brand rule, NSK / Timken / SKF bearings on a generic-bearing rule, Dinosaur SR1 / Arwinger / Dometic
   CTS kit are model-level fitment). Items (d)/(e): no held or staged assertion created since 00:27 UTC. needs_split (6) and aftermarket
   assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~21:19-21:25 UK run (session_017XuwiLvRC1cYNXUpBPhya4, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 20:19 run (the only files created after 20:10 UTC are the five Gree Shark service-manual splits already
+  registered and left new; no new folder since 10 Dec; no new CSV; Source log last changed by our 20:22 UTC Results rows). No new message from
+  Michael (latest still 366); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 20:21 UTC.
+  Held xref backlog 105 (last touched 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row
+  00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
