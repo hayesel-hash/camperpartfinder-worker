@@ -5099,3 +5099,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   unchanged since 06:24 UTC (C091 PowerMax already done 9 Dec; the rest still wait on another document, Larry or a number-form decision).
   Item (e): no held or staged assertion created since 00:27 UTC, so the new Thetford sheets unlock nothing. needs_split (6) and
   aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~11:19-11:30 UK run (session_017XuwiGwmd9doRC27tW88m, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **3 new PDFs in Michael's folder** (uploaded 11:16 UTC under laurencechayes@gmail.com; no Source log rows), registered (lane
+  `oem_parts_list`, hashes written) and LEFT NEW: priority 3 (windows / rooflights promoted) Dometic Seitz Micro-Heki 280x280 DOK 1203/310317
+  (sha 4453aec7...; BG 4387-4394 + ZB1259-1268 fixing sets, none in the DB yet) and Mini-Heki Style 400x400 DOK1095/060614 (9d63cdf4...;
+  11 of 12 numbers already Dometic parts, only BG 4057 missing); priority 20 Thetford Aspire 1 SCK13XXX dual fuel cooker sheet 0226
+  (c1914e03...; 69 SSPA / SMAO numbers, 46 in the DB; same layout as the held Aspire 1 SCK12XXX / Aspire 2 sheets, thetford_cooker_lines.py).
+  first_look.py: no labels, no replaces / equivalent wording, one maker per sheet. Results tab rows A2095:A2097 (append with a range inside
+  the bottom block, e.g. `A2090`). No new message from Michael (latest still 366); none written (384 already asks for cross-reference
+  charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file in Drive. Item (e): no held or staged
+  assertion names any of these numbers (the PLS Micro Heki cross reference loaded 29 Nov printed different Dometic numbers). Held xref
+  backlog 99, needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged.
+  0 files processed, 0 new parts, 0 new links.
