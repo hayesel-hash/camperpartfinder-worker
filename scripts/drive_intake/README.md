@@ -5278,3 +5278,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   still 366). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or folder in Drive. Held xref backlog 105,
   needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed,
   0 new parts, 0 new links.
+
+- 11 Dec ~18:49-18:55 UK run (session_017XuwiKogbmqn42rGfNuLuq, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 18:19
+  run (the only files created after 18:10 UTC are the two IRMI re-uploads the :19 run already registered as held duplicates and our message
+  385; the only other changes are our Results rows in the Source log at 18:23 UTC and Michael's Live Activity Log at 18:35 UTC; no new
+  CamperPartMatch / aftermarket / catalogue folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last
+  register change 18:22 UTC. Item (c): held xref backlog 105 unchanged (no held xref row touched since 15:40 UTC; re-checked the reader / OCR
+  notes: UES PCRG old -> new numbers wait on Michael's OK, Ultra-Fab p45 / TRP column and Heil & Sohn spaced AL-KO numbers on Larry, Tamarri
+  and Maypole are fitment / identity only). Items (d)/(e): no held or staged assertion created since 00:27 UTC. needs_split (6) and
+  aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
