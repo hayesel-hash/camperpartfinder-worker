@@ -5238,3 +5238,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Items (d)/(e): no held or staged assertion created since 00:27 UTC; none names a B2200 (386...) or CTS4110 (4450... / 242601...) number,
   so neither new OEM list unlocks a link. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged.
   0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~17:19-17:35 UK run (session_017XuwiNjUgTRLxfebvL5UbG, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **7 new PDFs in Michael's folder** (uploaded 17:09 UTC under laurencechayes@gmail.com; no Source log row): two older Frankana Freiko editions,
+  family `frankana freiko`, lane oem_parts_list, registered and LEFT NEW with hash + layout notes. 2011/2012 "Ersatzteilkatalog" pp 001-070
+  (sha e0e701f3..., Fiamma awnings / mover / brake shoes / rooflights / Seitz windows / toilet spares 55-71 -> priority 1) and pp 071-116
+  (sha 288aa2ff..., Truma 72-85, shop / workshop -> 3): this edition prints mostly Frankana Art-Nr. only ("Fiamma-Nr." and a few "Hersteller-Nr."
+  columns). 2017/2018 "Ersatzteil- und Servicekatalog" (contents on pdf p2 of pp 001-075; same "Hersteller-Nr. | Art-Nr." tables as 2020-2026, so
+  `frankana_hersteller_tables.py` needs only a MAKER_PAGES_2017 when parts lists resume): pp 001-075 (cd0fe36d..., -> 3), pp 076-150 (0fb3fa77...,
+  toilets 95-118 with dashed Thetford numbers 16183-62 -> 1), pp 151-210 (9ffd2abd..., Truma heating -> 3), pp 211-260 (1a414699..., Dometic /
+  Thetford fridges 214-233; Dometic printed "241294300/9" = 9 digits + "/check digit" beside some 10-digit numbers - a format point for when parts
+  lists resume, not decided) and pp 261-302 (21a19721..., Thule Omnistor -> 50). All text layers, copying allowed. Cross-reference check: no
+  cross-maker replaces / equivalent statement ("Ersatz für" = toilet-seat hinge names; p226 "Düse 65 (auch Ersatz für Kennzahl 43)" is Dometic jet
+  code to jet code; "passend für" = fitment); none of the held / staged aftermarket assertion OEM numbers appears in any split. Results tab rows
+  A2113:A2119 (append with a range inside the bottom block, e.g. `A2100`). No new message from Michael (latest still 366); none written (384
+  already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or folder in
+  Drive (only Michael's Live Activity Log at 16:35 UTC). Held xref backlog 105, needs_split (6) and aftermarket assertions (563 held, 320 staged,
+  7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
