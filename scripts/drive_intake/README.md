@@ -5189,3 +5189,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   last register change 14:21 UTC. Item (c): held xref backlog 99 unchanged since 06:24 UTC. Item (e): no held or staged assertion created
   since 00:27 UTC (CTS4110 unlocks no link). needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged.
   0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~15:19-15:35 UK run (session_017XuwiKepJYGKiCHRDomXtW, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **6 new PDFs in Michael's folder** (uploaded 15:19 UTC under laurencechayes@gmail.com; no Source log rows): "Dometic - Thetford C200 Dry
+  Separation Conversion Kit TCK T1 9620023724" pp 001-002 / 003-005 / 006-011 / 012-023 / 024-046 / 047-092 (one 92-page manual, shas
+  eba86fc0... / a1e2bd09... / 76d1eb67... / 06e9e4a0... / b2dff40e... / 6b01165f...). Registered as aftermarket_xref at priority 1 (toilet /
+  sanitation; same lane as the TCK T2-T4 splits), claimed and HELD: Dometic installation manual 4445105383 (DITA / FOP, 2 Sep 2026), "suitable
+  for converting the following models: Thetford C200"; the scope-of-delivery table (p17) and figure (p3) list 20 positions by name only, the kit
+  number 9620023724 is in the Drive title only, no Thetford part number (only number printed: the document number). Model-level conversion =
+  fitment, no numbered part on either side (same as T2-T4 on 29 Nov and the CT4000 kit / message 380). Results tab rows A2105:A2110 (append
+  with a range inside the bottom block, e.g. `A2100`). No new message from Michael (latest still 366); none written (380 already says what would
+  make a dry-separation kit loadable, 384 asks for cross-reference charts). No other `new` aftermarket_xref file, no Michael CSV, no `claimed`
+  rows; no other new file or folder in Drive (only Michael's Live Activity Log at 14:32 UTC). Held xref backlog 105 (99 + these 6; the CENC
+  UH-NRF905 handset table still waits on Larry), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row
+  00:27 UTC) unchanged. 6 files processed (6 held), 0 new parts, 0 new links.
