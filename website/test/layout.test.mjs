@@ -170,3 +170,21 @@ test('Amazon Associates line sits at the foot of the page; no filler sentence (L
   const bare = renderPartPage(page([]), 'grote', '41160');
   assert.doesNotMatch(bare.slice(bare.indexOf('<main')), /See the sourced cross-references/);
 });
+
+
+test('UK-only, US-only and dual-market cards use the right market without a quoted Amazon price', () => {
+  const uk = {store:'amazon-uk', host:'www.amazon.co.uk', market:'GB', asin:'B00KARSP8C', checked_at:'2026-12-11T13:00:00Z', price: 11.99, currency:'GBP'};
+  const us = {store:'amazon-us', host:'www.amazon.com', market:'US', asin:'B000CMH32E', checked_at:'2026-12-11T13:00:00Z'};
+  const tag = 'camperpartmatch-20';
+  const card = (listings) => renderPartPage(page([alt(3)], {listings}), 'grote', '41160', tag).match(/<main.*<\/main>/s)[0];
+  const onlyUk = card([uk]);
+  assert.match(onlyUk, /href="\/go\/amazon-uk\/[^"]+\/"/);
+  assert.match(onlyUk, /Amazon UK/);
+  assert.doesNotMatch(onlyUk, /amazon-us|£11\.99|Cheapest/);
+  assert.match(onlyUk, /As an Amazon Associate/);
+  assert.match(card([us]), /\/go\/amazon-us\/[^"\/]+\/\?a=B000CMH32E/);
+  assert.doesNotMatch(card([us]), /\/go\/amazon-uk\//);
+  assert.match(card([uk, us]), /\/go\/amazon-uk\//);
+  assert.match(card([uk, us]), /\/go\/amazon-us\//);
+  assert.doesNotMatch(card([{...uk, checked_at: null}, {...uk, host: 'www.amazon.com'}]), /\/go\/amazon-uk\//);
+});
