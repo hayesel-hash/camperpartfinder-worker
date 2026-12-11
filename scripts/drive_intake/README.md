@@ -5167,3 +5167,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   same-maker; TRP and Ultra-Fab wait on Larry; Arwinger has no part numbers). Item (d)/(e): no held or staged assertion created since
   00:27 UTC. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed,
   0 new parts, 0 new links.
+
+- 11 Dec ~14:19-14:30 UK run (session_017XuwiPg4ZyY6yQriVomFzb, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder** (uploaded 14:14 UTC under laurencechayes@gmail.com; no Source log row): "Dometic - CTS4110 Cassette
+  Toilet Service Parts List 4450021091 July 2022" (sha a5fc005e..., 5 pp, Dometic Corporation Elkhart US & Canada, form 4450021091.000
+  07/22; text layer, copying allowed). Registered and LEFT NEW at priority 1 (toilet / sanitation). One table per page (Seat / Base /
+  Cassette / Console): callout | Part Number | Description | Qty; 18 numbers = 11 ten-digit 4450xxxxxx (only 4450017346 Sewage Box
+  Assembly already a Dometic part) + 7 nine-digit 242601xxx (242601045 -> 2426010456 grip and 242601139 -> 2426011397 gasket L=1639mm
+  qualify under the 8 Dec 9-digit rule; 242601731 / 596 / 468 / 729 / 765 would be held; 765 is printed only as "#242601765" inside the
+  4450018661 control-unit description). It prints no 10-digit form of the 33 CTS4110 Parts Web rows held 8 Dec, so it releases none.
+  No replaces / equivalent wording (no cross-maker link); no aftermarket assertion names any of its numbers. Results tab row A2104
+  (append with a range inside the bottom block, e.g. `A2096`). No new message from Michael (latest still 366); none written (384
+  already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or
+  folder in Drive. Held xref backlog 99, needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row
+  00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
