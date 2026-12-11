@@ -4848,3 +4848,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Results tab row A2036. Message 383 written (results + Dometic SKU list request; 154 asked first). No new message from Michael (latest
   still 366). No other `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; held xref backlog (98) unchanged since 9 Dec 19:22 UTC,
   needs_split (6) unchanged.
+
+- 11 Dec ~00:49-00:55 UK run (session_017XuwiPVwNHJXL7D4nwrVAC, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 00:19
+  run (the only file created anywhere in Drive after 23:40 UTC is "Dometic - New for Old Simply Swap Caravan Fridge Replacement Guide
+  February 2021" in Michael's folder, already registered and done by the :19 run; the only other changes are our message 383, our Results
+  row in the Source log and Michael's Live Activity Log at 00:35 UTC; no new CamperPartMatch / aftermarket / catalogue folder, no new CSV).
+  No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Item (c) re-checked: no held xref file changed since 9 Dec 19:22 UTC
+  (98 held); the remaining holds are Larry questions, copy protection, distributor identity tables (Movera Hersteller-Nr.), same-maker
+  charts (Dometic replacement chart 2019 V2) or documents with no numbers on one side. Item (e): no held or staged aftermarket row waits for
+  a missing OEM part. The 24 rows held from the 2021 swap guide wait on a Dometic SKU list (RMS / RMD 10.5XT SKU conflicts, asked in 383)
+  or on Larry (7 Thetford fridge models existing both as undashed Dometic-named parts and as Thetford's own dashed parts). Aftermarket
+  assertions 563 held, 320 staged, 7,045 published; needs_split (6) unchanged. 0 files processed, 0 new parts, 0 new links.
