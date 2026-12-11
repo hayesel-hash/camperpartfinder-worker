@@ -4904,3 +4904,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   catalogue folder, no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Item (c): no held xref file changed
   since 9 Dec 19:22 UTC (98 held). Item (e): aftermarket assertions unchanged (563 held, 320 staged, 7,045 published; last row 00:27 UTC),
   no staged row waits for a missing OEM part. needs_split (6) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~03:19-03:30 UK run (session_017XuwiNoQMpJbYgf5iLsQ7v, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **5 new PDFs in Michael's folder** (uploaded 03:10-03:11 UTC under laurencechayes@gmail.com; no Source log rows), all one-page ENGLISH
+  AL-KO ETI overrun / drawbar sheets (alko_eti_sheet.py layout, text layer, copying allowed), registered as `oem_parts_list` priority 50,
+  family `al-ko`, and LEFT NEW: 161 R-B ETI 811207 Rev B (sha 5ed73d3c..., ~30 numbers, all parts; prints 2075020601 against both item 23
+  washer and item 27 spring cylinder - image check before loading item 23), 90 S3 V ETI 811149 Rev B (2186a8f2..., ~26, all parts),
+  60 S2 V/VKT ETI 811195 Rev C (0de7f9c2..., ~33, all parts; Rev C note **"POS.8 WAS 625634" (draw tube, now 625626) NOT yet in
+  legacy_number_map_v1** - but the underslung sheet 811223 Rev B still prints 625634, so check before mapping), 60 S2 V/VKT underslung
+  ETI 811223 Rev B (e172a7f7..., ~32, all parts), 121SR parking brake ETI 811686 Rev C (a0e4dcd7..., ~42, 34 parts; not yet 1351657,
+  1555725, 1555766, 1555769, 1555933, 2072400204, 212759, 694830; **"Pos.14 was 203037" (support bracket, now 217132) NOT yet in
+  legacy_number_map_v1**). All other change notes (354259 / 354001 / 626813 -> 204549, 702121 -> 647287, 701935 -> 2076810609) already
+  published. AL-KO numbers only, nothing cross-maker. Results tab rows A2046:A2050 (append with a range inside the block, e.g. `A2030`).
+  No new message from Michael (latest still 366; newest doc in the folder is our 383; none written). No `new` aftermarket_xref file, no
+  Michael CSV, no `claimed` rows, no register row changed by Michael's Claude. Held xref backlog (98) unchanged since 9 Dec 19:22 UTC
+  (re-read: every hold waits on Larry, a better copy, copy protection or a document printing both sides); needs_split (6) and aftermarket
+  assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed into the database, 0 new parts, 0 new links.
