@@ -5287,3 +5287,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   notes: UES PCRG old -> new numbers wait on Michael's OK, Ultra-Fab p45 / TRP column and Heil & Sohn spaced AL-KO numbers on Larry, Tamarri
   and Maypole are fitment / identity only). Items (d)/(e): no held or staged assertion created since 00:27 UTC. needs_split (6) and
   aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~19:19-19:30 UK run (session_017XuwiNLvrWeJQRkC8Asdeh, :19, CROSS-REFERENCES ONLY although the
+  :19 task prompt still lacks it): **2 new PDFs in Michael's folder** (uploaded 19:18 UTC under laurencechayes@gmail.com; no Source log row),
+  both Whale (family `whale`, lane oem_parts_list, priority 3 = pump spares), registered with hash and LEFT NEW: (1) "Whale - Numbered Pump
+  Head Service Kits AK1316 AK1318 AK1322 - 180.33 V4 April 2015" (sha 3e269748..., 1 p, fitting instructions; AK1316 / AK1318 already Whale
+  parts, AK1322 not); (2) "Whale - Smartflo UF0814 Pump and AK1318 Service Parts - AH March 2006" (sha 7a4ee60c..., 1 p data sheet: pump
+  UF0814, kits AK1317 / AK1318 / AK1320 already in the database, connectors WU1282 / WU1280 / WX7112 / WU1512 not). Same-maker service kits
+  only: no cross-maker statement; no held or staged aftermarket assertion names a Whale number. Results tab rows A2122:A2123 (append with a
+  range inside the bottom block, e.g. `A2100`). No new message from Michael (latest still 366); none written (384 already asks for
+  cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or folder in Drive. Held
+  aftermarket assertions re-checked by hold reason: none waits on a missing OEM part (cell shapes, Thetford model shorthand, Gwaza
+  "reference only", no part number ...), so no parts load would release one. Held xref backlog 105, needs_split (6) and aftermarket
+  assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
