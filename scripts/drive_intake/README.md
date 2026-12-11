@@ -5024,3 +5024,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   or another document; C091 PowerMax already done 9 Dec). Item (e): no held or staged assertion names Whale, WU7207, AK7208 or the AL-KO
   691 379 / 622 871 / 622 872 / 691 372 numbers. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last
   row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~08:19-08:35 UK run (session_017XuwiP8odaTwtDWvzoQJiG, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **9 new PDFs in Michael's folder** (uploaded 08:09-08:10 UTC under laurencechayes@gmail.com; no Source log rows): the German AL-KO
+  "Hauptkatalog Anhängerkomponenten" 365773 (August 2014) in nine "pp NNN-MMM" splits (001-036 sha 9ebb2690..., 037-072 945c41b3...,
+  073-108 7ae96ec3..., 109-144 163273a9..., 145-180 70e03823..., 181-216 f3f276f7..., 217-252 a7a3e195..., 253-288 285d9687...,
+  289-316 1d994cb7...; each under 10 MB, not copy-protected, text layer present). Registered `oem_parts_list`, family `al-ko`, priority 50,
+  hashes written, and LEFT NEW: AL-KO's own spaced "Best.-Nr." numbers only; first_look.py + a brand / supersession scan found no
+  cross-maker or old -> new statement ("Hobby-Caravan mit Knott-Achse" for ATC and "Fremdfahrgestelle" for MAMMUT are fitment; the AAA
+  retrofit sets are for AL-KO's own wheel brakes 2051 / 2361). Census: 454 distinct 7-digit numbers, 211 already AL-KO parts (AL-KO has
+  6,380). Same content family as the held AL-KO Vehicle Technology Export Catalogue 2014 (waits for the AL-KO spec-matrix reader).
+  Item (e): no held or staged assertion has AL-KO as OEM (only Maypole MP1993 -> Knott K20A, held for Larry), so the catalogue unlocks
+  nothing. Results tab rows A2074:A2082. No new message from Michael (latest still 366); none written (384 already asks for
+  cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file in Drive. Held xref
+  backlog 99, needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged.
+  0 files processed, 0 new parts, 0 new links.
