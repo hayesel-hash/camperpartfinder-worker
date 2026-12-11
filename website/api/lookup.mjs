@@ -6,10 +6,14 @@ import {rpc, pagesToken, clientIp} from './_lib/db.mjs';
 import {ORIGIN, sentence, tierLabel, restrictionNotes, sourceHref, pdfPageOf} from './_lib/render.mjs';
 import {query, visitor, send} from './_lib/http.mjs';
 
-// Click-out address for a seller. Amazon follows the part-page rule (owner, 7 Dec 2026): only a verified US ASIN gets
+// Click-out address for a seller. Amazon follows the part-page rule (owner, 7 Dec 2026): only a verified market-specific ASIN gets
 // a link, and /go/amazon-us/ needs that ASIN (?a=) or it answers 404, so Amazon listings without one are left out.
 export function sellerVia(l, partId) {
   if (/^amazon(?:-|$)/.test(String(l.store || ''))) {
+    if (l.store === 'amazon-uk' && l.market === 'GB' && l.checked_at
+      && /^(www\.)?amazon\.co\.uk$/.test(String(l.host || '')) && /^[A-Z0-9]{10}$/.test(String(l.asin || ''))) {
+      return ORIGIN + '/go/amazon-uk/' + partId + '/';
+    }
     return l.store === 'amazon-us' && /^[A-Z0-9]{10}$/.test(String(l.asin || ''))
       ? ORIGIN + '/go/amazon-us/' + partId + '/?a=' + l.asin : null;
   }

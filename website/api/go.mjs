@@ -74,6 +74,19 @@ export default async function handler(request, response) {
   try { data = await rpc('cpf_go_v1', {p_token: token, p_store: store, p_part_id: part, p_agent: v.agent, p_origin: v.origin, p_country: v.country}); }
   catch { return send(response, 503, 'text/plain; charset=utf-8', 'no-store', 'Unavailable', noindex); }
   const target = data?.url ? withAffiliate(data.url, process.env) : null;
+  if (store === 'amazon-uk') {
+    // Resolve from the verified part ID, and accept only an exact UK Amazon product.
+    const exact = target && /^https:\/\/www\.amazon\.co\.uk\/dp\/([A-Z0-9]{10})(?:\?[^#]*)?$/.exec(target);
+    if (!exact) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
+    const clickTime = query(request, 'c');
+    const age = Date.now() - parseInt(clickTime, 36);
+    const onPage = /^[0-9a-z]{6,10}$/.test(clickTime) && age >= -120000 && age <= 900000;
+    const dest = 'https://www.amazon.co.uk/dp/' + exact[1];
+    response.setHeader('Location', onPage && isGenuineClick(request) ? dest + '?tag=camperpartmatch-21' : dest);
+    response.setHeader('Cache-Control', 'private, no-store');
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return response.status(302).end();
+  }
   const amazonStore = /^amazon(?:-|$)/.test(store);
   const exactAmazonProduct = /^https:\/\/(?:www\.)?amazon\.(?:com|co\.uk)\/(?:dp|gp\/product)\/[A-Z0-9]{10}(?:[/?#]|$)/;
   if (!target || (amazonStore && !exactAmazonProduct.test(target))) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
