@@ -162,6 +162,8 @@ const isAmazon = (l) => /^amazon(?:-|$)/.test(l.store) && /^(www\.)?amazon\.(com
 // the badge; it is Amazon's own artwork, unaltered, served from Amazon's brand-asset CDN, linking through our tagged link.
 // If the image fails to load the link falls back to the words "Available at Amazon".
 export const AMAZON_BADGE_SRC = 'https://assets.ads.amazon.com/is/image/amazonads/available-at-amazon-us-stacked-logo-rgb-squid-ink?scl=1&fmt=png-alpha';
+const isUkAmazon = (l) => l.store === 'amazon-uk' && l.market === 'GB' && /^(www\.)?amazon\.co\.uk$/.test(String(l.host || '')) && /^[A-Z0-9]{10}$/.test(String(l.asin || '')) && Boolean(l.checked_at);
+const amazonUkButton = (partId) => '<a class="buy btn amazon" data-amazon-market="GB" href="/go/amazon-uk/' + esc(partId) + '/" rel="nofollow sponsored noopener" target="_blank" aria-label="Buy on Amazon UK"><span class="buy-where">Amazon UK</span><b class="buy-price">See price</b></a>';
 const amazonBadge = (href) => '<a class="buy btn amazon" href="' + esc(href) + '" rel="nofollow sponsored noopener" target="_blank" aria-label="Buy on Amazon">'
   + '<span class="buy-where"><img src="' + esc(AMAZON_BADGE_SRC) + '" alt="Available at Amazon" width="110" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(\'Available at Amazon\')"></span>'
   + '<b class="buy-price">See price</b></a>';
@@ -183,8 +185,9 @@ function photoBox(listing, partId, alt) {
 }
 function compactOffers(partId, listings, original = false, amazonUsTag = '') {
   const ls = usable(partId, listings, Infinity);
-  const ebay = ls.find((l) => l.marketplace === true && ebayImage(l)) || ls.find((l) => l.marketplace === true);
-  const amazon = ls.find(isAmazon);
+  const ebay = ls.find((l) => l.marketplace === true && !isAmazon(l) && ebayImage(l)) || ls.find((l) => l.marketplace === true && !isAmazon(l));
+  const amazon = ls.find((l) => l.store === 'amazon-us' && /^(www\.)?amazon\.com$/.test(String(l.host || '')) && /^[A-Z0-9]{10}$/.test(String(l.asin || '')));
+  const ukAmazon = ls.find(isUkAmazon);
   const other = ls.filter((l) => l.marketplace !== true && !/^amazon(?:-|$)/.test(l.store));
   const directUs = amazon?.store === 'amazon-us' && /^[A-Z0-9]{10}$/.test(amazon?.asin || '');
   // Amazon only ever links to the exact product page of a verified ASIN (owner rule, 7 Dec 2026): no ASIN, no button.
@@ -199,13 +202,13 @@ function compactOffers(partId, listings, original = false, amazonUsTag = '') {
     + (price ? '<b class="buy-price">' + esc(price) + '</b>' : '') + '</a>' : '';
   const sellers = usable(partId, other).map((l) => '<a class="buy store" href="' + goHref(l, partId) + '" rel="' + goRel(l) + '" target="_blank">'
     + '<span class="buy-where">View at ' + esc(l.seller || l.store) + '<small>Seller’s product page</small></span><b class="buy-price">Check price</b></a>').join('');
-  const links = amazonLink + ebayLink + sellers;
+  const links = (ukAmazon ? amazonUkButton(partId) : '') + amazonLink + ebayLink + sellers;
   return {ebay, html: links ? '<div class="part-offers">' + links + '</div>' : ''};
 }
 export const LISTING_NOTE = 'Seller links open that seller’s product page for exactly this part number. We have not checked price or stock.';
 export const EBAY_NOTE = 'eBay listings are matched to this exact brand and part number. Price and condition were checked when shown and can change. eBay links are affiliate links: we may earn a commission, at no extra cost to you.';
 export const AMAZON_NOTE = 'As an Amazon Associate we earn from qualifying purchases.';
-const hasAmazonTagged = (ls, amazonUsTag) => ls.some((l) => l && isAmazon(l) && /^[A-Z0-9]{10}$/.test(l.asin || '') && amazonUsTag);
+const hasAmazonTagged = (ls, amazonUsTag) => ls.some((l) => l && (isUkAmazon(l) || (l.store === 'amazon-us' && isAmazon(l) && /^[A-Z0-9]{10}$/.test(l.asin || '') && amazonUsTag)));
 export function listingNote(listings, amazonUsTag = '', withAmazon = true) {
   const ls = Array.isArray(listings) ? listings : [];
   const notes = [];
@@ -356,8 +359,8 @@ export function shell({title, description, canonical, body, jsonld = [], robots 
 }
 // Floating "back to top" button (Larry, 8 Dec 2026): appears once the visitor has scrolled down a screen.
 // Amazon OneLink (8 Dec 2026): Amazon redirects UK visitors sent to an amazon.com product to its own "best bet" on
-// amazon.co.uk, often a different product. We only hold US ASINs here, so UK visitors (by time zone; pages are
-// CDN-cached) don't see the Amazon button. Same rule as BoatPartMatch.
+// amazon.co.uk, often a different product. UK visitors (by time zone; pages are CDN-cached)
+// see only the verified UK button when one exists, never an assumed US-to-UK replacement.
 export const AMAZON_MARKET_SCRIPT = '<script>(()=>{let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch{}if(!/^Europe\\/(London|Dublin|Isle_of_Man|Jersey|Guernsey)$/.test(tz))return;for(const a of document.querySelectorAll("a.btn.amazon")){const h=a.getAttribute("href")||"";if(/^\\/go\\/amazon-us\\//.test(h)||/^https:\\/\\/(www\\.)?amazon\\.com\\//.test(h))a.remove()}})();</script>';
 export const TO_TOP = '<a class="to-top" href="#" aria-label="Back to top">↑ Top</a><script>(()=>{const b=document.querySelector(".to-top");if(!b)return;const f=()=>b.classList.toggle("show",scrollY>innerHeight*.8);addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})});})();</script>';
 export const LOGO = '<a class="logo" href="/" aria-label="CamperPartFinder home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff5a1f"/><path d="M6 21V12a3 3 0 0 1 3-3h11l6 6v6z" fill="#fff"/><rect x="9" y="12" width="5" height="4" rx="1" fill="#ff5a1f"/><circle cx="11" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="22.5" r="2.6" fill="#14181f" stroke="#fff" stroke-width="1.4"/></svg><span class="logo-text">CamperPart<span>Finder</span></span></a>';
