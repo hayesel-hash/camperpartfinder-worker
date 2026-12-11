@@ -4960,3 +4960,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   message from Michael (latest still 366; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register
   row changed since 04:21 UTC. Held xref backlog (98), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published;
   last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~05:49-06:00 UK run (session_017XuwiMs7Xixvh5QmRB32E7, :49, CROSS-REFERENCES ONLY): **5 new PDFs in Michael's folder**
+  uploaded 05:20-05:21 UTC (just after the 05:19 run listed Drive; no Source log rows), registered here as `oem_parts_list` priority
+  50 and LEFT NEW: three FRENCH Enduro mover parts catalogues "Distribué par Sunroad Equipment" (generated family `sunroad equipment`):
+  EM203 809328 (sha aeb30969..., 33 PD numbers), EM313 809333 (8539c466..., 40 PD numbers incl. PD11152 brushes, PD027926 bearing
+  6003-2Z, combined "25 + 22 / 23 + 26" rows), EM303 Plus 809329/809324/809324B (c80de8ed..., 30 PD numbers); none in the DB, and
+  whether PD numbers are Enduro's or Sunroad's stock codes must be settled before loading. Fiamma TSB P_05_2022 F45s / F80s washer
+  kit 98673-279 (38b1529f..., labels 22178108-22195108 are a serial qualifier; one Fiamma number, not in the DB). Dometic Seitz
+  CaraD-R entrance door DOK 1135/100201 (6d150485..., 36 BG numbers BG2162-2192 / BG2599-2603, none in the DB; lock-cylinder makers are
+  ordering options only). No cross-maker statements, no supersession notes. Results tab rows A2056:A2060 (append with a range inside the
+  block, e.g. `A2030`). No new message from Michael (none written; this run never writes messages). No `new` aftermarket_xref file, no
+  Michael CSV, no `claimed` rows. Held xref backlog (98) unchanged since 9 Dec 19:22 UTC; item (e): no held or staged assertion names a
+  BG / PD / 98673 number, Enduro, Sunroad or CaraD. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published;
+  last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
