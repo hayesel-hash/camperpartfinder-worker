@@ -5213,3 +5213,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Items (d)/(e): no held or staged assertion created since 00:27 UTC; the 320 staged rows are Dinosaur / Advent Air fits_model rows and 94
   Dinosaur rows with no OEM brand printed (never inferred), so no OEM list would unlock them. needs_split (6) and aftermarket assertions
   (563 held, 320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~16:19-16:30 UK run (session_017XuwiKVm6S1G2nKM8p8n8z, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 16:18 UTC under laurencechayes@gmail.com; no Source log rows), both Dometic B2200 roof air
+  conditioner parts lists, registered as oem_parts_list at priority 20 and LEFT NEW: (1) "Dometic - B2200 Roof Air Conditioner SKU 9102900168 -
+  Factory Spare Parts 2014-10-20" (sha d101824b..., 7 pp, Dometic Australia, Word text layer, copying allowed): 28 Dometic numbers all in the
+  9-digit form, some dashed (386230120, 3862301-47 FILTER AIR, 3862301-48 FILTER ACT CARBON); (2) "B2200 Roof Air Conditioner - Complete Numbered
+  Parts List JJM 2007-09-28 - Dealer Archive" (sha f7f46df2..., 3 pp, Ghostscript from B2200.xls): ~65 ten-digit 386xxxxxxx numbers (air filter
+  3862301474, carbon filter 3862301482 ...), 0 in the database; Dometic named only as "BADGE - DOMETIC" and in the Drive title; the text layer is a
+  column dump (numbers and descriptions out of row order), so a later load needs a position-based reader checked against the page image. The
+  JJM list prints the 10-digit forms the factory list's 9-digit numbers would map to under the 8 Dec rule, so load the JJM list first if parts
+  lists resume. No replaces / equivalent wording in either; no held or staged aftermarket assertion names a 386 number or B2200. Results tab rows
+  A2111:A2112 (append with a range inside the bottom block, e.g. `A2100`). No new message from Michael (latest still 366); none written (384
+  already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or folder in
+  Drive. Held xref backlog 105, needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged.
+  0 files processed, 0 new parts, 0 new links.
