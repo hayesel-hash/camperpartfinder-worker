@@ -5203,3 +5203,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   rows; no other new file or folder in Drive (only Michael's Live Activity Log at 14:32 UTC). Held xref backlog 105 (99 + these 6; the CENC
   UH-NRF905 handset table still waits on Larry), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row
   00:27 UTC) unchanged. 6 files processed (6 held), 0 new parts, 0 new links.
+
+- 11 Dec ~15:49-15:55 UK run (session_017XuwiLuYMTYYgDrSfvELmF, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 15:19
+  run (the only files created after 15:05 UTC are the six Dometic TCK T1 Thetford C200 kit manual splits the :19 run already registered and
+  held; the only other changes are our Results rows in the Source log at 15:22 UTC and Michael's Live Activity Log at 15:27 UTC; no new
+  CamperPartMatch / aftermarket / catalogue folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last
+  register change 15:21 UTC. Item (c): held xref backlog 105 unchanged (Bower heavy-duty bearing interchanges wait on a heavy-truck decision
+  for bearings: the 8 Dec 22:45 decision covers truck lighting only; C092 Dinosaur SR1 and Arwinger C400/C500 name no part numbers).
+  Items (d)/(e): no held or staged assertion created since 00:27 UTC; the 320 staged rows are Dinosaur / Advent Air fits_model rows and 94
+  Dinosaur rows with no OEM brand printed (never inferred), so no OEM list would unlock them. needs_split (6) and aftermarket assertions
+  (563 held, 320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
