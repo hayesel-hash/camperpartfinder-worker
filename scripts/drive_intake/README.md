@@ -5366,3 +5366,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   new folder since 10 Dec; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 22:23 UTC.
   Held xref backlog 105 (last touched 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last
   row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~23:19-23:30 UK run (session_017XuwiKcbr9Wz2vWyNdthwT, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **9 new PDFs in Michael's folder** (uploaded 23:17-23:20 UTC under laurencechayes@gmail.com; no Source log row), all registered with full
+  hash and LEFT NEW (lane oem_parts_list, priority 3): six AUTOTERM heater spare-parts catalogues (Air 2D v10-2021, Air 2D legacy ADVR.320
+  May 2020, Air 4D v10-2021, Air 9D Dec 2021, Flow 5 v10-2021, Flow 14D v06-2020; family `autoterm`; Table 1 installation-kit matrix +
+  Table 2 heater spares, ASSY NNNN / p.NNNN designations), PF Jones's reprint PFJ-0037 of Autoterm's Planar 44D catalogue ADVR.063 (family
+  `pf jones via autoterm`; the "glow plug conversion" in its title is Autoterm's own p2 warning that GP glowplugs Assy.2253 / 2288 and
+  Assy.1593 are not interchangeable without a new control module / firmware + interface harness - same maker, no numbered kit, so no
+  replaces_with_kit row), and two Dometic Seitz German lists (S6 / S6.4 / S6.5 / P6 window DOK 1074: new would be BG1078L / BG1078R / BG1080;
+  AirQuad rooflight DOK 1151: new would be BG2659 / BG2660 / BG2673; the rest already Dometic parts). Same-maker numbers only everywhere:
+  Thomas Magnete fuel pumps (P0630 / P0631 / P0636 / P0637, P326) appear only as configuration options in the Autoterm kit matrices. Autoterm
+  is not yet a manufacturer; the ADVR.320 and Planar files print designations with Cyrillic letters (АДВР / АDВР), so a future reader must
+  normalise script. Results tab rows A2147:A2155 (append with a range inside the bottom block, e.g. `A2100`). No new message from Michael
+  (latest still 366); none written (384 already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no
+  `claimed` rows. Held xref backlog 105 (last touched 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
+  published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
