@@ -150,7 +150,7 @@ test('brand, category and sitemap handlers', () => withEnv(env, async () => {
   } finally { s.restore(); }
 }));
 
-test('an Amazon click-out opens the exact product and preserves the stored affiliate tag', () => withEnv(env, async () => {
+test('an Amazon click-out opens the exact product and uses the approved Camper UK tag', () => withEnv(env, async () => {
   for (const [url, status] of [
     ['https://www.amazon.co.uk/dp/B000XBGTTC?tag=verified-21', 302],
     ['https://www.amazon.co.uk/s?k=9600000535', 404],
@@ -159,9 +159,9 @@ test('an Amazon click-out opens the exact product and preserves the stored affil
     const stub = stubRpc({cpf_go_v1: {url}});
     try {
       const res = fakeResponse();
-      await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}, CLICK), res);
+      await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001', c: Date.now().toString(36)}, CLICK), res);
       assert.equal(res.statusCode, status);
-      if (status === 302) assert.equal(res.headers.location, url);
+      if (status === 302) assert.equal(res.headers.location, 'https://www.amazon.co.uk/dp/B000XBGTTC?tag=camperpartmatch-21');
     } finally { stub.restore(); }
   }
 }));
@@ -218,7 +218,7 @@ test('click-out: bots, scripts and prefetches reach the product untagged; only a
       assert.equal(res.headers.location, 'https://www.amazon.co.uk/dp/B002XM5G70');
     }
     const real = fakeResponse();
-    await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}, CLICK), real);
+    await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001', c: Date.now().toString(36)}, CLICK), real);
     assert.equal(real.headers.location, url);
   } finally { stub.restore(); }
   const ebay = new URL(withoutAffiliate(withAffiliate('https://www.ebay.com/itm/1', {})));
