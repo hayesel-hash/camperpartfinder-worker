@@ -5345,3 +5345,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 20:21 UTC. Held xref backlog 105 (last touched 15:21
   UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files
   processed, 0 new parts, 0 new links.
+
+- 11 Dec ~22:19-22:30 UK run (session_017XuwiMqdV1XuWdsv4z8tnA, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **18 new PDFs in Michael's folder** (uploaded 22:15-22:16 UTC under laurencechayes@gmail.com; no Source log row): "Indel B OFF - <model>
+  Refrigerator Factory Spare Parts - <date>" for CR42 / CR49 / CR65 / CR85 / CR86 / CR100 / CR130, DR49 / DR65, EL42 / EL49 / EL65 / EL85 /
+  EL86 / EL130 and SLIM70 / SLIM90 / SLIM140 (0.19-1.06 MB, 2-4 pp each, InDesign text layer, copying allowed). Each is Indel B's sheet for an
+  OFF-branded ("OFF IS A BRAND OF INDELB") compressor fridge: exploded view with callouts, then one "INDEL B P/N | DESCRIPTION" table on the
+  last page (16-34 numbers, letter + 3-4 digits: B037 loading pipe / charging valve, B041 / B047 filter, G131 / G784 compressor, G660 ECU ...;
+  some sheets print the table in two columns). Same-maker numbers only: no replaces / equivalent / other-brand wording; no held or staged
+  assertion names an Indel B number; Indel B is not yet a manufacturer. Registered with full hash and LEFT NEW (lane oem_parts_list,
+  priority 3 = fridge service parts are fast-movers; generated family `indel b off`). One small reader would cover all 18 if parts lists
+  resume. Results tab rows A2129:A2146 (append with a range inside the bottom block, e.g. `A2100`). No new message from Michael (latest still
+  366); none written (384 already asks for cross-reference charts; parts sheets need no reply). No `new` aftermarket_xref file, no Michael
+  CSV, no `claimed` rows; no other new file or folder in Drive. Held xref backlog 105 (last touched 15:21 UTC), needs_split (6) and
+  aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
