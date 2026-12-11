@@ -5138,7 +5138,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed (1 skipped at
   registration), 0 new parts, 0 new links.
 
-- 11 Dec ~12:49-12:55 UK run (session_017XuwkNmUUu1AbdjmykFLbk, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 12:19
+- 11 Dec ~12:49-12:55 UK run (session_017XuwiNmUUu1AbdjmykFLbk, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 12:19
   run (the only files created after 12:05 UTC are the Seitz C1 / KAMA Omnistor pp 001-052 and 053-103 / KAMA Cramer sheets the :19 run
   already registered; the only other changes are our Results rows in the Source log at 12:22 UTC and Michael's Live Activity Log at
   12:36 UTC; no new CamperPartMatch / aftermarket / catalogue folder). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows;
