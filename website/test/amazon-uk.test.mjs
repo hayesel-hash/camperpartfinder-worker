@@ -17,21 +17,22 @@ test('UK click-out uses only the verified database part and tags only an activat
     requestArgs = JSON.parse(options.body);
     return new Response(JSON.stringify({url:dbUrl}));
   };
-  const run = async (headers) => {
+  const run = async (headers,c) => {
     const out = {headers:{},statusCode:0};
     const res = {setHeader(k,v){out.headers[k]=v;},status(n){out.statusCode=n;return this;},end(){return this;},send(){return this;}};
-    await handler({method:'GET',query:{s:'amazon-uk',p:part},headers},res);
+    await handler({method:'GET',query:{s:'amazon-uk',p:part,c},headers},res);
     return out;
   };
   try {
     const headers = {'user-agent':'Mozilla/5.0 Chrome/130.0.0.0 Safari/537.36','sec-fetch-mode':'navigate','sec-fetch-user':'?1'};
-    const human = await run(headers);
+    const human = await run(headers, Date.now().toString(36));
     assert.equal(requestArgs.p_part_id, part);
     assert.equal(requestArgs.p_store, 'amazon-uk');
     assert.equal(human.statusCode,302);
     assert.equal(human.headers.Location,dbUrl+'?tag=camperpartmatch-21');
     assert.equal(human.headers['Cache-Control'],'private, no-store');
-    const bot = await run({'user-agent':'Googlebot'});
+    assert.equal((await run(headers)).headers.Location,dbUrl);
+    const bot = await run({'user-agent':'Googlebot'}, Date.now().toString(36));
     assert.equal(bot.headers.Location,dbUrl);
     dbUrl='https://www.amazon.com/dp/B00KARSP8C';
     assert.equal((await run(headers)).statusCode,404);
