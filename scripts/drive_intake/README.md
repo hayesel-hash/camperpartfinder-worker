@@ -4930,3 +4930,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   7,045 published; last row 00:27 UTC); no held or staged row names any of the AL-KO numbers the 03:19 sheets would add (1351657,
   1555725/766/769/933, 2072400204, 212759, 694830, 705425) or their change-note numbers (625626/625634, 203037/217132). needs_split (6)
   unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~04:19-04:30 UK run (session_017XuwiLSY9mtpVDNMzcDpFa, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **5 new PDFs in Michael's folder** (uploaded 04:11 UTC under laurencechayes@gmail.com; no Source log rows), all one-page PROSTOR awning
+  spare-parts drawings (L.Brutsaert / Prostor title blocks, no Dometic name; text layer, copying allowed; same layout as the held sibling
+  "Dometic Prostor - PW Series Awnings Spare Parts List" WA 701-06), registered as `oem_parts_list` priority 50 (generated family
+  `prostor`) and LEFT NEW: Prostor 300 RB 701-01 (sha 8fe88f37..., ~31 numbers), 400 WB 701-01 (5afaf91e..., ~30), 500 WA 701-03
+  (6063a195..., ~62), 600 RA 701-01 (6c6da961..., ~61), 700 WC 701-01 (98fd09b6..., ~53). No Prostor manufacturer in the DB yet. Loading
+  needs a geometry reader (callout / number / description are separate text runs) plus the sibling's two open questions: order templates
+  ("5001210- z" colour 0 white / 1 ano, "5400143 - xxx - y" length + control 0 manual / 1 motor, "0300089 - 300" length, "0200138 &140")
+  and the Prostor-vs-Dometic publisher. No cross-maker statements, no supersession notes. Results tab rows A2051:A2055 (append with a range
+  inside the block, e.g. `A2030`). No new message from Michael (latest still 366; newest doc in the folder is our 383; none written). No
+  `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row changed by Michael's Claude. Held xref backlog (98)
+  unchanged since 9 Dec 19:22 UTC; needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC)
+  unchanged. 0 files processed into the database, 0 new parts, 0 new links.
