@@ -5263,3 +5263,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   17:23 UTC. Item (c): held xref backlog 105 unchanged (latest held rows are the TCK T1 splits and the CENC handset sheet, unchanged since
   15:21 UTC; C091 PowerMax already done 9 Dec). Items (d)/(e): no held or staged assertion created since 00:27 UTC. needs_split (6) and
   aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~18:19-18:30 UK run (session_017XuwiPGK4wcgxzW2ca8ZDW, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 18:15 UTC under laurencechayes@gmail.com; no Source log row): "IRMI Fischbacher - Trailer Axles
+  Brakes and Couplings Catalogue 2020 - AL-KO and Knott Supersessions - pp 001-068 / pp 069-136" are RE-UPLOADS of the IRMI splits held
+  29 Nov (15PsE8Ro... / 1Ebia910...): same byte counts and text layers, the only differing bytes are the PDF trailer /ID, so the SHA-256
+  differs (fe46c098... / 8ef0f496...). Registered `held` at priority 3 (family `irmi fischbacher`) with `result.duplicate_of` pointing at the
+  originals - process only once, with the original. Hold unchanged: every "ersetzt Nr." footnote is a DISTRIBUTOR-stated SAME-MAKER
+  supersession (AL-KO 1251555/240166, 1222636/247619, 1351983/625645, 353936/355338; Knott 87000713/87000709, 87001113/87001109,
+  203146001/98700094, 87003613/87003673); the distributor tier takes only cross-maker statements and legacy-map v2 only a maker's own chart,
+  so this still waits on Larry (open since 29 Nov). p41 "Ersatz für Peitz-Achstyp X-EBG" under a BPW drum = axle types (fitment). Results
+  tab rows A2120:A2121 (append with a range inside the bottom block, e.g. `A2100`). **Message 385 written** (to Michael's AIs: same catalogue
+  as 28 Nov, please don't re-upload; AL-KO / Knott-published old -> new charts would release the pairs). No new message from Michael (latest
+  still 366). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or folder in Drive. Held xref backlog 105,
+  needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed,
+  0 new parts, 0 new links.
