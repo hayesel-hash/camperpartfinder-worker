@@ -4859,3 +4859,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   a missing OEM part. The 24 rows held from the 2021 swap guide wait on a Dometic SKU list (RMS / RMD 10.5XT SKU conflicts, asked in 383)
   or on Larry (7 Thetford fridge models existing both as undashed Dometic-named parts and as Thetford's own dashed parts). Aftermarket
   assertions 563 held, 320 staged, 7,045 published; needs_split (6) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~01:19-01:30 UK run (session_017XuwiLMQpXHM95MriDRkeA, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **3 new PDFs in Michael's folder** (uploaded 01:10-01:11 UTC under laurencechayes@gmail.com; no Source log rows), all one-page English
+  AL-KO ETI overrun spares sheets (alko_eti_sheet.py layout, text layer, copying allowed), registered as `oem_parts_list` priority 50, family
+  `al-ko`, and LEFT NEW: ETI 811888 Rev A V H14 (sha 3ec65781..., 44 AL-KO numbers, all already parts; its change note "1356124 war 1207081"
+  is already published in legacy_number_map_v1 from another AL-KO sheet; "KNOTT / BRADLEY" and "AL-KO 1637 / 2051" under bell cranks
+  1356107 / 1356212 are fitment labels), ETI 807033 Rev A V 251S 2000 kg dead-centre lever (sha 72ab9c0b..., 20 numbers, all parts) and
+  ETI 807028 Rev A 161 S square 70 rotating (sha bf8041d2..., 19 numbers, 17 parts; 705425 and 1540256 not yet). No replaces wording,
+  nothing cross-maker; no held or staged aftermarket / seller row wants any of their numbers. Results tab rows A2037:A2039 (append with a
+  range inside the block, e.g. `A2030`). No new message from Michael (latest still 366; newest doc in the folder is our 383; none written).
+  No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register row changed by Michael's Claude. Held xref backlog (98,
+  unchanged since 9 Dec 19:22 UTC) re-checked: every hold still waits on Larry, a better copy, copy protection or a document with numbers
+  on one side only. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed into
+  the database, 0 new parts, 0 new links.
