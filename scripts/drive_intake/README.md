@@ -4829,3 +4829,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Michael's OK), Movera Hersteller-Nr. tables are distributor identity tables (out of scope). Held xref backlog (98), needs_split (6) and
   aftermarket assertions (539 held, 320 staged, 7,006 published) unchanged, with no new decision from Larry. 0 files processed, 0 new
   parts, 0 new links.
+
+- 11 Dec ~00:19-00:30 UK run (session_017XuwiLJkqYvQ1Z5ihXFAzS, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder** (uploaded 00:17 UTC under laurencechayes@gmail.com; no Source log row): "Dometic - New for Old Simply
+  Swap Caravan Fridge Replacement Guide February 2021" (sha adf31c1f..., 7 PDF pages of A3 spreads), registered as `aftermarket_xref`
+  priority 10 (like the 2024 / Europe 2026 editions) and **done**: `dometic_swap_guide.py` unchanged (passes agree on all 12 cards of PDF pp
+  3-5 = printed 4-9; every THETFORD card checked on rendered band images). Source `dometic-swap-guide-2021-drive-supplied`. 63 rows staged,
+  39 published: **11 new Dometic -> Thetford claims** (RCD 10.5T 9600027684 for N3145A / N3150A / N3150E / T2160; RCD 10.5XT 9600028301 for
+  N4145E, N4145-A, N4170-A, N4175-A, T2175 - printed without the dash, matched to Thetford's own dashed parts by `aftermarket_oem_match_v1`;
+  RMS 8401 9105705370 Right door / 9105705371 Left door for N3080, door as a qualifier) and 28 rows adding 2021 evidence to existing claims;
+  4 new Dometic SKUs; no existing part gained its first alternative. Held 24: RMS 10.5XT card (prints 9600028199, which the same guide also
+  prints for RCS 10.5XT; DB = RCS 10.5XT) and RMD 10.5XT card (9600027265, DB = RMD 10.5XG) - 12 rows; and 12 rows "OEM number matches several
+  published parts": **Thetford duplicate forms** - N4090A / N4097A / N4100A / N4104A / N4108A / N4112A / N4150A exist both as Dometic-named
+  undashed parts and as Thetford's own dashed parts (N4090-A ... from `thetford-fridge-conversion-guide-2020` / `-chart-2024`); merging them
+  is the mirror of Larry's 8 Dec Thetford dashed-number rule (a) and is left for Larry. Multi-line SKU cells (RMS 8401) come out jumbled from
+  the reader's `right_of` (x-sort) and the dims cell likewise; staging took both from the text-layer lines (token multiset checked against the
+  reader's cell). Compact staging SQL: card-level values in a CTE, ~15 KB for 63 rows (md5 of row_key/sku/oem/status/row_text checked in SQL).
+  Results tab row A2036. Message 383 written (results + Dometic SKU list request; 154 asked first). No new message from Michael (latest
+  still 366). No other `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; held xref backlog (98) unchanged since 9 Dec 19:22 UTC,
+  needs_split (6) unchanged.
