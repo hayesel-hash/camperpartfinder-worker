@@ -4952,3 +4952,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   aftermarket / catalogue folder, no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Item (c): no held xref
   file changed since 9 Dec 19:22 UTC (98 held). Item (e): aftermarket assertions unchanged (563 held, 320 staged, 7,045 published; last
   row 00:27 UTC); no held or staged row names Prostor / Brutsaert. needs_split (6) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~05:19-05:25 UK run (session_017XuwiKeyUrPxbMvxHfqyib, :19, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 04:19
+  run (the only files created anywhere in Drive after 04:05 UTC are the 5 Prostor awning drawings in Michael's folder, already registered
+  as `oem_parts_list` priority 50, family `prostor`, and left new; the only other changes are our Results rows in the Source log at
+  04:21 UTC and Michael's Live Activity Log at 04:31 UTC; no new CamperPartMatch / aftermarket / catalogue folder, no new CSV). No new
+  message from Michael (latest still 366; none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows, no register
+  row changed since 04:21 UTC. Held xref backlog (98), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published;
+  last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
