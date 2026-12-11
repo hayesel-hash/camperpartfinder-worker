@@ -4974,3 +4974,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Michael CSV, no `claimed` rows. Held xref backlog (98) unchanged since 9 Dec 19:22 UTC; item (e): no held or staged assertion names a
   BG / PD / 98673 number, Enduro, Sunroad or CaraD. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published;
   last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~06:19-06:35 UK run (session_017XuwiNCikcF9SWyWAw5AKT, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **11 new PDFs in Michael's folder** (uploaded 06:13-06:16 UTC under laurencechayes@gmail.com; no Source log rows). Three mover-handset
+  sheets read and HELD (nothing staged): CENC UH-NRF905 Dutch manual (sha 09225c70..., `aftermarket_xref` p10, family `cenc`) prints the
+  ORIGINAL Truma handset numbers under photos per programme (#1 60030-31800 / -48200 / -87100, #2 60030-31600 / -48400, #3 60030-31700 /
+  -48600; rendered p1 checked; 3 of 7 are Truma parts in the DB) but its only wording is "Compatible met Truma M2 Movers" (fitment under the
+  Advent / Thetford "compatible with" precedent), the CENC number is printed two ways (UH-NRF905 / CENC-TR 1) and no publisher company is
+  named -> waits on Larry's call whether a universal replacement handset's "find your original handset" number table is a replacement
+  statement (would give 7 CENC -> Truma `replaces` rows, programme + mover models as qualifiers). UH-AM433 (1fc56b7e..., Willemsen Caravans /
+  Camper & Caravan Parts) lists programmes by mover brand / model only, no numbers; UH-CC868 (40eda8ec...) prints only Reich CONTROLLER
+  numbers 527-0520 / -0521 / -0582 (what it works with): both `fitment_guide`, held, waits for nothing (the priority trigger set them to 4).
+  Eight Thule files registered and LEFT NEW (no cross-maker statement; every "retrofit" / "compatible" is Thule's own or vehicle fitment):
+  InfoTec 2026 chapters 01 awnings (0786259d...), 02 adapters (a551823b..., `fitment_guide` p90), 03 accessories / motor retrofit kits
+  (250149c7...), 04 Smart Panels (f4ab45ca...), 06 tent accessories (5f34cbda...; "Awning Fixation Kit Fiamma 307061" = fitment), 12 vents
+  (58a7f7d6...), and the Rose & Co (Hull) 2026 Thule RV UK trade spare-parts list pp 001-055 (dffab1ec...) / 056-111 (a7392b8c...), family
+  `thule rv`. Results tab rows A2061:A2071. Message 384 written (handset holds and what would make them loadable; 29 parts-list uploads since
+  383 left new; cross-reference charts please). No new message from Michael (latest still 366). No `new` aftermarket_xref file, no Michael
+  CSV, no `claimed` rows. Held xref backlog 99 (98 unchanged since 9 Dec 19:22 UTC + CENC); needs_split (6) and aftermarket assertions (563
+  held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed into the database, 0 new parts, 0 new links.
