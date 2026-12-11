@@ -5145,3 +5145,15 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   last register change 12:22 UTC. Item (c): held xref backlog 99 unchanged since 06:24 UTC. Item (e): no held or staged assertion created
   since 00:27 UTC. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed,
   0 new parts, 0 new links.
+
+- 11 Dec ~13:19-13:30 UK run (session_017XuwiM759CtaPu7KJmZmCK, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 13:10 UTC under laurencechayes@gmail.com; no Source log rows): "Alde - Products and Spare
+  Parts No 23 English UK Edition 2016" pp 001-024 (sha e8ec70c6...) and pp 025-049 (3671fa7e...). Registered and SKIPPED as duplicates:
+  same InDesign file (created 2 Aug 2016) as "Alde - Products and Spare Parts Legacy Catalogue - pp 001-049" (16CAmQ..., sha f67923f7...,
+  loaded 29 Nov: 322 rows, 99 new Alde parts, 107 numbers held there); pymupdf text of all 49 pages identical page for page. No
+  cross-maker statements (Truma AC / DuoControl "can be connected to" text; 3000516 burner supersession already published from No 25).
+  Results tab rows A2102:A2103 (append with a range inside the bottom block, e.g. `A2096`). No new message from Michael (latest still 366);
+  none written (384 already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other
+  new file or folder in Drive (only Michael's Live Activity Log at 12:36 UTC). Held xref backlog 99, needs_split (6) and aftermarket
+  assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed (2 skipped at registration),
+  0 new parts, 0 new links.
