@@ -41,3 +41,33 @@ test('tracker counts clicks on /go/amazon-us/ links as Amazon clicks with their 
   assert.ok(TRACKER_SCRIPT.includes('send("amazon:US:"+u.searchParams.get("a"))'));
   new Function(TRACKER_SCRIPT.replace(/^<script>|<\/script>$/g, '')); // still parses
 });
+
+test('a trusted click on an Amazon button adds the referrer class and click time; contextmenu sets them without counting', () => {
+  const listeners = {};
+  const document = {prerendering: false, referrer: 'https://www.google.com/', visibilityState: 'visible',
+    addEventListener(name, fn) { (listeners[name] ||= []).push(fn); }};
+  const sent = [];
+  vm.runInNewContext(TRACKER_SCRIPT.replace(/^<script>/, '').replace(/<\/script>$/, ''), {
+    document, navigator: {webdriver: false}, location: {pathname: '/parts/thetford/33368/', origin: 'https://camperpartfinder.com'}, URL, Date,
+    addEventListener() {}, setTimeout() { return 1; }, clearTimeout() {},
+    fetch(url, opts) { sent.push(JSON.parse(opts.body)); return Promise.resolve(); }});
+  const click = (type, href, isTrusted = true) => {
+    const a = {href};
+    for (const fn of listeners[type] || []) fn({type, isTrusted, button: 0, target: {closest: () => a}});
+    return new URL(a.href);
+  };
+  const before = Date.now();
+  const u = click('click', 'https://camperpartfinder.com/go/amazon-us/00000000-0000-4000-8000-000000000001/?a=B002XM5G70');
+  assert.equal(u.searchParams.get('ref'), 'google');
+  const t = parseInt(u.searchParams.get('c'), 36);
+  assert.ok(t >= before && t <= Date.now() + 1);
+  assert.ok(sent.some(e => e.event === 'amazon:US:B002XM5G70'));
+  const n = sent.length;
+  const r = click('contextmenu', 'https://camperpartfinder.com/go/amazon-uk/00000000-0000-4000-8000-000000000001/');
+  assert.equal(r.searchParams.get('ref'), 'google');
+  assert.equal(sent.length, n);
+  const untrusted = click('click', 'https://camperpartfinder.com/go/amazon-us/00000000-0000-4000-8000-000000000001/?a=B002XM5G70', false);
+  assert.equal(untrusted.searchParams.get('c'), null);
+  const ebay = click('click', 'https://camperpartfinder.com/go/ebay/00000000-0000-4000-8000-000000000001/');
+  assert.equal(ebay.searchParams.get('c'), null);
+});

@@ -51,6 +51,24 @@ export function isGenuineClick(request) {
     && h('sec-fetch-mode') === 'navigate' && h('sec-fetch-user') === '?1';
 }
 
+// Referrer classes the page tracker reports (TRACKER_SCRIPT in _lib/render.mjs).
+const REFERRALS = ['direct', 'internal', 'google', 'bing', 'chatgpt', 'claude', 'perplexity', 'gemini', 'copilot', 'other'];
+const PROOF_MAX_AGE_MS = 15 * 60 * 1000;
+const PROOF_MAX_SKEW_MS = 2 * 60 * 1000;
+// Proof that our page script saw a trusted click on the button: it adds ref (referrer class) and c (click time,
+// base 36) to the /go/amazon… link at the moment of the click. Automation-flagged browsers and anything that does
+// not run the page script never get them. Same rule as BoatPartMatch (Larry, 9 Dec 2026, applied here 11 Dec 2026):
+// a residential-proxy browser bot there passed the Sec-Fetch checks and sent ~200 tagged Amazon clicks a day.
+export function hasPageProof(request, now = Date.now()) {
+  if (!REFERRALS.includes(query(request, 'ref'))) return false;
+  const c = query(request, 'c');
+  if (!/^[0-9a-z]{6,10}$/.test(c)) return false;
+  const age = now - parseInt(c, 36);
+  return age >= -PROOF_MAX_SKEW_MS && age <= PROOF_MAX_AGE_MS;
+}
+// Amazon tags need a genuine click and the page script's proof; eBay needs only the genuine click.
+export const isTaggedAmazonClick = (request, now = Date.now()) => isGenuineClick(request) && hasPageProof(request, now);
+
 export default async function handler(request, response) {
   const store = query(request, 's'), part = query(request, 'p');
   const noindex = {'X-Robots-Tag': 'noindex, nofollow'};
@@ -62,7 +80,7 @@ export default async function handler(request, response) {
     if (!ASIN.test(asin)) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
     const tag = amazonUsTag(process.env);
     const target = 'https://www.amazon.com/dp/' + asin + (tag ? '?tag=' + encodeURIComponent(tag) : '');
-    response.setHeader('Location', isGenuineClick(request) ? target : withoutAffiliate(target));
+    response.setHeader('Location', isTaggedAmazonClick(request) ? target : withoutAffiliate(target));
     response.setHeader('Cache-Control', 'private, no-store');
     response.setHeader('X-Robots-Tag', 'noindex, nofollow');
     return response.status(302).end();
@@ -78,7 +96,8 @@ export default async function handler(request, response) {
   const exactAmazonProduct = /^https:\/\/(?:www\.)?amazon\.(?:com|co\.uk)\/(?:dp|gp\/product)\/[A-Z0-9]{10}(?:[/?#]|$)/;
   if (!target || (amazonStore && !exactAmazonProduct.test(target))) return send(response, 404, 'text/plain; charset=utf-8', 'private, no-store', 'Not found', noindex);
   // Bots and scripts still reach the product, but untagged, so they never count as our affiliate clicks.
-  response.setHeader('Location', isGenuineClick(request) ? target : withoutAffiliate(target));
+  const tagged = amazonStore ? isTaggedAmazonClick(request) : isGenuineClick(request);
+  response.setHeader('Location', tagged ? target : withoutAffiliate(target));
   response.setHeader('Cache-Control', 'private, no-store');
   response.setHeader('X-Robots-Tag', 'noindex, nofollow');
   return response.status(302).end();

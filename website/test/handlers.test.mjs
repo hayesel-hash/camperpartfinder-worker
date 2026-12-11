@@ -11,6 +11,8 @@ import go, {withAffiliate, withoutAffiliate} from '../api/go.mjs';
 
 // Headers a real browser sends when a person clicks a link.
 const CLICK = {'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', 'sec-fetch-mode': 'navigate', 'sec-fetch-user': '?1', 'sec-fetch-site': 'same-origin'};
+// What the page tracker adds to a /go/amazon… link when a person clicks it.
+const PROOF = (now = Date.now()) => ({ref: 'google', c: now.toString(36)});
 import middleware, {logArgs, ALIASES} from '../middleware.js';
 import {PUBLISHABLE_KEY} from '../api/_lib/db.mjs';
 
@@ -159,7 +161,7 @@ test('an Amazon click-out opens the exact product and preserves the stored affil
     const stub = stubRpc({cpf_go_v1: {url}});
     try {
       const res = fakeResponse();
-      await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}, CLICK), res);
+      await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001', ...PROOF()}, CLICK), res);
       assert.equal(res.statusCode, status);
       if (status === 302) assert.equal(res.headers.location, url);
     } finally { stub.restore(); }
@@ -218,7 +220,7 @@ test('click-out: bots, scripts and prefetches reach the product untagged; only a
       assert.equal(res.headers.location, 'https://www.amazon.co.uk/dp/B002XM5G70');
     }
     const real = fakeResponse();
-    await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001'}, CLICK), real);
+    await go(fakeRequest({s: 'amazon-uk', p: '00000000-0000-4000-8000-000000000001', ...PROOF()}, CLICK), real);
     assert.equal(real.headers.location, url);
   } finally { stub.restore(); }
   const ebay = new URL(withoutAffiliate(withAffiliate('https://www.ebay.com/itm/1', {})));
@@ -228,7 +230,7 @@ test('click-out: bots, scripts and prefetches reach the product untagged; only a
 test('part-page Amazon buttons go through /go/amazon-us/ so only genuine clicks are tagged', () => withEnv({...env, CAMPER_AMAZON_US_ASSOCIATE_TAG: 'camperpartmatch-20'}, async () => {
   const id = '00000000-0000-4000-8000-000000000001';
   const real = fakeResponse();
-  await go(fakeRequest({s: 'amazon-us', p: id, a: 'B002XM5G70'}, CLICK), real);
+  await go(fakeRequest({s: 'amazon-us', p: id, a: 'B002XM5G70', ...PROOF()}, CLICK), real);
   assert.equal(real.statusCode, 302);
   assert.equal(real.headers.location, 'https://www.amazon.com/dp/B002XM5G70?tag=camperpartmatch-20');
   const bot = fakeResponse();
@@ -249,3 +251,39 @@ test('lookup sellers: Amazon only with a verified US ASIN, linked with ?a= so /g
   assert.equal(sellerVia({store: 'amazon', asin: 'B0006H934G'}, id), null);
   assert.equal(sellerVia({store: 'ebay-us'}, id), 'https://camperpartfinder.com/go/ebay-us/' + id + '/');
 });
+
+test('Amazon click-outs are tagged only with the page script\'s click proof; eBay needs only a genuine click', () => withEnv({...env, CAMPER_AMAZON_US_ASSOCIATE_TAG: 'camperpartmatch-20'}, async () => {
+  const id = '00000000-0000-4000-8000-000000000001';
+  const tagged = 'https://www.amazon.com/dp/B002XM5G70?tag=camperpartmatch-20';
+  const now = Date.now();
+  // Genuine-looking browser navigation but no proof, bad referrer class, stale or future click time: untagged.
+  for (const extra of [{}, {ref: 'google'}, {c: now.toString(36)}, {ref: 'evil', c: now.toString(36)},
+    {ref: 'google', c: (now - 16 * 60 * 1000).toString(36)}, {ref: 'google', c: (now + 3 * 60 * 1000).toString(36)}, {ref: 'google', c: 'ZZZ'}]) {
+    const r = fakeResponse();
+    await go(fakeRequest({s: 'amazon-us', p: id, a: 'B002XM5G70', ...extra}, CLICK), r);
+    assert.equal(r.statusCode, 302);
+    assert.equal(r.headers.location, 'https://www.amazon.com/dp/B002XM5G70', JSON.stringify(extra));
+  }
+  // Proof without a genuine click (a script replaying a link): untagged.
+  const replay = fakeResponse();
+  await go(fakeRequest({s: 'amazon-us', p: id, a: 'B002XM5G70', ...PROOF()}), replay);
+  assert.equal(replay.headers.location, 'https://www.amazon.com/dp/B002XM5G70');
+  const ok = fakeResponse();
+  await go(fakeRequest({s: 'amazon-us', p: id, a: 'B002XM5G70', ...PROOF()}, CLICK), ok);
+  assert.equal(ok.headers.location, tagged);
+  // UK Amazon via the database: same rule.
+  const uk = 'https://www.amazon.co.uk/dp/B002XM5G70?tag=camperpartmatch-21';
+  const stub = stubRpc({cpf_go_v1: {url: uk}});
+  try {
+    const bare = fakeResponse();
+    await go(fakeRequest({s: 'amazon-uk', p: id}, CLICK), bare);
+    assert.equal(bare.headers.location, 'https://www.amazon.co.uk/dp/B002XM5G70');
+  } finally { stub.restore(); }
+  // eBay: a genuine click is enough (no page proof needed).
+  const s2 = stubRpc({cpf_go_v1: {url: 'https://www.ebay.com/itm/1'}});
+  try {
+    const e = fakeResponse();
+    await go(fakeRequest({s: 'ebay', p: id}, CLICK), e);
+    assert.equal(new URL(e.headers.location).searchParams.get('campid'), '5339258914');
+  } finally { s2.restore(); }
+}));
