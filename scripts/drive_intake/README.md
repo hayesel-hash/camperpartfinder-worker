@@ -5228,3 +5228,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or folder in
   Drive. Held xref backlog 105, needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged.
   0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~16:49-16:55 UK run (session_017XuwiMwFpgX7ZesjDrFjq9, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 16:19
+  run (the only files created after 16:10 UTC are the two Dometic B2200 parts lists the :19 run already registered and left new as OEM
+  parts lists; the only other changes are our Results row in the Source log at 16:22 UTC and Michael's Live Activity Log at 16:35 UTC; no new
+  CamperPartMatch / aftermarket / catalogue folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last
+  register change 16:21 UTC. Item (c): held xref backlog 105 unchanged (no held row touched since 15:40 UTC; re-read the notes: every one
+  waits on Larry / Michael, names no part numbers, is an identity table, or would only duplicate links already published at a higher tier).
+  Items (d)/(e): no held or staged assertion created since 00:27 UTC; none names a B2200 (386...) or CTS4110 (4450... / 242601...) number,
+  so neither new OEM list unlocks a link. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged.
+  0 files processed, 0 new parts, 0 new links.
