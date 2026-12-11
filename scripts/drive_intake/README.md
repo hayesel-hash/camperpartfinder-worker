@@ -5308,3 +5308,17 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   register change 19:21 UTC. Item (c): held xref backlog 105 unchanged (no held xref row touched since 15:21 UTC). Items (d)/(e): no held or
   staged assertion created since 00:27 UTC. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged.
   0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~20:19-20:30 UK run (session_017XuwiN2Uqrp4w6EWny423E, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **5 new PDFs in Michael's folder** (uploaded 20:14 UTC under laurencechayes@gmail.com; no Source log row): "Gree - Shark GRH085DA and
+  GRH120DA Caravan Air Conditioner Factory Service and Parts 2018 - pp 001-024 / 025-048 / 049-059 / 060-063 / 064-068" = five splits of Gree
+  Electric (Zhuhai) service manual JF00303106 for the R410A roof units GRH085DA / GRH120DA-K3NA1A / K3NA2B (WIFI) sold as "Shark". All under
+  10 MB, text layer (pypdf), copying allowed. Registered with hash and LEFT NEW (family `gree`, lane oem_parts_list, priority 20 = A/C OEM
+  list): indoor Part Code tables on split 025-048 pdf pp 21-24 (filter sub-assy 11122148 / 11122149, display board 30562094 ...), outdoor
+  tables on split 049-059 pdf pp 1 and 3 (main board 30132227 / 300027000640, sensor 3900040301 ...); the other splits are specs, diagrams,
+  troubleshooting and removal steps. Same-maker numbers only: no replaces / equivalent / other-brand wording ("replace with the same model" is
+  troubleshooting). Gree is not yet a manufacturer in the database. Results tab rows A2124:A2128 (append with a range inside the bottom block,
+  e.g. `A2100`). No new message from Michael (latest still 366); none written (384 already asks for cross-reference charts; a parts manual
+  needs no reply). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no other new file or folder in Drive. Held xref backlog
+  105 (priority-1 rows re-read: TCK T1 / Arwinger still model-level fitment with no numbered parts), needs_split (6) and aftermarket
+  assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
