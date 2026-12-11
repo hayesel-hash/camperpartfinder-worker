@@ -5074,3 +5074,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Leisure Spares x2, Lucas, Rulquin, Sandus, UES: each still waits on another document or a scope / number-form decision). Item (e):
   nothing new to unlock. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC)
   unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~10:19-10:35 UK run (session_017XuwiPPK1kEYbNDQQH9xxQ, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **11 new Thetford PDFs in Michael's folder** (uploaded 10:11-10:13 UTC under laurencechayes@gmail.com; no Source log rows), all
+  "Numbered Spare Parts" sheets, registered (lane `oem_parts_list`, family `thetford`, hashes written) and LEFT NEW: priority 1 S260
+  Separation Toilet / Kit 1126 (sha 83988008...; its 19 numbers 212351-212373 are all already Thetford parts) and iNDUS ECO sanitation
+  system 0126 (a48eae29...; 29 of 49 2109xx numbers in the DB); priority 3 T2000-series fridge spares TR1050 Swing Door (1a6a3767...),
+  TR1050 Drawer (db596372...), TR1065 Swing Door (ce73f7f4...) - none of their 47 6937xx / 6938xx numbers is in the DB yet; priority 20
+  cooker / oven sheets K1520 V1 SCK42XXX 0126 (ba345454...), K1520-K1540 V2 AU / EU 0126 (5ffb370e...; newer edition of the held July
+  2025 sheet), Duplex XS SOG11XXX (0abeebb3...), 520 Oven SOG52XXX (d71188d3...), Midi Prima 4 SOP139XX (4cd306ea...), SOV45XXX
+  (a7e818ea...) - 70 of their 127 SSPA numbers in the DB. first_look.py: no labels; only Thetford named; layouts match
+  thetford_eu_spare_list.py / thetford_cooker_lines.py for when parts lists resume. `family` is a generated column (do not insert it).
+  Results tab rows A2084:A2094 (append with a range inside the bottom block, e.g. `A2080`). No new message from Michael (latest still
+  366); none written (384 already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no
+  other new file in Drive. Item (e): no held or staged assertion names any of these numbers; held-assertion reasons are all format /
+  scope / ambiguity questions, none waits for a missing part. Held xref backlog 99, needs_split (6) and aftermarket assertions (563 held,
+  320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
