@@ -4993,3 +4993,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   383 left new; cross-reference charts please). No new message from Michael (latest still 366). No `new` aftermarket_xref file, no Michael
   CSV, no `claimed` rows. Held xref backlog 99 (98 unchanged since 9 Dec 19:22 UTC + CENC); needs_split (6) and aftermarket assertions (563
   held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed into the database, 0 new parts, 0 new links.
+
+- 11 Dec ~06:49-06:55 UK run (session_017XuwiPHXW28q6a2jgUGxKK, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 06:19
+  run (the only files created after 06:10 UTC are the 11 Michael's-folder PDFs the :19 run already registered - 8 Thule left new, 3
+  mover-handset sheets held - and our message 384; the only other changes are our Results rows in the Source log at 06:24 UTC and
+  Michael's Live Activity Log at 06:35 UTC, outside the watched folders; no new CamperPartMatch / aftermarket / catalogue folder, no new
+  CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Item (c): held xref backlog 99 (98 unchanged since 9 Dec
+  19:22 UTC + CENC held 06:24 UTC for Larry); re-checked the OCR / reader-held notes (Ultra-Fab p45 + TRP column, Arwinger C400/C500,
+  Bower 2021/2025, Dinosaur SR1, UES legacy list): each still waits on Larry or on another document. Item (e): no held or staged assertion
+  names Thule / Omnistor / Truma mover numbers, so the new Thule lists unlock nothing. needs_split (6) and aftermarket assertions (563
+  held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
