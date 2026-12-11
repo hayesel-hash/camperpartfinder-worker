@@ -5062,3 +5062,15 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   assertion names the S5 numbers; the held German S4 / S4.6 list still waits for German-header support. Held xref backlog 99,
   needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed,
   0 new parts, 0 new links.
+
+- 11 Dec ~09:49-09:55 UK run (session_017XuwiL5niyX6Q6H9W8Ah5w, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 09:19
+  run (the only files created after 09:10 UTC are the Dometic Seitz S5 DOK 1026 sheet the :19 run already registered and left new, and an
+  unrelated "TextBookFinder revenue options" Google Doc in another of Michael's folders; the only other changes are our Results row in the
+  Source log at 09:21 UTC and Michael's Live Activity Log at 09:35 UTC). Cross-check: all 100 most recent PDFs / CSVs under Michael's
+  folder, every PDF in the batch-2 and "20 Aftermarket" folders are in the register. No `new` aftermarket_xref file, no Michael CSV, no
+  `claimed` rows; last register change 09:20 UTC. Item (c): held xref backlog 99 unchanged since 06:24 UTC (re-read the notes without a
+  Larry / decision marker: Arwinger C400/C500, Dinosaur SR1, NSK guide, Knaus Tabbert Barwig -> REICH, National 430i, Fasco/Regal,
+  Sargent sheet, Apuljack x4, Maypole C096, Dexter #400, Dometic 2019 chart pp 2-7, Dometic TCK kits, Ellebi, Furrion CCD-0005524,
+  Leisure Spares x2, Lucas, Rulquin, Sandus, UES: each still waits on another document or a scope / number-form decision). Item (e):
+  nothing new to unlock. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC)
+  unchanged. 0 files processed, 0 new parts, 0 new links.
