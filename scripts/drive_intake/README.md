@@ -5122,3 +5122,18 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   only, UES, RWA, TRP International, Dexter AL-KO cross reference, Movera identity tables: each still waits on Larry, another document or is
   out of scope). Item (e): no held or staged assertion created since 00:27 UTC. needs_split (6) and aftermarket assertions (563 held,
   320 staged, 7,045 published) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~12:19-12:35 UK run (session_017XuwiMjcauPueqkqiHe6m3, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **4 new PDFs in Michael's folder** (uploaded 12:14-12:17 UTC under laurencechayes@gmail.com; no Source log rows), registered with
+  hashes: LEFT NEW priority 3 (windows / rooflights promoted) Dometic Seitz C1 frameless window DOK1102/051220 (sha 6f9f805e...; p5
+  spares BG 1363-1369, none in the DB yet); LEFT NEW priority 50 KAMA Fritid Omnistor awnings / steps / roof vents 103-page edition
+  pp 001-052 (61ff825e...) and pp 053-103 (2f4dc97c...): `kama_maker_nr_columns.py` reads both unchanged (passes agree; 315 + 205 rows,
+  35 + 39 held for "**" colour placeholders / differing names), 511 distinct Omnistor numbers, 317 already Omnistor parts, 194 would be
+  new when parts lists resume; SKIPPED KAMA Fritid Cramer cooking appliance spares 10-page edition (1ab2c42f...): 74 Kama GCR- stock
+  codes only, no Cramer-number column, same as the Cramer list skipped 9 Dec. Results tab rows A2098:A2101 (append with a range inside
+  the bottom block, e.g. `A2093`). No new message from Michael (latest still 366); none written (384 already asks for cross-reference
+  charts). No `new` aftermarket_xref file, no Michael CSV (latest 2 Dec), no `claimed` rows; no other new file or folder in Drive (only
+  Michael's Live Activity Log at 11:33 UTC). Item (c): held xref backlog 99 unchanged (each still waits on Larry, another document or
+  a scope / number-form decision). Item (e): no held or staged assertion names BG 1363-1369, Omnistor or Cramer numbers. needs_split (6)
+  and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed (1 skipped at
+  registration), 0 new parts, 0 new links.
