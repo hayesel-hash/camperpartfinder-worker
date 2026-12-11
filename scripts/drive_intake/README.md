@@ -5003,3 +5003,14 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Bower 2021/2025, Dinosaur SR1, UES legacy list): each still waits on Larry or on another document. Item (e): no held or staged assertion
   names Thule / Omnistor / Truma mover numbers, so the new Thule lists unlock nothing. needs_split (6) and aftermarket assertions (563
   held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 11 Dec ~07:19-07:30 UK run (session_017XuwiNBScEBwsrbTwsuGok, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 07:16 / 07:18 UTC under laurencechayes@gmail.com; no Source log rows), both single-maker
+  documents, registered and LEFT NEW (no cross-maker statement, no supersession): Whale leaflet 180.25_v2_0211 "Pressure Switch WU7207"
+  with spares kit AK7208 (sha e20e7900..., family `whale`, priority 3 = pump-spares fast-mover OEM list; AK7208 already published, WU7207
+  not in the DB) and AL-KO ETI 811444 rev A "AL-KO SAFETY TYP1 SCM FÜR Ø50" (sha 4b706f2d..., generated family `al-ko`, priority 50: lock
+  691 379 not in the DB; mounting kits 622 871 / 622 872 / 691 372 for AL-KO couplings AK 300 / AKS 1300 / AK 160 already published).
+  Results tab rows A2072:A2073. No new message from Michael (latest still 366; ours 384 at 06:24 already asks for cross-reference charts,
+  so none written). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; no new file elsewhere in Drive. Item (e): no held
+  or staged assertion names WU7207 / AK7208 / 691379 / 622871 / 622872 / 691372. Held xref backlog 99 unchanged; needs_split (6) and
+  aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
