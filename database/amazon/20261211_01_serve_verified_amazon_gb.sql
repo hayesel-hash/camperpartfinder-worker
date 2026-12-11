@@ -15,7 +15,7 @@ AS $function$
       'market','US','asin',a.asin,'checked_at',a.verified_at) listing
     from rv_private.cpf_amazon_products a where a.part_id=p_part_id and a.market='US'
     union all
-    select 1,'amazon-uk',jsonb_build_object(
+    select 4,'amazon-uk',jsonb_build_object(
       'store','amazon-uk','seller','Amazon UK','host','www.amazon.co.uk',
       'market','GB','asin',a.asin,'checked_at',a.verified_at)
     from rv_private.cpf_amazon_products a
