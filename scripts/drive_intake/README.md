@@ -5157,3 +5157,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   new file or folder in Drive (only Michael's Live Activity Log at 12:36 UTC). Held xref backlog 99, needs_split (6) and aftermarket
   assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed (2 skipped at registration),
   0 new parts, 0 new links.
+
+- 11 Dec ~13:49-13:55 UK run (session_017XuwiMqVJp8uBHtw1M45TB, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 13:19
+  run (the only files created after 13:05 UTC are the two Alde No 23 UK 2016 splits the :19 run already registered and skipped as
+  duplicates; the only other changes are our Results rows in the Source log at 13:21 UTC and Michael's Live Activity Log at 13:39 UTC;
+  no new CamperPartMatch / aftermarket / catalogue folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows;
+  last register change 13:21 UTC. Item (c): held xref backlog 99 unchanged since 06:24 UTC (reader / OCR-tagged notes re-read: Movera
+  splits are distributor identity tables (out of scope) or wait on the Dometic number-format decision; Dometic 2019 chart pp 2-7 is
+  same-maker; TRP and Ultra-Fab wait on Larry; Arwinger has no part numbers). Item (d)/(e): no held or staged assertion created since
+  00:27 UTC. needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed,
+  0 new parts, 0 new links.
