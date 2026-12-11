@@ -5049,3 +5049,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Dinosaur SR1, Robertshaw, UES, WFCO 2026 72-dpi page: each still waits on Larry or another document). Item (e): nothing new to unlock.
   needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed,
   0 new parts, 0 new links.
+
+- 11 Dec ~09:19-09:30 UK run (session_017XuwiKucJRwQGMxdGVpg8g, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **1 new PDF in Michael's folder** (uploaded 09:18 UTC under laurencechayes@gmail.com; no Source log row), registered and LEFT NEW:
+  Dometic Seitz S5 window DOK 1026/051031 (2005, English, 5 pages; sha cb904bdb..., family `dometic seitz`, lane `oem_parts_list`,
+  priority 3 = windows / rooflights promoted). Ordering form, size table, drawing and one interior-frame spares table (p5: IRE05...,
+  BG 1091, FM80/82, BG 1047..., BG 1043, PP 1006..., BG 1145, BG 1046..., BG 1090); BG1091 / BG1090 / BG1043 / BG1145 are already
+  Dometic Seitz parts. "Spare Parts for Exterior Frames are equally to S4-Windows" is Seitz-to-Seitz, not cross-maker. Results tab row
+  A2083 (the tab's grid ended at 2082: append with a range inside the bottom block, e.g. `A2080`). No new message from Michael (latest
+  still 366); none written (384 already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV (latest 2 Dec),
+  no `claimed` rows; no other new file in Drive (only Michael's Live Activity Log changed at 08:34 UTC). Item (e): no held or staged
+  assertion names the S5 numbers; the held German S4 / S4.6 list still waits for German-header support. Held xref backlog 99,
+  needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 00:27 UTC) unchanged. 0 files processed,
+  0 new parts, 0 new links.
