@@ -4920,3 +4920,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Michael CSV, no `claimed` rows, no register row changed by Michael's Claude. Held xref backlog (98) unchanged since 9 Dec 19:22 UTC
   (re-read: every hold waits on Larry, a better copy, copy protection or a document printing both sides); needs_split (6) and aftermarket
   assertions (563 held, 320 staged, 7,045 published) unchanged. 0 files processed into the database, 0 new parts, 0 new links.
+
+- 11 Dec ~03:49-03:55 UK run (session_017XuwiLn2RHXAQyNtfnv2rp, :49, CROSS-REFERENCES ONLY): **nothing new in Drive** since the 03:19
+  run (the only files created anywhere in Drive after 03:05 UTC are the 5 English AL-KO ETI overrun / drawbar sheets in Michael's folder,
+  already registered by the :19 run as `oem_parts_list` priority 50, family `al-ko`, and left new - out of scope while cross-references
+  only; the only other changes are Michael's Live Activity Log at 03:28 UTC and our Results rows in the Source log at 03:22 UTC; no new
+  CamperPartMatch / aftermarket / catalogue folder, no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows.
+  Item (c): no held xref file changed since 9 Dec 19:22 UTC (98 held). Item (e): aftermarket assertions unchanged (563 held, 320 staged,
+  7,045 published; last row 00:27 UTC); no held or staged row names any of the AL-KO numbers the 03:19 sheets would add (1351657,
+  1555725/766/769/933, 2072400204, 212759, 694830, 705425) or their change-note numbers (625626/625634, 203037/217132). needs_split (6)
+  unchanged. 0 files processed, 0 new parts, 0 new links.
