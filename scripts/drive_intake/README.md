@@ -5424,3 +5424,15 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   01:33 UTC; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 00:21 UTC. Held xref
   backlog 105 (last touched 11 Dec 15:21 UTC; still waiting on Michael / Larry or fitment / identity only), needs_split (6) and aftermarket
   assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~02:19-02:30 UK run (session_017XuwiMRRT2UEbkjx1XiiN3, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 02:15 UTC under laurencechayes@gmail.com; no Source log row), registered with full hash and
+  LEFT NEW (lane oem_parts_list, priority 50 = awning spares, family `fiamma`): "Fiamma - Fiammastore Awning Spare Parts 2012 - pp 01-18
+  (printed 04-21)" and "... pp 19-36 (printed 22-39)" (18 pp each, text layer, copying allowed). Same exploded-drawing callout layout as the
+  held Fiamma 2009 / 2013 / 2014 catalogues (numbers by size / fabric colour, no part names; split 2 adds Privacy Room / Caravanstore / Fiamma
+  Light enclosures and Ducato / Sprinter fixing kits = fitment); 61 + 142 trailing-dash forms (Fiamma format decision still with Larry).
+  763 clean-shaped numbers across both splits, 286 already Fiamma parts. Fiamma numbers only, no replaces / other-brand wording; nothing held
+  was waiting for these files. Results tab rows A2160:A2161 (append with a range inside the bottom block, e.g. `A2150`). No new message from
+  Michael (latest still 366; latest ours 385); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref
+  backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row
+  11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
