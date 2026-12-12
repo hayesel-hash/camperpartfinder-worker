@@ -5445,3 +5445,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   notes: Ultra-Fab p45 and TRP column, Arwinger C400/C500 and the rest still wait on Larry, Michael or another document), needs_split (6)
   and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts,
   0 new links.
+
+- 12 Dec ~03:19-03:30 UK run (session_017XuwiLcShpSXExAhcTxPJe, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **2 new PDFs in Michael's folder** (uploaded 03:12 UTC under laurencechayes@gmail.com; no Source log row), registered with full hash and
+  LEFT NEW (lane oem_parts_list, priority 3 as for the other Dometic / Dometic Seitz rooflight lists; generated family `dometic`): "Dometic -
+  Midi Heki Style Art 1491 Numbered Spares 9104120060 / 9104121202 August 2023". Each is a 2-page Dometic Parts Web export (Stimulsoft
+  2018.3.5, 08.08.2023, text layer, copying allowed) with one "Pos | PartNo | Name | Qty | Specification" table of 17 Dometic 10-digit numbers;
+  the two differ only in the glass frame (4460000296 / 4460000298). `dometic_parts_web.py` fits the layout. 14 / 13 numbers already Dometic
+  parts; new: 4460000262 Innenrahmen, 4460000298 glass frame, 4460000301 Kurbel, 4460000342 Aussenrahmen. Same-maker numbers only, no
+  replaces / other-brand wording; nothing held waits for them (the Trigano 2026 "X4460000298" rows stay held under the X + maker-number rule).
+  Results tab rows A2162:A2163 (append with a range inside the bottom block, e.g. `A2150`). No new message from Michael (latest still 366;
+  latest ours 385); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched
+  11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC)
+  unchanged. 0 files processed, 0 new parts, 0 new links.
