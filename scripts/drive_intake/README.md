@@ -5648,7 +5648,7 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   backlog 105 (last touched 11 Dec 15:21 UTC; no decision since), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
   published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
 
-- 12 Dec ~10:49-10:55 UK run (session_017XuwiKKgy4CmspnffbxA6X, :49, CROSS-REFERENCES ONLY):
+- 12 Dec ~10:49-10:55 UK run (session_017XuwiKEAEKXDEeKsHXNaGD, :49, CROSS-REFERENCES ONLY):
   **nothing new in Drive** since the 10:19 run (the only files created after 09:30 UTC are the 3 Thetford troubleshooting guides and the
   Termosa x3 / Trigano Portes / FAP PDFs, all already registered and left new; the only later changes are our Results rows in the Source
   log at 10:22 UTC and Michael's Live Activity Log at 10:31 UTC; no new folder, no new CSV). No new message from Michael (latest still
