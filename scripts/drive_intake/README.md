@@ -5656,3 +5656,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Held xref backlog 105 (last touched 11 Dec 15:21 UTC; spot-checked: SKF / Timken / NSK bearing guides, Ultra-Fab p45 and TRP column,
   Arwinger and Dometic TCK still wait on Larry or another document), needs_split (6) and aftermarket assertions (563 held, 320 staged,
   7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~11:19-11:25 UK run (session_017XuwiNdtKuh5XrRVVHpKGy, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it;
+  the :49 task prompt, updated 9 Dec 15:20 UTC, still carries Larry's direction):
+  **nothing new in Drive** since the 10:49 run (no file created after 10:15 UTC; the only later changes are our Results rows in the Source
+  log at 10:22 UTC and Michael's Live Activity Log at 10:31 UTC; no new folder, no new CSV). No new message from Michael (latest still
+  366; latest ours 386); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 10:22 UTC.
+  Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
+  published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
