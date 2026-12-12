@@ -5465,3 +5465,21 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   03:21 UTC and Michael's Live Activity Log at 03:34 UTC; no new folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no
   `claimed` rows; last register change 03:21 UTC. Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket
   assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~04:19-04:30 UK run (session_017XuwiPmqqfoQ4NQdLLLyG4, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **3 new PDFs in Michael's folder** (uploaded 04:19-04:20 UTC under laurencechayes@gmail.com; no Source log row), registered with full hash:
+  - "Truma - Trumatic E 4000 A 30 mbar 12 V Numbered Spare Parts E054 2025" -> LEFT NEW (oem_parts_list, priority 3 = heater service
+    parts, family `truma`). 4-page German CATALOGcreator / TCPDF sheet "Ersatzteile E 4000 A 30 mbar 12 Volt (01/1989-12/2017)",
+    14.01.2025: "Pos. | Artikelnr. | Bezeichnung | Menge | Einheit | Preis (€)", 46 Truma numbers, 35 known, 11 new.
+    `truma_tcpdf_spare_list.py` needs a German title / header and a price column for it.
+  - "Thetford - D2 to D7 and FD3 FD5 FD7 Service Door Parts Compendium 2022" -> LEFT NEW (oem_parts_list, priority 20 as for the 2020
+    D2-D7 list, family `thetford`). 23 pages, 33 Thetford numbers, 21 known, 12 new (lock housings FAWO 1 / 2, ZADI, West Alloy; kits
+    26625 / 26626; FD7 seal 26642 and hinge pins 26643; FD3 inner frames 2687862SP / 2692862SP / 2688462SP). `thetford_eu_spare_list.py`
+    + cell guard should fit.
+  - "Reimo - Caravan Windows Rooflights and Ventilation Catalogue Chapter 2017" -> HELD (same as the 2018 / 2021 / 2022 window chapters):
+    Reimo order numbers only; no maker-to-maker replacement statement; the Turbo-Kit "passt für" line is fitment; the Heki / S3-S4 spares
+    pages (pdf 10, 32-33) print E- / SA- / AA-codes in the same unlabelled column as Reimo numbers, so not attributable to Dometic Seitz.
+  Results tab rows A2164:A2166 (append with a range inside the bottom block, e.g. `A2150`). No new message from Michael (latest still 366;
+  latest ours 385); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched
+  11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC)
+  unchanged. 0 files processed for loading, 0 new parts, 0 new links.
