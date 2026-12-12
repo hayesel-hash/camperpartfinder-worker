@@ -5585,3 +5585,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   4-8 truck bearings, Arwinger / Dinosaur SR1 model-level fitment, UES legacy map, Maypole tiles: all wait on Larry or maker documents).
   Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
   published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~08:49-09:00 UK run (session_017XuwiN82j7vB5Ti2AVHWBL, :49, CROSS-REFERENCES ONLY):
+  **3 new PDFs in Michael's folder** (uploaded 08:23 UTC under laurencechayes@gmail.com, just after the 08:19 run listed Drive; no Source
+  log rows), registered with full hash and LEFT NEW (lane oem_parts_list):
+  - Knott fitting sheet 210472.001 "Reibelemente für Stabilisierungskugelkupplung" (08/2019, 2 pp, sha 25c8147f..., family `knott`,
+    priority 3 = wear part): friction elements for KS25 / KS30 / KS35 / KSE30 / KSE35, one Knott number 209698.001 (new to the DB).
+  - Sunroad Equipment sheet P000505-P000506 (French, Dec 2025, 2 pp, sha 4ab881dc..., family `sunroad equipment`, priority 50):
+    REMIcare VAN Ducato door flyscreen, REMIcare II, REMIpart III; "Référence fournisseur" = REMIS numbers, all 21 already REMIS parts;
+    "Référence SRE" PD0292xx and footer 6050xx refs are Sunroad stock codes (never parts).
+  - AL-KO Italian accessories catalogue 499353 I (04/2016, 72 pp, 7.8 MB, sha 25620080..., family `al-ko`, priority 50): "Codice"
+    fields give 73 spaced AL-KO numbers, 56 known, 17 new (1223428 1224068 1224069 1224076 1224333 1225761 1225763 1225998 1730003
+    1730010 1730024 1730255 1730299 1730474 603952 605305 693552); p62 Tipo / Ricambio table not counted. No other brand anywhere;
+    p62 "ammortizzatore sostitutivo" is AL-KO's own replacement shock absorber.
+  first_look.py: no labels in any of the three. Under (e): no held or staged aftermarket assertion names 209698.001, a REMIS number or
+  any of the 17 new AL-KO numbers (the only Knott rows are the 7 Maypole "alternative for" rows waiting on Larry). Results tab rows
+  A2185:A2187 (append with a range inside the bottom block, e.g. `A2150`). No message written (this run never writes messages). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched 11 Dec 15:21 UTC; re-checked by the 08:19
+  run), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged.
+  0 files processed, 0 new parts, 0 new links.
