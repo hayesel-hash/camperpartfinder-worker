@@ -5548,3 +5548,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   rows name SHURflo numbers, and they wait on the "4008-101-A/E65" shorthand, not on these lists). Held xref backlog 105 (last touched
   11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC)
   unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~07:19-07:30 UK run (session_017XuwiPTQKGta98ZVrEFXgy, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **6 new PDFs in Michael's folder** (uploaded 07:17 UTC under laurencechayes@gmail.com; no Source log row), registered with full hash
+  and LEFT NEW (lane oem_parts_list):
+  - Five AL-KO ETI sheets in an older "Ersatzteilliste / Zeichnungs-Nummer" layout with spaced numbers (372 782, 217 171 00 01);
+    `alko_eti_sheet.py` reads 0 rows on it (no ruled Pos / Bezeichnung / Material-Nr. table), so a sister reader or an extension is
+    needed before loading. Four are other copies (different SHA-256, 1999 / 2004 dates) of sheets already registered: 811075 (held,
+    partly loaded), 811076 (held for a reader extension), 811136 and 811469 (done 29 Nov; wheel brakes, priority 3). 811262 "251 G
+    V-Ausf. Guss" overrun device is new (priority 50): 39 of 40 numbers already AL-KO parts, 648197 new. The only "ersetzt" line
+    (811075 / 811076) is the 380 843 "Abreißseil mit Abreißring (ersetzt Pos. 33 u. 34) ab 1/94" combined-part note already held.
+  - CBE "Electronics for Caravanning and Boating" catalogue 2018/19 (52 pp, family `cbe_electronics...`, priority 50): CBE model name +
+    6-digit order code per product (~102 pairs: CSB40-SP 402744, PRS300 204274); no CBE manufacturer in the DB. Only same-maker wording
+    p36 "CB516-3 and CB520-3 ... designed to replace the CB516 and CB520 models" (model names, no codes, pairing not printed one-to-one).
+  first_look.py: no labels beyond those "ersetzt" lines; no other brand. Under (e): no held or staged aftermarket assertion names CBE or
+  these AL-KO numbers. Results tab rows A2179:A2184 (append with a range inside the bottom block, e.g. `A2150`). No new message from
+  Michael (latest still 366; latest ours 386); none written (386 went out an hour ago asking for cross-reference charts). No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and
+  aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed for loading,
+  0 new parts, 0 new links.
