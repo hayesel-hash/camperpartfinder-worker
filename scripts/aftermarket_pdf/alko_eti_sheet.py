@@ -23,7 +23,7 @@ the Pos and number header words and exactly two vertical rules lie between them 
 Rows are kept only when both passes give the same (number, name).
 9 Dec 2026: pass A takes the table bottom from the outer borders as well as the description / number rule (ETI 811486 /
 811403: that rule is broken where a description spills into the number column); pass B merges the narrow spacer column of
-a double rule between Pos and Bezeichnung (ETI 811166-811168, _drop_spacer); a row whose ruled Pos cell holds two Pos
+a double rule between Pos and Bezeichnung (ETI 811166-811168, _drop_spacer_euro); a row whose ruled Pos cell holds two Pos
 numbers is held (_two_pos_guard).
 usage: python3 -I alko_eti_sheet.py <out.json> "<eti label>" <pdf> [<pdf> ...]
 """
@@ -31,6 +31,9 @@ import hashlib, json, re, sys
 
 NUM = re.compile(r"^\d{5,10}$")
 MARK = re.compile(r"^(\*+|\++)$")
+# a marker glued to the end of a description word ("ABREISSEIL**", ETI 811040; added 6 Dec 2026)
+GLUED_MARK = re.compile(r"[^*]\*+$")
+POS_MARK = re.compile(r"[*+]")
 HDR_NUM = {"Material-Nr.", "No."}
 HDR_POS = {"Pos.", "Item"}
 HDR_DESC = {"Bezeichnung", "Description"}
@@ -52,15 +55,38 @@ def lines_of(words, tol=2.5):
     return [(yc, sorted(ws, key=lambda w: w[0])) for yc, ws in out]
 
 
-def name_row(desc_words, num_words):
+GROUP = re.compile(r"^\d{2,3}$")
+
+
+def join_spaced(num_words, gap=8.0):
+    """Number cells printed in spaced digit groups ("370 558", ETI 811440 of 2004/2009; added 6 Dec 2026): a number-cell
+    line made only of digit groups (first group 3 digits, then 2-3 digit groups, gaps < `gap` pt) becomes one word whose
+    text is the groups joined ("370558").  Any other line is left as it is."""
+    out = []
+    for _, ws in lines_of(num_words):
+        if (len(ws) > 1 and len(ws[0][4]) == 3 and all(GROUP.match(w[4]) for w in ws)
+                and all(b[0] - a[2] < gap for a, b in zip(ws, ws[1:])) and NUM.match("".join(w[4] for w in ws))):
+            out.append((ws[0][0], min(w[1] for w in ws), ws[-1][2], max(w[3] for w in ws), "".join(w[4] for w in ws)))
+        else:
+            out.extend(ws)
+    return out
+
+
+def name_row(desc_words, num_words, pos_words=()):
     """-> (rows [(number, name)], held [(number|None, reason, text)])"""
-    nums = [w for w in num_words if NUM.match(w[4])]
+    num_words = join_spaced(num_words)
+    nums =[w for w in num_words if NUM.match(w[4])]
+    # a footnote marker in the Pos cell ("24*" / "25*" / "26*" with "* nicht bei drehbarer Ausführung", ETI 811050; added
+    # 7 Dec 2026) is a sheet note about the row like a marker in the description, so the row is held too
+    if nums and any(POS_MARK.search(w[4]) for w in pos_words):
+        dtext = clean(" ".join(w[4] for w in desc_words))
+        return [], [(w[4], "footnote marker in the Pos cell", dtext) for w in nums]
     other = [w for w in num_words if not NUM.match(w[4])]
     dl = lines_of(desc_words)
     dtext = clean(" ".join(" ".join(w[4] for w in ws) for _, ws in dl))
     if not nums:
         return [], ([] if not other else [(None, "no number in the row", clean(" ".join(w[4] for w in other)) + " | " + dtext)])
-    if other or any(MARK.match(w[4]) for w in desc_words):
+    if other or any(MARK.match(w[4]) or GLUED_MARK.search(w[4]) for w in desc_words):
         return [], [(w[4], "footnote marker or text in the number cell", dtext) for w in nums]
     if not dl:
         return [], [(w[4], "no description printed", "") for w in nums]
@@ -213,7 +239,7 @@ def pass_a(page):
         for ya, yb in zip(ys, ys[1:]):
             def cell(c0, c1):
                 return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
-            r, h = _two_pos_guard(cell(x0, xa), *name_row(cell(xa, xb), cell(xb, x1)))
+            r, h = _two_pos_guard(cell(x0, xa), *name_row(cell(xa, xb), cell(xb, x1), cell(x0, xa)))
             out += r; held += h
     return out, held
 
@@ -225,7 +251,10 @@ def pass_b(pdf_path):
         pg = pdf.pages[0]
         words = [(w["x0"], w["top"], w["x1"], w["bottom"], w["text"]) for w in pg.extract_words(x_tolerance=1.5, y_tolerance=2)]
         for t0 in pg.find_tables():
-            for rows in _column_groups(_drop_spacer(t0.rows), words):
+            trows = _drop_spacer_euro(t0.rows)
+            if trows and len(trows[0].cells) == 2:
+                trows = _add_missing_num_col(trows, words, pg.edges)
+            for rows in _column_groups(trows, words):
                 if not rows or len(rows[0].cells) != 3:
                     continue
                 hdr = clean(" ".join(w[4] for w in words if rows[0].cells[0] and _inside(w, rows[0].bbox)))
@@ -257,7 +286,7 @@ def pass_b(pdf_path):
                 for ya, yb in groups:
                     def cell(c0, c1):
                         return [w for w in words if c0 <= (w[0] + w[2]) / 2 <= c1 and ya <= (w[1] + w[3]) / 2 <= yb]
-                    r, h = _two_pos_guard(cell(xs[0][0], xa), *name_row(cell(xa, xb), cell(xb, x1)))
+                    r, h = _two_pos_guard(cell(xs[0][0], xa), *name_row(cell(xa, xb), cell(xb, x1), cell(rows[0].bbox[0], xa)))
                     out += r; held += h
     return out, held
 
@@ -279,11 +308,12 @@ def _two_pos_guard(pos_words, rows, held):
     return [], held + [(n, "two Pos numbers in one ruled row", name) for n, name in rows]
 
 
-def _drop_spacer(rows):
+def _drop_spacer_euro(rows):
     """Euro Plus drive-axle sheets (ETI 811166 / 811167 / 811168, 9 Dec 2026) draw a double rule between Pos and Bezeichnung:
     find_tables returns 4 cells per row - header [Pos, Bezeichnung, None, Material-Nr.], body [Pos, spacer (< 8 pt wide, the
     gap between the two rules), Bezeichnung, Material-Nr.].  -> 3-cell rows (spacer merged into the description cell).
-    Anything else is returned unchanged."""
+    Anything else is returned unchanged.  (Renamed from _drop_spacer when main was merged into the handoff branch,
+    9 Dec 2026: that branch's _drop_spacer(rows, words) for ETI 811069 runs later, inside _column_groups.)"""
     if not rows or len(rows[0].cells) != 4 or rows[0].cells[2] is not None or None in (rows[0].cells[0], rows[0].cells[1],
                                                                                          rows[0].cells[3]):
         return rows
@@ -314,6 +344,8 @@ def _column_groups(rows, words):
     each half starting at a header cell that holds a Pos header word; a 3-cell table is returned unchanged.  Rows whose
     3 cells of a half are all None (the half's merged / empty part) are dropped; a row whose Pos cell is None but whose
     other cells exist stays a continuation row.  Added 30 Nov 2026."""
+    if rows and len(rows[0].cells) == 4:
+        rows = _drop_spacer(rows, words)
     if not rows or len(rows[0].cells) == 3:
         return [rows]
     hdr = rows[0].cells
@@ -332,6 +364,76 @@ def _column_groups(rows, words):
                 continue
             sub.append(_Row(cells))
         out.append(sub)
+    return out
+
+
+SPACER_MAX = 8.0
+
+
+def _drop_spacer(rows, words):
+    """ETI 811069 (1993 sheet, Rev A 2009): find_tables returns each half as 4 cells, Pos | spacer | Bezeichnung |
+    Material-Nr., where the spacer is a ~4 pt column between a double vertical rule and the header's description cell
+    spans spacer + Bezeichnung (cell 2 is None in the header row).  When the header looks like that, every body row's
+    cell 1 is narrower than SPACER_MAX or None, and no word's centre lies in any spacer cell, cells 1 and 2 are merged
+    into one description cell; otherwise the rows are returned unchanged (and the 4-cell table is skipped as before).
+    Added 6 Dec 2026."""
+    hdr = rows[0].cells
+    if hdr[1] is None or hdr[2] is not None or hdr[0] is None or hdr[3] is None:
+        return rows
+    out = [_Row([hdr[0], hdr[1], hdr[3]])]
+    for r in rows[1:]:
+        c0, c1, c2, c3 = r.cells
+        if c1 is not None:
+            if c1[2] - c1[0] >= SPACER_MAX and c2 is None and r.bbox is not None \
+                    and not any(_inside(w, r.bbox) for w in words):
+                # ETI 811043: below the last used row the double rule stops, so an EMPTY row has one wide description
+                # cell (spacer + Bezeichnung) and no cell 2.  Accepted only when the whole row holds no word.
+                # Added 6 Dec 2026 (michael-claude-2026-12-06-1000).
+                out.append(_Row([c0, c1, c3]))
+                continue
+            if c1[2] - c1[0] >= SPACER_MAX or any(_inside(w, c1) for w in words):
+                return rows
+        live = [c for c in (c1, c2) if c is not None]
+        desc = (min(c[0] for c in live), min(c[1] for c in live), max(c[2] for c in live), max(c[3] for c in live)) \
+            if live else None
+        out.append(_Row([c0, desc, c3]))
+    return out
+
+
+def _add_missing_num_col(rows, words, edges):
+    """ETI 811406 Rev B (2009): find_tables returns the left table as 2 cells, Pos | Bezeichnung, and drops the
+    Material-Nr. column although its rules are drawn.  When the header row holds a Pos and a Bezeichnung header word, a
+    number header word ("Material-Nr.") lies on the header line wholly right of the table, and pdfplumber has a vertical
+    edge right of that word spanning the header line and the last row, each row gets a number cell from the table's right
+    edge to the nearest such edge.  Anything else: rows returned unchanged (a 2-cell table is then skipped as before).
+    Added 6 Dec 2026 (michael-claude-2026-12-06-1530)."""
+    hdr = rows[0]
+    if hdr.bbox is None or hdr.cells[0] is None or hdr.cells[1] is None:
+        return rows
+    hb = hdr.bbox
+    hw = [w for w in words if _inside(w, hb)]
+    if not any(w[4] in HDR_POS for w in hw) or not any(w[4] in HDR_DESC for w in hw):
+        return rows
+    yh = (hb[1] + hb[3]) / 2
+    num = [w for w in words if w[4] in HDR_NUM and hb[1] <= (w[1] + w[3]) / 2 <= hb[3] and w[0] >= hb[2] - 0.5]
+    if not num:
+        return rows
+    n = min(num, key=lambda w: w[0])
+    ybot = max(r.bbox[3] for r in rows if r.bbox is not None)
+    right = [e["x0"] for e in edges if e["orientation"] == "v" and e["x0"] > n[2]
+             and e["top"] - 1 <= yh and e["bottom"] + 1 >= ybot]
+    # the only rules allowed between the table and the number header are its own (double) right rule, within 3 pt
+    if not right or any(e["orientation"] == "v" and hb[2] + 3 < e["x0"] < n[0] - 1 and e["top"] - 1 <= yh <= e["bottom"] + 1
+                        for e in edges):
+        return rows
+    xr = min(right)
+    out = []
+    for r in rows:
+        if r.bbox is None:
+            out.append(_Row(list(r.cells) + [None]))
+            continue
+        y0, y1 = r.bbox[1], r.bbox[3]
+        out.append(_Row(list(r.cells) + [(hb[2], y0, xr, y1)]))
     return out
 
 

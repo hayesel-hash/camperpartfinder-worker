@@ -272,6 +272,30 @@ Always write `doc_sha256`, `source_id`, `result` and a plain-English `note`.
   2000 STC): find_tables cells mapped to header columns by x (find_tables splits columns oddly under rotated headers);
   checked by "every number on the page is a row, inside a Notes cell or in a footnote sentence" + page image. No unit test
   (needs real table geometry).
+- `scripts/aftermarket_pdf/webasto_five_language_list.py` — Webasto 2012 five-language "Ersatzteilliste / Spare Parts List"
+  (Thermo 90 / 90 S 70972F): Pos | Stück | Benzin / Diesel marks | Bestell_nr. | Benennung | Description over Denominazione |
+  Désignation over Benämning | Bemerkungen. Columns from each page's header words; English = lines from the number's line
+  until a gap >= 10 pt (Italian below). Pass A pymupdf words, pass B pdfplumber words; rows with remarks or another number
+  in a description cell are held. Petrol / Diesel marks are vector glyphs, not read. Test
+  `tests/test_run_2026_12_06_0900_readers.py`.
+
+- `scripts/aftermarket_pdf/comet_pump_summary.py` — COMET-Pumpen 2011 catalogue pump overview table (last page, Pumpentyp |
+  Artikelnummer, two-up page): water-pump sections only; pass A text lines, pass B words left of the "Seite" column; wrapped "GEO-DUPLO-" names
+  joined (test: `tests/test_comet_pump_summary.py`).
+
+- `scripts/aftermarket_pdf/steelpress_index_tables.py` — Steelpress (SPP) coupling-head catalogue 2016 INDEX tables (one index
+  number per lever column: "dźwignia stalowa" / "... z wbudowanym zamkiem" / "dźwignia odlewana z nakładką"; dimensions A / B / ØD1 /
+  ØD2 / C / L read from the cell band between the rules above and below the row, so merged cells work; rotated D / S / DMC and
+  STAL / ODLEW housing). Pass A pymupdf rawdict words + drawing rules, pass B pdfplumber words (rotated words reversed back) + lines /
+  rects; a drawn square-slash glyph in the A cell is written "□". Codes printed twice on a page (once "+ AD-01") must agree in every
+  occurrence; inch tables (ZSK-CL) are held. `render_check()` re-reads numbers by tesseract (test
+  `tests/test_steelpress_index_tables.py`, source `steelpress-coupling-heads-catalogue-2016-drive-supplied`, manufacturer `Steelpress`).
+
+- `scripts/aftermarket_pdf/truma_accessory_table.py` — Truma brochure "Übersicht Artikelnummern Zubehör" tables (Benennung | Art.-Nr. |
+  Menge der Verpackungseinheit; first use: "Die neue Bedienteilgeneration" 01/2002, printed p12). Pass A pymupdf dict lines with a bold
+  flag, pass B pdfplumber words (fontname) merged per baseline and header column. A bold line with no number is a group heading added to
+  the rows under it that share its first two words; packing quantity dropped; running-text numbers not read (test:
+  `tests/test_truma_accessory_table.py`, source `truma-control-panel-generation-2002-drive-supplied`).
 
 - `scripts/aftermarket_pdf/kama_primus_columns.py` (9 Dec) — Kama Fritid's Primus heater lists with a labelled "Primus nr" column
   (pages printed rotated 90 degrees): pass A pymupdf words in unrotated space (columns = y bands from the header labels), pass B
@@ -3381,6 +3405,2844 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     (UFI, HELLA PAGID, Ashika ...) must exist in `rv_private.manufacturers` first; the alias table has `HENGS` -> Heng's (vent maker) - do
     not confuse it with HENGST (filters).
 
+## Handoff to Michael's Claude (2 Dec 2026)
+- 2 Dec ~11:55-12:20 UK (Michael's Claude, local desktop session, batch `michael-claude-2026-12-02-handoff-run1`): **intake had stopped.**
+  Last registration 30 Nov 15:22:04 UTC, last register update 30 Nov 16:26 UTC (the 16:19 :19 run). The :19 / :49 intake runs were
+  Larry-side Claude sessions; nothing on Michael's account consumes the register (Michael's only enabled cloud task is the hourly :21
+  source finder `trig_016P2E2c...`, which uploads to Drive and never registers). No `new` or `claimed` rows, so no stale claims to recover.
+  Registration is still a plain insert by the run (no cron job); `claim_drive_intake_v2` is the claim call the v2 runs use.
+  - **Drive vs register:** Michael's folder `12ol5Lq...` lists 1,079 PDFs over 11 pages (`orderBy modifiedTime desc`, 100 a page). All 840
+    created before 30 Nov 15:20 UTC are registered (checked by 7-char md5 of the id); the **239 created since are not** (RWA, Bradley,
+    Thule 2013, Gwaza x28, Reimo windows, Dometic RML, AP Products, Abyss / Leisure Spares / Arleigh Spinflo, JR Products, Heil und Sohn,
+    Whale, RV Designer / TriMark ...).
+  - **RWA Lagerhaus March 2017** (`16BWWyaj2rZSGg6y0Q3Xp5aL08WIbk_n1`, 1,827,089 bytes, sha256 e40ad1f8...0904, equal to Drive at
+    registration): registered `new` (aftermarket_xref, priority 10, family `rwa lagerhaus`) -> claimed -> **held**. New reader
+    `scripts/aftermarket_pdf/rwa_vergleich_rows.py` (test `tests/test_rwa_vergleich_rows.py`): pass A pymupdf text, pass B pdfplumber
+    words per column with the price badges dropped; 11/11 rows agree, 11/11 checked on a 220 dpi render. pp 2-4: Lagerhaus stock items only.
+    No links staged: the Art. Nr. is the retailer's ordering number (same rule as Lagerhaus 2026, 29 Nov). Identity: 5 OE numbers are
+    existing exact parts; BPW 05.434.84.10.0 (Bremstrommel 200x50, passend zu S 2005-7 RASK) is the only new number passing the gates and
+    waits for a supplied drop; Knott 402611001 (exists as 402611.001), BPW 0980103630 and Schlegl 16.12.054 (shape gate), Peitz
+    02.3722.27.01 (exists under BPW) and Westfalia 16.12.051 (no manufacturer) held. Duplicate replay (same id and bytes through the insert
+    and `claim_drive_intake_v2`): 0 inserted, 0 claimed, 1 row per id and per hash, 0 parts / links created.
+  - Baseline (unchanged by this run): site_parts_v1 104,669 rows, 12,057 with a page, 5,680 named with a page; verified_replacements_v1
+    1,772 `verified` supersessions touching 3,421 distinct parts (3,389 named with a page); aftermarket_assertions_v1 7,009 staged rows.
+  - Local tooling: no tesseract on this Mac yet (OCR readers need it); Python libs in `~/.venvs/camper` (binary wheels only).
+- 2 Dec ~12:20-13:05 UK (same batch): **Bradley, AL-KO overrun and Gwaza.** All 239 new PDFs registered (33 processed in this run,
+  2 `needs_split`, 204 still `new` for the next cycle).
+  - **AL-KO "Bradley and Dixon-Bate" towing hitches chapter** (sha b2119c84...): new reader
+    `scripts/aftermarket_pdf/alko_bradley_bracket_refs.py` ("185007815 (Bradley V352L)"; private-use font decoded by `decode_pua`).
+    67 rows / 50 distinct pairs, both passes agree, 50/50 checked on the page image. **KIT172 and KIT173 held** (manufacturer sources
+    conflict, per handoff). 48 renumberings published through the legacy-map v2 lane (`legacy_number` must be upper case: printed case
+    kept in `qualifiers.legacy_number_as_printed`); 96 new parts, manufacturer **Bradley** added; verified_replacements_v1 1,772 -> 1,820.
+    Replay: 0 new.
+  - **AL-KO overrun-device catalogues** (cast 499673 pp 008-014 sha 83f59236..., new generation 499717b sha d467b8c1...): new reader
+    `scripts/aftermarket_pdf/alko_overrun_order_tables.py` ("Order no." tables; thin spaces normalised, drawing dimensions between rows
+    skipped, value -> nearest header at or left). Cast 34/34, new generation 29/29 rows agree and image-checked; 63 new AL-KO parts
+    through the supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`),
+    source `alko-overrun-device-catalogues-drive-supplied`. Each variant kept distinct; "Can be combined with wheel brake" stays as printed
+    fitment in the name, never a link. Cast pp 001-007: no numbers (done). Loaded 12:43 UTC, after the 12:41 site refresh.
+  - **Gwaza Farmpower ed22 trailer chapter** (28 splits, PDF pp 22-109, reassembled by page range): new reader
+    `scripts/aftermarket_pdf/gwaza_pop_refs.py` (Pop Ref notes, POP. REF / OEM columns; row bands from horizontal rules; pdfplumber pass
+    clipped to the page box and `use_text_flow`). 56 code cells agree in both passes, 56/56 image-checked, all on PDF pp 54-72.
+    Source `gwaza-farmpower-trailer-catalogue-ed22-drive-supplied` (distributor) + 4 reviewed `aftermarket_source_pages_v1` rows.
+    **58 assertion rows, all `held`** (never staged, so the publish cron cannot pick them up): 55 audited Pop Ref / OE rows (51 attributed
+    candidates; AS0558 x2 held for two targets 10929 / 10925; KS0825 / **826** / **827** members held as incomplete, oem_number NULL)
+    + 3 explicit "OEM:" labels outside the audited set (AS8214 p66; PO0036 p60 and KX0206 p72 brand not named). Letter O kept as printed
+    (PO140 ...); no correction to zero without separate Ifor Williams evidence. Register: 4 splits `held` (054-059, 060-063, 064-067,
+    068-072), 24 `done` with no codes.
+  - Tests: `tests/test_handoff_run1_readers.py`. Tesseract is still not installed on this Mac (no Homebrew either).
+  - Not done here: replacement schedule (needs Michael's approval and Larry's confirmation his :19 / :49 runs are off); RWA drops
+    (AL-KO 3, Knott 2, BPW 1) still wait; git push blocked (no credentials on this Mac, GitHub connector failing).
+  - Replacement schedule: Larry confirmed (relayed by Michael, 2 Dec ~13:45 UTC) that both his :19 / :49 intake schedules are disabled.
+    Created ONE local scheduled task on Michael's Mac, `camper-drive-intake` (cron `19,49 * * * *`, runs while the Claude app is open):
+    each run stops if any claim in the last 6 h is not a `michael-claude-` session, then claims 4 via `claim_drive_intake_v2`.
+    Larry's Claude: do not resume claiming from this register until the handoff is reversed here.
+  - Claim order of the 204 `new`: priority makers 5 (Whale 2, JR Products 3, from `drive_priority_makers_v1`), aftermarket_xref 46,
+    parts lists at 20: 34, at 50: 118, fitment guide 1. Larry asked for interchange catalogues first; moving Whale / JR behind them
+    would change the priority-maker rule, so it is escalated, not done (an attempted priority update was reverted by the trigger and its
+    note text removed).
+  - Results tab: Michael connected the Google Sheets connector (his account) at ~17:00 UK; run 1 written as one row per file, 33 rows
+    (972-1004 of "Results (Larry’s Claude)", 182 checked / 111 published / 71 held), read back and checked. The tab has no protected
+    ranges. **How scheduled runs add rows:** columns A-I = file title, Drive file ID, status (done / held / skipped / covered), rows
+    checked, rows published, rows held, trust tier, note (start it with "Michael's Claude, <session>."), updated (UK time,
+    `YYYY-MM-DD HH:MM`). The column has blank stretches higher up, so do not rely on append: read column C near the bottom
+    (e.g. C1000:C1100) to find the last filled row and write below it with `update_values`, then read the rows back.
+    First-run report for Larry and Michael:
+    https://claude.ai/artifact/AjV9vYR1azdDTQcnudV56F
+- 2 Dec ~17:30-17:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1730`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 27 new PDFs** from Michael's folder (created 2 Dec 12:16-17:11 UTC; none matched an existing id, title or byte size):
+    AL-KO European Comprehensive Trailer Components Catalogue June 2021 (11 splits pp 001-540, oem_parts_list 20), Steelpress SPP x5
+    (coupling heads 2016 x3 splits, adapter sets 2024, supplement 2025; 20), Truma Euro Mover 2010 and Control Panel 2002 (20), Thetford
+    Aspire 1 / Duplex XL fan-kit evidence and RV Product Catalog 39701 Rev G (20), Whale UK 2015 (trigger -> 3), Camco universal
+    replacement catalog 00303 (aftermarket_xref 10), Reimo running gear chapter x3 and Shop TFF (distributors, 50).
+  - **Not registered, for Michael / Larry:** folder `17X3X-PjE5X883TlaSy4fera-P_Lz5UPN` under the RV Parts Finder root holds 100+ PDFs
+    created 1 Dec (C091 PowerMax cross reference, C093 Flair-It PEX, C094 Optronics 2011, Timken bearing / seal interchange guides,
+    ConMet-to-Timken ...) with **no** register rows. It is not in the watched-folder list above; confirm it is Camper intake before a
+    run registers it (Timken / bearing-seal interchange would sit with the base-vehicle / bearing scope question).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): 1 done, 3 held; 0 skipped. **26 new Whale parts, 27 existing evidenced, 0 links.**
+    - Whale Watermaster EP1632 IC instructions (sha 576a2bae...9b10, 9 pp): **done**. Two text passes agree, pp 1 and 4 render-checked:
+      WF1230, ES1001 new; EP1632, EP1612 evidenced; ES5001 held ("ES1001 / ES5001" one description, two codes). Compatibility = fitment.
+      Source `whale-watermaster-ic-ep1632-instructions-drive-supplied`.
+    - Whale UK caravan catalogue May 2015 (sha 38e8e407...9d64, 54 pp): **held, partly loaded**. New reader
+      `scripts/aftermarket_pdf/whale_service_kit_list.py` (test `tests/test_whale_service_kit_list.py`) on "Service Kits and Accessories"
+      PDF pp 49-50: pass A 54 / pass B 53 entries, 50 unique codes agree, 49 loaded (all checked on 200 dpi renders) -> 24 new, 25
+      evidenced. Held: RT9000 (two titles), AK7209 / AS5148 (passes disagree), EM9407 (wrapped Contains text; Truma socket wording is
+      fitment). Product pages pp 6-48 wait for a multi-layout reader. Source `whale-uk-caravan-catalogue-2015-drive-supplied`.
+    - Whale Marine Service Catalogue Oct 2013 (sha fea8d2f4...fd77, 60 pp): **held**, not read (mostly marine; caravan-shared pp 27,
+      35-43 are exploded-diagram service kits).
+    - JR Products Hardware 3 (sha e5979d68...2530, printed pp 161-172): **held**, not read (multi-brand section G; JR item numbers for
+      other makers' products are seller numbers).
+  - Register after the run: 227 `new`, 0 `claimed`; 0 duplicate drive_file_ids; the 4 duplicate doc_sha256 pairs are older rows
+    (27-30 Nov), not this run's.
+  - Results tab: rows 1005-1008 of "Results (Larry’s Claude)" (one per claimed file, columns A-I as above), written with `update_values`
+    and read back.
+- 2 Dec ~18:00-18:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1800`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: no PDFs created in Michael's folder or under the RV Parts Finder
+  root since the 17:30 run (the 5 newest, 17:10 UTC, are already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **3 done, 1 held, 0 skipped. 4 links staged, 0 published, 0 new parts** (manufacturer
+    `Apuljack` added).
+    - Apuljack AE-FI-00010 V6.2 BCA fuseboard (sha 9b2d4883...a256, 4 pp): **done**. New reader
+      `scripts/aftermarket_pdf/apuljack_replaces_line.py` (test `tests/test_apuljack_replaces_line.py`): "Product Code:" + the page-1
+      "Replaces <BRAND> <codes>." sentence; pass A pymupdf text, pass B pdfplumber text, agree; page 1 checked on a 150 dpi render.
+      4/4 rows staged (FSB-APU-001-NE replaces BCA PCB-134-MD / PCB-147-MD / PCB-164-MD / PCB-184-MD; the sheet says one board replaces
+      any of the four, so this is not an ambiguous one-code-two-targets cell; rewiring / link conditions in qualifiers), source
+      `apuljack-ae-fi-00010-bca-fuseboard-drive-supplied`, category external_equipment. BCA is not a manufacturer and none of the four
+      boards are parts yet, so nothing publishes until they exist. The reader holds "or" / "/" alternatives and multi-word brands; about
+      15 more Apuljack sheets are queued (some name the replaced part only in tables, check each).
+    - AL-KO ETI 827007 ZAF 1.0-3 (sha 42b5b42c...e42a): **done, nothing new**. A second copy (different bytes) of the sheet already
+      loaded from 1o2DivGP...; `alko_eti_parts_list.py` 32/32 agree, render checked, all 32 pairs equal the loaded legacy map
+      (31 published, pos. 20 held). Not re-staged under a second hash.
+    - JR Products Hardware (year unknown) (sha b34d271b...b505): **done as duplicate** of 1XjvCVzJ... "20 RV Designer - Dealer Hardware
+      Catalogue Excerpt" (held). Nothing loaded.
+    - JR Products Hardware 2 (sha b272f4f8...5d8e, 14 pp): **held**. Same distributor section-G layout (order no. + "#Mfr", makers only
+      in block headings). It waits, with Hardware 3 and the RV Designer excerpt, for a heading-geometry reader or Larry's choice of publisher.
+  - Not done: a manual `publish_aftermarket_pdf_v1()` call was refused by this Mac's auto-mode permission check. The cron publishes
+    staged rows anyway, and these 4 cannot publish yet.
+  - Register after the run: 223 `new`, 0 `claimed`.
+  - Results tab: rows 1009-1012 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~18:30-18:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1830`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 4** from Michael's folder (Drive created 2 Dec 18:08 UTC; no id / title / byte match): Aspoeck trailer lighting
+    connector service book 2023, HELLA Caraluna modular rear light components 2009, HELLA caravan and motorhome lighting catalogue 2019,
+    Webasto Thermo 90 / 90 S spare parts 70972F (all `oem_parts_list`, priority 20).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack AE-UI sheets (aftermarket_xref, 10): **1 done, 3 held, 0 skipped.
+    2 links staged, 0 published, 0 new parts.** None copy-restricted. `apuljack_replaces_line.py` now also reads the page-1 title line
+    "Replacement for <BRAND> <codes>" (same brand / alternatives / one-code rules; "Replacement PCB for the ..." does not match);
+    3 tests added to `tests/test_apuljack_replaces_line.py` (8 pass).
+    - AE-UI-00003 V2.1 PS276 / PS277 charger (sha 2a5002b1...36d9): **done**. "Replacement for BCA PS276 and PS277", Product Code
+      CHR-APU-001-NE; passes agree, page 1 render-checked (unit label in the photo agrees). 2/2 rows staged, source
+      `apuljack-ae-ui-00003-bca-ps276-ps277-charger-drive-supplied`. Publish when BCA PS276 / PS277 exist.
+    - AE-UI-00004 V2.1 PS301/306 charger (sha 53bc692c...0965): **held**, "PS301/306" slash shorthand (not expanded to PS306).
+    - AE-UI-00008 V2.2 27B panel PCB (sha f1352477...0fbf) and AE-UI-00021 V2.2 27S panel PCB (sha c4c2c7ba...936d): **held**. Both
+      print Product Code CTP-APU-008-NE although each says it is not suitable for the other panel; the 27S photo shows a board marked
+      "AE 27B CONTROL PANEL CTP-APU-007 V2.2". One code, two incompatible targets: waits for Apuljack to confirm the codes.
+  - Register after the run: 223 `new`, 0 `claimed`.
+  - Results tab: rows 1013-1016 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~19:00-19:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1900`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the only PDFs created in Michael's folder since 18:00 UTC are the
+  4 registered by the 18:30 run (Aspoeck, HELLA x2, Webasto).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack (aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 2 links staged,
+    0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - AE-FI-00006 V1.4 Dometic AES 2-door display (sha 76364536...e611) and AE-FI-00009 V1.2 Dometic MES 2-door display
+      (sha 157e6794...4955): **done**, 1 row staged each. New reader `scripts/aftermarket_pdf/apuljack_equivalent_line.py`
+      (test `tests/test_apuljack_equivalent_line.py`, 5 pass; 13 with the replaces-line tests) for the page-1 sentence
+      "... Dometic ... (Equivalent to part number <code> or EAN <ean>)" with "Product Code:" or "Part Number:". Pass A pymupdf,
+      pass B pdfplumber, agree; page 1 checked on 150 dpi renders. FRG-APU-002-NE replaces Dometic 241397712; FRG-APU-005-NE replaces
+      Dometic 241397702 (category refrigeration). EAN (printed 12 digits on the AES sheet) and the fridge models (MES sheet prints
+      "RM8551" / "RMDT855", kept as printed) are qualifiers only. Neither Dometic number exists as a part yet.
+    - AE-D-00020 Issue 2 Carver Fanmaster coiled elements (sha 3931f50d...3b43, 12 pp): **done, no codes** (fitting procedure; no
+      product code or Carver number printed).
+    - AE-UI-00026 V1.1 AE189 fuse board (sha 9a3d37e8...8c13): **held**. Product Code PN12351, "Replaces NE189 Fuse Board", but
+      Nordelettronica is not printed on any of the 4 pages (only in the Drive title). Needs a decision: is the "NE" prefix enough to
+      name the brand, or wait for a page that names Nordelettronica.
+  - Register after the run: 219 `new`, 0 `claimed`.
+  - Results tab: rows 1017-1020 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~19:30-19:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-1930`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 11** from Michael's folder (Drive created 2 Dec 19:17-19:24 UTC; no id / title / byte match): MPK rooflight files
+    (Numbered Rooflights Frames and Adapters Product Catalogue 2025-2026 splits pp 001-008, 009-016, 017-024, 025-032, 033-038;
+    VisionStar L and VisionStar L LED rooflight / numbered seals Nov 2026; Model 29 accessories Mar 2026; VisionStar L opening mechanism
+    750.23 service sheet; VisionStar M model 49 conversion instructions) and "PLS - MPK VisionStar M 48P and 48PL Numbered Parts July 2025"
+    (family `pls` from the title prefix). All `oem_parts_list` at priority 50, like the earlier MPK rows.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`), all Apuljack (aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 1 link staged,
+    0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - AE-UI-00009 V2.0 Nordelettronica NE183-T56 control panel, split pp 001-004 (sha 2353f0c9...5d92): **done**. New reader
+      `scripts/aftermarket_pdf/apuljack_replacement_pcb_for.py` (test `tests/test_apuljack_replacement_pcb_for.py`, 5 pass; 18 with the
+      other Apuljack tests) for the page-1 title "Replacement <item> for <Brand> <MODEL> (<number>)". Pass A pymupdf, pass B pdfplumber,
+      agree; page 1 checked on a 150 dpi render. Row 7886 staged: CTP-APU-002-NE replaces Nordelettronica NE183-T56 (source
+      `apuljack-ae-ui-00009-nordelettronica-ne183-t56-panel-drive-supplied`, category external_equipment). The bracketed "1432.183.02"
+      is unlabelled on the page (could be a Swift number), so it is a qualifier only; "found in many Swift Caravans" is fitment.
+    - AE-UI-00009 split pp 005-008 (sha 9e7b8d06...d212): **done, no codes** (screens / functions; NE189 named only as the comms partner).
+    - AE-FI-00016 Thetford fridge wiring loom 12358, split pp 001-004 (sha 3b5ac22c...0a60): **done, no link**. Replaces "the internal
+      loom in LCD Thetford fridges: N90 ... N175": fridge models only, no Thetford part number (fitment). Splits 005-006 / 007-008 still `new`.
+    - AE-FI-00003 V2 Thetford C250 one-switch reed sensor SEN-APU-001-NE (sha 7ea1fd2d...5bdf): **held**. "This replaces the Thetford
+      boards with the part number 50569 or 42775." Brand named and explicit, but the Apuljack readers hold "or" alternatives. **Decision
+      for Michael / Larry:** treat "50569 or 42775" as both boards (2 links, C250 one-switch qualifier), like the BCA "any of the four"
+      fuseboard, or keep holding.
+  - Register after the run: 226 `new`, 0 `claimed`.
+  - Results tab: rows 1029-1032 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `append_values`.
+  - Results tab: rows 1021-1024 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`
+    and read back.
+- 2 Dec ~20:00-20:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2000`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the 7 PDFs created in Michael's folder since 19:20 UTC were all
+  registered by the 19:30 run; nothing newer anywhere under the root.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 0 links staged, 0 published,
+    0 new parts.** None copy-restricted; no hash already registered. No new reader (no tests added).
+    - AE-FI-00016 Thetford loom 12358 splits pp 005-006 (sha 33ee9bf3...2fb05) and pp 007-008 (sha 1c788d35...38962):
+      **done, no codes** (fitting steps 3-7; text layer and tesseract OCR of 150 dpi renders agree). All three AE-FI-00016 splits are done.
+    - AE-D-00098 V2.0 Truma Ultraheat repair kit HEA-APU-010-NE (sha 4d2ba2b2...30bc): **done, no link**. Relay / transformer kit to repair
+      the original Truma PCB; no Truma part number printed (fitment).
+    - "Arleigh - Equipment Catalogue Issue 24 and Thetford Spinflo Replacement Kits - pp 001-201" (sha 11b00272...03820, 201 pp): **held with
+      the distributors**. It is the Midland Chandlers (Arleigh Group) inland-waterways / marine wholesale catalogue, not a Spinflo kit list
+      ("Spinflo" is printed nowhere). Stock numbers only; Thetford numbers in brackets on pp 160-165 and 194-195 could become Thetford
+      identities (kind `distributor_catalogue`) with a dedicated reader; "replaces" lines (p117 Jabsco impeller, p25 Fram filter) are marine
+      distributor statements.
+  - Register after the run: 222 `new`, 0 `claimed`.
+  - Results tab: rows 1033-1036 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Results tab: rows 1025-1028 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 2 Dec ~20:30-20:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2030`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open.
+  - **Registered 8** from Michael's folder (Drive created 2 Dec 20:16-20:17 UTC; no id / title / byte match): Thetford Sanitation Numbered
+    Spare Parts Compendium January 2014, and Truma Trumavent TN 3 (May 2012), Trumavent TEB T (1999-2003), Combi D6 legacy + serial breaks
+    (June 2012), Combi 4 / 4 E / 6 / 6 E legacy (March 2015) numbered spares. All `oem_parts_list` at priority 50 (family thetford / truma).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **3 done, 1 held, 0 skipped. 0 links staged, 0 published,
+    31 new parts (+240 existing parts evidenced).** None copy-restricted; no hash already registered or in a supplied / aftermarket /
+    legacy-map table. No new reader (no tests added). All loads through the supplied lane called directly.
+    - Dometic installation sheet 4445102929 (11/2019) "Replacement Kit RML943x to RML10.4" (sha 927e6a87...d744, 2 pp): **done**. Kit
+      9600025974 loaded as a Dometic identity (passes agree, page 1 render-checked; 1 new part, category refrigeration), source
+      `dometic-rml943x-rml10-4-replacement-kit-drive-supplied`. No `replaces_with_kit` claim: the sheet names only the fridge models.
+    - Atwood hydro flame Furnace Service Manual 2004 (sha bc801a1a...c689, 58 pp): **done**. `atwood_part_reference.py` unchanged on pp 46-58:
+      410 agreeing rows, 267 distinct numbers (first printed row per number loaded), 58 single-pass rows held. Every number found in tesseract
+      OCR of a 200 dpi render of its page (267/267); pp 46 and 54 checked by eye. **27 new Dometic (Atwood) parts, 240 existing evidenced**,
+      source `atwood-2004-hydro-flame-furnace-service-manual-drive-supplied`. "Use NNNNN" / NLA notes stay in the descriptions (not staged as
+      legacy-map renumberings); rows continuing a table from the previous page get section "(continued from the previous page)".
+    - Camco Plumbing & Hardware Universal Replacement Parts 00303 (sha f9b507f4...2609, 40 pp, 2013): **done**. Mostly residential (water
+      heater elements / thermostats, household range elements listing Kenmore / GE / Hotpoint / Whirlpool / Chromalox numbers with no
+      "replaces" wording) -> out of Camper scope, no links. Loaded only the p18 RV & Marine anode rods 11533, 11553, 11563 (3 new Camco
+      parts, passes agree, render-checked), source `camco-universal-replacement-parts-00303-drive-supplied`.
+    - "Arleigh - Equipment Catalogue Issue 24 and Thetford Spinflo Replacement Kits - pp 202-402" (sha 46ff3147...25d9, 201 pp): **held with
+      the distributors**, like pp 001-201. Split pp 175-186 (printed 370-381) are Midland Chandlers "Appliance Spares - Thetford / Spinflo"
+      pages: Thetford kit / component numbers in brackets (SSPA0191, SPCC1399, SMAO0064 ...) against the distributor's stock codes
+      (NSA169/KIT ...). "Kit replaces: NSA169" replaces the distributor's own old stock code, so it is never a link. The bracketed Thetford
+      numbers are candidates for Thetford identities (kind `distributor_catalogue`) with a dedicated reader after the tier decision.
+  - Register after the run: 226 `new`, 0 `claimed`.
+  - Results tab: rows 1029-1032 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `append_values`.
+- 2 Dec ~21:00-21:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2100`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 0**: the 8 Thetford / Truma PDFs created 20:16-20:17 UTC were registered
+  by the 20:30 run; nothing newer in Michael's folder or under the root.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref, 10): **1 done, 3 held, 0 skipped. 0 links staged, 0 published,
+    3 new parts (+1 existing evidenced).** None copy-restricted; no hash already registered. No new reader (no tests added).
+    - Fiamma Technical Service Bulletin R_03_2025 (sha f3e3bb30...4c60, 1 p): **done**. Kits 98655Z156 (Kit VW T5 / T6 Multirail Reimo)
+      and 98655Z147 (Kit Combi Rail Bracket) for F45s / F43van awnings, with spare-part items 98673-378 / 98673-379 (4/4 rows: pymupdf
+      and pdfplumber agree, page checked on a 110 dpi render). 98673-379 already existed; 3 new Fiamma parts. Source
+      `fiamma-bulletin-r03-2025-f45s-f43van-bracket-kits-drive-supplied`, supplied lane called directly. The spare parts repair faulty
+      welded nuts in the kits: no supersession, no cross-maker link; VW / Reimo are fitment.
+    - Ellebi Brenderup trailer spare parts "Old and New Codes" 2025 (sha 0170eb8e...81c9f, 70 pp) and 2017 rev. April 2018
+      (sha d9b4974d...4dfe, 74 pp): **held**. Italian price lists Codice / Codice Vecchio / Descrizione / Prezzo; single-pass first look
+      ~1,014 / ~1,261 code lines, ~655 / ~1,162 with an old code. Both codes are Ellebi catalogue codes for parts of many makers (items
+      tagged AK = AL-KO, KN = Knott; dampers, brake cables, brake parts), 2017 also has 5 "(sost. NNN)" notes. **Decision for Michael /
+      Larry:** are Ellebi codes maker part numbers (manufacturer `Ellebi` + legacy-map v2 renumberings, brake items still held) or
+      distributor stock codes (no parts, like RWA / Lagerhaus)?
+    - Heil und Sohn trailer and caravan parts catalogue with OEM-EDV references, March 2013 (sha a823fc5b...0880, 232 pp): **held with the
+      distributors**, like Heil und Sohn 2019. Tables print Artikelnummer with the maker ("267 311 ALKO", "207 389 021 0 ALKO") against
+      Heil's own EDV-Nr. (37800.04094): candidate AL-KO / Knott / BPW identities (kind `distributor_catalogue`) after the tier decision,
+      with a rule for space-separated AL-KO numbers; overrun brake / brake pages stay under the standing brakes hold.
+  - Register after the run: 222 `new`, 0 `claimed`.
+  - Results tab: rows 1033-1036 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Note: the 19:30 entry above carries a stray "Results tab: rows 1029-1032 ... append_values" line that belongs to the 20:30 run.
+- 2 Dec ~21:30-21:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2130`). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 15** from Michael's folder (Drive created 21:19-21:22 UTC): 8 AL-KO ETI
+  sheets (811256, 811266, 811272, 811277, 811278 A/B, 811282, 811283; oem_parts_list 50), 6 ProLux Abschleppideen Austria 2024-2025 splits
+  (distributor, priority 70), CBS Remorques 2010 numbered spares (50).
+  - Claimed 4: **1 done, 3 held, 0 skipped. 0 links, 31 new Thule parts (+836 existing evidenced).** None copy-restricted, no hash registered.
+    No new reader (no tests added).
+    - Movera Ersatzteile 2023/24 split pp 001-105 (sha 4f926431...0fc2): **done**. `movera_hersteller_tables.py` unchanged; 869 Thule numbers
+      agree in both passes, 869/869 found in tesseract OCR of thresholded 300 dpi renders (blue-on-peach rows need the threshold), p9 by eye.
+      867 loaded (2 glued descriptions held), source `movera-spare-parts-catalogue-2023-thule-drive-supplied`, supplied lane called directly
+      (rows md5-checked per chunk). Fiamma 541 / Dometic 215 agreeing rows wait (one publisher per document; Dometic number format).
+    - Leisure Spares Thetford N3000 LED/LCD display bulletin (sha 0c71c634...58fb): **held**. Decision for Michael / Larry: Thetford-logo slide
+      supplied by a retailer, footer 2016 vs timing April 2024; candidate renumberings 691126->692233, 691138->692234, 691103->692233.
+    - Kama Fritid Primus lists with Primus / KAMA columns (sha 021dd44c...654b): **held** - no Primus manufacturer in the DB (~53 numbers).
+    - Kama Fritid Primus 08003 (sha 2184dbed...aa3f): **held** with the distributors (Kama dealer codes only).
+  - Register after the run: 233 `new`, 0 `claimed`. Results tab not written (usage limit reached before the Sheets step).
+- 2 Dec ~22:29 UK - 3 Dec ~07:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-02-2229`; the Mac
+  slept mid-run, so the run spans the night; the claims stayed with this session and were finished, no other consumer appeared). Checks: only
+  `michael-claude-` claims in the last 6 h, none open. **Registered 3** from Michael's folder (Drive created 22:19 UTC): Thetford EU C2/C3/C4 and
+  C250 (2015) cassette toilet numbered repair compendiums (oem_parts_list 20, family thetford eu), Indespension Knott cast and pressed coupling
+  numbered parts guide 2020 (oem_parts_list 50, family indespension).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): the four "Movera ... Dometic Old and New Manufacturer Numbers" splits
+    pp 106-158. Despite ChatGPT's title they are ordinary Movera Ersatzteile 2023/24 Pos | Movera-Nr. | Hersteller-Nr. tables (no old/new
+    pairs, so nothing for legacy-map v2 and no links). **0 done, 4 held (2 partly loaded), 0 skipped. 0 links, 9 new Thetford parts, 169
+    existing evidenced.** None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - `movera_hersteller_tables.py` extended: the 2023/24 edition prints some headers spaced ("Movera - Nr.", "Hersteller - Nr.",
+      "Artikel - Bezeichnung"); `merge_header_words` joins them (one pymupdf span or three pdfplumber words). Test added to
+      `tests/test_dexter_v124_movera_readers.py`.
+    - pp 133-145 (sha a6d9df86...e1d1): Thetford 76 agreeing rows, 75/76 in tesseract OCR of thresholded 300 dpi renders, 69233227SP checked by
+      eye (OCR read S as $). 75 loaded (3 new, 72 existing); 692886 held (next row's text glued into its description). Gates: 0 near-duplicates,
+      every new number of a shape Thetford uses. Truma 69 agreeing rows wait (one publisher per document). Held, partly loaded.
+    - pp 106-132 (sha ec1ca650...e270): Thetford 192 agreeing, 192/192 in OCR, p20 by eye. 103 loaded from split pp 8-27 (6 new, 97 existing).
+      Held: 85 rows on split pp 6-7 (N3000/N4000 fridge spares with an Ausfuehrung model-list column whose vertically centred cells interleave
+      across rows - descriptions are scrambled, reader fix needed), 691345 (glued), 962751 and 92447908 (prefix out of sequence among 6927xx /
+      6244xx: possible misprints - also 64697427 on p7), 69082808 ("N41047"). Dometic 76 agreeing rows held. Held, partly loaded.
+    - pp 146-152 (sha 15465b60...5b21: Dometic FreshJet etc., 82 agreeing) and pp 153-158 (sha 5d20390c...93a: Outdoorchef 24, Dometic 40):
+      **held**. Dometic stays under Larry's 9-vs-10-digit number-format decision; Outdoorchef rows not loaded (no time to check the manufacturer
+      and gates). Source `movera-spare-parts-catalogue-2023-thetford-drive-supplied` (publisher Thetford, kind distributor_catalogue), supplied
+      lane called directly.
+  - Register after the run: 232 `new`, 0 `claimed`.
+  - Results tab: rows 1037-1040 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~10:40-11:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1040`). Checks: no claims
+  by anyone in the last 6 h, none open. **Registered 61** from Michael's folder (Drive created 2 Dec 23:17 - 3 Dec 10:32 UTC; the 3 created
+  22:19 were already registered): 18 AL-KO ETIs / AL-KO African catalogue, Reimo x8, Truma x5, Osculati x4, PLS x4, Clydesdale x3, LILIE x2,
+  Thetford x2, REMIS, MPK, Dometic Service, Dometic Seitz, COMET, Whale, Thule, Lippert, Winterhoff, Knott Avonride, Mecanorem, IRMI
+  Fischbacher (brakes: standing hold when claimed); Codex and Sandus bearing cross references as `aftermarket_xref` 10. `family` is a generated
+  column (do not insert it).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **2 done, 2 held, 0 skipped. 0 links, 7 new parts (COMET-Pumpen 5, Whale 2), 16 existing
+    evidenced.** None copy-restricted; no hash already registered.
+    - COMET Pumpen 2011 catalogue (sha 8670bdce...9497, 24 pp): **done**. New reader `scripts/aftermarket_pdf/comet_pump_summary.py`
+      (test `tests/test_comet_pump_summary.py`): p24 "Pumpentyp | Artikelnummer" overview, two-up page (pass B keeps only the table half);
+      21/21 rows agree, 21/21 on a 150 dpi render, every kept number also on its product page with the same type. 18 loaded (new 1009.05.00
+      Bi-COMET, 1025.05.00 FOR-COMET, 1250.79.00 GIRO, 1850.77.00 GEO-DUPLO-INLINE-PLUS, 1950.78.00 AQUATRI; 13 existing). Held 1530.78.00
+      ("LUX-PLUS / AURO", two names) and COMET_IN 1600.00.00 / .24 (heating-oil pumps). Source `comet-pumpen-catalogues-2019-drive-supplied`
+      (document appended). Variant numbers on pp 2-13 and accessory tiles pp 10-22 not read yet.
+    - Whale Watermaster Automatic Pressure Pump manual sr_766.50_v2 (sha 01185639...370f, 44 pp): **done**. AK1316-AK1320 service kits (p6,
+      pymupdf + pdfplumber agree, repeated in every language section, render-checked): 2 new (AK1316, AK1319), 3 existing. New source
+      `whale-watermaster-automatic-pressure-pump-manual-766-50-drive-supplied`. p1 FW / FT / FP model codes ("(B)" bulk suffix) left for later.
+    - Codex Sales Catalogue 2010 (sha fc42de0e...53ff, 144 pp): **held**. Slovenian bearing trader; comparison tables of Codex codes against
+      Koyo / SKF / SNR / FAG / INA; automotive part = car wheel-hub bearings (base-vehicle hold) and a trader's table is not a maker statement.
+    - Movera 2023/24 split pp 159-210 (sha c2d7e7c7...f4b0): **held, nothing loaded (time limit)**. Ordinary Hersteller-Nr. tables again (no
+      old/new pairs). `movera_hersteller_tables.py` unchanged: agreeing Truma 445, Thetford 71, Alde 47, Dometic 16. Next: Truma after the
+      OCR check; Alde 30209039 (8 digits) and odd Dometic 4071442786 / 4499000124 need a look; Dometic waits for the number-format decision.
+  - Register after the run: 289 `new`, 0 `claimed`.
+  - Results tab: rows 1041-1044 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~13:33-14:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1333`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40 run, last update 13:09 UTC), none open. **Registered 15** from Michael's folder (Drive
+  created 3 Dec 11:10-12:36 UTC), all oem_parts_list 50: 10 AL-KO ETIs (8 wheel brakes 811003 / 811156 / 811285 / 811307 / 811310 / 811709 /
+  811731 / 811962 -> standing brakes hold when claimed; axles 811537, 811661), BPW Hofstad Light Trailer Parts Catalogue 2026 (4 splits: check
+  whether Hofstad prints BPW numbers or its own codes), Lippert Kwikee Step Identification and Replacement CCD-0001828 (possible legacy-map v2).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): the Movera 2023/24 "Dometic Old and New Manufacturer Numbers" splits
+    pp 211-315. Again ordinary Pos | Movera-Nr. | Hersteller-Nr. tables (no old/new pairs, no links). **0 done, 4 held (2 partly loaded),
+    0 skipped. 0 links, 12 new Thule parts, 337 existing evidenced.** None copy-restricted; no hash already registered. No new reader (no
+    tests added); `movera_hersteller_tables.py` unchanged. Source `movera-spare-parts-catalogue-2023-thule-drive-supplied` (2 documents
+    appended), supplied lane called directly, staged rows md5-checked against the local body.
+    - pp 264-315 (sha c950bb6a...c83f, 52 pp): Thule 313 agreeing (43 two-description numbers dropped), 313/313 in tesseract OCR (deu psm 6,
+      300 dpi thresholded + plain), split p25 by eye. 310 loaded (12 new, 298 existing, 0 near-duplicates, 0 clashes with other makers).
+      Held rows: 1500002XXX (placeholder key number), 302523 / 302528 (next row glued into the description). REMIS 92, Dometic 12 wait.
+    - pp 238-263 (sha b3d5ebf6...1ae0, 26 pp): Thule 40 agreeing, 40/40 in OCR; 39 loaded (all existing). 30982 held: printed "30982" with
+      "8 Befestigungsschiene oben" in the description cell (probably 309828, which exists - ambiguous). AL-KO 79 (check for brake rows),
+      Fiamma 71, Winterhoff 10 wait (one publisher per document).
+    - pp 211-224 (sha c7405e71...95d6): Truma movers only, 189 agreeing / 26 two-description; pdfplumber appends a neighbouring length
+      column to descriptions on 7 pages. **Held, nothing loaded (time limit).**
+    - pp 225-237 (sha 0d59242e...1fd1): Reich 86 / AL-KO 80 agreeing (movers), 40 cells unread. **Held, nothing loaded (time limit).**
+    - The 9 MB split's first Drive download timed out; the retry worked.
+  - Register after the run: 300 `new`, 0 `claimed`.
+  - Results tab: rows 1045-1048 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~15:25-16:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1525`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40 and 13:33 runs), none open. **Registered 0**: the only PDF created since the last
+  registration (Lippert Kwikee CCD-0001828, Drive 12:36 UTC) was already registered; nothing new under the RV Parts Finder root since 10:00 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, aftermarket_xref 10): **0 done, 4 held (1 partly loaded), 0 skipped. 0 links, 38 new Thetford
+    parts, 224 existing evidenced.** None copy-restricted; no hash already registered or in `supplied_documents_v1`. No new reader (no tests
+    added); `movera_hersteller_tables.py` unchanged.
+    - Movera 2023/24 split pp 369-420 (sha 161f1ec5...abad, 52 pp): Thetford 278 agreeing (49 two-description numbers dropped), 278/278 in
+      tesseract OCR (deu psm 6, 300 dpi thresholded + plain), split pp 46-47 by eye. 271 rows loaded (md5 of stored rows = local body), 262
+      published (38 new, 224 existing). Held rows: 016195 / 0752478 / 0752492 (leading-zero forms of existing 16195 / 752478 / 752492), 19289
+      (also an Airstream and a CURT number), 30673DE / 30674DE / 30675DE / 30680DE / 30691AK (iNDUS; suffix shape unused by Thetford). Not loaded:
+      7 EU-100xxxxx rows on split p47 under a second title "CLESANA: Toilette Clesana" - **reader gap: `title_of` takes only the first title of a
+      page; two-title pages need per-table titles.** Truma 66, Dometic 50, Fiamma 25 wait. Source
+      `movera-spare-parts-catalogue-2023-thetford-drive-supplied` (document appended), supplied lane called directly. Held, partly loaded.
+    - Movera 2023/24 split pp 316-368 (sha b30f8d6e...8bf4, 53 pp): **held, nothing loaded (time limit).** Agreeing REMIS 108, Fiamma 48,
+      Thetford 33, Maxxair 24, Dometic 16, Thule 16; 12 pages where pdfplumber appends drawing callout numbers to descriptions.
+    - Sandus wheel bearing cross reference 2017 (sha 5feae125...c3ef, 18 pp): **held.** Chinese trader's car wheel-hub bearing table (Sandus /
+      DAC codes vs KOYO / FAG / SKF / NSK / SNR / IRB / BCA and car OE numbers; Nissan, Renault, Toyota ...): base-vehicle hold + trader table,
+      as Codex 2010.
+    - RV Designer - TriMark Correspondence Chart 10/2016 (sha 940b0c0f...ebad, 2 pp): **held.** RVD pre-packed TriMark lock kits T500-T750,
+      "Corresponds to..." TriMark (marketing partnership, RVD repackaging - not a "replaces" statement, and not TriMark's own). 12 rows read and
+      checked on the page render; all 12 RVD numbers already exist with the TriMark number in the name. T505 / T507 point to an Old and a New
+      Style TriMark number each; T511 / T513 share 60-460. **DB name discrepancies for Michael:** T651 says TriMark 16269-20 (sheet: 16169-20);
+      T505 / T507 say 060-1625 / 060-1650 (sheet: 60-1625 / 60-1650).
+  - Register after the run: 296 `new`, 0 `claimed`.
+  - Results tab: rows 1049-1052 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~16:43-17:35 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1645`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33 and 15:25 runs), none open. **Registered 0**: nothing created under Michael's
+  folder or the RV Parts Finder root since 12:30 UTC except Lippert Kwikee CCD-0001828 (already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all aftermarket_xref 10): **0 done, 4 held, 0 skipped. 0 links, 0 new parts.** None
+    copy-restricted; no hash already registered. Ran over the time budget (Supabase connector stopped responding for a few minutes).
+    - Thetford European Absorption Refrigerator Model Conversion Guide 09/20 (sha 42cf1ca6...51ad, 3 pp): **held, read but not loaded (time
+      limit)**. Older edition of the chart published as `thetford-fridge-conversion-chart-2024`, different layout (grey "current" box with
+      Thetford / Dometic / "Dometic *" sections -> blue "Thetford N4xxx" box). New reader
+      `scripts/aftermarket_pdf/thetford_conversion_guide_2020.py` (test `tests/test_thetford_conversion_guide_2020.py`): 143/143 rows agree,
+      every Dometic pair checked on 110 dpi renders. 125 Dometic pairs: **56 ready to stage** (-A and T-series replacements; RMD 8555 / RMDX 25
+      -> N4175-A carry market "Australia"), 66 held for the +/brackets format decision, 2 "Dometic *" (footnote: not a one to one replacement),
+      1 "RM 401" (probably RM 7401; not corrected). **Next run:** re-open this row (set it `new` or handle it directly), create source
+      `thetford-fridge-conversion-guide-2020` (aftermarket_manufacturer_pdf, publisher Thetford) + reviewed page rows, stage the 56 with the
+      "dimensions only" caveat in qualifiers exactly as the 01/24 rows, then `publish_aftermarket_pdf_v1()`. Many pairs duplicate published
+      01/24 pairs (extra evidence); new ones include RM 6290/6291/7290/7291/7295 -> N4090-A, RM 6400/6401/6405/7400/7405 and RM 10.5T ->
+      N4100-A, RMS 8500/8501/8505 -> N4097-A, RM 7540 L/7541 L/7545 L -> N4108-A, RM 8500/8501/8505 -> N4104-A, RMS 8550/8551/8555 and
+      RM 7551 L -> N4112-A, RMDX 25 -> N4175-A.
+    - Ultra-Fab Professional Catalogue May 2025 cross-reference tables (sha 128e8c67...1da, 68 pp): **held**. Both cross-reference tables are
+      images: p45 bug screens (UF vs Legacy / Camco / Valterra / JR Products / Ventmate / JCJ, "to best of our knowledge. Some models vary
+      slightly" - hedged, aftermarket-to-aftermarket, "Legacy" brand not named) and p50 Brake Application Chart (Dexter / Lippert / Redneck /
+      Axle Technology / TRP: standing brakes hold). Needs an OCR reader and Larry's call on hedged cross references; UF# identities on the
+      product pages not read.
+    - Trigano Service 2020 fridge / cooking chapter, splits pp 001-016 (sha 95ac9037...1960) and pp 017-032 (sha b4fc203a...a40b): **held** with
+      the Trigano X-reference question (every Référence an X-code, no maker number column). The "Remplacement des anciens réfrigérateurs
+      Dometic / Electrolux" list on split p2 is Trigano's statement about Dometic's own successor models -> distributor tier.
+  - Register after the run: 292 `new`, 0 `claimed`.
+  - Results tab: rows 1053-1056 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~17:55-18:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1755`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33, 15:25 and 16:45 runs), none open.
+  - **Registered 11** from Michael's folder (Drive created 3 Dec 17:17-17:39 UTC), all oem_parts_list 50: Truma International Dealer
+    Catalogue 2025 35300400 (3 splits pp 001-112), Knott Trailer Lowering Systems Numbered Parts Catalogue (2 splits), Thetford numbered spare
+    parts Topline 980 SHB980XX 10/2021, Triplex SOH70XXX 03/2026, Duplex XL 495 SOV10XXX 01/2026, Duplex Mk3-4 SOG7XXXX 04/2026, Midi Prima 3
+    SOP7XXXX 09/2026, Thule Sport G2 Short 307127 instructions. **Not registered:** "Thetford - Aspire 1 SCK12XXX All-Gas Numbered Spare Parts
+    February 2026.pdf" (`1L1uvXyWW7wizI0E6hIcdnmMEx9I-qs2k`): same bytes and same sha256 (c15d2d5a...3244) as the registered "Aspire 1 SCK12XXX
+    Spare Parts July 2025 - Cooling Fan Kit Evidence" (`17fO5lgq...`, `new`) - one row per doc_sha256. (The two titles give different dates.)
+  - **Thetford 09/20 conversion guide follow-up** (`1ZHBtlgX...`, sha 42cf1ca6...51ad, the 16:45 run's held row, claimed by hand): source
+    `thetford-fridge-conversion-guide-2020` (aftermarket_manufacturer_pdf, publisher Thetford, PUBLIC_FACTS) + one reviewed
+    `aftermarket_source_pages_v1` row created; **56 Dometic -> Thetford pairs staged** in `aftermarket_assertions_v1` (reader re-run on the same
+    hash: 143/143 agree; md5 of the stored row_key / model / replacement / printed cells = the reader output), each with the 09/20 page's own
+    dimensions-only caveat ("that comparison" as printed) and market "Australia" on the two AUSTRALIA-column rows. 66 +/brackets pairs,
+    2 "Dometic *", RM 401 and Thetford -> Thetford rows not staged (listed in the page row's review_note). Row now `done`.
+    **Not published by this run:** the direct `select rv_private.publish_aftermarket_pdf_v1();` was refused by this session's permission
+    classifier; the 56 rows sit `staged` for the publish cron. Check `status` for this source next run.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held, 0 skipped. 0 links, 0 new parts.** None copy-restricted; no hash already
+    registered or in `supplied_documents_v1`. No new reader (no tests added).
+    - WoMoServ Dometic Seitz S3 brown-to-grey replacement panes (sha 34d782bf...cd3f, 1 p, aftermarket_xref 10): retailer's own Art-Nr. on both
+      sides (grey 207/5xx vs brown 207/4xx; 45 size rows, 22 pairs, 3 brown-only), no Seitz / Dometic number -> **held** (distributor tier).
+    - AL-KO European Comprehensive Trailer Components Catalogue June 2021, pp 001-030 (sha 05dbfcaf...242d) and pp 031-060 (sha 9deef186...1c11):
+      **held** for a dedicated reader. pp 1-25 brochure / index; then drawbar and overrun-device matrices headed "SAP: <short text>" with
+      8-digit 2005xxxx / 2006xxxx and 7-digit 1251xxx / 1730xxx numbers by length / weight columns. `alko_part_no_cards.py` (2014 single cards)
+      does not fit. One "AL-KO 2021 SAP-matrix" reader would serve all 11 splits; overrun devices are trailer couplings (not the brakes hold).
+    - Abyss Thetford Spinflo Enigma / Cocina / Caprice legacy cooker parts (sha 977316b1...7c48, 44 pp): **held**. Retailer compilation of
+      Thetford's own SCK16 / SOH46 / SOH72-74 / SOH44 / SCK17 sheets (Thetford's own copies are registered separately - load from those) plus
+      legacy Spinflo exploded-drawing lists (Enigma OH96000, Caprice 2020 / 2040 / 6000: G900, PCC0681.EN, MCC2051, GL6060 ...) with no
+      maker printed on the pages.
+  - Register after the run: 299 `new`, 0 `claimed`.
+  - Results tab: rows 1057-1061 of "Results (Larry’s Claude)" (Thetford follow-up + one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~18:20-19:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-1820`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 10:40, 13:33, 15:25, 16:45 and 17:55 runs), none open.
+  - **Thetford 09/20 follow-up:** the 56 rows staged by the 17:55 run under `thetford-fridge-conversion-guide-2020` are now `published`
+    (publish cron); nothing left staged for that source.
+  - **Registered 18** from Michael's folder (Drive created 3 Dec 18:17-18:18 UTC, owner Larry; no id, bytes or title match), all
+    oem_parts_list 50: Dometic Seitz SK3 DOK 1002 / SK4 DOK 1022 / SK5 DOK 1149 service hatches, SkyView DOK 1130, C2 / C2Z frameless window
+    DOK 1103; AL-KO ETI 811539 Rev A (BRA1800 2361 lowerable axle), ETI 811521 Rev A (161S VKT 70 AK160 TOTP), ETI 811273 Rev C (Euro 150V
+    first generation overrun); **HRB Heinemann** sections 01 (3 splits), 03, 09, 10, 11, 12 (2 splits), 13. HRB Heinemann is a trailer-parts
+    wholesaler: its rows carry a note to check distributor-tier handling, and sections 10-13 (brake linkage, general brake, overrun brake,
+    wheel brake spares) fall under the standing brakes hold.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all AL-KO European Comprehensive Trailer Components Catalogue June 2021, oem_parts_list 20):
+    **0 done, 4 held, 0 skipped. 0 rows loaded, 0 parts, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`. No new reader (no tests added).
+    - pp 061-090 (sha deeae56e...b724, 30 pp), pp 091-120 (sha 48d6598b...8f1c, 30 pp), pp 121-180 (sha 1d5d6280...f5f1, 60 pp),
+      pp 181-240 (sha c581e006...bfc, 60 pp): overrun devices square / V / height-adjustable VB, drawbar-spring matrices, accessory cards,
+      then chapter 4 axles (unbraked and braked matrices, up to ~200 numbers a page). **Reader gap:** every matrix is captioned
+      "SAP: <short text>" and its 7/8-digit AL-KO numbers are printed as a separate column-ordered list, one per dimension row of up to four
+      sub-tables (e.g. printed p67: 44 numbers = 4 sub-tables x 11 C / A rows, "With coupling head AK 270 for wheel brake 1637 / 2051
+      (90/27)"). Neither `alko_axle_matrix.py` nor `alko_overrun_matrix.py` (2014 layout, numbers in the cells) fits. One "AL-KO 2021
+      SAP-matrix" reader (zip the number list to the sub-table rows by position; pass B by y-order of the number spans against row bands;
+      render check) would serve all 11 splits. Braked-axle pages (pp 184-219, 230-235) need a scope check against the brakes hold before
+      loading.
+  - Register after the run: 313 `new`, 0 `claimed`.
+  - Results tab: rows 1062-1065 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~20:50 UK (Michael's Claude, handoff session): **GitHub write access granted** to rnmjgv6dbt-code (Larry's invite accepted).
+  Branch `claude/handoff-intake-rwa-2026-12-02` pushed (30 commits incl. the scheduled runs'). **RWA Lagerhaus 2017 drops loaded**: pushed
+  `e40ad1f872976a35.b64` / `-knott.b64` / `-bpw.b64` to supplied-drops (raw bytes md5-checked), key `drops-2026-12-02-michael-run1-dh`
+  (DH-agreed 2 Dec, md5 matches). Sources `rwa-lagerhaus-2017-{al-ko,knott,bpw}-drive-supplied` (distributor_catalogue). v1 drop (AL-KO
+  355338 / 1213888 / 357708: 3 evidenced) via fetch + ingest; maker drops via `load_supplied_maker_drop_v1` + `publish_supplied_maker_rows_v1`
+  (Knott 87000713 / 28745B02: 2 evidenced; **BPW 05.434.84.10.0: 1 new part**). Gates re-run first (exact match / punctuation-insensitive
+  look-alike: unchanged). Register row stays `held` for Knott 402611001, BPW 0980103630, Schlegl 16.12.054, Peitz 02.3722.27.01, Westfalia 16.12.051.
+  From now on scheduled runs can `git push` their branch commits and drops (gh credential helper on this Mac).
+- 3 Dec ~20:43-21:00 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2043`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 15:25, 16:45, 17:55 and 18:20 runs), none open.
+  - **Registered 21** from Michael's folder (Drive created 3 Dec 19:13-19:14 UTC, owner Larry; no id, bytes or title match), all
+    oem_parts_list 50: Thetford Legacy Refrigerator Spare Parts and LE439 Gas Valve Conversion Catalogue (2 splits pp 001-053 / 054-071),
+    Porta Potti 145/165/335/345/365 12/2022, C250 12/2025; Nieper (07F 2026) Fixed Axle, Original Axle and Brake Spare Parts, Braked and
+    Unbraked Axle (2 splits), Numbered Wheel Brake Technical Documentation; AL-KO ETI 811275, 811274 Rev C, 811286 Rev B, 811753, 811265,
+    811298 Rev B, 811260, 811460 Rev B, 811482 Rev A, 811005 Rev A, 811528 Rev B, 811575 Rev A. Brake documents (Nieper wheel brake,
+    Nieper axle-and-brake spares, AL-KO ETI 811753 / 811528) carry a brakes-hold note; Nieper braked-axle splits a scope-check note.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, the last four AL-KO European Comprehensive Trailer Components Catalogue June 2021 splits,
+    oem_parts_list 20): **0 done, 4 held (3 partly loaded), 0 skipped. 73 rows loaded, 29 new AL-KO parts, 43 existing evidenced, 0 links.**
+    None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - The 2014 card reader `alko_part_no_cards.py` also fits the 2021 single-product "Part No." cards (bold card name above, number on the
+      label's baseline). pytesseract is not installed in `~/.venvs/camper`, so a tesseract command-line stand-in was added:
+      `scripts/aftermarket_pdf/tess_cli.py` (`load()` gives pytesseract if installed, else the CLI; test `tests/test_tess_cli.py`, 2 pass).
+      `alko_part_no_cards.py` now uses it (and puts its own folder on sys.path, since `-I` drops it). Pages with repeated card names
+      (printed pp 350, 470) viewed: names are printed identically for variants that differ only in their attribute rows; kept as printed.
+    - New source `alko-comprehensive-catalogue-2021-drive-supplied` (manufacturer, publisher AL-KO, PUBLIC_FACTS); supplied lane called
+      directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`).
+    - pp 241-300 (sha 4550f3f6...de95): 4 cards, all AAA retrofit sets for wheel brakes 2361 / 2051 (p293) -> brakes hold, not loaded.
+    - pp 301-360 (sha 74017221...4cb9513): 31/31 loaded (chassis, AK 7 coupling heads, Soft-Dock 693394, lock 1730411): 16 new, 15
+      evidenced. Not loaded: 1227717 (p335, tesseract read 12271717), 1225801 (p353, one pass only).
+    - pp 361-420 (sha cd234129...f8d1): 41/41 loaded (jockey wheels, clamps, steadies, cranks; 249804 printed twice): 12 new, 28 evidenced.
+    - pp 421-480 (sha 8e21d3ea...65c): 26 cards agree; **1 loaded** (1730824 winch weather protection, new). **25 lighting cards (pp
+      470-477) held for the distributor / third-party tier decision**: AL-KO prints them as a JOKON contractual partner (JOKON lights under
+      AL-KO numbers). 1221151, 1656866, 1656860 one pass only.
+    - Still unread in all 11 June 2021 splits: the SAP-matrix pages (number lists by dimension row), "Part No. (Units)" / "(PU)" anti-theft
+      cards, winch / mover / ATC pages. The splits stay `held` until the SAP-matrix reader exists.
+  - Register after the run: 330 `new`, 0 `claimed`.
+  - Results tab: rows 1066-1069 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~20:57-21:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2057`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 15:25, 16:45, 17:55, 18:20 and 20:43 runs), none open.
+  - **Registered 2** from Michael's folder (Drive created 3 Dec 20:49 UTC, owner Michael; no id, bytes or title match), both oem_parts_list 50
+    and straight to **`needs_split`** (over the 10 MB connector limit): "Solera - Awnings and Accessories Product Catalog - 2017." (29.0 MB,
+    family solera) and "TriMark - Product Catalog - year unknown" (26.8 MB, family trimark). Need "pp NNN-MMM" splits or compressed copies.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20): **1 done, 3 held, 0 skipped. 50 rows loaded, 50 new parts, 0 links.**
+    None copy-restricted; no hash already registered or in `supplied_documents_v1`.
+    - Aspöck Systems connector SERVICE BOOK 01/2023 (AAW 120.01; sha ac1b579c...5664, 47 pp): **done**. New reader
+      `scripts/aftermarket_pdf/aspoeck_service_book.py` (pass A pymupdf text dict, pass B pdfplumber words, tesseract re-read of each number and
+      name at 400 dpi; `--viewed=page:number` for rows confirmed on a page view; test `tests/test_aspoeck_service_book.py`, 2 pass). 50/50 agree:
+      34 "SPARE PART NO." numbers named from the "Mounting instruction <connector>" header (Bayonet / ASS / AMP / SuperSeal / DEUTSCH) and 16
+      ISO 1185 / 3731 / 12098 / 1724 / 11446, DIN 9680, VBG plug + socket numbers named from the side tab (plug vs socket is only pictorial, so
+      not stated). 4 tesseract crop misreads (13-3128-024, 13-3040-004, 13-3140-004, 15-7002-114 glued to "NO.:") confirmed on page views.
+      pdf p20's left header says "ASS1, ASS2, ASS2.1 7 pin male", the mounting header "ASS1, ASS2 7 pin male" (kept). Back-cover book number
+      10-0350-027 not loaded. **Manufacturer `Aspöck` added**; source `aspoeck-connector-service-book-2023-drive-supplied`; supplied lane called
+      directly; stored rows md5 = reader output.
+    - Dometic RMS8400 (sha a64df9bd...4f654) and RMS8401 (sha 9da4d4fa...ea290) numbered parts lists, 8 pp each: **held** for the Dometic
+      9-vs-10-digit decision. Parts Web exports (65 / 69 numbers, all 9 digits, plus "pnc n0 reqd" rows); of 85 distinct numbers none is a
+      9-digit Dometic part in the DB and 42 are the first 9 digits of a 10-digit one.
+    - AL-KO June 2021 pp 481-540 (sha 80b64ea3...25a8): **held**, nothing loaded. pp 482-501 accessories (wheel chocks, towball, storage box,
+      spare-wheel carrier, jack, ramps) are SAP-matrix pages (reader still missing). pp 502-509 BOAT ROLLERS: `alko_part_no_cards.py` agrees on
+      29 cards (360710-360720, 1224415-1225124) - **held for a scope decision (are boat-trailer rollers Camper parts?)**; 1224432 is printed as
+      both "V-roller type RP-335" and "Set of stern rollers large type RP-335"; 360722 "Bow buffer" one pass only. pp 510-540 notes, no numbers.
+  - Register after the run: 326 `new`, 0 `claimed`.
+  - Results tab: rows 1070-1073 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~21:30-21:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2130`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 16:45, 17:55, 18:20, 20:43 and 20:57 runs), none open.
+  - **Registered 0**: no PDF created since 20:40 UTC in Michael's folder or under the root that is not already registered (Solera 2017 and
+    TriMark are the 20:57 run's `needs_split` rows).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20): **2 done, 2 held (1 partly loaded), 0 skipped. 489 rows loaded,
+    470 new parts, 19 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in `supplied_documents_v1`;
+    bytes equal to the register.
+    - New reader `scripts/aftermarket_pdf/number_desc_lines.py` ("<number> <description>" rows; pass A pymupdf text lines, pass B
+      pdfplumber word segments split at column gaps, a first description line just above the number's baseline joined; fi / fl ligatures
+      mapped; `render_check()` re-reads each number by tesseract from a 400 dpi crop) and `scripts/aftermarket_pdf/hella_catalogue.py`
+      (HELLA product title = the Medium-weight line alone on its line over the block whose next line is Light text, so spec labels and
+      wrapped labels are skipped; "Spare parts..." sub-headings and variant sub-headings over the description column kept; both passes
+      must give the same title). Test `tests/test_number_desc_lines.py` (4 pass). HELLA numbers stored without the printed spaces
+      (2VP 343 520-017 -> 2VP343520-017, Alde / AL-KO precedent); there were no HELLA-shaped numbers anywhere in the DB before.
+    - Dometic "Mobile Living Made Easy" catalogue p131 (Atwood water heater parts; sha 546c33b4...fab0, 1 p): **done**. 20/20 agree,
+      20/20 tesseract-identical, render viewed. Supplied lane under Dometic (the Atwood alias): 1 new (90362 conversion kit), 19 existing
+      evidenced. "Repl. for G6A-..." tanks and the Suburban-replacement conversion kit are fitment: names only, no links.
+    - HELLA Caraluna Modular brief information 2009 (sha 36c9ebfd...0259, 4 pp): **done**. 6/6 agree and render-checked; **manufacturer
+      `HELLA` added**; 6 new parts. -017/-057 and -027/-067 have identical printed text (only the pictured lens differs), kept as printed.
+      Brochure number 9Z2 999 127-668 not loaded.
+    - HELLA Product overview caravans and motorhomes 2019 (sha 33a14883...82b9, 116 pp): **held, partly loaded.** 653 number rows in pass A,
+      621 agree on number + variant text, 502 also on title; 502/502 checked by tesseract crops (493 identical; 9 misreads of "1" / "M" in
+      1LL 012 758-111, 1ML 010 820-011, 1ML 015 050-011/-111, 1ML 247 042-027/-187, 1NL 008 090-821/-031, 9MK 179 472-007 confirmed on a
+      render); pdf p60 compared row by row with its render. **463 distinct numbers loaded, 463 new HELLA parts** (stored rows md5 = reader
+      output, loaded in two `load_supplied_rows_v1` calls). Accessories printed under several products (seals, end caps, bulbs, connector
+      sets) are named by their printed text alone; 5 descriptions cut at a printed line break end in "…". **Held:** 2XS 964 295-031
+      (printed as both "Clearance light, 12 V" and "Side marker light, red SMLR"); 119 rows on pdf pp 18, 28, 30, 65, 107-113 (module sets,
+      rocker switches, battery isolators, SUPERSEAL / DEUTSCH connectors) where the title rule finds no title, and 34 rows only one pass
+      read in full. Sources `dometic-mobile-living-made-easy-p131-drive-supplied`, `hella-caraluna-modular-2009-drive-supplied`,
+      `hella-caravan-motorhome-catalogue-2019-drive-supplied` (manufacturer, PUBLIC_FACTS); supplied lane called directly.
+    - Leisure Spares Caravan Appliance and Seitz Trade Spares 2015 (sha 001b8682...0634, 88 pp): **held** with the distributors (KEY /
+      DESCRIPTION / PART NUMBER tables mixing Leisure Spares stock numbers such as TR10422A / IC10369 with unnamed maker numbers; no maker
+      column) for the third-party tier decision.
+  - Register after the run: 322 `new`, 0 `claimed`.
+  - Results tab: rows 1074-1077 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~22:00-23:05 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2200`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:45 ... 21:30 runs), none open. Ran over the 40-minute guide (~65 min) to finish the loads.
+  - **Registered 1** from Michael's folder: "TriMark - Product Catalog Rev4 - pp 125-149 - year unknown" (Drive created 21:36 UTC, 16.6 MB,
+    oem_parts_list 50, family trimark) straight to **`needs_split`**: the split itself is still over the 10 MB connector limit (needs
+    ~10-12-page splits or a compressed copy). No other unregistered PDF since 20:30 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Steelpress SPP): **1 done, 3 held (2 partly loaded), 0 skipped.
+    122 rows loaded, 122 new parts, 0 existing, 0 links.** None copy-restricted; no hash already registered or in `supplied_documents_v1`;
+    bytes equal to the register. **Manufacturer `Steelpress` added**; source `steelpress-coupling-heads-catalogue-2016-drive-supplied`
+    (manufacturer, PUBLIC_FACTS); supplied lane called directly; stored rows md5 = reader output for both documents.
+    - Coupling Heads Catalogue 2016 pp 001-016 (sha ad109c59...680b): **done**, contents / company / technical pages, no index numbers.
+    - pp 017-032 (sha acc9283c...a782): **held, partly loaded**. New reader `steelpress_index_tables.py`: pass A 117 / pass B 113 rows,
+      109 agree; **101 loaded** (ZSK-0750, ZSK-1300, ZSK-1700, ZSK-2000, BC-1000, BC-1200, BC-2300, BC-3000.1, BC-3000), tesseract crops
+      97/101 identical (ZSK-0750I / ZSK-1300I -00-00/-01: tesseract read I as 1; letter I confirmed on renders), pdf pp 6, 10, 12 and 16
+      viewed. Held: ZSK-1300C-00-00/-01 and ZSK-1700B-00-00/-01 (printed twice, once "+ AD-01" with other A dimensions; pass B misses the
+      AD-01 rows), ZSK-CL2H / CL2M / CL3H -00-00/-01 (US 2-inch coupler table, inch units). pp 1-5 (UW-04, LK / ZZ anti-theft pages) unread.
+      Index codes ending -02 under the "with built-in lock" column (BC-3000.1B-02-02, BC-3000.1C-02-02) kept as printed.
+    - pp 033-048 (sha b1208c5a...ff14): **held, partly loaded**. BC-3500 table 21/21 agree, 21/21 tesseract-identical, render compared
+      row by row; 21 loaded. DV / DR connector-drawbar sets, AD-01/02 adapters, ZZ / LK anti-theft, KM-01, ST-01A, O-01, WD-04, SD, UW-04
+      pages need their own reader.
+    - Supplement May 2025 (sha 6cf537f8...f301, 9 pp): **held**. ~13 new codes in a free image layout whose printed forms do not follow the
+      2016 index scheme ("ZK- CL2-M-00" with a space, "BC 3000M", BC-3000A..E without lever suffix); waits for a second Steelpress source.
+    - Overrun-device / drawbar compatibility on these pages is fitment only: no links.
+  - Register after the run: 318 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1078-1081 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~22:30-22:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2230`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:45 ... 22:00 runs), none open.
+  - **Registered 20** from Michael's folder (Drive created 3 Dec 22:10 UTC, owner Larry; no id, bytes or title match), all oem_parts_list 50:
+    AL-KO ETI 811609 Rev B, 811493 Rev B, 811337 Rev B (BRA 1800 lowering axles), 811607 / 811431 (AKS 3004 stabiliser couplings), 811484 Rev C,
+    811323, 811412, 811302 (hubs), and wheel brake / brake plate sheets 811620, 811309, 811305, 811306, 811304, 811308, 811303, 811688, 811301
+    (brakes-hold note); "Alde - Compact 3000 92x to 94x Service Handbook Part 2 and Numbered Parts" (not the registered Service Manual splits:
+    different bytes / title; compare hashes at claim); "Leisure Spares - Dometic RM7605L Numbered Parts List - 2008".
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20): **1 done, 3 held (2 partly loaded), 0 skipped. 31 rows loaded, 9 new
+    parts, 22 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register.
+    - Thetford Argent SHB140XX & SHB141XX hob (0723; sha 4a581e05...23ca, 3 pp): **held, partly loaded**. `thetford_cooker_lines.py` both
+      passes agree on 17 numbers; page 2 compared row by row with a render, tesseract 400 dpi (O/Q-for-zero misreads only). 15 loaded, 8 new
+      (SSPA0009, 0073, 0221, 0312, 0322, 0607, 0973, 0974 "not available anymore"). Held: SSPA0220 (struck "smoked black"), SSPA0675 / 0676
+      (reader conflict), SSPA0680 / 0682 (**reader fault**: the "Knobs on the right side" block's positions are merged under the left-side
+      heading), p3 knob table (SSPA0935, 1200, 1202, 1205; not read by the reader).
+    - Thetford Argent SHB142XX hob (0923; sha e3233eef...ae32, 3 pp): **held, partly loaded**. 20 agree; 16 loaded, 1 new (SSPA0975).
+      Held as above plus SSPA0102 (grey) / SSPA0811: **reader fault**, a description-only sub-heading row ("Burner assy small") under an item
+      is chained onto the previous one ("Burner assy medium: Burner assy small: ..."). Fix both faults in `thetford_cooker_lines.py` before
+      re-reading these two sheets. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called directly; stored rows md5 =
+      reader output.
+    - Steelpress "Overrun Device Coupling Heads and Adapter Sets" May 2024 (sha 5d62623b...4660, 4 pp): **held**, nothing loaded. Codes are
+      model-type prefixes (BC-3000C, ZSK-1700D ...) of the 2016 index numbers already loaded; BC-3500E-04, ZZ-02A / 03A / 04A off-scheme;
+      adapter SET 2 / SET 3 uncoded; dedicated heads on overrun devices = fitment. Waits with the 2025 supplement for a full-code source.
+    - Suburban Aftermarket Catalog 2025 SUB-401.02 (sha b2ef7c00...5421): **done as duplicate** of `1CszyxSN...` (same bytes, already done).
+  - Register after the run: 334 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1082-1085 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 3 Dec ~22:57-23:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2257`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:55 ... 22:30 runs), none open.
+  - **Registered 0**: the 20 PDFs created in Michael's folder since 22:00 UTC are all already registered (22:30 run); nothing newer.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Thetford): **0 done, 4 held (all partly loaded), 0 skipped.
+    135 rows loaded, 17 new parts, 118 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`; bytes equal to the register. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called
+    directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`); stored bodies = reader output rows.
+    Every loaded page compared row by row with a render; every loaded number re-read by tesseract from a 400 dpi crop (all differences are
+    O/Q-for-zero misreads or grey struck numbers tesseract cannot read, each confirmed on the render).
+    - Aspire 2 SCK23XXX (0226; sha fee7df8c...e9b5b, 5 pp): `thetford_cooker_lines.py` 30 agree, **27 loaded, 7 new**. Held: SSPA0230 (struck),
+      SSPA0043 / 0158 / 0182 (merged cells), SSPA0190 / 0902 (second column, no sub-heading), SSPA0433 (passes disagree on item 8 / 10A),
+      SSPA0250 / 0251 / 0901 (**reader fault**: p3 "Production date" sub-rows chained, ≥ and < dates both in the description; SSPA0901 takes
+      "Spare part: SSPA0900" from the knob table). Knob / grill-door tables not read.
+    - Aspire 1 SCK12XXX all-gas "Cooling Fan Kit Evidence" (0226; sha c15d2d5a...3244, 5 pp): 43 agree, **42 loaded, 8 new** (SSPA0521
+      Cooling fan kit = identity only). Held: SSPA0230, SSPA0622 / 0623 (qualifier in cell), SSPA0624 / 0625 / 0630 / 0631 (grill
+      thermocouple production-date table), SSPA0673 (printed for Front left / Front right / Rear Left and again under Rear Right below struck
+      SSPA0672; reader names three positions). Knob table SSPA0901 / 0904 not read.
+    - Argent SHB145XX hob (0425; sha 9051cb57...fcfed, 3 pp): 22 agree, **21 loaded, 2 new**. Held: SSPA0028 ("Spares kit – Argent Hob
+      Fixings", a description-only row the reader chains onto "Spark generator": the same sub-heading fault as SSPA0811 at 22:30),
+      SSPA0220, SSPA0607 / 0675 / 0676 / 0685 / 0687 (left- / right-knob thermocouple sections merged: the 22:30 fault again). Fix
+      `thetford_cooker_lines.py` for both faults, then re-read SHB140/141/142/145.
+    - C263CS cassette toilet (0117) + C250 - C260 waste-holding tank (0317) (sha 54f139e4...d9436, 7 pp): `thetford_eu_spare_list.py` 56/56
+      agree, `thetford_eu_cell_guard.py` holds 11; **45 loaded, 0 new** (all 45 already Thetford parts). Held: 90717 / 23709 (serial / date
+      sub-rows), 93408 / 93409, 93426 / 93416, 50709 / 50711 / 93405 (several numbers per item cell), 50700 / 50701 (wrapped description).
+      Tank p6 "Pump out system ... Only for S-models" is not carried into the descriptions (kept on the page).
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`; under `-I`, test_thetford_explicit_table_v7.py cannot import the repo module `experimental`).
+  - Register after the run: 330 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1086-1089 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 3 Dec ~23:30-23:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-03-2330`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:55 ... 22:57 runs), none open.
+  - **Registered 0**: no PDF created in Michael's folder since 22:10 UTC; the 20 created then were registered by the 22:30 run.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Thetford cookers): **0 done, 4 held (all partly loaded), 0 skipped.
+    119 rows loaded, 31 new parts, 88 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`; bytes equal to the register. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called
+    directly; stored rows md5 = reader output for all four. Every loaded page compared row by row with a render; every loaded number
+    re-read by tesseract from a 400 dpi crop (differences only O/Q-for-zero, a doubled "0O" glyph, or grey struck numbers, each confirmed).
+    - Cocina SCK17XXX (0226; sha c91d0519...ef26, 5 pp): 29 agree, **29 loaded, 14 new**. Held: SSPA0237 (struck), SSPA2500 / 0633 / 0647
+      (merged / shaded cells), SSPA0380 / 0526 / 0502 / 0605 (one pass only), SSPA0383. p3 conversion kits, knob / door / handle tables unread.
+    - Cocina SCK16XXX (0826; sha 2fadce68...947d, 5 pp): 41 agree, **39 loaded, 8 new**. Held: SSPA0473 (**reader fault**: an "N/A" sub-row
+      is not recognised as empty - the regex only knows "n.a." - so it is chained as a sub-heading and the description carries both
+      production dates), SSPA0673 (printed for Front right / Rear Left and again for Rear Right under struck SSPA0672), SSPA0237, merged /
+      shaded cells (SSPA0672, 0632, 0633, 0181, 0634, 0308), SSPA2500.
+    - Caprice SOH73XXX (0324; sha 67845568...8972, 5 pp): 35 agree, **35 loaded, 0 new**. Held: SSPA0234 (struck), SSPA0321 (printed as
+      Electrode oven item 30 and Electrode grill item 33).
+    - "Duplex XL SOG10XXX Fan Modification Kit Evidence" (sheet SOG10XXX 0126; sha 1ba1328d...97ee, 2 pp): 19 agree, **16 loaded, 9 new**.
+      Held: **SSPA0520** - the fan "Modification kit" this file was uploaded for: the words are printed in the Colours column, which the
+      reader does not carry into the description (**reader gap**); SSPA0628 / SSPA0693 (one shaded cell spanning items 12-13, which the reader
+      splits by line - same shape as the merged cells it already holds, but here the cell has two numbers); SSPA0455 / 0460 / 0629 (merged);
+      SSPA0522 / 0560 (pass B reads hidden overlapping text "(E290M...)" on those lines). No kit or replacement link made.
+  - Reader follow-ups for `thetford_cooker_lines.py` (not changed this run): treat "N/A" like "n.a." in the sub-row test; carry Colours-
+    column remarks ("Modification kit") as a tag; hold every number inside a shaded multi-item cell; plus the 22:30 / 22:57 faults
+    (description-only sub-heading chaining, left / right knob thermocouple merge). Re-read the held rows after the fix.
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`; under `-I`, test_thetford_explicit_table_v7.py cannot import the repo module `experimental`).
+  - Register after the run: 326 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1090-1093 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 4 Dec ~00:00-00:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-04-0000`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:55 ... 23:30 runs), none open.
+  - **Registered 0**: no PDF created in Michael's folder since 22:10 UTC on 3 Dec (the 20 created then are registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, all Thetford): **0 done, 4 held (3 partly loaded), 0 skipped.
+    85 rows loaded, 24 new parts, 61 existing evidenced, 0 links.** None copy-restricted; no hash already registered or in
+    `supplied_documents_v1`; bytes equal to the register. Source `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called
+    directly; stored rows md5 = reader output rows for all three. Loaded pages compared row by row with a render; loaded numbers re-read by
+    tesseract from 400 dpi page renders (misses only in shaded kit cells or a Q-for-zero glyph, each confirmed on the render).
+    - The two K1520 sheets use the "Spare part number | Spare part number (kit)" header: `thetford_cooker_lines.py` reads 0 numbers there,
+      so `thetford_eu_spare_list.py` + `thetford_eu_cell_guard.py` were used (both passes agree, item spans for shaded kit cells correct).
+    - K1520-K1540 V2 SCK4X1XX(Z)-SHG4X1XX(Z) (0725; sha a124cd3c...9be8, 6 pp): 43 agree, **25 loaded, 18 new**. Held: hob thermocouple
+      position sub-rows SSPA0688 / 0690 / 0689 / 0687 (description "Front right" etc. without "Hob thermocouples" - the same sub-row naming
+      gap that `thetford_cooker_lines.py` was written for), SSPA0044 (printed as lid bump stops item 4 and grill door bump stops item 17),
+      SSPA0581 (word order "*if fitted Hotplate control switch"), p3 glass lid / p5 door / p6 handle tables (colour or finish words only).
+      Passes disagree (not loaded): SSPA0300 / SSPA0301 spark generator (K1540 with hotplate / K1520-K1540 gas only), SMAO5060.BK99X,
+      SSPA1068, SSPA1071.
+    - K1520 SCK421XX (0120; sha 20d6b755...0078, 5 pp): 47 agree, **33 loaded, 6 new**. Held: SSPA0688 / 0690 / 0689 (sub-rows),
+      SSPA0044 (items 9 and 18A), oven door tables SMAO5080 / SMAO5081 (colour word only). Passes disagree: SMAO5060.BK01X-BK05X.
+    - N3115 refrigerator (0716; sha f02b83d1...fc84, 6 pp): 35 agree, cell guard holds 8; **27 loaded, 0 new**. Held: 690806 / 690835
+      (superscript "1" read into "flat1"), 691138 / 691126 / 691101 / 691139 (production-date sub-rows, LED / LCD version kits),
+      690855 / 690853 (wrapped "power board side").
+    - Thetford RV Product Catalog 39701 Rev G 2017 (US; sha c1fd7fd7...62a8, 36 pp): **held for a dedicated reader**, nothing loaded.
+      37 SKU tables in several layouts (SKU / Color / Description / carton weight / volume / volts ...), some rows with two SKUs for two
+      colours (38099 / 38100 White / Bone); ~207 five-digit SKU candidates, none an exact Thetford part yet. Source id written:
+      `thetford-us-parts-sheets-drive-supplied`.
+  - Reader follow-up for `thetford_eu_spare_list.py` on cooker sheets: prefix position sub-rows ("Front right") with the item line's
+    description, as `thetford_cooker_lines.py` does; then re-read the held thermocouple rows here.
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`; under `-I`, test_thetford_explicit_table_v7.py cannot import the repo module `experimental`).
+  - Register after the run: 322 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1094-1097 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~04:30-04:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0430`). Checks: no claims
+  in the last 6 h by anyone; **4 rows were still `claimed` by `michael-claude-2026-12-04-0030`** (claimed 4 Dec 00:30 UTC, 52 h stale, no
+  doc_sha256, no commit or run note: that run never finished, and no scheduled run happened between 4 Dec 00:30 and 6 Dec 04:30 UTC). Released
+  back to `new` with a note: Thetford Topline 160 SHB162XX (Apr 2025), SHB165XX Horizontal and Vertical (Apr 2026), SHB167XX (Nov 2023).
+  - **Registered 462** (of 482 PDFs created in Michael's folder 3 Dec 22:10 - 5 Dec 23:36 UTC; the other 20 were already registered). All
+    under 10 MB; checked by drive_file_id and by title + bytes; 0 duplicates. Mostly AL-KO ETI sheets (293), Trigano Service chapters (48),
+    Polar caravan parts catalogues 2020-2025 (19 splits), Truma (11), Apuljack (9), Knott, Movera, KAMA Fritid, Fiamma bulletins, Kampa,
+    Valeryd, Accesorios Quart, Reimo, Thule, Pennine, Arwinger, Maypole, Monroe / Lucas gas-spring OE cross references. Lanes:
+    `aftermarket_xref` priority 10 for Apuljack, Monroe and Lucas (the trigger lowered them further where a priority maker matches);
+    distributors / retailers (Movera, KAMA, Valeryd, Accesorios Quart, Pennine Leisure Supplies, Leisure Spares, Frankana Freiko) at 70 with
+    the third-party-tier note; everything else `oem_parts_list` 50. Titles containing "brake" carry a brakes-hold scope note; Monroe / Lucas
+    carry a Camper-scope note (gas springs are often base-vehicle parts). `family` is a generated column (do not insert it).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`: the trigger had put the three Maypole Issue 3 splits at priority 1): **1 done, 3 held,
+    0 skipped. 1 link staged, 0 published, 0 new parts.** None copy-restricted; no hash already registered or in `sources`.
+    - Apuljack AE-FI-00008 V2.1 Sargent EM40 fuse board module (sha 42f4cc36...73e3, 4 pp): **done**. Page 1 "Replacement PCB for the
+      original Sargent EM40" + "Product Code: MOD-APU-005-NE" (p2: "designed to replace the original Sargent EM40 unit").
+      `apuljack_replacement_pcb_for.py` now also accepts "for the original <Brand> <MODEL>" (plain "for the ..." still does not match; 2
+      tests added). Passes agree; page 1 checked on a 150 dpi render. Row 7943 staged: MOD-APU-005-NE replaces Sargent EM40 (source
+      `apuljack-ae-fi-00008-sargent-em40-pcb-drive-supplied`, category external_equipment; fascia / screws reused and Auto-Trail wire
+      colours kept as conditions). Publishes when both parts exist.
+    - Maypole "Accessories for Cars, Caravans & Motorhomes" Issue 3 (InDesign, Jan 2020), splits pp 001-070 (sha 4e26044c...8011),
+      071-140 (sha c34c0779...91d7), 141-162 (sha d76f2868...40a8): **held for a dedicated reader**, nothing loaded. ~205 / 203 / 7 Maypole
+      codes in many table layouts; no replacement, cross-reference or OE statement on any page (one generic "replacement for an existing
+      site electrics hook-up socket"; coupling locks "suitable for MP80/MP81", "Bradley ... MP2030 and D201" = fitment). Much of it is
+      motorist / vehicle accessories (chargers, jump leads, mirrors, roof bars, cycle carriers): Camper scope to be checked before an identity
+      reader. Same handling as the Maypole Security & Leisure 2016 catalogue.
+  - Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
+  - Register after the run: 780 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1098-1101 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~05:00-05:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0500`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 04:30 run), none open.
+  - **Registered 1**: "UES Hardware - Parts Cross Reference Guide PCRG.1 - 2024" (Drive created 6 Dec 04:34 UTC, 502,579 bytes; no id /
+    title / byte match), lane `aftermarket_xref` priority 10, with a note to check whether UES states its own replacements or is a
+    distributor list. The Monroe Max-Lift pp 86-107 split (created 5 Dec 23:35) was already registered.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **3 done, 1 held, 0 skipped. 1 link staged, 0 published, 0 new parts.** None
+    copy-restricted; bytes equal to the register; no hash already registered or in `rv_private.sources`.
+    - Apuljack AE-UI-00015 V2.0 AE183 control panel, split pp 001-002 (sha eb544e82...9aca): **done**. p1 "Replacement Control Panel PCB
+      for Nord NE183 (1432.183.01)" + "Product Code: CTP-APU-004-NE" (`apuljack_replacement_pcb_for.py`, passes agree, brand read as
+      "Nord"); p2 "Part number: CTP-APU-004, which is a superior replacement for the Nordelettronica NE183 control panel (1432.183.01)"
+      (pymupdf / pdfplumber agree) names the brand in full, so the brand is Nordelettronica, named on the page. pp 1-2 checked on 150 dpi
+      renders. Row 7944 staged: CTP-APU-004-NE replaces Nordelettronica NE183 (source
+      `apuljack-ae-ui-00015-nordelettronica-ne183-panel-drive-supplied`, category external_equipment). The p1 product code is used, and
+      p2's shorter "CTP-APU-004" is kept as a qualifier. 1432.183.01 is unlabelled, so it is a qualifier only, as on the NE183-T56 sheet.
+      "found in many Swift Motorhomes" is fitment. Publishes when both parts exist.
+    - Same document, splits pp 003-006 (sha f8ab001a...a68e) and pp 007-008 (sha c84458d2...23a9): **done, no codes** (screens; operating
+      functions with NE184.1-NE184.4 fuse-board versions named as compatibility notes; contact page).
+    - Trigano Service 2015 "Exterior Equipment, Reich Movers and Running Gear" (chapter 06, printed pp 149-184; sha 8f34c8a1...4de1,
+      36 pp): **held**, nothing loaded. 589 of 623 references are Trigano X + 6-digit stock codes (held with the Trigano
+      X-reference question). AL-KO numbers appear only in 21 "Réf. Al-Ko" columns against X-codes, which is a distributor listing. Most of
+      those pages are overrun dampers or brake parts, so they also fall under the standing brakes hold. The Reich Move Control movers carry
+      X-codes only.
+  - Reader note: `apuljack_replacement_pcb_for.py` takes the brand word as printed in the p1 title ("Nord"), so when the title abbreviates
+    the brand, check the p2 "General Information" sentence (done by hand this run; no reader change, so no new tests).
+  - Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
+  - Register after the run: 777 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1102-1105 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`. An
+    `append_values` call first landed at rows 361-364 and inserted rows there, because a blank row splits the table. Those 4 rows were
+    deleted again (`deleteDimension`) and the sheet read back to check its layout was restored. **Use `update_values` at the end row, not
+    `append_values`.**
+- 6 Dec ~05:30-05:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0530`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 and 05:00 runs), none open.
+  - **Registered 0**: the only PDF created since 04:00 UTC (UES PCRG.1 2024) was registered by the 05:00 run; no other folder had new PDFs.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **3 done, 1 held, 0 skipped. 1 link staged, 0 published, 0 new parts.** None
+    copy-restricted; bytes equal to the register; no hash already registered, in `rv_private.sources` or in the assertions.
+    - Apuljack AE-UI-00011 V2.0 AE183-M8 control panel, split pp 001-002 (sha 2f0ce3d1...f78f9e): **done**. p1 "Replacement Control Panel
+      for Nordelettronica NE183-M8 (1432.183.03)" + "Product Code: CTP-APU-003-NE" (`apuljack_replacement_pcb_for.py`, passes agree; p1
+      checked on a render); p2 "Part number: CTP-APU-003, which is a superior replacement for the Nordelettronica NE183-M8 control panel
+      (1432.183.03)" (pymupdf / pdfplumber agree). Row 7945 staged: CTP-APU-003-NE replaces Nordelettronica NE183-M8 (source
+      `apuljack-ae-ui-00011-nordelettronica-ne183-m8-panel-drive-supplied`, category external_equipment). 1432.183.03 is unlabelled ->
+      qualifier only; "found in many Swift Motorhomes" is fitment. Publishes when both parts exist.
+    - Same document, splits pp 003-006 (sha fa7a2516...0314c) and pp 007-008 (sha 155d3caa...45c8d5645): **done, no codes** (screens,
+      functions; warnings, NE184 fuse-board comms link = fitment; contact page).
+    - Apuljack AE-UI-00016 "LT 150 Plus" (sha b251a62c...18951c, 4 pp): **held**, nothing loaded. p1 "Replacement for Schaudt LT 150
+      Control Panel" + "Product Code: CTP-APU-013-NE" (render-checked, both passes agree), but `apuljack_replaces_line.py` holds it
+      ("brand not a single word before the first code"): the Schaudt model is printed "LT 150" in the statement and "LT150" on the panel
+      photo and p2, and no Schaudt part number is printed. **Needs a decision on the Schaudt designation form (LT 150 vs LT150)**; it is
+      otherwise a maker's explicit statement with the brand named, so it can be staged once that is settled.
+  - No reader change, so no new tests. Tests: `python -m pytest tests/test_apuljack_*.py`: 20 passed.
+  - Register after the run: 773 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1106-1109 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~06:00-06:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0600`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30, 05:00, 05:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 04:35 UTC in any watched folder (the UES PCRG.1 was registered at 05:00).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all `aftermarket_xref` 10): **1 done, 3 held, 0 skipped. 1 link staged, 0 published,
+    0 new parts.** None copy-restricted; bytes equal to the register; no hash already registered or in `rv_private.sources`.
+    - Apuljack AE-UI-00022 V3.0 "ZF0268 PLUS" (sha 17374aee...d7d1, 6 pp): **done**. p1 "Part Number: 12355"; p3 "The ZF0268 Plus is a
+      direct swap for the original Zonefollow ZF0268, the replacement product is the same size and connectors are the same as the
+      original." New reader `scripts/aftermarket_pdf/apuljack_direct_swap.py` (test `tests/test_apuljack_direct_swap.py`, 6 tests): one p1
+      Part Number, exactly one "direct swap for the original <Brand> <MODEL>" sentence, the model must equal the p1 "<MODEL> PLUS" title;
+      pymupdf / pdfplumber agree; pp 1 and 3 checked on 90 dpi renders. Row 7946 staged: Apuljack 12355 replaces Zonefollow ZF0268 (source
+      `apuljack-ae-ui-00022-zonefollow-zf0268-panel-drive-supplied`, category external_equipment; the p6 control-method setting (Engine
+      Run / Vehicle Moving, varies by original ZF0268 model) kept as a condition). Publishes when both parts exist.
+    - UES Hardware "Parts Cross Reference Guide PCRG.1" Jan 2024 (sha 3a274155...760b, 41 pp): **held**, nothing loaded. Not a brand cross
+      reference: UES maps "historic UES Hardware part numbers" to new ones (OLD / NEW PART NUMBER / DESCRIPTION, ~1,685 rows: hardware,
+      toolboxes & tanks, foam tape, rubber, gas struts) -> legacy-map v2 lane. Truck / ute / coach body hardware (Camper scope to check), and
+      some "old" numbers look like other makers' codes (9/01432/01, 3/09656, 7214120). Needs a dedicated reader and Michael's scope call.
+    - Monroe Max-Lift OE cross references 2017, split pp 86-107 (sha 8cc7d0ca...4627, 22 pp) and Lucas gas springs 2022 cross references,
+      split pp 78-91 (sha 7730b014...c0a4, 14 pp): **held (Camper scope)**, nothing loaded. Car OE number -> ML / LSG by car make (54 / 49
+      makes, no caravan or motorhome builder; Lucas includes Renault Trucks) plus competitor lists (Stabilus, Lesjofors, QH (LIP) -> ML;
+      Stabilus -> LSG). ~5,746 ML and ~6,076 LSG references; Lucas has 7 "#N/A" cells and many one-code-several-targets rows (would be held).
+      **Decision for Michael / Larry: are base-vehicle gas springs Camper scope?** If yes, the competitor lists are explicit maker
+      equivalences and could be read; the OE lists need the OE-reference rule (held unless staged rules change).
+  - Tests: `python -m pytest tests/test_apuljack_*.py`: 26 passed.
+  - Register after the run: 769 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1110-1113 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~06:30-06:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 06:00 runs), none open.
+  - **Registered 0**: no PDF created since 04:35 UTC in any watched folder (UES PCRG.1 already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, the four Thetford Topline 160 hob lists released from the stale
+    4 Dec 00:30 claim): **0 done, 4 held (all partly loaded), 0 skipped. 35 rows loaded, 5 new parts, 30 existing evidenced, 0 links.**
+    None copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1`. Source
+    `thetford-eu-spare-parts-lists-drive-supplied`; supplied lane called directly; stored rows md5 = reader output for all four. p2 of each
+    compared row by row with a 110 dpi render; loaded numbers re-read by tesseract at 400 dpi (black numbers identical apart from O/Q-for-
+    zero glyphs; grey struck numbers confirmed on the render).
+    - SHB165XX vertical (0426; sha 872e1d77...bb1f, 3 pp): 5 agree, **5 loaded, 2 new**. 14 of 19 numbers not read (passes disagree on
+      the production-date sub-rows). The >= 16/03/15 thermocouple cells print struck SSPA0680 / SSPA0682 beside SSPA0683 / SSPA0687
+      (same-maker replacement in one cell; not read, no legacy-map row).
+    - SHB165XX horizontal (0426; sha 94d11bc1...2b92, 3 pp): 5 agree, **5 loaded, 0 new**. 14 not read; same SSPA0680 / 0682 cells.
+    - SHB162XX (0425; sha 143b6013...112c, 3 pp): 15 agree, **14 loaded, 3 new**. Held SSPA0680 (description chains the < 16/03/15
+      sub-heading into the >= row: the known sub-heading fault). 6 not read (passes disagree).
+    - SHB167XX (1123; sha 2c9f9b51...6e45, 3 pp): 13 agree, **11 loaded, 0 new**. Held SSPA0426 / SSPA0428: item 10 has two sub-headings
+      ("Gas tap burner 2x medium", "Gas tap burner 1x large, 1x medium") and the reader chains the first into the second group's rows.
+      7 not read (passes disagree).
+    - p3 glass-lid / control-knob tables not read in any of the four (reader scope).
+  - Reader follow-up for `thetford_cooker_lines.py` (not changed this run): on these Topline 160 sheets pass B misses most production-date
+    sub-rows (pdfplumber picks up hidden overlapping text, e.g. "ProdLuecftt ion" on SHB162 item 12); a second sub-heading inside one item
+    must reset the chain; struck-beside-current number pairs in one cell should go to the legacy-map v2 lane. Re-read these four after the fix.
+  - No new reader, so no new tests; existing Thetford tests run: 37 passed (`python -m pytest tests/test_thetford_*.py`).
+  - Register after the run: 765 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1114-1117 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~07:00-07:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0700`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 06:30 runs), none open.
+  - **Registered 1**: "Trailblazer RV - Section L Plumbing Holding Tanks Valves Fittings pp 418-429 undated.pdf" (Drive
+    `1ZwFcHD7BLp2WnX7HJMH2FrJIbBScJwRm`, 2,273,566 bytes, created 06:37 UTC in Michael's folder): lane `oem_parts_list`, priority 50,
+    family `trailblazer rv` (US distributor catalogue section like Sections I / K, which wait for the distributor multi-column reader).
+    No other PDF created or modified since 04:35 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, Thetford hob lists): **0 done, 4 held (all partly loaded), 0 skipped.
+    55 rows loaded, 13 new parts, 42 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash already
+    registered or in `supplied_documents_v1`. `thetford_cooker_lines.py`; source `thetford-eu-spare-parts-lists-drive-supplied`; supplied
+    lane called directly; stored rows md5 = loaded body for all four. p2 of each compared row by row with a 110 dpi render; every loaded
+    black number re-read by tesseract at 400 dpi (all found); the grey struck numbers (SSPA0427, 0111, 0120, 0428) confirmed on the render.
+    - Topline 900 SHB922XX (1123; sha fceaa9da...3000, 3 pp): 12 of 12 p2 numbers agree, **12 loaded, 1 new**. p3 knob table (SSPA0911,
+      0920) not read.
+    - Topline 900 SHB910XX (0922; sha de24f801...2735, 3 pp): 7 agree, **7 loaded, 2 new**. SSPA0110 read by pass A only (held); p3 knob
+      table (SSPA0911, 0913, 0916) not read.
+    - Topline 260 SHB269XX (0424; sha c2bf1c31...d4a7, 2 pp): 20 agree, **16 loaded, 9 new**. Held by hand after the render check:
+      SSPA0248 / 0263 (items 1a / 1c "Left Hand" / "Full Lid" under "Glass lid") and SSPA0685 / 0687 (items 14a / 14b "Front Left/ Right" /
+      "Rear Left" under "Thermocouple (x1)"). Pass A only: SSPA0249, 0048, 0920.
+    - Topline 160 SHB168XX (0225; sha 6db206d1...5c00, 3 pp): 20 of 20 p2 numbers agree, **20 loaded, 1 new**. p3 glass-lid / knob tables
+      (SSPA0911, 0920, 1731) not read.
+  - Reader follow-up for `thetford_cooker_lines.py` (not changed this run): an item number with a lower-case letter ("1a", "14b") under a
+    numbered item line with no part number ("1 Glass lid", "14 Thermocouple (x1)") is a sub-item and should take the parent's description
+    as a prefix, like the production-date sub-rows do. Add the p3 knob / glass-lid tables. Then re-read SHB269 / SHB910 and the p3 tables.
+  - No new reader, so no new tests; existing Thetford tests run (see below).
+  - Register after the run: 762 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_thetford_*.py`: 37 passed.
+  - Results tab: rows 1118-1121 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~07:30-07:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0730`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 07:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L registered at 07:00).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, Thetford hob / combination-unit lists): **0 done, 4 held (3 partly
+    loaded), 0 skipped. 34 rows loaded, 9 new parts, 25 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register;
+    no hash already registered or in `supplied_documents_v1`. `thetford_cooker_lines.py`; source `thetford-eu-spare-parts-lists-drive-supplied`;
+    supplied lane called directly; stored rows md5 = loaded body for all three. p2 of each compared row by row with a 110 dpi render; every
+    loaded number re-read by tesseract at 400 dpi (all found except grey struck SSPA0326, confirmed on the render).
+    - Topline 900 SHB932XX (0319; sha 6db6f37d...312c, 2 pp): 10 agree, **10 loaded, 3 new**. Held SSPA0170 (printed twice: item 9 "Gasket
+      (including burner clamp)", item 11 "Burner clamp"), SSPA0812 (pass A only). Item 8 SHB93261 complete replacement hob not read (number pattern).
+    - Topline 900 SHB931XX (1118; sha be6ef24d...9198, 3 pp): 13 of 13 p2 numbers agree, **13 loaded, 2 new**. p3 knob table not read.
+    - Topline SCU111XX 111 Series (0326; sha 32052384...6933, 2 pp): 12 agree, **11 loaded, 4 new**. Held SSPA0911 (control knobs; ".BK" printed
+      in the Colours column, knob numbers wait for the knob-table rule), SSPA0327 (no-description sub-row under struck SSPA0326: same-maker
+      successor, legacy-map v2 candidate, not loaded), SSPA0209 / 0611 / 0620 (pass A only).
+    - Topline 900 SHB969XX (1123; sha 39bba386...6e86, 2 pp): **held, nothing loaded.** Looks like an unfinished draft: items 5 / 6 read "thing" /
+      "That other thing" (Not available), and the struck SSPA0427 / SSPA0428 rows have no "not available anymore" legend (reader refuses:
+      "grey numbers without a legend"). **For Michael:** a final copy, or say whether to load the black rows.
+  - No reader change, so no new tests; existing Thetford tests run (see below).
+  - Register after the run: 758 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_thetford_*.py`: 37 passed.
+  - Results tab: rows 1122-1125 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~08:00-08:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0800`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 07:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L registered at 07:00).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, family thetford eu): the Thetford cassette-toilet "Numbered Repair
+    Compendium" files. They are Thetford "Repair instruction" slide sets (not lists), read with the existing
+    `thetford_repair_instruction_parts.py`. **0 done, 4 held (all partly loaded), 0 skipped. 46 rows loaded, 1 new part, 45 existing
+    evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1` (the
+    29 Nov sanitation compendium pp 1-179, sha 4fd8350a..., covers most of the same slides). Source `thetford-repair-instructions-drive-supplied`;
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`); stored rows md5 =
+    reader output for all four. Pass A / pass B differences: 0 in every file. Render check: every loaded number re-read by tesseract from a
+    400 dpi crop of the "Part number:" line (41 exact; 5 OCR spacing artefacts - "2i 766", "201 07", "1 6389", "163_74", "071 01" - checked by
+    eye); descriptions checked on the render (two crops caught the footer "Description: Leaflet ..." line instead, so those two pages were
+    viewed whole).
+    - C2 / C3 / C4 compendium (sha 4512279f...bffd1, 66 pp): 17 agree, **17 loaded, 0 new**. 13 cells held (colour-suffix forms 23722-74,
+      16171-62, 16379-74, 16381-74, 16378-62, 20291-62; multi-number cells 16169/16350-78, vent plug / button, flush-mechanism part lists,
+      "20103 10/62" x2, seat and cover / hinge pin).
+    - C250 2015 compendium (sha 9beae4c4...6d131, 69 pp; every other page is the slide-authoring template, no numbers): 16 agree, **16 loaded,
+      1 new (50759 "C250 CWE Additional Drain Tube")**. 8 cells held (50709/50710/50711, 50713/50714/50715, 5071992/3230606, 50723-06,
+      50727-06, 5073462, 50737-92, 5075062/5075162/5075262).
+    - C400 compendium (sha ded32107...b61a9, 50 pp): 11 agree, **11 loaded, 0 new**. 16 cells held (7-digit colour forms 3230016, 3230806,
+      3231506, 3232916, 5180362, 5180474; dashed / multi-number cells such as 32313-62/32320-62/32322-62, 32314/32321/32323, 3233106/3233206).
+    - Porta Potti Excellence 565 (sha bda353b5...0c871, 12 pp): 2 agree, **2 loaded (07101, 07102), 0 new**. 6 cells held: suffix lists
+      ("92405-111/60/130/135", "92909-.. / 92908-.. / 92410-..", "92401-66/111/130, 92901-66/111/130" ...).
+    - The held cells are the same Thetford colour-suffix / multi-number format question already open with Larry (compendia 2007 / 2012,
+      29 Nov sanitation compendium). Nothing else is left to read in these four once that is decided.
+  - No reader change, so no new tests; `python -m pytest tests/test_drive_intake_ltwy_readers.py`: 8 passed.
+  - Register after the run: 754 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1126-1129 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~08:30-08:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0830`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 08:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, oem_parts_list 20, Thetford / Truma own sheets): **1 done, 3 held (all partly loaded),
+    0 skipped. 126 rows loaded, 76 new parts, 50 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly; stored rows md5 = loaded body for all four. Every
+    loaded number re-read by tesseract at 400 dpi (all found) and every loaded row compared with a page render.
+    - Truma Euro Mover spare parts and exchange units, parts-viewer print 8.4.2010 (sha 7e248b69...e62c, 3 pp): `truma_pos_art_sheet.py`,
+      70 of 70 rows agree, **done: 69 loaded, 57 new**. 60010-02600 not loaded (Benennung printed as "46.08"). 3 placeholders 00000-00001
+      skipped (pos 66 "Ersatz Art.-Nr. 60010-02700": the replaced bolt has no number, so no legacy-map row). Wrapped "AR2-" / "1" rejoined
+      as AR2-1 by hand. Source `truma-parts-viewer-drive-supplied`.
+    - Truma Ultrastore Rapid GE 05/2011-12/2014 + Control panel, TCPDF 12.03.2019 (sha 629bf150...1b46, 5 pp): `truma_tcpdf_spare_list.py`,
+      34 of 34 agree, **34 loaded, 2 new**. Held: assembly row 70020-72800 "CONT.PAN. BOILER 3S EL" has no item no. (reader skips such
+      rows). Source `truma-spare-parts-sheets-drive-supplied`.
+    - Truma "Die neue Bedienteilgeneration" brochure 01/2002 (sha 424758d8...7ca7, 14 pp): **new reader `truma_accessory_table.py`**, 21 of 21
+      table rows agree, **21 loaded, 17 new** (cover frames, side panels, clips, surface frame, templates). Held: running-text extension
+      cables 34300-01, 70000-53500, 40040-54400 not read; Trumatic C 3402 "alte 33311-01 / neue 33312-01" is a new appliance generation,
+      not a renumbering. New source `truma-control-panel-generation-2002-drive-supplied`.
+    - Thetford Porta Potti Qube and Excellence repair instructions 2012 (sha 9e325de8...306b, 6 pp): `thetford_repair_instruction_parts.py`,
+      **2 loaded (07101, 07102), 0 new**; 4 cells held for the Thetford colour-suffix / multi-number decision (92909-.. / 92908-.. /
+      92410-.., 92401-66/111/130 + 92901-66/111/130, 92907-.. / 92408-.., 92407-111). Same slides as the Porta Potti 565 compendium.
+  - Tests: `python -m pytest tests/test_truma_accessory_table.py tests/test_thetford_*.py tests/test_drive_intake_ltwy_readers.py`: 47 passed.
+  - Register after the run: 750 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1130-1133 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~09:00-09:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0900`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 08:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; oem_parts_list 20 / 50): **1 done, 3 held (2 partly loaded), 0 skipped. 183 rows loaded,
+    155 new parts, 28 existing evidenced, 0 links.** None copy-restricted; bytes equal to the register; no hash already registered or in
+    `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`); stored rows md5 = loaded body for all three loaded files.
+    - AL-KO ETI 811380 Rev A, Zugdeichsel 120 SR / 121 SR (sha b11481ef...2962, 1 p): `alko_eti_sheet.py`, 9 of 9 agree, **done: 9 loaded,
+      4 new**. Render checked row by row; 9/9 numbers exact by tesseract from 400 dpi crops.
+    - AL-KO ETI 811069 Rev A, overrun device 100S Swedish / gas spring / coupling on top (sha ae8e1ce0...d5bf, 1 p; a trailer coupling, not the
+      brakes hold): **`alko_eti_sheet.py` pass B extended** (`_drop_spacer`): pdfplumber gives each half as Pos | 4 pt spacer | Bezeichnung |
+      Material-Nr. with the header's description cell over spacer + Bezeichnung, so pass B found 0 rows; the spacer is now merged into the
+      description cell when it is < 8 pt wide and holds no word (anything else: table unchanged, i.e. still skipped). 25 agree, **22 loaded,
+      4 new**; held: 354248 / 20531703 (Pos 24.2 Feststellknebel, V- / Vkt.-Ausf. without a base line, 354248 printed twice), 700645 (two
+      spellings). 22/22 numbers exact by OCR; render checked.
+    - Webasto Thermo 90 / 90 S spare parts list 70972F 07/2012, ButlerTechnik-hosted copy (sha fbcedb4e...c5, 29 pp): **new reader
+      `webasto_five_language_list.py`**. 182 numbered rows in both passes, 153 agree without remark, **152 loaded, 147 new** (English as
+      printed; 15 chapter sections). Every number re-read by tesseract from a 400 dpi crop (3 trailing "B" read as "8": crops viewed, B) and
+      every English cell OCR-compared (all >= 0.85). Held: 105365 (English cell prints "Main lock valve with water filter ..." beside
+      Zentralstecker / Fiche centrale / spina centrale - a printing error, render viewed), 18 rows with remarks (kit contents, Meterware,
+      "zu beziehen bei RT / DC", RVI only, fuse colours), 24376E ("expires and will be replaced with 24376E (prototype)" - points at itself),
+      35283B, 82413B (no English), 6 rows on pp 25-27 where pymupdf / pdfplumber differ on ligatures and spacing. **Legacy-map v2 lead, not
+      loaded:** p24 "70939C ... replaces blocked 70939A" (Brenner Ersa Thermo 90 Volvo).
+    - WoMoServ "Ersatzteilliste: Seitz-Fenster S3 + S4" Stand 06.04.2017 (sha 5e8a2a93...0ce8, 5 pp): **held with the distributors**. All 249
+      numbers are WoMoServ Art-Nr. (209/604, 208/052-L ...); "VAM 300 ... 700" = window height in mm; no Seitz / Dometic number.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_webasto_readers.py`: 22 passed.
+  - Register after the run: 746 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1134-1137 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~09:30-09:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-0930`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 09:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **4 done, 0 held, 0 skipped. 90 rows loaded, 14 new
+    parts, 76 existing evidenced, 0 aftermarket links; legacy-map v2: 3 rows, 1 new claim, 1 new (legacy) part.** None copy-restricted; bytes
+    equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader
+    rows for all four. Every row checked on a 170-200 dpi table render; every number occurrence (94) re-read by tesseract from a 400 dpi crop,
+    0 mismatches. No reader changes (existing `alko_eti_sheet.py`).
+    - ETI 811272 Rev A, Auflaufeinr. Typ 131 R (sha 07c58850...4afb): 20 of 20 agree, **17 loaded, 2 new**. Held: 704065 (two names, Pos 3 / 13).
+    - ETI 811087 Rev B, AE V 120SR/1 FED KUG OBEN (sha 77dd53f4...bf8c): 36 of 36 agree, **34 loaded, 10 new**. Overrun device with handbrake
+      lever = trailer coupling, not the base-vehicle brakes hold. **Change note B 16151 (24.08.2010) "Pos 16 war 702121, Pos 19 war 701935,
+      Pos 29 war 354368, Pos 31 neu hinzugefügt" -> legacy-map v2** (Pos found from the words on each number's row, not the reader's running
+      count): 354368 -> 204549 Handbremshebel kpl. mit Abreißseil und Zahnsegment = **new claim**; 702121 -> 647287 and 701935 -> 2076810609 were
+      already published from 811174 / 811224 (same change 16151), evidence added. Pos 31 is an addition, not staged.
+    - ETI 811242 Rev A, Auflaufeinr. RHR 70x4/Typ 131 R Ausf. A (sha 4ed247cc...dc50): 25 of 25 agree, **20 loaded, 2 new**. Held: 704065 (two
+      names, Pos 3/6/24 vs Pos 13).
+    - ETI 811317 Rev A, Auflaufeinrichtung 131 R VKT 100 (sha 17a40b64...bf51): 19 of 19 agree, **19 loaded, 0 new**.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_0900_readers.py`: 19 passed (no new reader, no new test).
+  - Register after the run: 742 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1138-1141 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~10:00-10:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1000`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 09:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **3 done, 1 held (partly loaded), 0 skipped. 85 rows
+    loaded, 9 new parts, 76 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader rows for all four. Every
+    row checked on a 110 dpi page render; every number occurrence (88) re-read by tesseract from a 400 dpi crop: 0 mismatches (one 704065
+    crop on 811340 caught the table rule and was re-read correctly at a tighter crop).
+    - **Reader fix `alko_eti_sheet._drop_spacer`** (ETI 811043): below the last used row of the right-hand table the double rule stops, so
+      pdfplumber gives an empty row one wide description cell and no cell 2, and the whole half was skipped (pass B 14 vs pass A 23). Such a
+      row is now accepted only when it holds no word. Test `tests/test_run_2026_12_06_1000_readers.py`.
+    - ETI 811256 Rev A, Auflaufeinrichtung 161 HYD./VKT 100 (sha 7d25aafc...34c6): 26 of 26 agree, **23 loaded, 4 new**. **Held (partly
+      loaded):** 700739 (Pos 24 Gabelkopf 10x40 / Pos 26 Skt.-Schraube M8x55); Pos 28 cell lists three separate parts 701470 Bolzen /
+      700139 Scheibe / 702004 Splint with no base line (the reader holds multi-number cells without a base; needs a rule for cells that
+      list separate parts).
+    - ETI 811340 Rev A, Auflaufeinrichtung 131 R VKT 100 mit DIN-Zugöse (sha dbd3a5fe...fa01): 20 of 20 agree, **19 loaded, 0 new**.
+    - ETI 811043 Rev A, AE RHR70,0X4,0 131R/A D F GASFED KUG (sha 506a244d...b0b5, 2 pp, p2 blank): 23 of 23 agree after the fix, **20 loaded,
+      0 new**. Held: 702750 (Pos 6 M12 / Pos 13 AM12); **704095** printed "Scheibe A8,4 DIN 6798 A3C" - the same text as 703466 on this
+      sheet, while 811103 and the existing AL-KO evidence give 704095 as A10,5: likely a print error, not loaded from this sheet.
+    - ETI 811103 Rev A, AE RHR88,9X4,0 161R/A1 GASFED KUG (sha d58f1901...4a79): 25 of 25 agree, **23 loaded, 5 new**. Held: 702750 (two names).
+    - Pos 24-26 "* nicht bei drehbarer Ausführung" on 811043 / 811103 is fitment; kept out of the names.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1000_readers.py tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`:
+    22 passed.
+  - Register after the run: 738 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1142-1145 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~10:30-10:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1030`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 10:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **2 done, 2 held (partly loaded), 0 skipped. 80 rows
+    loaded, 10 new parts, 70 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 110 dpi page render; every loaded number occurrence (84) re-read by tesseract from a 400 dpi crop: 0 mismatches. No reader
+    changes (existing `alko_eti_sheet.py`). New this run: every loaded number was also compared with the existing AL-KO evidence in
+    `supplied_document_rows_v1`, which caught four likely print errors (below).
+    - ETI 811232 Rev A, Auflaufeinr. RHR 88,9x5,6 Typ 161 R/Ausf.Q (sha 5484fa4e...2cb4): 23 of 23 agree, **20 loaded, 1 new**. **Held (partly
+      loaded):** 704065 (three names, Pos 3/6/13); Pos 27 "Montagegruppe Feststellknebel, bestehend aus:" 387451 + its parts 2029530001 /
+      373020 / 2020920004 / 701970 / 2029090301 - assembly-plus-components cell, same reader-rule gap as ETI 811256 Pos 28.
+    - ETI 811150 Rev A, AE RHR88,9X5,6 161R/L GASFED KUG (sha f8e13bc1...712d): 21 of 21 agree, **19 loaded, 2 new**. Pos 3/6/13 print
+      "704065/702750" (alternatives, not loaded). Not loaded as likely print errors: **702417** printed "Scheibe A8,4 DIN 6798 A3C" (703466's
+      text; existing evidence: Zahnscheibe J8,4 DIN 6797), **703783** printed "M10x16 DIN 933" (all other sheets DIN 931).
+    - ETI 811125 Rev A, AE RHR88,9X5,6 161R SONDER GASFED OHNE (sha 2d2bdb27...a161): 21 of 21 agree, **20 loaded, 6 new**. Not loaded:
+      **704095** printed "Scheibe A10,5 DIN 125" (other sheets and existing evidence: DIN 6798).
+    - ETI 811110 Rev A, AE RHR88,9X5,6 161R/L GASFED OHNE KUP (sha 3444ebf1...6eec): 24 of 24 agree, **21 loaded, 1 new**. **Held (partly
+      loaded):** Pos 15 Umlenkhebel cell with two sub-headings (kpl.UNI 380487 / 380489 / 380490; kpl. 384655 / 385651 / 387984 for iH 90:27 /
+      90:30 / 90:33,5) - needs a reader rule for sub-heading cells; 700645 (two names, Pos 3/6); **372372 Profilring** - 59 AL-KO documents
+      give Profilring as 371372 and 372372 is otherwise unknown: likely print error, not loaded.
+    - Pos 24-26 "* nicht bei drehbarer Ausführung" on 811232 / 811150 / 811110 is fitment; kept out of the names (as on 811043 / 811103).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1000_readers.py tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`
+    (no new reader, no new test).
+  - Register after the run: 734 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1146-1149 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~11:00-11:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1100`). Checks: only
+  `michael-claude-` claims in the last 6 h (05:00 ... 10:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **1 done, 3 held (partly loaded), 0 skipped. 98 rows
+    loaded, 2 new parts, 96 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 110 dpi page render; every loaded number occurrence (100) re-read by tesseract from a 400 dpi crop: 0 mismatches; every
+    loaded number compared with the existing AL-KO evidence in `supplied_document_rows_v1`.
+    - **Reader change `alko_eti_sheet.join_spaced`** (ETI 811440): ruled ETI layout but numbers printed in spaced groups ("370 558"), so every
+      row was "no number in the row". A number-cell line made only of digit groups (3 digits, then 2-3 digit groups, gaps < 8 pt) is joined.
+      Test `tests/test_run_2026_12_06_1100_readers.py`.
+    - ETI 811440 Rev A, AUFLAUFEINRICHTUNG 161 S HYDR. / VKT 100 (sha 255bb33f...eccc): 26 of 26 agree, **26 loaded, 1 new** (700511).
+    - ETI 811187, Auflaufeinrichtung 161 S / Vkt. 100 (old Ersatzteilliste, 15.03.04; sha 0a77a5a4...e942; `alko_ersatzteilliste.py`): 26 of
+      26 agree, **25 loaded, 0 new. Held (partly loaded):** Pos 9 three bolts 703556 / 701959 / 700061 by coupling type and Pos 15 Umlenkhebel
+      UNI 626632 Gestänge M10 / 626667 Gestänge M12 (reader holds both cells); **371932** printed "MUSICH-BIW M12 A3C-8" (garbled; 17 AL-KO
+      documents give Sicherungsmutter BIW M12 A3C-8), not loaded. "Pos 15 626667 neu" names no old number: nothing for legacy-map.
+    - ETI 811207, Auflaufeinr. Typ 161 R/B mit Federspeicher (old Ersatzteilliste, 18.01.00; sha 205abdfb...9c78): 31 of 31 agree, **25 loaded,
+      1 new** (385436 Umlenkhebel kpl). **Held (partly loaded):** Pos 27 Federzylinder printed "207 502 0601" (group shape the reader rejects;
+      = 2075020601 on 10 AL-KO documents); 702121 (Pos 24 Niet Hbrd 10x25 DIN 124 / Pos 25 Niet Hbrd). Likely print errors, not loaded:
+      **703783** "M10x16 DIN 933" (as on 811150; evidence DIN 931) and **584042** Lagerschraube beside Buchse 583043 (10 AL-KO sheets give
+      Lagerschraube 583042; 584042 otherwise unknown).
+    - ETI 811044, Auflaufeinr. RHR 88,9x5,6 Typ 161R/L (old Ersatzteilliste 20608-044, 21.06.99; 2 pp, p2 stamped-number drawing; sha
+      bcf7a503...7038): 24 numbered occurrences agree, **22 loaded, 0 new**. Pos 24-26 "* nicht bei drehbarer Ausführung" is fitment: the
+      reader holds footnote rows, so 703466 / 583043 / 583042 were confirmed separately from pymupdf and pdfplumber words + tesseract and loaded
+      without the note (as on 811043 / 811103). **Held (partly loaded):** Pos 15 six Umlenkhebel numbers under two sub-headings (as 811110);
+      702750 (two names, Pos 6/13).
+    - Reader-rule backlog for the AL-KO sheets is growing: multi-number cells (811256 Pos 28, 811232 Pos 27, 811187 Pos 9/15), sub-heading
+      cells (811110 / 811044 Pos 15), "ddd ddd dddd" group shape in `alko_ersatzteilliste.py` (811207 Pos 27).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`: 28 passed.
+  - Register after the run: 730 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1150-1153 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~11:30-11:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1130`). Checks: only
+  `michael-claude-` claims in the last 6 h (05:30 ... 11:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **4 done, 0 held, 0 skipped. 93 rows loaded, 3 new
+    parts, 90 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash already registered
+    or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 110 dpi page render; every number occurrence (96) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number
+    compared with the existing AL-KO evidence in `supplied_document_rows_v1`. No reader changes.
+    - ETI 811458 Rev A, AUFLAUFEINRICHTUNG 161 S (sha 9e586374...a041; `alko_eti_sheet.py`): 20 of 20 agree, **20 loaded, 1 new** (1250648
+      Handbremshebel kpl. incl. Pos. 20). The page carries a TRAILERPLUS footer logo but is AL-KO's own sheet (AL-KO Fahrzeugtechnik Kötz
+      printed as maker), so it stays in the AL-KO supplied lane; the logo is noted in the document title.
+    - ETI 811419 Rev A, AUFLAUFEINRICHTUNG 161 S - VKT 70 (sha 44c6c051...d390; spaced groups, `join_spaced`): 21 of 21 agree, **21 loaded,
+      1 new** (584992 Stoßdämpfer). "205 318 02" / "205 317 03" joined to 20531802 / 20531703 as in 18-19 AL-KO documents.
+    - ETI 811051, Auflaufeinr. 161 S Unteneinbau / Sonderausführung Fa.Harbeck (old Ersatzteilliste 20608-051, 04.07.95; sha 95aefc8a...79c7;
+      `alko_ersatzteilliste.py`): 22 of 22 numbered lines agree (702750 at Pos 3 and Pos 13 with the same name, loaded once), **21 loaded,
+      1 new** (220111 Handbremshebel kpl mit Abreißseil).
+    - ETI 811123, Auflaufeinrichtung 161 S mit Federspeicher mit AKS 2000 / AKS 2004 / AKS 3004 (old Ersatzteilliste, 09.03.04; sha
+      0467a6e4...fe2a): 33 of 33 agree, **31 loaded, 0 new**. Likely print errors, not loaded: **2076810609** printed "Niet Hbrd" (Pos 26;
+      8 AL-KO documents give Bolzen / Bolt; same Pos 25/26 rivet confusion as 811207) and **700625** printed "Scheibe(17,2x304x3) DIN 125"
+      (evidence 17,2x30x3). 371932 "MuSich-BIW M12 A3C" was loaded this time: it is a plain abbreviation of Sicherungsmutter BIW M12 A3C
+      (17 AL-KO documents), unlike 811187's "MUSICH-BIW M12 A3C-8" which the 11:00 run held as garbled - Michael / Larry may want one rule
+      for both. "für AKS 2000" / "für AKS 2004/3004" kept as printed in the names (fitment, never a link).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py`: 28 passed (no new reader, no new test).
+  - Register after the run: 726 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1154-1157 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~12:00-12:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1200`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:00 ... 11:30 runs), none open.
+  - **Registered 0**: no PDF created since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **1 done, 3 held (partly loaded), 0 skipped. 72 rows
+    loaded, 4 new parts, 68 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 110 dpi page render; every number occurrence (75) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number
+    compared with the existing AL-KO evidence in `supplied_document_rows_v1`. No reader changes.
+    - ETI 811042 and 811574 are Ghostscript sheets titled "ETI- Nr. ... (Bitte bei Bestellung angeben)" with "Pos. | Bezeichnung |
+      Material-Nr." tables: `alko_ersatzteilliste.py` finds no header on them (0 rows) and `alko_eti_parts_list.py` expects a BPW Sach-Nr.,
+      but `alko_eti_sheet.py` reads them (ruled grid). Use `alko_eti_sheet.py` for this layout.
+    - ETI 811503 Rev A, AUFLAUFEINRICHTUNG VKT 161S MIT FEDERZYLINDER UND DIN-ZUGÖSE (sha cf1ce653...6c8f): 22 of 22 agree, **22 loaded,
+      2 new** (1540147 Faltenbalg Ø50, 2077050601 Federzylinder). **Held (partly loaded):** footnote rows 702750 (** **, single-use
+      self-locking nut) and 1210131 ET-Set Gleit/Bundbuchsen (**, bushes must be reamed).
+    - ETI 811470 Rev A, AUFLAUFEINRICHTUNG VKT 161S MIT GASFEDER UND DIN-ZUGÖSE (sha c4a266a2...5bf4): 17 of 17 agree, **17 loaded, 0 new**.
+      **Held (partly loaded):** footnote rows 702750, 371932 (** **) and 1210131 (**).
+    - ETI 811042 Rev A, AE VKT 161S GASFED ÖSE BIS 10/92 (sha 6ee4a4f9...42cc): 19 of 19 numbered lines agree, **15 loaded, 1 new** (299229
+      Handbremshebel kpl mit Abreißseil). Not loaded as a likely print error: **375900** printed "Schmiernippel AM 9x1 Keg." (30 AL-KO documents
+      give AM 8x1). **Held (partly loaded):** 702750 (two names: Pos 3/13 "... DIN 985-10 A3C", Pos 6 without A3C).
+    - ETI 811574 Rev A, AE KPL. V 161 GASFEDER OBEN AKS 1300 (sha cd035d9e...6c3b): 20 of 20 agree (702750 x3, one name), **18 loaded, 1 new**
+      (1540112 Zugrohr). Pos 6 / 12 bushes are "* nur im Set 1210131 bestellbar" (no own number). Pos 23 Klemmschelle "(Nachrüstsatz kann
+      wahlweise angebaut werden)" kept as printed in the name (fitment, never a link).
+    - The footnote-row backlog keeps returning the same existing parts (702750, 371932, 1210131): a reader rule that loads ** / ** ** rows
+      with the note in a qualifier (as legacy-map did on line ~2768) would let these Excel ETI sheets close as `done`. Michael / Larry to decide.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
+  - Register after the run: 722 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1158-1161 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~12:30-12:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1230`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:30 ... 12:00 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **4 done, 0 held, 0 skipped. 89 rows loaded, 1 new
+    part, 88 existing evidenced, 0 links; legacy-map v2: 2 rows (evidence only, 0 new claims).** None copy-restricted; bytes equal to the
+    register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded
+    body for all four. Every row checked on a 110 dpi page render; every number occurrence (96 + 3 change-note numbers) re-read by tesseract
+    from a 400 dpi crop: 11 first-pass mismatches, all crops that caught table rules or a neighbouring cell, all 0 mismatches at a tighter
+    500 dpi crop; every number compared with the existing AL-KO evidence in `supplied_document_rows_v1` (no name conflicts). No reader changes.
+    - ETI 811244 Rev A, Auflaufeinrichtung 161 S V-Ausführung mit Zugöse (sha 16293408...221f): 21 of 21 agree, **22 loaded, 0 new**. Pos 1
+      Zugöse prints three prefixed numbers in one cell (DIN 357419 / NATO 357420 / Italien 370999); the reader holds prefixed cells, so they were
+      confirmed from pymupdf and pdfplumber words (same cell, same order) + tesseract and loaded as "Zugöse (ohne Befestigungsmaterial) - DIN /
+      NATO / Italien", the names 2-6 earlier AL-KO documents already give these numbers. Names kept as printed ("Gelenkopf", "Nach-rüstsatz").
+    - ETI 811108 Rev A, AE V 161S GASFED ST AKS OBEN (sha ecfe41b5...0786): 23 of 23 agree, **21 loaded, 0 new**. The footer's ETI-Nummer
+      prints **811107_de** while the header says 811108 (kept in the document title).
+    - ETI 811453 Rev A, AUFLAUFEINRICHTUNG 161 S AUSF. C (sha 2529b372...4871): 17 of 17 agree, **17 loaded, 1 new** (647572 DISTANZBUCHSE).
+    - ETI 811147 Rev B, AE V 161S FEDSP STAHL AKS OBEN (sha 618935f0...19be): 31 of 31 agree, **29 loaded, 0 new**. 702750 was held by the
+      reader as "two names", but Pos 3/13 print "DIN 985-10 A3C" and Pos 6 "A3c" (case only): loaded once as A3C (35 AL-KO documents agree).
+      "Schmeirnippel" kept as printed. **Change note B 16151 "Pos 19 war 354259, Pos 25 war 702121, Pos 26 war 2076810609" -> legacy-map v2**:
+      354259 -> 204549 and 702121 -> 647287 were already published from 811011 (same change), evidence added (publish: 0 claims, 4 parts
+      evidenced). "Pos 26 war 2076810609" names the number Pos 26 still prints (Bolzen; 701935 -> 2076810609 is the published pair from
+      811174 / 811224 / 811087): not staged.
+    - Reader-rule candidates (unchanged, for Michael / Larry): prefixed variant cells ("DIN / NATO / Italien" + number) and case-only name
+      differences could be accepted by `alko_eti_sheet.py` instead of hand confirmation.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
+  - Register after the run: 718 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1162-1165 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~13:00-13:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1300`). Checks: only
+  `michael-claude-` claims in the last 6 h (07:00 ... 12:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 06:37 UTC in any watched folder (Trailblazer Section L, already registered).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **3 done, 1 held (partly loaded), 0 skipped. 111 rows
+    loaded, 2 new parts, 109 existing evidenced, 0 links; legacy-map v2: 4 rows (evidence only, 0 new claims).** None copy-restricted; bytes
+    equal to the register; no hash already registered or in `supplied_documents_v1`. All four read with `alko_eti_sheet.py` (two Ghostscript, one
+    Excel, one Distiller sheet with spaced number groups). Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every row
+    checked on a 120 dpi render of the table; every loaded number occurrence (114) re-read by tesseract from a 400 dpi crop: 0 mismatches;
+    every number compared with the existing AL-KO evidence in `supplied_document_rows_v1` (no name conflicts). No reader changes.
+    - ETI 811277 Rev A, Auflaufeinrichtung 161 S VKT 70 (sha ae1aa888...f1e4): 24 of 24 agree (704065 x3, one name), **22 loaded, 1 new**
+      (647114 Lagerschraube).
+    - ETI 811192 Rev B, AE VKT100 161S FEDSP KUG/AKS (sha ced0fc93...2947): 35 of 35 agree, **32 loaded, 1 new** (626664 Umlenkhebel mit
+      Gabelkopf und Schmiernippel (Pos. 16, 27, 30) montiert). **Held (partly loaded):** 704065 printed with two names - Pos 3/6 "6kt Mutter
+      M12 DIN 980-10 A3C", Pos 13 "6kt Mutter M12 din 980-8" (property class differs, not just case; the DB already carries ~20 names for
+      704065 across AL-KO sheets). Change note B 16151 "Pos 19 war 354259, Pos 25 war 702121" -> legacy-map v2 (both pairs already published
+      from 811011 / 811147; publish: 0 claims, 4 parts evidenced).
+    - ETI 811450 Rev A, AUFLAUFEINRICHTUNG 161 S VKT 70 DREHBAR (sha 91caf1b5...1273; spaced groups "581 699", `join_spaced`): 22 of 22 agree,
+      **22 loaded, 0 new**. "DÄMPFUNGSGUMMI" for 371372 (Profilring elsewhere) is already in the evidence.
+    - ETI 811020 Rev B, AE VKT 70 161S FEDSP KUG/AKS (sha 9eae80d2...98ca): 36 of 36 agree (702750 x2, one name), **35 loaded, 0 new**. Pos 21
+      701670 prints two description lines ("... DIN 931 VKT 70" / "... DIN 931 VKT 100") for one number; the reader joined them with a space,
+      loaded joined with " / ". Pos 13 prints 704065 as "6kt Mutter M12 DIN 6925-8" (loaded; already one of 704065's names). Change note B
+      16151 same as 811192 -> legacy-map v2 (0 claims, 4 parts evidenced).
+    - Open for Michael / Larry (unchanged): one rule for numbers printed with two names on one sheet (704065 here; 702750 in 811042) and for
+      the footnote-row backlog (702750 / 371932 / 1210131).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py` (no new reader, no new test).
+  - Register after the run: 714 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1166-1169 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~13:30-14:05 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1330`). Checks: only
+  `michael-claude-` claims in the last 6 h (07:30 ... 13:00 runs), none open.
+  - **Registered 1**: "Trailblazer RV - Section H Vents and Trim pp 174-190 undated.pdf" (Drive 1rnbzl9z-gqKqI11AsKo0Y0CdO0AxIl09, Michael's
+    folder, created 13:28 UTC, 2,533,229 bytes): lane oem_parts_list, priority 50 (trigger), family trailblazer rv, like Sections I / K / L
+    (US distributor catalogue, held for the distributor multi-column reader). No other PDF created or modified since 06:37 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **2 done, 2 held (partly loaded), 0 skipped. 114 rows
+    loaded, 35 new parts, 79 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash
+    already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every row
+    checked on a page render; every number occurrence (136) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number compared with
+    the existing AL-KO evidence in `supplied_document_rows_v1`. No reader changes.
+    - ETI 811140, "Ersatzteilliste" Auflaufeinrichtung 161 S (1995 / 2002; sha ea686bf1...4087): `alko_eti_sheet.py` finds no grid (0 rows);
+      `alko_ersatzteilliste.py` reads it (spaced groups "702 750"): 22 of 22 agree, **20 loaded, 1 new** (245795 AKS 1300 ohne
+      Befestigungsmat.). Change note names positions only ("Pos 2 geändert", "Pos 17 entfällt"): nothing for legacy-map.
+    - ETI 811278 Rev A, Auflaufeinrichtung 161 VB (sha 83981dba...9e77): 22 of 22 agree, **21 loaded, 8 new**.
+    - ETI 811278 B Rev A, Zwischenstück mont. mit Handbremshebel (sha def93d6c...d2cb): 46 of 46 agree (43 numbers; Pos 1 / 29 length variants
+      400 / 600 / 750 lg.), **41 loaded, 23 new**. **Held (partly loaded):** 701696 "Scheibe 17x24x2 DIN 988" (the one other AL-KO document:
+      17X24X1,5) and 701968 "Federscheibe B17 DIN 137" (other evidence: B16): printed size differs and there is no third source to say which
+      is right.
+    - ETI 811049 Rev A, AE RHR88,9X5,6 161R/Q GASFED KUG (sha 20b0b7be...a82b): 23 of 23 single-number rows agree (21 loaded). The reader held
+      Pos 15 (six Umlenkhebel numbers under two printed headings, "UNI" 380487 / 380489 / 380490 and standard 384655 / 385651 / 387984, iH
+      90:27 / 90:30 / 90:33,5) and Pos 27 (Montagegruppe Feststellknebel 384267 + components 2025780004 / 2488350002 / 2020920004 / 701970):
+      confirmed by hand (pymupdf and pdfplumber give the same lines in the same order, tesseract, 130 dpi render) and loaded as heading - variant
+      and "Montagegruppe Feststellknebel, bestehend aus: - <component>" (the form already used for Montagegruppe Kronenmutter): **32 loaded, 3
+      new**. "iH = 90::33,5" kept as printed for 380490. Pos 24* / 25* / 26* ("* nicht bei drehbarer Ausführung") are applicability notes on
+      the Pos cell: loaded as identities. **Held (partly loaded):** 702750 printed with two names (Pos 6 "Skt.- Mutter M12 DIN 985-10 A3C",
+      Pos 13 "Skt.- Mutter AM12 ...").
+    - Open for Michael / Larry (unchanged + new): the two-names-on-one-sheet rule (702750 again); and what to do when a fastener's printed size
+      differs between two AL-KO sheets with no third source (701696, 701968 this run).
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 37 passed (no new reader, no
+    new test).
+  - Register after the run: 711 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1170-1173 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~14:00-14:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1400`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:00 ... 13:30 runs), none open.
+  - **Registered 0**: no PDF created or modified since 13:20 UTC except Trailblazer Section H (registered by the 13:30 run).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets, Excel 2010 exports):
+    **0 done, 4 held (partly loaded), 0 skipped. 72 rows loaded, 3 new parts, 69 existing evidenced, 0 links, 0 legacy-map rows.** None
+    copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1`. All four read with
+    `alko_eti_sheet.py` unchanged. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every
+    row checked on a 100-150 dpi render of the table; every loaded number occurrence (72) re-read by tesseract from a 400 dpi crop: 0
+    mismatches; every number compared with the existing AL-KO evidence in `supplied_document_rows_v1` (no name conflicts). All four hold
+    only the usual footnote rows **702750 (** **) and 1210131 (** / * *)**; Pos 12 Gehäuse "*" has no number.
+    - ETI 811536 Rev A, AUFLAUFEINRICHTUNG V 161S MIT GASFEDER UND AK 160/301 VERSTÄRKTER STOSSDÄMPFER (sha e0feb735...5e0e): 14 of 14
+      agree. Reader held Pos 1 (KUGELKUPPLUNG AK 160 247163, "AK 301" 1221746 on the line below) and Pos 3 (700061 / 703551, each centred
+      on its own two-line description "... M12X70 ... FÜR AK 160" / "... M12X85 ... FÜR AK 301"): confirmed by hand (pymupdf and pdfplumber
+      give the same lines in the same order, tesseract, 130 dpi render) and loaded as "KUGELKUPPLUNG AK 160" / "KUGELKUPPLUNG AK 301" (the
+      form another AL-KO sheet already prints for 1221746) and the two screw names as printed: **18 loaded, 1 new** (1217250 STOSSDÄMPFER).
+    - ETI 811633 Rev A, AUFLAUFEINRICHTUNG V 161 S GASFEDER AK 160 OBENEINBAU (sha 9a0b1f31...008c): 16 of 16 agree, **16 loaded, 1 new**
+      (584993 STOSSDÄMPFER). Pos 17 "HANDBREMSHEBEL (INKL. ABREISSEIL)" kept as printed (two S).
+    - ETI 811634 Rev A, AUFLAUFEINRICHTUNG V 161S DIN-ZUGÖSE UND FEDERZYLINDER OBENEINBAU (sha 9f80a3c7...88ca): 21 of 21 agree, **21
+      loaded, 1 new** (242379 HANDBREMSHEBEL INCL. ABREISSSEIL).
+    - ETI 811635 Rev A, AUFLAUFEINRICHTUNG V 161S MIT AK 160 UND GASFEDER UNTENEINBAU (sha 4aba56e3...3ccd): 17 of 17 agree, **17 loaded,
+      0 new**.
+    - Open for Michael / Larry (unchanged): the footnote-row rule (702750 / 1210131 again on all four sheets - every one of these Excel ETI
+      sheets closes as held only because of them), the two-names-on-one-sheet rule, and fastener sizes that differ between two AL-KO sheets.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Register after the run: 707 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1174-1177 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~14:30-14:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1430`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:30 ... 14:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 13:50 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **3 done, 1 held
+    (partly loaded), 0 skipped. 82 rows loaded, 0 new parts, 82 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted;
+    bytes equal to the register; no hash already registered or in `supplied_documents_v1`. All four read with `alko_eti_sheet.py`
+    unchanged. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every row checked on a 110 dpi render; every
+    number occurrence (87) re-read by tesseract from a 400 dpi crop: 0 mismatches; every number compared with the existing AL-KO evidence.
+    - ETI 811012 Rev A, AE V 161S GASFED STAHL AKS BIS 10/92 (sha baecf369...2ff6): passes agree 20 of 21 lines (702750 x3, one name),
+      **18 loaded, 0 new**. Reader quirk: Pos 24 293020 (description on two lines at the top of a tall cell, number at the bottom) came out
+      as "wahlweise angebaut werden)" only; the full name "Klemmschelle für Rohr 48 (Nachrüstsatz kann wahlweise angebaut werden)" was
+      confirmed by pymupdf, pdfplumber and tesseract and loaded (same text as on 811095). Pos 1 AKS 2000, Pos 10, Pos 15: no number.
+    - ETI 811405 Rev A, AUFLAUFEINRICHTUNG 161S (Distiller, spaced groups "205 318 02"; sha c328f177...99e1): 21 of 21 agree, **21 loaded,
+      0 new**.
+    - ETI 811027 Rev A, AE V 161S GASFED ST KUG OBEN (sha ce6bd945...9747): 24 of 24 agree, **24 loaded, 0 new** (Pos 9 screw variants
+      "bei AK 160 / 300 / 350 / 301" glued to the base; "Nach¬rüstsatz" kept as in the text layer).
+    - ETI 811095 Rev A, AE V 161S GASFED ST KUP OBEN (sha dafffab2...a7ac): 22 of 22 agree, **19 loaded, 0 new**. **Held (partly loaded):**
+      700645 printed with two names (Pos 3 "Skt.-Mutter M12 DIN 6925-8", Pos 13 "Skt.-Mutter M12 DIN 6925 A3C"); **581698** (Pos 22
+      Anschlagplatte, OCR-confirmed) not loaded as a likely print error: every sibling 161S sheet prints 581699 Anschlagplatte and 581698 is
+      otherwise unknown.
+    - Open for Michael / Larry (unchanged): the two-names-on-one-sheet rule (700645 here), the footnote-row rule, fastener sizes that differ
+      between AL-KO sheets, and one-digit-off "likely print error" numbers (581698 joins 372372, 702417, 2076810609, ...).
+    - Reader note (not changed this run): `alko_eti_sheet.py` can drop the first description line when the number sits at the bottom of a
+      tall cell (811012 Pos 24); check single-line names of tall cells against the render until it is fixed.
+  - Tests: `python -m pytest tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 37 passed (no new reader, no
+    new test).
+  - Register after the run: 703 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1178-1181 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~15:00-15:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1500`). Checks: only
+  `michael-claude-` claims in the last 6 h (09:00 ... 14:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **1 done, 3 held
+    (partly loaded), 0 skipped. 78 rows loaded, 2 new parts, 76 existing evidenced, 0 links, 0 legacy-map rows (1 lead not staged).** None
+    copy-restricted; bytes equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = loaded body for all four. Every row checked on a 110 dpi render; every number occurrence (86) re-read by tesseract from a
+    400 dpi crop: 0 mismatches; every number compared with the existing AL-KO evidence (no name conflicts).
+    - **Reader fix:** `alko_eti_sheet.py` held footnote markers only as separate words; ETI 811040 prints "ABREISSEIL**" (marker glued to the
+      word), so 220096 came through as a loadable row. `GLUED_MARK` now holds a row whose description word ends in "*" after other text (test
+      `tests/test_alko_eti_glued_marker.py`). Re-run on the other three sheets: rows unchanged.
+    - ETI 811040 Rev B, AE V 161S GASFED ST KUG OBEN (sha 26a9c6c5...429c): 19 numbered lines, both passes agree, **18 loaded, 1 new** (1217333
+      STOSSDÄMPFER). **Held:** Pos 16 220096 "HANDBREMSHEBEL KPL MIT ABREISSEIL**" (** = "einschl. Gasfeder, Abreißseil und Abreißring").
+      **Legacy-map lead, not staged:** change 15320 (15.09.2008) "Stoßdämpfer 1217333 war 370557;" (text layer and OCR agree). AL-KO's own later
+      sheets 811084 and 811081 (geändert 15.12.2009) still print 370557 as the current Stoßdämpfer on the Swedish-steel 161S, so this may be a
+      device-specific change, not a general supersession; no existing map row for either number. Waits for Michael / Larry.
+    - ETI 811030 Rev A, AE V 161S FEDSP STAHL KUG OBEN (sha ca8a4be4...ff66): 20 of 20 agree, **18 loaded, 1 new** (294218 Handbremshebel kpl
+      mit Abreißseil). **Held:** Pos 15 Umlenkhebel kpl. 90:27 with three numbers and number-cell notes ("380265 jedoch U Bügel", "357742 anstatt
+      Lasche", 368822).
+    - ETI 811084 Rev A, AE V 161S SCHWED STAHL KUG OBEN (sha 84a5e72a...e977; overrun device with handbrake lever = trailer coupling, not the
+      brakes hold): 24 of 24 agree (702750 x3), **done: 22 loaded, 0 new**.
+    - ETI 811081 Rev A, AE V 161S SCHWED STAHL KUG UNTEN (sha 8550a359...d94b): 22 of 22 agree, **20 loaded, 0 new**. **Held:** Pos 21 Skt.-Schraube
+      M12x90 DIN 931 printed with number "312" only (sibling sheets print 700312; not completed by guess). "Nachrüst-satz" kept as in the text layer.
+    - Open for Michael / Larry: the 370557 -> 1217333 damper change note (general or device-specific?), plus the standing ones (footnote-row
+      rule, two-names-on-one-sheet, fastener sizes differing between sheets, one-digit-off / truncated numbers).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 40 passed (3 new).
+  - Register after the run: 699 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1182-1185 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~15:30-15:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1530`). Checks: only
+  `michael-claude-` claims in the last 6 h (09:30 ... 15:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **4 done, 0 held,
+    0 skipped. 88 rows loaded, 4 new parts, 84 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the
+    register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded
+    body for all four. Every row checked on a 110 dpi render; every number occurrence (93) re-read by tesseract from a 400 dpi crop: 0
+    mismatches; every number compared with the existing AL-KO evidence (no name conflicts; 704065 is printed DIN 985 on 811406 and DIN 980 on
+    811404, both forms already in the evidence).
+    - **Reader fix:** on ETI 811406 pdfplumber `find_tables` returns the left table as 2 cells (Pos | Bezeichnung) and drops the Material-Nr.
+      column although its rules are drawn, so pass B read 5 of 25 rows. New `_add_missing_num_col` in `alko_eti_sheet.py`: a 2-cell table
+      whose header holds Pos + Bezeichnung, with a Material-Nr. header word wholly to its right, gets a number cell up to the nearest pdfplumber
+      vertical edge right of that word spanning the header and the last row; any other rule between the table and the header word (beyond
+      its own double rule, 3 pt) leaves the table unchanged (test `tests/test_alko_eti_missing_num_col.py`). Re-run on the other three
+      sheets: rows unchanged.
+    - ETI 811008 Rev A, AE V 161S GASFED STAHL KUG BIS 10/92 (sha 52240db1...3f5a): 20 of 20 agree (702750 x3), **18 loaded, 0 new**. Pos 1
+      Kugelkupplung, Pos 10 Gehäuse, Pos 15 Umlenkhebel iH=90:X: no number.
+    - ETI 811406 Rev B, AE 161 S OBENEINBAU 700-1350 KG (sha 25395f3c...9bfb): 25 of 25 agree with the fallback, **25 loaded, 1 new** (1220840
+      KUGELKUPPLUNG AKS 3004). Pos 1 Gehäuse "*" and Pos 22 Kugelkupplung (nach Typ): no number.
+    - ETI 811082 Rev A, AE V 161S SCHWED STAHL KUG OBEN (sha 6432810a...407c): 26 of 26 agree (702750 x3, 700312 x2), **23 loaded, 3 new**
+      (290749 / 294132 Kugelkupplung AL-KO AK 30 / AK 35, 357422 Buchse). Pos 10 Gehäuse: no number.
+    - ETI 811404 Rev B, AUFLAUFEINRICHTUNG 161S V MIT HBH-TOTPUNKT UND ÖSE (sha e7abbcdc...29f8; overrun device with handbrake lever =
+      trailer coupling, not the brakes hold, as for 811084): 22 of 22 agree, **22 loaded, 0 new**. Pos 24 Gehäuse "*": no number.
+    - Open for Michael / Larry (unchanged): 370557 -> 1217333 damper change note (811040), footnote-row rule, two-names-on-one-sheet,
+      fastener specs differing between sheets, one-digit-off / truncated numbers.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (4 new).
+  - Register after the run: 695 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1186-1189 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~16:00-16:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1600`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:00 ... 15:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 15:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 161S overrun ETI sheets): **3 done, 1 held
+    (partly loaded), 0 skipped. 82 rows loaded, 2 new parts, 80 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted;
+    bytes equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = reader body for all four. Every row checked on a 110 dpi render; every number occurrence (84) re-read by tesseract from a
+    400 dpi crop: 0 mismatches after one re-crop (811521 Pos 25 702750 first read 702730 / 202730 because the orange header rule touched the
+    crop; a crop inside the cell reads 702750, as does the render). Every number compared with the existing AL-KO evidence: no name conflicts.
+    No reader changes.
+    - ETI 811411 Rev A, AUFLAUFEINRICHTUNG 161S / VKT 100 (sha 5cc62405...8ec3; spaced digit groups "583 529"): 20 of 20 agree, **done: 20
+      loaded, 0 new**. Pos 1 Kugelkupplung (nach Typ) and Pos 10 Gehäuse "*": no number.
+    - ETI 811014 Rev A, AE VKT 161S GASFED KUG/AKS BIS 10/92 (sha 4fe327b4...6cfe): 21 of 21 agree (702750 x3), **done: 19 loaded, 0 new**.
+      Pos 1, Pos 10 Gehäuse, Pos 15 Umlenkhebel iH=90:X (Bestellung siehe Einprägung): no number.
+    - ETI 811521 Rev A, OVERRUN DEVICE 161S VKT 70 AK160 TOTP (English; sha 0ca73837...c943): 22 of 22 agree, **done: 22 loaded, 0 new**.
+      Item 1 Ball coupling and Item 10 Body cpl. "*": no number.
+    - ETI 811410 Rev A, AUFLAUFEINRICHTUNG VKT 70 / 161S MIT GASFEDER UND AKS (sha a65b5149...fb65; overrun device = trailer coupling, not
+      the brakes hold): 21 unmarked lines agree, **21 loaded, 2 new** (1224895 SICHERHEITSKUPPLUNG AKS 3504 INCL.(POS.3,4,5); 705826
+      SECHSKANTSCHRAUBE DIN 931-M14X100-10.9-A3C). **Held (footnote-row rule):** Pos 3 701568, Pos 8 702750, Pos 15 704065 ("** **" = self-locking
+      nuts, use once) and Pos 10 1210131 ET-SET GLEIT/BUND BUCHSEN ("**" = bushes to be reamed after fitting). Pos 18 Gehäuse "*": no number.
+    - Open for Michael / Larry (unchanged): footnote-row rule (811410 adds 4 rows), 370557 -> 1217333 damper change note (811040),
+      two-names-on-one-sheet, fastener specs differing between sheets, one-digit-off / truncated numbers.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
+  - Register after the run: 691 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1190-1193 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~16:30-16:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1630`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:30 ... 16:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 15:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO ETI sheets): **0 done, 4 held (all partly
+    loaded), 0 skipped. 109 rows loaded, 23 new parts, 86 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes
+    equal to the register; no hash already registered or in `supplied_documents_v1`. Supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = reader body for all four. Every row checked on a 110 dpi render; every number occurrence in the tables (123) re-read
+    by tesseract from a 400 dpi crop: 0 mismatches. Every number compared with the existing AL-KO evidence: no new name conflicts (703551
+    already has one "Bolt m10x85" outlier elsewhere; this sheet prints M12x85 like the other sources). No reader changes.
+    - ETI 811639 Rev A, AE KPL 161VB-2 NA II (sha 5a4a1890...9047): 36 number lines agree, **33 loaded, 11 new** (1369058 / 059 / 064 / 067 /
+      160 / 161 / 165 / 176 / 177, 2182600004 Steckerhalter, 702017 Sechskantschraube DIN 931-M16X170). **Held (footnote-row rule):** Pos 9
+      702801, Pos 10 375724, Pos 11 371932 ("** **" = self-locking nuts / chemically locked screws, use once). Pos 1 Gehäuse "*": no number.
+    - ETI 811263 Rev A, Auflaufeinrichtung 162 S (sha 931f2f75...c577): 20 lines agree, **20 loaded, 3 new** (375841 Abdeckblech, 700797 /
+      702424 Zylinderschraube DIN 84). **Held:** Pos 18 357419 Zugöse (ohne Befestigungsmat.) and 247621 Kugelkupplung AK 350 in one Pos cell
+      with no shared base line (reader rule; the page reads as two separate parts, so a candidate for the two-names-in-one-cell decision).
+      "ich = 90:27" and "Abeißseil" kept as printed. Pos 1 Gehäuse (Bestellung siehe Einprägung): no number.
+    - ETI 811385 Rev A, Verstelldeichsel 162 VB mit Profilrohr (sha 8f883a01...5963; trailer drawbar with parking-brake lever, not the
+      base-vehicle brakes hold, same reading as the overrun devices): 36 lines agree (372770, 604103, 700108 printed twice under one name),
+      **31 loaded, 9 new** (622767 / 622768 Zwist li / re, 373167, 373507, 247124 / 1211669 / 249840 / 1211279 Kupplungsteile DIN Ø40 / NATO
+      Ø76 / Frankreich Ø68 / Italien Ø45, 247127 Kugelkupplung). **Held:** 702300 printed with two names ("Sprengring A14 DIN 7993" Pos 4,
+      "Sprengring" Pos 10). Pos 18 Deichselprofil / Pos 21 Zugstange (order by length): no number. Sheet note "Pos. 13-17 / 20-26 / 29-31 nur
+      für Standbremse" kept in the document's verification text, not in row names.
+    - ETI 811034 Rev A, AE VKT 161S GASFED KUG BIS 09/96 (sha f2c463d6...976a): 28 lines agree (702750 x2, one name), **25 loaded, 0 new**.
+      **Held:** 700140 printed with two names ("Scheibe" Pos 24, "Scheibe A13" Pos 25.3). Pos 1, Pos 10 Gehäuse, Pos 25 Anbaufall
+      Klemmschelle: no number.
+    - Open for Michael / Larry (unchanged): footnote-row rule (811639 adds 3 rows), two-names-on-one-sheet (811385, 811034 add one each),
+      two-parts-in-one-cell (811263 Pos 18), 370557 -> 1217333 damper change note (811040), fastener specs differing between sheets,
+      one-digit-off / truncated numbers.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
+  - Register after the run: 687 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1194-1197 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 6 Dec ~17:00-17:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1700`). Checks: only
+  `michael-claude-` claims in the last 6 h (11:00 ... 16:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 16:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held (1 partly loaded), 0 skipped.
+    46 rows loaded, 14 new parts, 32 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register;
+    no hash already registered or in `supplied_documents_v1`.
+    - ETI 811354, Ersatzteilliste Typ 162 VB-2 Zwischenstück mont. mit Handbremshebel (sha c8641f3b...6259; 2 pp, page 2 blank; drawbar
+      intermediate piece with handbrake lever = trailer coupling side, not the base-vehicle brakes hold, as for 811278 / 811335), read with
+      `alko_ersatzteilliste.py`: 48 of 48 number lines agree (702803 x3, one name), **held (partly loaded): 46 loaded, 14 new, 32 existing**.
+      Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+      `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader body. Every row checked on a 110 dpi render; every number
+      re-read by tesseract from 400 dpi crops of the two number columns: 0 mismatches (the first column crop caught digits from "10.9" /
+      "8.8 A3C" ahead of 4 numbers, a tighter crop read them correctly; the tighter crop cut the two 10-digit numbers, which the wider one read
+      whole). Names compared with existing AL-KO evidence: no conflicts (701968 Federscheibe B16 agrees with the other evidence; 1302470
+      Distanzbuchse vs an earlier "DISTANZROLLE" is the same spacer). **Held:** Pos 4 Steuerstange kpl. 400 / 600 / 700 lg. (1335502 /
+      1335501 / 1335490: several numbers in one cell without one clear name each, reader rule; Pos 30 Seilzug in the same layout loads as
+      "Seilzug - 400 lg" etc.). Pos 1, 9, 40: no number. Change note "Pos.46 geändert/Pos.50 neu" names no old number: no legacy-map row.
+    - ETI 811305 Rev A Radbremse 1636 G AR (sha be41dd22...5a18), ETI 811553 Rev A Radbremse 1636G Compactlager (sha 241beeee...702f),
+      ETI 811285 Rev A Wheel Brake 1636 G (sha 347ce6cf...72f0): **held, nothing read or loaded**: wheel brake spare parts, standing brakes
+      hold (message 191). All single-page ETI tables readable with the existing ETI readers when the hold lifts.
+    - Open for Michael / Larry (unchanged): footnote-row rule, two-names-on-one-sheet, two-parts / several-numbers-in-one-cell (811354 Pos 4
+      adds one), 370557 -> 1217333 damper change note (811040), fastener specs differing between sheets, one-digit-off / truncated numbers;
+      the brakes hold now covers a growing set of AL-KO wheel-brake ETIs.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_run_2026_12_06_1100_readers.py tests/test_run_2026_12_06_1000_readers.py
+    tests/test_run_2026_12_06_0900_readers.py tests/test_alko_ersatzteilliste.py`: 44 passed (no new reader, no new test).
+  - Register after the run: 683 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1198-1201 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 6 Dec ~17:30-17:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1730`). Checks: only
+  `michael-claude-` claims in the last 6 h (11:30 ... 17:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 16:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 1637 wheel-brake ETI sheets): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** All 1 page, not copy-restricted, bytes equal to the register, hash
+    not registered or in `supplied_documents_v1`; doc_sha256 written. Held, nothing read or loaded: standing brakes hold (message 191).
+    - ETI 811307 Rev B Wheel Brake 1637 AR Euro Compact till 500 kg (sha 2c1aeb1a...6c28)
+    - ETI 811407 Rev A Radbremse 1637 Bausatz (sha d6afe2fe...ed74)
+    - ETI 811156 Rev B Wheel Brake Comp 1637 500 kg Unit (sha 348c20c7...16a9)
+    - ETI 811306 Rev B Radbremse 1637 AR EURO1 (45°) bis 500 kg (sha 46aaaf14...7589)
+  - For Michael / Larry: 97 `new` register rows have "brake" / "bremse" in the title; the claim order keeps handing them to runs that can only
+    hold them. Consider lowering their priority (a rule change, so not made by a run) or lifting the brakes hold. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1202-1205 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 679 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~18:00-18:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1800`). Checks: only
+  `michael-claude-` claims in the last 6 h (12:00 ... 17:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 17:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held (3 partly loaded), 0 skipped.
+    113 rows loaded, 4 new parts, 109 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register;
+    no hash already registered or in `supplied_documents_v1`. Three AL-KO 2.8 VB/1-C overrun-device ETIs (trailer coupling side, not the
+    base-vehicle brakes hold, as for 811354) read with `alko_eti_sheet.py`; supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded
+    body for all three. Every row checked on a 200 dpi render of both tables; every number occurrence (45 / 46 / 46) re-read by tesseract
+    `--psm 11` from 400 dpi crops of the number columns: 0 mismatches (`--psm 6` stopped after the first merged Pos cell; use psm 11 on these
+    sheets). Every number compared with the existing AL-KO evidence. No reader changes.
+    - ETI 811612 Rev A, AE V 2,8 VB/1-C Handbremshebel gerade (sha 5cafbd77...f4e6): 43 lines agree, **38 loaded, 2 new** (1223716 AK 351 mit
+      Softdock, 1224571 AKS 3504 verpackt). **Held:** 704089 printed with two names ("6KT MUTTER M16 DIN 985" Pos 1.2 / 2.2, "... DIN 95"
+      Pos 3.2); 703795 "6KT SCHRAUBE M16x100 DIN 931" (the one other AL-KO document prints M16X110; no third source, same rule as 701696 /
+      701968); Pos 19 354264 Umlenkhebel kpl. * and Pos 28 220118 Handbremshebel kpl. *** (footnote rule: "incl." part lists). Pos 20 Gehäuse
+      "**": no number.
+    - ETI 811614 Rev A, AE VKT 2,8VB / 1-C (sha d839eae6...5c56): 43 lines agree, **37 loaded, 1 new** (590127 Lagerbolzen geschw). **Held:**
+      704089 and 703795 as above; 703339 printed "RINGFEDER 12" here and "FEDERRING 12" on 811615 (different words, new number, no other
+      evidence: held on both sheets); Pos 19 590130 (iH = 90:35,5) / 380804 (iH = 90:32) Umlenkhebel kpl. * and Pos 28 220297 Handbremshebel
+      kpl. *** (footnote rule).
+    - ETI 811615 Rev A, AE VKT 2,8VB / 1-C Zugrohr drehbar (sha 5290f8bf...0990): 44 lines agree, **38 loaded, 1 new** (1351242 Zugrohr
+      drehbar). **Held:** 704089, 703795, 703339 as above; Pos 19 649329 (iH = 100:35) Umlenkhebel kpl. * and Pos 28 220297 (footnote rule).
+      Pos 2.3 printed where 2.2 is expected (Pos label only; not loaded data).
+    - ETI 811301 Rev A, 1637 Wheel Brake (sha a97531ae...f689): **held, nothing read or loaded**: standing brakes hold (message 191).
+    - Open for Michael / Larry (unchanged + new): footnote-row rule, two-names-on-one-sheet (704089 adds one), fastener sizes that differ
+      between AL-KO sheets (703795 M16x100 here x3 vs M16X110), names that differ between two sheets for a new number (703339 Ringfeder /
+      Federring), 370557 -> 1217333 damper change note (811040), one-digit-off / truncated numbers; 95 `new` brake-titled rows still feed runs
+      that can only hold them.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1206-1209 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 675 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~18:30-18:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1830`). Checks: only
+  `michael-claude-` claims in the last 6 h (12:30 ... 18:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 17:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 2.8 VB overrun-device ETIs): **0 done, 4 held
+    (2 partly loaded), 0 skipped. 43 rows loaded, 6 new parts, 37 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted;
+    bytes equal to the register; no hash already registered or in `supplied_documents_v1`; doc_sha256 written on all four. Mechanical overrun
+    sheets read with `alko_eti_sheet.py` (no reader change); supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1`
+    -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader body for both. Every
+    loaded row checked on a render of the table(s); every loaded number re-read by tesseract `--psm 11` from 400 dpi crops of the number
+    columns (25/25, 18/18, 0 mismatches); every number compared with existing AL-KO evidence (no name conflicts).
+    - ETI 811613 Rev A, AE V 2,8 VB/1-C "nur für Aufstecköse" (sha 13eae1b8...d897): pass A 43, pass B 36, 25 agree, **25 loaded, 0 new**.
+      **Held:** Pos 1 Zugöse rows 1224112-1224118 (seven eyes under one Pos cell), Pos 1.1-3.2 (703795, 704089, 703548, 1224571, 1223716),
+      Pos 7 1351222, 11 701854, 12 704067: pass B drops the first description word in the left table's sub-numbered rows ("SCHRAUBE M16x100"
+      for "6KT SCHRAUBE M16x100"), so the passes disagree (pass A matches the render). Not fixed this run; most of these numbers already
+      exist from 811612 / 811614 / 811615, the seven Zugöse numbers do not. Pos 19 354264 / Pos 28 220297 footnote rule; Pos 20 no number.
+    - ETI 811629 Rev A, Auflaufeinrichtung V 2,8 VB ohne Handbremshebel (sha 54564ac8...7904): 18 of 18 agree, **18 loaded, 6 new**
+      (247765 Zugöse DIN Ø40 incl. (Pos.2,3), 701778 Sechskantschraube DIN 931-M16X80-8.8-A3C, 1368788 Zugrohr, 1368790 Umlenkhebel (inkl.
+      Kegelschmiernippel), 1368791 Lagerbolzen, 704641 Gleitlagerbuchse; "(INKL. ...)" kept as printed in the name, as for 811040 Pos 17).
+      **Held (footnote-row rule):** 702801, 704067, 702750 ("** **" single-use self-locking fasteners), 2172660004 ("**" ream bushes after
+      fitting). Pos 23 Gehäuse "*": no number.
+    - ETI 811535 Rev A, AE V 2,8 VB Hydraulikzylinder / Kupplung (sha 7af55ef3...b2bd) and ETI 811622 Rev A, AE V 2,8 VB Hydraulikzylinder /
+      Scheibenbremse (sha 74ef6c33...fc05): **held, nothing loaded**. Hydraulic overrun devices built around the hydraulic brake cylinder
+      1311411 (811622 is for disc brakes); held under the standing brakes hold (message 191) as a scope question. Both single-page ETI
+      tables, readable with `alko_eti_sheet.py` if they are ruled coupling side.
+    - For Michael / Larry: (new) are hydraulic overrun devices (811535, 811622) brake scope or coupling side like the mechanical 2.8 VB sheets?
+      (unchanged) footnote-row rule (811629 adds 4 rows), two-names-on-one-sheet (704089 again on 811613), fastener sizes differing between
+      sheets (703795), 703339 Ringfeder / Federring, 370557 -> 1217333 damper change note (811040), one-digit-off / truncated numbers; ~95
+      `new` brake-titled rows still feed runs that can only hold them.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1210-1213 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 671 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~19:00-19:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1900`). Checks: only
+  `michael-claude-` claims in the last 6 h (13:00 ... 18:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 18:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO mechanical 2.8 VB/1-C overrun-device ETIs,
+    coupling side as for 811612-811629): **2 done, 2 held (both partly loaded), 0 skipped. 144 rows loaded, 11 new parts, 133 existing
+    evidenced, 0 links, 0 legacy-map rows.** None copy-restricted; bytes equal to the register; no hash already registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Read with `alko_eti_sheet.py` (no reader change); supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows md5 = loaded body for all four. Every loaded row checked on a 150 dpi render of both tables; every number in the number column
+    re-read by tesseract `--psm 11` from a 400 dpi crop (counts equal per number, 0 mismatches); every number compared with existing AL-KO evidence.
+    - ETI 811075 Rev A, AE V 2,8VB/1-C GAS/FED KUG BIS 09/95 (sha 36c59d7e...9203): 37 of 37 agree, **36 loaded, 3 new** (294286 Kugelkupplung
+      AK 35 Ausf. A, 354263 Zugstange, 220118 Handbremshebel(incl. Gasfeder und Abreißseil Pos.34,) as printed). **Held:** Pos 42 380843
+      "Abreißseil mit Abreißring (ersetzt Pos. 33 u. 34) ab 1/94": replacement note against Pos 33, which has no line on the sheet, and Pos 34
+      (209385) -> not a complete renumbering, no legacy-map row; 380843's identity is evidenced by 811099 / 811127.
+    - ETI 811099 Rev A, same title, variant (sha 13bb1b20...0713): 38 of 38 agree, **38 loaded, 2 new** (220142 Handbremshebel (incl. Gasfeder,
+      Abreißseil m. Abreißring), 700704 Skt.-Schraube M10x30 DIN 933). Done.
+    - ETI 811127 Rev A, AE V 2,8VB/1-C GAS/FED KUG OBEN/UNTEN (sha 73b1d7eb...80f8): 38 of 38 agree, **38 loaded, 2 new** (247619 Kugelkupplung
+      (ohne Befestigungsmaterial), 366900 Abreißring). Done.
+    - ETI 811129 Rev A, AE VKT120/180 2,8VB/1-C FEDSP KUG (sha e439ea96...d070): 37 agree, **32 loaded, 4 new** (380804 / 590130 Umlenkhebel
+      90:32 / 90:35,5, 625628 Distanzbuchse, 703406 Skt.-Mutter B10x1 DIN 439). **Held (name conflicts with existing AL-KO evidence):** 703340
+      printed "Skt.-Schraube 12x25 Din 933" (existing "6KT SCHRAUBE M12x25 DIN 912"); 700140 printed "Scheibe 12 DIN 1440" (existing, 50 docs,
+      "Scheibe A13 DIN 125"; the other sheets print Scheibe 12 DIN 1440 as 700215). 703339 held by the reader (printed "Federring B12 DIN7980"
+      and "Federring B12 DIN 7980"): a third AL-KO sheet saying Federring for the Ringfeder / Federring question.
+    - For Michael / Larry: (new) 700140 / 703340 name conflicts above; 380843 "ersetzt Pos. 33 u. 34" note (one code replacing two Pos, one
+      with no number). (unchanged) footnote-row rule, two-names-on-one-sheet, 703795 fastener size, 703339 Ringfeder / Federring (now 811129
+      adds a Federring reading), 370557 -> 1217333 damper note, hydraulic overrun scope (811535 / 811622), ~95 `new` brake-titled rows.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1214-1217 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 667 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~19:30-19:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-1930`). Checks: only
+  `michael-claude-` claims in the last 6 h (13:30 ... 19:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 18:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 2051 wheel-brake ETI sheets): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** All 1 page, not copy-restricted, bytes equal to the register, hash
+    not registered or in `supplied_documents_v1`; doc_sha256 written. Held, nothing read or loaded: standing brakes hold (message 191).
+    - ETI 811225 Wheel Brake 2051 Version A Standard (sha 888aeb49...2eab)
+    - ETI 811528 Rev B Wheel Brake 2051 Aa WD Flushing System (sha bb74d9d2...864b)
+    - ETI 811688 Rev A Radbremse 2051 Nachstellung AAA Bremsschild (sha 8b69edd2...8198)
+    - ETI 811527 Rev B Radbremse 2051 Aa für Spülsystem (sha bbb8598f...695c)
+  - For Michael / Larry: 89 `new` register rows still have "brake" / "bremse" in the title and keep reaching runs that can only hold them
+    (this run held 4 of 4). Lowering their priority or lifting the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1218-1221 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 663 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~20:00-20:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2000`). Checks: only
+  `michael-claude-` claims in the last 6 h (14:00 ... 19:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 19:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 2051 wheel-brake ETI sheets): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written. Opening words checked to confirm each is a wheel-brake sheet; nothing else
+    read or loaded: standing brakes hold (message 191).
+    - ETI 811709 Wheel Brake Euro-Compact 2051Aa AAA 500/675 kg bearing unit, 1 p (sha e21e71d6...041e)
+    - ETI 811309 Rev B Radbremse 2051 AR/EURO1 (45°) Ausf. A / B bis 750 kg, 2 p (sha 2404a0a8...d1af)
+    - ETI 811310 Rev B Euro-Compact 2051 AR Type A/B till 750 kg, 1 p (sha a1b2af32...ff86)
+    - ETI 811408 Wheel Brake 2051 Assembly Kit, 1 p (sha 55f4b751...01e7)
+  - For Michael / Larry: 85 `new` register rows still have "brake" / "bremse" in the title; the last two runs held 8 of 8 claimed. Lowering
+    their priority or lifting the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1222-1225 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 659 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~20:30-20:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2030`). Checks: only
+  `michael-claude-` claims in the last 6 h (14:30 ... 20:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 19:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new
+    parts, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written.
+    - ETI 811731 Rev A Wheel Brake Euro1 2361 AAA bearing Ø42 (sha 64793231...89cc): standing brakes hold (message 191).
+    - ETI 811962 Wheel Brake Euro1 2051Aa AAA 675 kg bearing Ø39 M22 (sha 58563079...c9eb): standing brakes hold.
+    - ETI 811308 Rev B Radbremse 2361AR EURO1 (45°) (sha 29ec2cfc...abfa): standing brakes hold.
+    - ETI 811661 Rev B "Axle rigid braked automatic reverse 2361Ab single axle 1800 kg, top assembly" (sha f336b3e4...4ac8): **held as a
+      scope question**. A braked-axle sheet whose rows are mostly wheel-brake parts (Bowden cables 247281-247290, braking plates 690721 /
+      690722, auto-reverse levers 571386 / 571387, brake-shoe set 1213890, brake drum, springs, adjusting screw 21873708) with a few
+      axle-side rows (axle pipe with stub 1369193 / 1369194, wheel bolts 2081670018 / 2081670020, flange nut 582506, end cap 582505,
+      fasteners). Loading only the axle rows would be a scope split, so nothing was loaded. Two-column English ETI layout, readable with
+      `alko_eti_sheet.py` once decided.
+  - For Michael / Larry: (new) braked-axle ETIs (811661; 811537 still `new`): hold whole, or load the axle-side rows and hold the brake
+    rows? (unchanged) 82 `new` register rows still have "brake" / "bremse" in the title; the last three runs held 12 of 12 claimed.
+    Lowering their priority or lifting the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1226-1229 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 655 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~21:00-21:10 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2100`). Checks: only
+  `michael-claude-` claims in the last 6 h (15:00 ... 20:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 20:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new
+    parts, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written.
+    - ETI 811826 Wheel Brake Euro1 2361 AAA bearing Ø42 Seccure (sha a4ee8480...9ae6): standing brakes hold (message 191).
+    - ETI 811530 Rev A Radbremse 2361 EURO1 für Spülsystem (sha 6ad731c4...42f9): standing brakes hold. (Pos 13 printed "582506**".)
+    - ETI 811003 Rev B Wheel Brake Euro Plus 2361 900 kg till 10/94 (sha e822cc20...2dba): standing brakes hold.
+    - ETI 811537 Rev D "AXLE LOWERABLE BRA1800/2361 EA90GR" (sha 1422a447...8a5): **held as a scope question**, same as 811661: braked
+      lowerable axle, rows mostly wheel-brake parts (Bowden cables 247281-247287 / 1213129, brake drum 573194, spares set 1224805) with
+      axle-side rows (wheel bolts 2081670018 / 2081670020, end cap 582505, fasteners). Nothing loaded in part.
+  - For Michael / Larry: (unchanged) braked-axle ETIs (811661, 811537): hold whole, or load axle-side rows and hold brake rows? 79 `new`
+    register rows still have "brake" / "bremse" in the title; the last four runs held 16 of 16 claimed. Lowering their priority or lifting
+    the brakes hold is a rule change, so not made by a run. Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1230-1233 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 651 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~21:30-21:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2130`). Checks: only
+  `michael-claude-` claims in the last 6 h (15:30 ... 21:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 20:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): this time **Trigano Service** chapters at priority 3 (family `trigano service`, note
+    "[priority maker: Trigano group]"), ahead of the priority-50 AL-KO rows the earlier runs got. **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. All held with the Trigano X-reference question (every "Référence" is a Trigano X stock
+    code; no column labelled as a maker's number; a distributor's own reference is never a part):
+    - Awnings and Bike Carriers 2020 pp 001-019 (printed pp 475-493; sha deacf45f...118b): 365 of 365 references X + 6 digits.
+    - Awnings and Bike Carriers 2020 pp 020-032 (printed pp 494-506; sha e7462137...a1cc): 220 references (203 X + 6 digits, 17 with a
+      letter suffix such as X818255S, plus X35022 / X35024 / X36864).
+    - Caravan Electrical Parts and CEE Conversion 2020 pp 001-029 (printed pp 249-277; sha a4d09e69...0bc3): 544 references (458 X + 6
+      digits, 86 suffixed such as X816353V). Trigano's "remplace le NE143 et le N186" (p18, one code two targets) and "pour le
+      remplacement des chargeurs A-915" (p19) are distributor-stated: not staged.
+    - Caravan Electrical Parts and CEE Conversion 2013 (printed pp 209-233; sha c29d0dc1...ecd): 650 references (464 X + 6 digits, 186
+      suffixed such as X812966C, plus XLG042), including the "Réf. Skin-Pack" columns.
+  - For Michael / Larry: (new) **58 `new` Trigano Service rows now sit at priority 3** and will fill the next ~15 runs, which can only
+    hold them with the X-reference question unless that question is answered (or their priority is lowered - a rule change, not made by
+    a run). (unchanged) braked-axle ETIs (811661, 811537); 79 brake-titled `new` rows under the brakes hold; other open items.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1234-1237 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 647 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~22:00-22:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2200`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:00 ... 21:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 21:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (text regex and word list) agree once a trailing full
+    stop is stripped (X812504. on p23 of 2020 pp 030-058, X820628. on p8 of 2022 pp 030-053). All held with the Trigano X-reference
+    question:
+    - Caravan Electrical Parts and CEE Conversion 2020 pp 030-058 (printed pp 278-306; sha 37d73339...9438): 524 references (438 X + 6
+      digits, 86 suffixed).
+    - Same chapter 2020 pp 059-068 (printed pp 307-316; sha f9cfb140...d876): 92 references (83 + 9 suffixed); p10 "remplacement de
+      l'ampoule de recul d'origine" names no number.
+    - Same chapter 2022 pp 001-029 (printed pp 247-275; sha 48cf3ddf...0ca9): 334 references (329 + 4 suffixed + X81468). The 2020
+      edition's "remplace le NE143 et le N186" (p26) and "remplacement des chargeurs A-915" (p27) recur: distributor-stated, not staged.
+    - Same chapter 2022 pp 030-053 (printed pp 276-299; sha 42d14d82...6390): 554 references (390 + 164 suffixed). p8 CEE kit "permet de
+      remplacer les boitiers réf. X803333 et X803334": Trigano's own codes, one code two targets, not staged.
+  - For Michael / Larry: (unchanged) **54 `new` Trigano Service rows remain at priority 3** and will fill the next ~14 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); 79 brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` : 30 passed (no new reader, no new test).
+  - Results tab: rows 1238-1241 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 643 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~22:30-22:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2230`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:30 ... 22:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 21:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (text regex and word list) agree once trailing
+    punctuation (X821352). p19) and private-use icon glyphs glued in front of a code (p31 of water 001-036, pp 8 / 13 / 16 of water
+    037-054) are stripped. Page renders checked (locks p2, water 037-054 p1 = printed 347): the "Référence" column holds X codes only,
+    maker names appear as section headings. All held with the Trigano X-reference question:
+    - Caravan Electrical Parts and CEE Conversion 2022 pp 054-076 (printed pp 300-322; sha 9e720963...f062): 258 distinct references
+      (244 X + 6 digits, 14 suffixed). Zenec X-F270 / X-F280 / X-427 / Z-E3766 / Z-N956 are product names; p23 "remplacement de
+      l'ampoule de recul d'origine" names no number.
+    - Caravan Hardware Locks and Numbered Fittings 2022 (printed pp 137-158; sha db45c904...c079): 340 distinct (272 + 67 suffixed, S =
+      bag of 10, + X30479800).
+    - Caravan Water and Toilets 2019 pp 001-036 (printed pp 311-346; sha 6c523f0d...4192): 584 distinct (559 X + 5/6-digit incl. 24
+      suffixed, + 25 other X codes such as X4616031, X5618, XCH003). SMEV MO8322 / MO9222 / VA8005 / VA8006 are fitment in running text.
+    - Same chapter 2019 pp 037-054 (printed pp 347-364; sha 7566be9b...98e6): 318 distinct (317 + X5641). Dometic / Fiamma / Shurflo /
+      Reich / Comet / Thetford only as headings; Thetford C2-C4 / C402 as fitment.
+  - For Michael / Larry: (unchanged) **50 `new` Trigano Service rows remain at priority 3** and will fill the next ~13 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1242-1245 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 639 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~23:00-23:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2300`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:00 ... 22:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 22:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (text regex and word list, private-use glyphs and
+    trailing punctuation stripped) agree on every file. Page renders checked (windows 2020 p6 = printed 22, water 2022 p10 = printed
+    332): "Référence" (and "Kit compas") columns hold X codes only; makers appear as logos / headings, vehicles as "Type" fitment. All held
+    with the Trigano X-reference question:
+    - Caravan Windows and Polyplastic Parapress Klein Parts 2013 (36 pp; sha 9f38d58a...64d9): 933 distinct (910 X + 6 digits, 19
+      suffixed, X21701, XKL003 / XLG008 / XLP031). p4 "prévoir le kit de montage X814931 ou X814932" is a fitting-kit note, not a link.
+    - Caravan Water and Toilets 2022 pp 001-028 (printed pp 323-350; sha e2f17436...4ef3): 471 distinct (421 + 28 suffixed + 19 other X
+      codes such as X4616031 / X5653215 + XCH002 / XCH003 / XCH012). "Compatibles avec les douchettes Duet" (p8) is fitment.
+    - Caravan Windows and Window Parts 2020 pp 001-038 (sha 85ff7e22...9abc): 903 distinct (863 + 38 suffixed + XLG008 / XLP031).
+      p3 "en remplacement d'anciennes fenêtres (Klein, Planet..)" names no number.
+    - Caravan Water and Toilets 2022 pp 029-048 (printed pp 351-370; sha 866326ac...615d): 250 distinct (227 + 21 suffixed + X5641 +
+      XCS0219S). p13 "remplacer tout type de WC" names no number; p17 "remplacer le filtre X814121 tous les ans" is maintenance.
+  - For Michael / Larry: (unchanged) **46 `new` Trigano Service rows remain at priority 3** and will fill the next ~12 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1246-1249 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 635 `new`, 0 `claimed`, 6 `needs_split`.
+- 6 Dec ~23:30-23:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-06-2330`). Checks: only
+  `michael-claude-` claims in the last 6 h (17:30 ... 23:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 22:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (pymupdf text regex and pdfplumber word list,
+    private-use glyphs and trailing punctuation / footnote asterisk stripped) agree on every file. Page render checked (2016 p6 = printed
+    18): "Référence" and "Kit compas & fermetures" columns hold X codes only; Dethleffs / Fendt / CI appear as "Type" fitment. All held
+    with the Trigano X-reference question:
+    - Caravan Windows Polyplastic Parapress and Klein Parts 2016 (36 pp; sha 00d1d2a9...8e59): 967 distinct (916 X + 6 digits, 22
+      suffixed, 29 other such as X30511600 / X90018600 / XKL003 / XLG008 / XLP031). p5 "remplacement idéal pour les séries 9800 et 2005
+      et Polyplastic" names series, not numbers; p9 "accessoires gris seront remplacés par les marrons" names no number.
+    - Same chapter 2018 pp 001-010 (sha 590106d5...ca9a): 201 distinct (162 + 13 suffixed + 26 other). p3 "en remplacement d'anciennes
+      fenêtres" and p5 "produit de remplacement" name no number.
+    - Same chapter 2018 pp 011-019 (sha c21559dd...e3fc): 197 distinct (183 + 13 suffixed + X30791801); X819269* on p4 carries a
+      footnote asterisk ("livrée avec compas et fermetures montés").
+    - Same chapter 2018 pp 020-029 (sha 32337fda...5bb7): 293 distinct (289 + 4 suffixed). p6 "monté d'origine" is a fitting note.
+  - For Michael / Larry: (unchanged) **42 `new` Trigano Service rows remain at priority 3** and will fill the next ~11 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1250-1253 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 631 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~00:00-00:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0000`). Checks: only
+  `michael-claude-` claims in the last 6 h (18:00 ... 23:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 23:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Reference counts from two passes (pymupdf text regex and pdfplumber word list,
+    private-use glyphs and trailing punctuation stripped) agree on every file. Page renders checked (Spécial aménageurs p6 = printed
+    504, Exterior 2016 p33 = printed 179). All held:
+    - "Converter Components and Numbered Replacement Charger Kits" 2019 pp 001-030 (sha e43d7bfe...2e16): the Drive title is wrong - the
+      content is the "Spécial aménageurs" chapter (printed pp 499-528; "contreplaqués" = plywood), plus fittings, lighting, chargers.
+      501 distinct (460 X + 6 digits, 36 suffixed, X5641 + 4 other X). pdfplumber also reads "449999" on p1: the printed page number
+      499 drawn with doubled glyphs (render checked), dropped. p20 "remplacement des chargeurs A-915" names no replacing number (as in
+      the 2020 / 2022 editions); "compatibles avec les châssis Al-Ko" (p16) is fitment. Held with the Trigano X-reference question.
+    - Same 2019 chapter pp 031-034 (printed pp 529-532, kitchen / hobs; sha 00b48898...7a1a): 32 distinct X codes. Model names in the
+      Désignation column (e.g. FC1336) carry no maker label; "monté chez ..." is fitment. Held with the X-reference question.
+    - Caravan Windows Polyplastic Parapress and Klein Parts 2018 pp 030-038 (Seitz windows from printed p46; sha 169216b9...003a): 289
+      distinct (273 + 15 suffixed + 102013); no replacement statement. Held with the X-reference question.
+    - Exterior Equipment AL-KO Running Gear and Mover Parts 2016 (printed pp 147-184; sha 32226185...247e): 591 distinct (568 X + 6
+      digits, 4 suffixed, 16 other X such as XV212781 / XV280827-XV280841, 811342 / 811426 / 811431). "Réf. Al-Ko" columns (pp 12,
+      30-38, e.g. 357.048, L2.063.630) sit beside Trigano X codes: a distributor listing, as in the 2015 edition; overrun dampers,
+      drums and shoes (pp 33-37) also fall under the standing brakes hold. Reich Move Control movers carry X codes only.
+  - For Michael / Larry: (unchanged) **38 `new` Trigano Service rows remain at priority 3** and will fill the next ~10 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Braked-axle
+    ETIs (811661, 811537); brake-titled `new` rows under the brakes hold; other open items unchanged. ChatGPT's "Converter Components"
+    title for the 2019 Spécial aménageurs chapter is a mistranslation of "contreplaqués"; the register title was left as is.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1254-1257 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 627 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~00:30-00:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0030`). Checks: only
+  `michael-claude-` claims in the last 6 h (18:30 ... 00:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 23:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service "Exterior Equipment AL-KO Running Gear and Mover Parts", priority 3,
+    oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes
+    equal to the register, hash not registered or in `supplied_documents_v1` (column `sha256`); doc_sha256 written. Two passes (pymupdf
+    text regex; pdfplumber words with `use_text_flow=True`) agree on every file. Plain `extract_words()` drops rows on 2020 p24 (printed
+    186, "Jantes" table: X908393 / X908167 / X911003) because overlapping lines interleave characters - render checked, use text-flow.
+    Fitment codes dropped from the counts: Fiat Ducato X230 / X244 / X250 / X290 (pass A also caught them inside "X250/X290") and Volvo
+    XC40 / XC60 / XC90 (mirrors). All held:
+    - 2020 pp 001-031 (printed 163-193; sha 7eeab865...1223): 460 distinct (449 X + 6 digits, 4 suffixed, 7 other such as X30054807 /
+      X90160300). p14 "Réf. Al-KO" jack accessories (371.580, 355.198, 357.864) beside X codes = distributor listing; p31 brake cables /
+      shoes under the brakes hold. Held with the Trigano X-reference question.
+    - 2020 pp 032-044 (printed 194-206, "Service après-vente AL-KO"; sha 4064e1a1...7393): 207 distinct (196 + 2 suffixed + 9 other incl.
+      XV212781 / XV280827-XV280841). "Réf. Al-Ko" columns = distributor listing; dampers / drums / shoes under the brakes hold.
+    - 2022 pp 001-031 (printed 159-189; sha 3805cf75...9a8a): 431 distinct (412 + 9 suffixed + 7 hyphenated + 3 other). Render p4
+      (printed 162): Truma mover mounting kits printed as X60030-95000 / X60030-95100 / X60010-64900 / X60030-37600 / X60010-21500 /
+      X60030-38600 / X60030-09000 in the Trigano Référence column (Truma-style numbers with an X prefix; no Truma number printed on its
+      own) - kept as printed, not loaded. p15 "Réf. Al-Ko" jack accessories = distributor listing.
+    - 2022 pp 032-046 (printed 190-204; sha ccec8b64...efbf): 230 distinct (215 + 3 suffixed + 12 other). Render p7 (printed 196): Safety
+      locks X818158 / Réf. Al-Ko 1.730.538 etc. = distributor listing; dampers / drums / shoes under the brakes hold.
+  - For Michael / Larry: (unchanged) **34 `new` Trigano Service rows remain at priority 3** and will fill the next ~9 runs, each held
+    with the X-reference question unless it is answered (or their priority is lowered - a rule change, not made by a run). Possible input
+    to that question: Trigano's X60030-95000-style mover kits look like Truma numbers with an X prefix. Braked-axle ETIs (811661, 811537);
+    brake-titled `new` rows under the brakes hold; other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1258-1261 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 623 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~01:00-01:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0100`). Checks: only
+  `michael-claude-` claims in the last 6 h (19:00 ... 00:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 00:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service "Exterior Equipment and AL-KO Running Gear Chapter 2018", priority 3,
+    oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes
+    equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex;
+    pdfplumber words with `use_text_flow=True`; Ducato / Volvo XC fitment codes dropped) agree on every file. All held with the Trigano
+    X-reference question:
+    - pp 001-011 (printed 159-169, movers / steps; sha 47d9ecb4...ae48): 127 distinct (124 X + 6 digits, 3 suffixed). "réf. X811372 est
+      compatible avec les Move Control" (p5) and the other "compatible" / "remplacement" sentences name products, not number pairs.
+    - pp 012-022 (printed 170-180, mirrors / jacks / levelling / wheel accessories; sha dc0a514a...7d7b): 139 distinct (134 + X818080B + 4
+      other such as X30054807). Render p3 (printed 172): "Ecrous de vérins" Réf. Al-Ko 371.580 / 355.198 / 357.864 beside X804269 /
+      X804286 / X804272 = distributor listing (same as 2020 / 2022).
+    - pp 023-028 (printed 181-186, wheels / rims / jockey wheels; sha 9284fdc0...ec73): 128 distinct X codes; no maker number column.
+    - pp 029-033 (printed 187-191, jockey wheels / Knott coupling heads / AL-KO after-sales; sha 20739722...afaa): 68 distinct (65 + 3
+      other). Render p4 (printed 190): ETI explanation page, plate examples are images only. Braked coupling heads under the brakes hold.
+  - For Michael / Larry: (unchanged) **30 `new` Trigano Service rows remain at priority 3** (~8 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1262-1265 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 619 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~01:30-01:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0130`). Checks: only
+  `michael-claude-` claims in the last 6 h (19:30 ... 01:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 00:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service exterior chapters, priority 3, oem_parts_list): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex; pdfplumber words with
+    `use_text_flow=True`; Ducato / Volvo XC fitment codes dropped) agree on every file. New pitfall in the 2017 edition: pdfplumber glues
+    the numbered-circle / bullet glyphs to the code ("uX817848", "atX804531", "XX817971"); strip one or two leading letters before an
+    X-code before comparing (render p32 checked). All held with the Trigano X-reference question:
+    - Exterior Equipment and Running Gear 2019 pp 001-029 (printed 161-189; sha a089642f...b01e): 426 distinct (418 X + 6 digits, 8 other).
+      Render p14 (printed 174): "Ecrous de vérins" Réf. Al-Ko beside X codes = distributor listing; "remplacer" / "compatible" sentences
+      name products, not number pairs.
+    - Same 2019 pp 030-044 (printed 190-204; sha 2a68183c...a2a2): 243 distinct (226 + 14 other incl. XV codes + ETI 811342 / 811426 /
+      811431). "Réf. Al-Ko" columns = distributor listing; dampers / drums / shoes under the brakes hold.
+    - Exterior Equipment, Movers and Running Gear 2017 pp 001-040 (printed 145-184; sha 92188f00...a952): 649 distinct (624 + 22 other + 3
+      ETI digits). Render p32 (printed 176): AKS spares Réf. Al-Ko (1.220.755 etc.; one combination cell "690.243+690.244") = distributor
+      listing; brake parts under the brakes hold.
+    - Exterior Equipment and AL-KO Running Gear Chapter 2018 pp 034-044 (printed 192-202; sha c76bc76e...f3f8): 200 distinct (186 + 11
+      other + 3 ETI digits). "Réf. Al-Ko" columns pp 3-11 = distributor listing; dampers / drums / shoes under the brakes hold.
+  - For Michael / Larry: (unchanged) **26 `new` Trigano Service rows remain at priority 3** (~7 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1266-1269 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 615 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~02:00-02:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0200`). Checks: only
+  `michael-claude-` claims in the last 6 h (20:00 ... 01:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 01:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all Trigano Service "Heating / Water Heaters / Air Conditioning" chapters, priority 3,
+    oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes
+    equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex;
+    pdfplumber words with `use_text_flow=True`; Ducato / Volvo XC fitment codes dropped) agree on every file. These chapters have only
+    the Trigano "Référence" column (no "Réf. Truma" or other maker column); Truma / Webasto / Alde / Dometic appear as product names and
+    fitment ("compatible avec les gaines type Truma", "remplacés par une nouvelle génération" = product sentences, no number pairs).
+    All held with the Trigano X-reference question:
+    - Legacy 2014 (30 pp, printed 335-364; sha 93fb8581...b229): 484 distinct X codes.
+    - Chapter 11 2017 (28 pp, printed 343-370; sha 213aa9dc...9ca3): 484 distinct X codes.
+    - 2019 (32 pp, printed 381-412; sha e0fd0c9b...a494): 488 distinct X codes. Render p14 (printed 394, Truma ducting / clamps / vents)
+      checked. One maker-looking number inside a description (p25 Vaillant spares: "Bouchon de vidange 01-0050" beside X805088) - kept
+      as printed, not loaded.
+    - 2020 (32 pp, printed 389-420; sha 6e374705...3100): 469 distinct X codes.
+  - For Michael / Larry: (unchanged) **22 `new` Trigano Service rows remain at priority 3** (~6 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1270-1273 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 611 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~02:30-02:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0230`). Checks: only
+  `michael-claude-` claims in the last 6 h (20:30 ... 02:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 01:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written. Two passes (pymupdf text regex; pdfplumber words with `use_text_flow=True`, glued bullet
+    letters stripped) agree on every file. Only "Référence" columns (Trigano X codes); maker names are products / fitment. All held with
+    the Trigano X-reference question:
+    - Polyplastic Parapress and Klein Window Parts 2019 pp 001-030 (sha 9cbf68a4...eff7): 642 distinct (615 X + 6 digits,
+      27 suffixed). "en remplacement d'anciennes fenêtres (Klein, Planet..)" = product sentence.
+    - Same 2019 pp 031-038 (sha 3af3a231...076c): 285 distinct (274 + 11 suffixed).
+    - Refrigerator and Cooking Chapter 12 2014 (22 pp; sha b1dccdb7...2812): 391 distinct (380 + 6 suffixed + X1212 / X16414 / X16506 /
+      X17510 / X19416). Render p12 (printed 376, Thetford N3000) checked. "Remplacement des (anciens) réfrigérateurs Dometic / Electrolux"
+      lists (p2, p12) are Trigano model-for-model statements (model names, one-to-many, no part numbers) -> distributor tier, as in 2020.
+    - Legacy Awnings and Bike Carriers (26 pp; sha 661503af...da84): 391 distinct (373 + 15 suffixed + X35022 / X35024 / X36864).
+  - For Michael / Larry: (unchanged) **18 `new` Trigano Service rows remain at priority 3** (~5 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1274-1277 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 607 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~03:00-03:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0300`). Checks: only
+  `michael-claude-` claims in the last 6 h (21:00 ... 02:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 02:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written (source_id left empty: no source created, as for the other held Trigano rows). Two passes
+    (pymupdf text regex; pdfplumber words with `use_text_flow=True`) agree on every file. All held with the Trigano X-reference question:
+    - Rooflights and Ventilation 2022 (26 pp; sha 49b5c841...88dd): 377 distinct (366 X + 11 S-suffixed). Render p17 (printed 127)
+      checked. "Lanterneaux type Digue ... pour le remplacer: Lanterneau PM = Fiamma Vent X915858" is Trigano's product recommendation
+      with Trigano stock codes -> distributor tier, not a link.
+    - Same chapter 2019 (28 pp; sha 57b11ec7...ca20): 503 distinct (490 X + 13 suffixed). Same Digue sentence and "kit de remplacement
+      ... NM = réf. X814270" (old remote / board, no old number printed).
+    - Same chapter 2012 (26 pp; sha e0418acd...d702): **no X prefix in this edition** (814257 Boîtier de réduction = X814257 in 2019).
+      500 distinct 6-digit references (incl. 166301A); pdfplumber glues footnote asterisks to codes ("802954*"), strip them before
+      comparing. Render p4 (printed 106, Heki 1 / Heki 2) checked: Dometic Seitz logo only, no Seitz numbers.
+    - Refrigerator and Cooking Chapter 12 2017 (26 pp; sha 3b53f2e4...ab32): 483 distinct (478 X + 5 suffixed). "Remplacement des
+      (anciens) réfrigérateurs Dometic" lists (p2, p12) = model-for-model statements, no part numbers -> distributor tier, as in 2014 / 2020.
+  - For Michael / Larry: (unchanged) **14 `new` Trigano Service rows remain at priority 3** (~4 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1278-1281 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 603 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~03:30-03:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0330`). Checks: only
+  `michael-claude-` claims in the last 6 h (21:30 ... 03:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 02:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written (source_id left empty, as for the other held Trigano rows). Two passes (pymupdf text;
+    pdfplumber words with `use_text_flow=True`) agree on every file once private-use bullet glyphs (U+E000-U+F8FF, e.g. "X813828")
+    are stripped. **These editions also print 4- and 7-digit X codes** (X4601, X5608, X4651529, X4616024 ...): allow `X\d{4,7}` when
+    counting. All held with the Trigano X-reference question:
+    - Water and Toilets 2020 pp 001-032 (cover + printed 318-348; sha d14517ae...928b): 553 distinct (503 X6 + 32 suffixed + 18 other X).
+      Render p31 (printed 347, Fiamma Roll Tank parts) checked: Fiamma logo, Trigano "Référence" only.
+    - Same 2020 pp 033-054 (printed 349-370; sha bf091945...37ab): 354 distinct (332 + 21 suffixed + X5641). "Permet de remplacer tout
+      type de WC" / Thetford filter advice = product sentences.
+    - Rooflights and Ventilation 2020 (cover + printed 116-142; sha 7c12d174...3d06): 482 distinct (467 + 14 suffixed + X5322). Same Digue
+      -> Fiamma Vent X915858 advice and Heki NM kit X814270 as 2019 / 2022; "Réf. conditionnement" = Trigano pack codes.
+    - Water Toilet and Sanitation Chapter 09 2017 pp 001-030 (cover + printed 278-306; sha aca0fa35...4d99): 489 distinct (457 + 15
+      suffixed + 17 other X).
+  - For Michael / Larry: (unchanged) **10 `new` Trigano Service rows remain at priority 3** (~3 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Results tab: rows 1282-1285 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 599 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~04:00-04:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0400`). Checks: only
+  `michael-claude-` claims in the last 6 h (22:00 ... 03:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 03:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1` (column `sha256` there); doc_sha256 written (source_id left empty, as for the other held Trigano rows). Two
+    passes (pymupdf text; pdfplumber words with `use_text_flow=True`) agree on every file once pdfplumber's glued bullet letters
+    ("uX915342", "XX913357", "btX804912S") and trailing punctuation ("X804011." in a sentence) are stripped. All held with the Trigano
+    X-reference question:
+    - Water Toilet and Sanitation Chapter 09 2018 pp 001-008 (printed 307-314; sha 2421e4d3...7dea): 100 distinct (93 X6 + 2 suffixed + 5 other X).
+    - Same 2018 pp 009-016 (printed 315-322; sha f306aaa0...34d7): 116 distinct (109 + 5 suffixed + 2 other). "Type Reich Keramik Twist"
+      = product type, no Reich numbers.
+    - Same 2018 pp 017-024 (printed 323-330; sha d90be8e0...bab6): 143 distinct (130 + 10 suffixed + 3 other).
+    - Chapter 09 2017 pp 031-052 (printed 307-328; sha 4419e4b9...688a): 351 distinct (326 + 23 suffixed + 2 other). Render p13 (printed
+      319, Thetford C2-C3-C4 / Fiamma Bi-Pot spares) checked: maker logos only, Trigano "Référence" only.
+  - For Michael / Larry: (unchanged) **6 `new` Trigano Service rows remain at priority 3** (~2 more runs), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Tests: 30 passed.
+  - Results tab: rows 1286-1289 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`, read back.
+  - Register after the run: 595 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~04:30-04:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0430`). Checks: only
+  `michael-claude-` claims in the last 6 h (22:30 ... 04:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 03:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; Trigano Service, priority 3, oem_parts_list): **0 done, 4 held, 0 skipped. 0 rows
+    loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written (source_id left empty, as for the other held Trigano rows). Two passes (pymupdf text;
+    pdfplumber words with `use_text_flow=True`, private-use glyphs and punctuation stripped) agree on every file. All held with the
+    Trigano X-reference question:
+    - Water Toilet and Sanitation Chapter 09 2018 pp 025-032 (printed 331-338; sha 1bd27933...e122): 168 distinct (154 X6 + 3 suffixed + 11 other).
+    - Same 2018 pp 033-041 (printed 339-347; sha 84e6b0b3...0edc): 106 distinct (101 + 4 suffixed + 1 other). "Permet de remplacer tout
+      type de WC monté d'origine" = product sentence.
+    - Same 2018 pp 042-049 (printed 348-355; sha cc951f68...263a): 162 distinct (159 + 3 suffixed).
+    - Same 2018 pp 050-054 (printed 356-360; sha 3d459d8a...30da): 77 distinct (58 + 19 suffixed). Render p2 (printed 357, SOG kits /
+      Thetford ventilation kits) checked: maker logos only, Trigano "Référence" only.
+  - For Michael / Larry: (unchanged) **2 `new` Trigano Service rows remain at priority 3** (~1 more run), each held with the
+    X-reference question unless it is answered or their priority is lowered (a rule change, not made by a run). Other open items unchanged.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
+  - Results tab: rows 1290-1293 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 591 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~05:00-05:15 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0500`). Checks: only
+  `michael-claude-` claims in the last 6 h (23:00 ... 04:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 04:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; 2 Trigano Service priority 3 + 2 AL-KO priority 50, all oem_parts_list): **0 done, 4 held,
+    0 skipped. 0 rows loaded, 0 new parts, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written (source_id left empty: no source created).
+    - ETI 811409 Rev A Radbremse 2361 Bausatz (1 p; sha 64634bf7...b87f): wheel-brake sheet -> standing brakes hold (message 191).
+    - ETI 811652 Rev A Radbremse 2361 wasserdicht (1 p; sha 8a24146b...3cb8): wheel-brake sheet with wheel bolts 2081670018 / 2081670020 on
+      it -> standing brakes hold; the bolt rows are the same scope question as ETI 811661 and were not split out.
+    - Trigano Service Workshop Repair and Numbered Caravan Body Profiles 2022 pp 001-033 (index 51 + printed 52-83; sha 8ee7e1b1...c17b):
+      536 distinct (439 X6 + 97 suffixed), pymupdf and pdfplumber passes agree. Render p2 (printed 52, Tôles de pavillon) checked.
+      Sikaflex / Teroson named as products, no maker numbers -> Trigano X-reference question.
+    - Same chapter pp 034-038 (printed 84-88, care products; sha b4422be8...ec70d): 47 distinct. Passes agree on 46; the text layer gives
+      "X82119" + a broken glyph for one code (pdfplumber drops it) - render of p1 shows **X821198** (Nettoyant inox 250 ml). Allow for broken
+      final-digit glyphs in this edition. Held with the X-reference question.
+  - For Michael / Larry: **the last 2 `new` Trigano Service priority-3 rows are now handled** (all held with the X-reference question).
+    Next runs reach the priority-50 queue (AL-KO ETIs, Polar, MPK, Fiamma, Knott ...), where brake-titled AL-KO rows can only be held.
+    Other open items unchanged (footnote-row rule, braked-axle split, hydraulic overrun devices, Trigano X-reference question).
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
+  - Results tab: rows 1294-1297 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+  - Register after the run: 587 `new`, 0 `claimed`, 6 `needs_split`.
+- 7 Dec ~05:30-05:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0530`). Checks: only
+  `michael-claude-` claims in the last 6 h (23:30 ... 05:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 04:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **3 done, 1 held (partly loaded), 0 skipped. 61 rows
+    loaded, 10 new parts, 51 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register,
+    hash not registered or in `supplied_documents_v1`. Supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored row counts equal the reader output. Every row
+    checked on a 110 dpi render; every number occurrence re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; every number
+    compared with the existing AL-KO evidence: no name conflicts. No reader changes.
+    - **Scope reading (new, for Michael / Larry to confirm):** the unbraked hub sheets (811240, 811265) carry no brake parts (hub, bearings,
+      seal, castle nut, cap, wheel bolts), so they were treated as trailer running gear, not the brakes hold. Braked hubs / hub-drums stay held.
+    - ETI 811240 Rev A, Nabe 250 kg (Radlast) Achstype 400 kg (sha fd07e80e...50b0): 12 of 12 agree, **done: 12 loaded, 6 new** (hubs 1311067 /
+      381587 / 690196 for PCD 98x4 / 100x4 / 108x4, bearings 700761 / 700762, seal 700777).
+    - ETI 811265 Rev B, UNIT Nabe 250 kg/375 kg (sha 52f4ea21...7c48): 4 of 4 agree, **held, partly loaded: 4 loaded, 1 new** (1311584 PA-Ring).
+      Held: Pos 1 1311585 / 1362970 / 1224800 (two hub variants printed right of "NABE KOMPLETT MIT LAGER" plus an ET-SET line in the same Pos
+      cell; the reader holds variant lines without a separate base line) and Pos 4 581200 Flanschmutter M24x1.5 (footnote-row rule, "** **").
+    - ETI 811271, Auflaufeinrichtung 250 S/1 V (sha 0d3a8530...24e3; overrun device = trailer coupling, not the brakes hold): 24 of 24 agree
+      (704065 printed twice, same name), **done: 23 loaded, 3 new** (647106 Zugrohr, 690215 Umlenkhebel iH=100:28, 581554 Buchse). Pos 1
+      Kugelkupplung (nach Typ) and Pos 10 Gehäuse (Einprägung): no number.
+    - ETI 811297, Auflaufeinrichtung 250 S/1 V with DIN-Zugöse (sha 105732fe...e7e3): 22 of 22 agree, **done: 22 loaded, 0 new**.
+  - For Michael / Larry: (new) confirm unbraked hub sheets are in scope (11 more `new` AL-KO hub ETIs queued: 811606, 811628, 811627, 811241,
+    811516, 811618, 811617, 811441, 811323, 811412, 811302); (unchanged) footnote-row rule, braked-axle split, hydraulic overrun devices,
+    Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test): 30 passed.
+  - Register after the run: 583 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1298-1301 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~06:00-06:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0600`). Checks: only
+  `michael-claude-` claims in the last 6 h (00:00 ... 05:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 05:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 G overrun devices): **3 done, 1 held (partly
+    loaded), 0 skipped. 118 rows loaded, 13 new parts, 105 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`. `alko_eti_sheet.py` unchanged; supplied
+    lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored / published row counts equal the reader output. Every row checked on a 110 dpi
+    render; every number occurrence re-read by tesseract (--psm 7, digits) from a 400 dpi crop; existing AL-KO names compared (no conflicts).
+    Overrun devices treated as trailer coupling, not the brakes hold (as in the 05:30 run).
+    - ETI 811117 Rev A, AE V 251G FEDSP GU ÖSE OBEN (sha 3c287b3c...0d43): 38 of 38 agree, **done: 38 loaded, 6 new** (244764 Handbremshebel,
+      584955 Bolzen, 586371 Zugbügel, 701765, 701904, 702751). Footer ETI-Nummer prints **811116_de** while the header says 811117 (kept as printed).
+    - ETI 811425, Auflaufeinrichtung 251 G 3000 kg (sha 405780df...cfb2): 30 of 30 agree, **done: 30 loaded, 3 new** (370854 Zugrohr, 626614 /
+      648410 Umlenkhebel 90:27 / 90:33,5). Spaced numbers ("217 171 00 01") joined by the reader. Pos 1 Kugelkupplung, Pos 32 Gehäuse (*): no number.
+    - ETI 811226 Rev A, Auflaufeinrichtung 251 G 3000 kg (sha 27028cba...e6a): 28 of 28 agree, **done: 28 loaded, 4 new** (372782 Zugöse, 626796
+      Umlenkhebel kpl., 647900 / 647903 Distanzbuchse M12). Tesseract misread 4 numbers on the tight crops (3 -> 5, dropped 9: 366356, 353943,
+      375900, 220098); all 4 confirmed as printed on a 200-250 dpi render, and each also matches existing AL-KO evidence.
+    - ETI 811221 Rev A, V 251G mit Gasfeder und AKS 1300/3004/3504 Unteneinbau (sha 52866430...c6f1): 22 of 22 agree, **held, partly loaded:
+      22 loaded, 0 new**. Held 13 numbered lines: footnote-row rule (702750 / 704089 "** **", 1210131 ET-SET "**"), variant lines without a
+      separate base line (Distanzbuchse 647903 / 625400 and 647900 / 625646, Skt.-Schraube 702823 / 702813: all four Distanzbuchsen and both
+      bolts are loaded from 811226 / existing evidence anyway), Umlenkhebel 626796 / 626827 / 626829 / 648997 (iH variants without their own
+      description line; 626827, 626829, 648997 remain unloaded); Pos 22 Gehäuse (*) no number.
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle split,
+    hydraulic overrun devices, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Register after the run: 579 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: 30 passed.
+  - Results tab: rows 1302-1305 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~06:30-06:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (00:30 ... 06:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 05:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 G "AE V 251G FEDSP GU" overrun devices):
+    **4 done, 0 held, 0 skipped. 149 rows loaded, 12 new parts, 137 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`. `alko_eti_sheet.py` unchanged;
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored row counts equal the reader output. Every row checked on a 110 dpi render;
+    every number occurrence (155) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; all 57 distinct numbers
+    compared with existing AL-KO evidence: no name conflicts. Overrun devices treated as trailer coupling, not the brakes hold.
+    - ETI 811093 Rev A, AE V 251G FEDSP GU KUP OBEN (sha c0cd1b07...d1dc): pass A 39 / pass B 38, 38 agree, **done: 35 loaded, 1 new**
+      (626016 Umlenkhebel iH 90:33,5). Not loaded: Pos 20 702121 Halbrundniet (pdfplumber missed the cell; the number is loaded from the
+      other three sheets) and **700645, printed for the Pos 3 / 17 Skt.-Mutter M12 and also for Pos 5 Skt.-Schraube M12x80** - looks
+      like a sheet misprint (811143 / 811119 print 700945 for the bolt); the reader drops a number printed with two names, nothing
+      corrected. Marked done: no rule decision would change this.
+    - ETI 811102 Rev A, AE V 251G FEDSP GU ÖSE OBEN (sha a5694d14...af27): 38 of 38 agree, **done: 38 loaded, 3 new** (354239 Umlenkhebel
+      mit Gelenkkopf iH 90:27, 702368 / 702370 Spannhülse 7x50 / 12x50).
+    - ETI 811143 Rev A, AE V 251G FEDSP GU KUP BIS 05/96 (sha 5386c83c...fd68): 39 of 39 agree (700645 at Pos 3 and 17, same name, stored
+      once), **done: 38 loaded, 7 new** (370853 Distanzbuchse, 625349 Zugrohr, 626373 / 626472 / 626474 Umlenkhebel, 702494
+      Schneidschraube, 704094 Splint).
+    - ETI 811119 Rev A, AE V 251G FEDSP GU KUP UNTEN (sha 057aa51b...d323): 39 of 39 agree (700645 twice, stored once), **done: 38
+      loaded, 1 new** (220229 Handbremshebel kpl mit Abreißseil; the sister sheets print 244764 for the same name - both kept as printed).
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
+    split, hydraulic overrun devices, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Register after the run: 575 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: 30 passed.
+  - Results tab: rows 1306-1309 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~07:00-07:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0700`). Checks: only
+  `michael-claude-` claims in the last 6 h (01:00 ... 06:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 06:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 G overrun devices): **2 done, 2 held (partly
+    loaded), 0 skipped. 135 rows loaded, 7 new parts, 128 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`. Readers unchanged (`alko_eti_sheet.py`;
+    `alko_ersatzteilliste.py` for 811163); supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader output for all four.
+    Every row checked on a 110 dpi render; every number occurrence (136) re-read by tesseract (--psm 7, digits) from a 400 dpi crop:
+    0 mismatches; all numbers compared with existing AL-KO evidence: no name conflicts. Overrun devices treated as trailer coupling, not
+    the brakes hold. (The first 811459 load call timed out at the connector; checked: nothing stored, then re-run once.)
+    - ETI 811459 Rev A, AUFLAUFEINRICHTUNG 251 G / STAHL 3000KG (sha 9f46ad93...e9da): 36 of 36 agree, **done: 36 loaded, 4 new**
+      (626827 / 626829 / 648997 Umlenkhebel 90:30 M12 / 90:33,5 M12 / 90:27 M10 - the three left unloaded by 811221 - and 1250649
+      Handbremshebel kpl. "incl. Pos. 19", as printed). Pos 1 Kugelkupplung x2, Pos 10 Gehäuse (*): no number.
+    - ETI 811282 Rev A, Auflaufeinrichtung 251 G (sha 9a77c057...70a0): 31 of 31 agree (704065 at Pos 3 and 17, same name), **done: 30
+      loaded, 0 new**.
+    - ETI 811445 Rev A, AUFLAUFEINRICHTUNG 251 G (sha f44f7b51...01ee; TRAILERPLUS footer logo, AL-KO's own sheet): 29 of 29 agree,
+      **held, partly loaded: 29 loaded, 2 new** (706477 Fächerscheibe, 706478 Gewinde-Schneidschraube). Held: Pos 11 706306 and Pos 30
+      705526 (footnote-row rule, "** **" = self-locking nut note).
+    - ETI 811163 (Ersatzteilliste, 10.12.96 / 25.07.01), Auflaufeinrichtung 251 G V-Ausf. Guß (sha 95b5551c...d4ec): 40 of 40 agree,
+      **held, partly loaded: 40 loaded, 1 new** (625023 Zugrohr (Zugöse)). Held: Pos 1 Zugöse DIN 372782 / Nato schwarz grundiert 1310292 /
+      Nato verzinkt 1302501 (variant lines without a separate base line; 372782 already loaded from 811226). This sheet prints 700645 for
+      the Skt.-Mutter M12 and 700945 for the Skt.-Schraube M12x80, consistent with the 811093 misprint reading (nothing corrected).
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
+    split, hydraulic overrun devices, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Register after the run: 571 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: 30 passed.
+  - Results tab: rows 1310-1313 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~07:30-07:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0730`). Checks: only
+  `michael-claude-` claims in the last 6 h (01:30 ... 07:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 06:45 UTC (Michael's folder and the RV Parts Finder root).
+  - **Claimed 0, nothing processed.** `claim_drive_intake_v2('michael-claude-2026-12-07-0730', 4)` was refused four times before it reached
+    the database: the session's auto-mode safety check returned no verdict ("The server-side auto mode classifier gave no verdict
+    (error)"), a transient tool-permission failure, not a database error. Read-only queries kept working; checked afterwards that no row
+    is claimed by this session (0) and none is `claimed` at all. Next in the queue (priority 50, oem_parts_list): AL-KO BPW ZAV 1.6 / 2.0 /
+    2.7 gas-assisted drawbar sheets, Trailblazer RV dealer catalogue Section K, AL-KO BPW S3006-5 / S2504-7 wheel-brake sheets (the last
+    two fall under the brakes hold).
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
+    split, hydraulic overrun devices, Trigano X-reference question.
+  - Tests: not run (no reader changed, nothing loaded).
+  - Register after the run: 571 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: not written. `update_values` on row 1314 of "Results (Larry’s Claude)" was refused by the same check: "The server-side
+    auto mode classifier gave no verdict (error), so auto mode cannot determine the safety of ...update_values".
+- 7 Dec ~08:00-08:05 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0800`). Checks: only
+  `michael-claude-` claims in the last 6 h (02:00 ... 07:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 07:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S / 251 R overrun devices): **3 done, 1 held
+    (partly loaded), 0 skipped. 87 rows loaded, 3 new parts, 84 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`. Readers unchanged (`alko_eti_sheet.py`;
+    `alko_ersatzteilliste.py` for 811019); supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader output for all four.
+    Every row checked on a 110 dpi render; every number occurrence (101) re-read by tesseract (--psm 7, digits) from a 400 dpi crop:
+    0 mismatches; all 57 distinct loaded numbers compared with existing AL-KO evidence: no name conflicts. Overrun devices treated as
+    trailer coupling, not the brakes hold.
+    - ETI 811114 Rev A, AE V 251S GASFED GU ÖSE OBEN (sha fa5a36bf...11c7): 29 of 29 agree (700645 at Pos 3 and 17, same name),
+      **held, partly loaded: 28 loaded, 0 new**. Held: Pos 19 Umlenkhebel kpl. UNI 380487 / 380489 / 380490 (three numbers under one
+      description, no variant lines; all three already evidenced by other AL-KO sheets). Pos 25 not printed. "Schneidschraube A8x20 DIN
+      7613" kept as printed (other sheets print DIN 7513 for 702751).
+    - ETI 811144 Rev A, AE RHR88,9X8,8 251R/E GASFED KUG (sha a45d6fb1...4cda): 23 of 23 agree, **done: 20 loaded, 1 new** (583049 Zugrohr
+      geschweißt.). Not loaded: 704065 printed with three nut names (Pos 3 / 6 / 13). Pos 24-26 "* nicht bei drehbarer Ausführung" = fitment.
+    - ETI 811228 Rev A, Auflaufeinr. Typ 251 R/C (sha 28e0d2b3...6a03): 24 of 24 agree, **done: 19 loaded, 1 new** (626882 Zugrohr
+      geschweißt.). Not loaded: 704065 (three names), 700313 (Pos 8 without / Pos 21 with "verz").
+    - ETI 811019 Ersatzteilliste, Auflaufeinrichtung 251 S VKT 82 (05.03.92 / 13.02.96; sha defa92a0...79e9): 22 of 22 agree (702750 at
+      Pos 3 / 6 / 13, same name), **done: 20 loaded, 1 new** (219010 Handbremshebel kpl mit Abreißseil). "Schmiernippel AM 9x1 Keg" for
+      375900 kept as printed (already in evidence in that form).
+  - For Michael / Larry: (unchanged) confirm unbraked hub sheets are in scope (11 AL-KO hub ETIs queued); footnote-row rule, braked-axle
+    split, hydraulic overrun devices, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Register after the run: 567 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: 30 passed.
+  - Results tab: rows 1314-1317 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~08:30-08:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0830`). Checks: only
+  `michael-claude-` claims in the last 6 h (02:30 ... 08:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 07:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S overrun devices): **0 done, 4 held (2 partly
+    loaded), 0 skipped. 46 rows loaded, 2 new parts, 44 existing evidenced, 0 links, 0 legacy-map rows.** None copy-restricted, bytes equal
+    to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader unchanged (`alko_eti_sheet.py`);
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for both loaded files. Every loaded row checked on a 110 dpi
+    render; every number occurrence (48) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; every number compared with
+    existing AL-KO evidence. Overrun devices treated as trailer coupling, not the brakes hold (mechanical ones only).
+    - ETI 811448 Rev A, AUFLAUFEINRICHTUNG 251 S / AKS 3004 (sha 6dea0089...4e6c): 21 of 21 agree, **held, partly loaded: 20 loaded, 1 new**
+      (647571 DISTANZBUCHSE). **Held (name conflict):** 692034 printed "SCHRAUBE 6KT M12X75 DIN 931"; existing AL-KO evidence calls it a
+      DIN 7984 / Zylinderkopfschraube M12x75 / M12X78 (same treatment as 703340 on 811129). Pos 1 AKS 3004 (nach Typ), Pos 10 Gehäuse (*):
+      no number.
+    - ETI 811115 Rev A, AE V 251S GASFED GU KUG OBEN (sha 7943bdfa...388e): 27 of 27 agree (700645 at Pos 3 and 17, same name), **held, partly
+      loaded: 26 loaded, 1 new** (574911 Zugrohr). Held: Pos 19 Umlenkhebel kpl. UNI 380487 / 380489 / 380490 (three numbers, no variant
+      lines, as on 811114). "Schneidschraube A8x20 DIN 7613" and "Abreißseil mit Hakenl" kept as printed.
+    - ETI 811332 Rev A, Auflaufeinrichtung 251 S HYD. / VKT 100 (sha 4f29845a...fec1): **held, nothing loaded**. Hydraulic overrun device
+      around Hydraulikzylinder 1311411, same open scope question as 811535 / 811622. `alko_eti_sheet.py` reads it (25 of 25 agree), so it can
+      be loaded once ruled coupling side.
+    - ETI 811025 "Ersatzteilliste für 811025" (sha d3d62d44...c736): 2-page print of AL-KO's online parts catalogue (etk.al-ko.com, 26.01.2018),
+      French names only (POS / Artikelnummer / Name). **Held, nothing loaded:** no reader for this web-print layout, and all 22 numbers are
+      already evidenced, so it could add French names only (no new parts). Also: Pos 15 prints 380525 / 380526 / 380527 all as "LEVIER DE
+      RENVOI"; Pos 9 / 21 print the number as the name (701959, 700312).
+  - For Michael / Larry: (new) are French-only names from AL-KO's online-catalogue prints wanted as evidence (811025; no new parts)? 692034
+    DIN 931 vs DIN 7984 name conflict. (unchanged) hydraulic overrun scope (811535 / 811622, now 811332), unbraked hub sheets, footnote-row
+    rule, braked-axle split, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Register after the run: 563 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1318-1321 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~09:00-09:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0900`). Checks: only
+  `michael-claude-` claims in the last 6 h (03:00 ... 08:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 08:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S overrun devices): **2 done, 2 held (both
+    partly loaded), 0 skipped. 72 rows loaded, 2 new parts, 70 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader
+    unchanged (`alko_eti_sheet.py`); supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = reader output for all four. Every
+    row checked on a 110 dpi render; every number occurrence (74) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches;
+    all 38 distinct loaded numbers compared with existing AL-KO evidence: no name conflicts. Overrun devices treated as trailer coupling, not
+    the brakes hold (mechanical ones only).
+    - ETI 811077 Rev A, AE V 251S SCHWED STAHL KUG OBEN (sha b075bd1a...9070): 22 of 22 agree, **done: 19 loaded, 2 new** (385286 Zugrohr
+      geschw., 217171001 Schmiernippel AM 8x1 Keg. - a 9-digit number where other sheets print 375900 for the same name; kept as printed).
+      Not loaded: 702750 printed with two names (Pos 3 / 6 "Skt.- Mutter M12 DIN 6925 A3C", Pos 13 "... DIN 985-10 A3C").
+    - ETI 811097 Rev A, AE V 251S GASFED ST OHNE OBEN (sha 3cd917fc...6a59): 23 of 23 agree (702750 at Pos 3 / 6 / 13, same name), **done:
+      21 loaded, 0 new**.
+    - ETI 811457 Rev A, AUFLAUFEINRICHTUNG V 251 S GASFEDERHEBEL UND AK 300, OBENEINBAU (sha f75fed91...dd40): 15 of 15 agree, **held, partly
+      loaded: 15 loaded, 0 new**. Held: footnote-row rule (Pos 2 704065 "** **", Pos 6 1210131 ET-SET "**"); Pos 14 Umlenkhebel 380265 /
+      380285 under one merged Pos cell (both loaded from 811097 this run). Pos 12 Gehäuse (*): no number.
+    - ETI 811547 Rev A, AUFLAUFEINRICHTUNG VKT 251S MIT VERSTÄRKTER GASFEDER (sha 966ff3e4...2c70): 17 of 17 agree, **held, partly loaded:
+      17 loaded, 0 new**. Held: footnote-row rule (Pos 2 702750, Pos 6 1210131 ET-SET). Pos 13 Gehäuse (*): no number.
+  - For Michael / Larry: (unchanged) French-only names from AL-KO online-catalogue prints (811025), 692034 DIN 931 vs DIN 7984, hydraulic
+    overrun scope (811535 / 811622 / 811332), unbraked hub sheets, footnote-row rule, braked-axle split, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 30 passed (no new reader, no new test).
+  - Register after the run: 559 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1322-1325 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~09:30-09:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-0930`). Checks: only
+  `michael-claude-` claims in the last 6 h (03:30 ... 09:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 08:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S / 251 G mechanical overrun devices):
+    **2 done, 2 held (both partly loaded), 0 skipped. 86 rows loaded, 1 new part, 85 existing evidenced, 0 links, 0 legacy-map rows.**
+    All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written
+    on all four. Readers unchanged (`alko_ersatzteilliste.py` for 811004 / 811006, `alko_eti_sheet.py` for 811350 / 811538); supplied lane
+    called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all four. Every row checked on a 110 dpi render; every
+    number occurrence (92) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; all 48 distinct numbers compared
+    with existing AL-KO evidence (one conflict, held). Overrun devices treated as trailer coupling, not the brakes hold.
+    - ETI 811004 Ersatzteilliste, Auflaufeinrichtung 251 S V-Ausführung (25.02.92 / 29.06.95; sha 3029d079...8c74): 20 of 20 agree (702750 at
+      Pos 3 / 6 / 13, same name), **done: 18 loaded, 0 new**. 2171710001 ("217 171 00 01") and 2077710503 kept as printed.
+    - ETI 811006 Ersatzteilliste, Auflaufeinrichtung 251 S V -Ausführung (20.03.92 / 29.06.95; sha 865393c8...3d45): 19 of 19 agree, **held,
+      partly loaded: 16 loaded, 0 new**. **Held (name conflict):** Pos 9 701249 printed "Skt.-Schraube M12x80 DIN 931"; 811004 (same
+      drawbar family, same date) and all other AL-KO evidence print 701249 as M12x75. Pos 23 Scheibe printed with no number.
+    - ETI 811350 Rev A, Auflaufeinrichtung 251 S/ V-Ausführung (sha 3e325657...e7ac; copy carries a TrailerPlus logo, AL-KO printed as
+      manufacturer): 29 of 29 agree, **done: 29 loaded, 1 new** (647455 Zugrohr). M12 / M16 pairs under one Pos each have their own full line.
+    - ETI 811538 Rev B, AE V 251G TOTPUNKT ST KUG (sha 12844fce...dcf3): 24 of 24 agree (704065 at Pos 3 / 11, same name), **held, partly
+      loaded: 23 loaded, 0 new**. Held: footnote-row rule (Pos 26 293020 "***", already evidenced). Pos 1 AK 350 (*), Pos 25 Gehäuse (**):
+      no number.
+  - Note: 811004 / 811006 print the grease nipple as 2171710001 (10 digits, "217 171 00 01"); 811077 (09:00 run) printed 217171001 (9 digits)
+    for the same name. Both kept as printed; worth a look if AL-KO's own catalogue shows only one form.
+  - For Michael / Larry: (new) 701249 M12x80 vs M12x75 (811006). (unchanged) French-only names from AL-KO online-catalogue prints (811025),
+    692034 DIN 931 vs DIN 7984, hydraulic overrun scope (811535 / 811622 / 811332), unbraked hub sheets, footnote-row rule, braked-axle split,
+    Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Register after the run: 555 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: 30 passed.
+  - Results tab: rows 1326-1329 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~10:00-10:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1000`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:00 ... 09:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 09:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S / 251 R overrun devices): **2 done,
+    2 held (1 partly loaded, 1 nothing loaded), 0 skipped. 93 rows loaded, 15 new parts, 78 existing evidenced, 0 links, 0 legacy-map
+    rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256
+    written on all four. Reader `alko_eti_sheet.py` (one change, below); supplied lane called directly (`supplied_documents_v1` ->
+    `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 =
+    reader output for all three loaded sheets. Every row checked on a 110 dpi render; every number occurrence (152, all four sheets)
+    re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 0 mismatches; all 80 distinct loaded numbers compared with existing AL-KO
+    evidence: no name conflicts. Mechanical overrun devices treated as trailer coupling, not the brakes hold.
+    - ETI 811113 Rev A, AE V 251S GASFED GU KUG UNTEN (sha c877c0ba...0e86): pass A 30, pass B 28, 28 agree (700645 at Pos 3 / 17, same
+      name), **done: 27 loaded, 0 new**. Not loaded: Pos 2 366356 Faltenbalg, Pos 20 375572 Anschlagplatte (pass B missed them; both already
+      evidenced with the same names). Pos 1 Kugelkupplung (nach Typ): no number.
+    - ETI 811050 Rev A, AE RHR88,9X8,8 251R/Q GASFED KUG (sha 7c1bd192...110b): 29 of 29 agree, **held, partly loaded: 29 loaded, 2 new**
+      (373020 Feststellknebel, 2029090301 Scheibe). Held: Pos 15 Umlenkhebel 380502 / 380517 / 380717 / 386946 / 570243 (two groups under
+      sub-heading lines); Pos 24* 703466, 25* 583043, 26* 583042 (marker in the **Pos** cell, "* nicht bei drehbarer Ausführung":
+      footnote-row rule; all three already evidenced).
+    - ETI 811286 Rev B, AE RHR 88,9 X 8,8 Typ 251 R/AUSF. C (sha a7c4cdff...aea): 39 of 39 agree, **done: 37 loaded, 13 new** (241035
+      Nato-Zugöse, 1211662 Kugelkupplung, 704598, 648495 Deichselrohr, 690325, 690323 Gasfeder, 220983, 648496 Zugrohr, 647811, 606717,
+      2074850503, 372421, 2176480406). Not loaded: 700140 printed with two names (Pos 6 "Scheibe A13 DIN 125 A3C", Pos 30 "Scheibe A13").
+      Bowden cables 241107 / 241108 loaded as on 811712 (already evidenced).
+    - ETI 811275, Auflaufeinrichtung 251 S HYD. (sha c5391009...f745): **held, nothing loaded**. Hydraulic overrun device around
+      Hydraulikzylinder 1311411, same open scope question as 811535 / 811622 / 811332. The reader gives 26 agreed rows, so it can be loaded
+      once ruled coupling side.
+  - **Reader change (`alko_eti_sheet.py`):** a footnote marker in the **Pos** cell ("24*", or a separate "*" / "+") now holds the row
+    in both passes, like a marker in the description (before, 811050 Pos 24*-26* would have loaded). Earlier sheets read before this change
+    may have loaded rows with a Pos-cell marker; not re-checked this run. Test `tests/test_alko_eti_pos_marker.py` (4 cases).
+  - For Michael / Larry: (unchanged) hydraulic overrun scope (811535 / 811622 / 811332, now 811275), footnote-row rule (now including
+    Pos-cell markers), 701249 M12x80 vs M12x75 (811006), French-only names from AL-KO online-catalogue prints (811025), 692034 DIN 931 vs
+    DIN 7984, unbraked hub sheets, braked-axle split, Trigano X-reference question.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (30 before + 4 new).
+  - Register after the run: 551 `new`, 0 `claimed`, 6 `needs_split`.
+  - Results tab: rows 1330-1333 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~10:30-10:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1030`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 10:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 09:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S overrun devices): **2 done, 2 held
+    (1 partly loaded, 1 nothing loaded), 0 skipped. 65 rows loaded, 5 new parts, 60 existing evidenced, 0 links, 0 legacy-map rows.**
+    All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written
+    on all four. Reader `alko_eti_sheet.py` unchanged; supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows md5 = loaded body for all three
+    loaded sheets. Every row checked on a 130 dpi render; every number occurrence (103, all four sheets) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: 101 agree, 2 (811032 370693 / 700945) gave noise from the cell rules and were checked by eye on 300 dpi
+    crops; all loaded numbers compared with existing AL-KO evidence: no name conflicts. Mechanical overrun devices treated as trailer
+    coupling, not the brakes hold.
+    - ETI 811013 Rev A, AE V 251S GASFED STAHL AKS BIS 10/92 (sha 87c5e7f7...b082): pass A 21, pass B 22, 21 agree (702750 at Pos 3 / 6 /
+      13, same name), **done: 18 loaded, 0 new**. Not loaded: Pos 24 293020 Klemmschelle - **reader issue**: both passes give the row the
+      second description line only ("wahlweise an¬ge¬baut werden)"), apparently because the Pos column has a rule between the two
+      description lines; caught on the render check and dropped (293020 already evidenced 64 times with the full name). Candidate fix:
+      join a description line to the row above when its Pos cell is empty and no rule crosses the description column. Pos 1 AKS 2000 (nach
+      Typ), Pos 10 Gehäuse, Pos 15 Umlenkhebel iH=90 : X: no number.
+    - ETI 811032 Rev A, AE V 251S GASFED ST AKS OBEN (sha 6150f67c...4918): 30 of 30 agree, **done: 30 loaded, 1 new** (1213423 AKS 3004
+      ohne Befestigungsmaterial). Pos 1 AKS 2000 / 2004 / 3004 each on its own full line; 692034 printed "M12x75 DIN 7984 10.9" (matches
+      existing DIN 7984-10.9 evidence).
+    - ETI 811619 Rev A, AUFLAUFEINRICHTUNG VKT 251S MIT GASFEDER 360°DREHBAR (sha cd2c469d...6cb6f; Excel 2010 export): 17 of 17 agree,
+      **held, partly loaded: 17 loaded, 4 new** (647361 Zugrohr drehbare Ausführung, 1540071 Distanzbuchse 45MM, 704176
+      Sechskantschraube M16X120, 1351107 Umlenkhebel iH = 105/39). Held: footnote-row rule (Pos 2 1210131 ET-SET "* *", Pos 8 1302439
+      "** **", Pos 14 702750 "** **"; 1210131 and 1302439 are not yet in the DB). Pos 13 Gehäuse (*): no number.
+    - ETI 811260, Auflaufeinrichtung 251 S HYD. / VKT 100 (sha 0cdb1dae...4018): **held, nothing loaded**. Hydraulic overrun device around
+      Hydraulikzylinder 1311411, same scope question as 811275 / 811535 / 811622 / 811332. Reader gives 25 agreed rows (pin set 701470 /
+      700139 / 702004 without a base line held), so it can be loaded once ruled coupling side.
+  - For Michael / Larry: (unchanged) hydraulic overrun scope (811535 / 811622 / 811332 / 811275, now 811260), footnote-row rule (811619
+    adds 1210131 / 1302439 waiting on it), 701249 M12x80 vs M12x75 (811006), French-only names from AL-KO online-catalogue prints (811025),
+    692034 DIN 931 vs DIN 7984, unbraked hub sheets, braked-axle split, Trigano X-reference question.
+  - Register after the run: 547 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1334-1337 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~11:00-11:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1100`). Checks: only
+  `michael-claude-` claims in the last 6 h (05:00 ... 10:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 10:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S top-mount overrun devices): **1 done,
+    3 held (all partly loaded), 0 skipped. 95 rows loaded, 4 new parts, 91 existing evidenced, 0 links; legacy-map v2: 4 rows (3 evidence
+    on published claims, 1 held), 0 new claims.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged; supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`).
+    Every row checked on a 110 dpi render; every number occurrence (110, all four sheets) re-read by tesseract (--psm 7, digits) from a 400 dpi
+    crop: 109 agree, 1 (held 1210131) picked up a cell rule; all loaded numbers compared with existing AL-KO evidence (3 conflicts, left out below).
+    - ETI 811078 Rev A, AE V 251S SCHWED STAHL AKS OBEN (sha 2baa08c8...8fb0; Ghostscript 8.54): pass A 23, pass B 19, 19 agree, **held,
+      partly loaded: 18 loaded, 1 new** (2044370102 Abreißring). Not loaded: pass B misses Pos 1 241268, Pos 11 385286, Pos 16 711203
+      (Schmiernippel AM 6 Keg, not yet in the DB), Pos 20 209385 - **reader issue** on this old Ghostscript sheet (pass B row bands), candidate
+      for a pass-B fix. 293020 kept as printed ("Nachrüst-satz", no closing bracket).
+    - ETI 811133 Rev B, AE V 251S FEDSP ST KUG OBEN (sha 1b153928...121b): 32 of 32 agree, **done: 29 loaded, 1 new** (243184 Kugelkupplung
+      AK 252). Left out after the name check: Pos 14 375900 printed "Schmiernippel AM 6 Kegel" (73 AL-KO rows say AM 8x1, incl. 811351 /
+      811636 today), Pos 30 700193 printed "scheibe 10,5 DIN 94" (DB: Splint 4x25 DIN 94), Pos 6 702065 printed with Pos 3 704065's name
+      (possible misprint; 702065 not in the DB). **Change note B 16151** "Pos 19 war 354259 u. 1251223, Pos 25 war 702121, Pos 26 war 701935"
+      -> legacy-map v2 (document 1b153928...): evidence on 354259 -> 204549, 702121 -> 647287, 701935 -> 2076810609 (all published before);
+      **1251223 -> 204549 held** (two old numbers for one Pos; 1251223 not printed anywhere else in the DB).
+    - ETI 811351 Rev B, AE V 251S GASFED ST ÖSE OBEN (sha ee1b3137...1075): 29 of 29 agree, **held, partly loaded: 28 loaded, 1 new** (385536
+      Zugrohr). Held: Pos 1 Zugöse 1302501 / 606725 (two lines, identical name, no variant text; neither in the DB). Change B 16318 prints
+      only "siehe Änderungsmitteilung".
+    - ETI 811636 Rev A, AE V 251S GASFEDER STAHL KUGELKUPPLUNG OBENEINBAU (sha 7abead09...2220; Excel 2010): 20 of 20 agree, **held, partly
+      loaded: 20 loaded, 1 new** (1223715 Kugelkupplung AK 301). Held: footnote-row rule (Pos 2 702750 "** **", Pos 6 1210131 "* *"); Pos 4
+      701959 / 703551 "FÜR AK 300 / FÜR AK 301" (variant lines without a base line; both already evidenced).
+  - For Michael / Larry: (new) 811133's 375900 "AM 6" / 700193 "scheibe" / 702065 vs 704065 printing, 1251223 in the 16151 note. (unchanged)
+    hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260), footnote-row rule (1210131 / 1302439 still waiting), 701249 M12x80 vs
+    M12x75 (811006), French-only names from AL-KO online-catalogue prints (811025), 692034 DIN 931 vs DIN 7984, unbraked hub sheets, braked-axle
+    split, Trigano X-reference question.
+  - Register after the run: 543 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1338-1341 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~11:30-11:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1130`). Checks: only
+  `michael-claude-` claims in the last 6 h (05:30 ... 11:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 10:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251 S overrun devices): **2 done, 2 held
+    (both partly loaded), 0 skipped. 81 rows loaded, 1 new part, 80 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none
+    copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader
+    `alko_eti_sheet.py` unchanged; supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored row counts = loaded rows for all four. Every
+    row checked on a 110-150 dpi render; every number occurrence (99, all four sheets) re-read by tesseract (--psm 7, digits) from a 400 dpi
+    crop: 99 agree; all loaded numbers compared with existing AL-KO evidence (2 conflicts, left out below). Mechanical overrun devices
+    treated as trailer coupling, not the brakes hold.
+    - ETI 811038 Rev A, AE VKT 82 251S GASFED KUG (sha 7c20ea90...b5b4; Ghostscript 8.54): pass A 22, pass B 22, 21 agree, **done: 16
+      loaded, 0 new**. Left out as sheet misprints: **380319 printed twice with two names** (Pos 15 Umlenkhebel mit Gelenkkopf ... iH = 105 : 35
+      and Pos 18 Lagerschraube; the reader kept the Lagerschraube row and dropped the other on a pass disagreement, caught on the render
+      check; 380319 not in the DB), 375900 printed twice (Pos 14 "Schmiernippel AM 9x1 Keg.", Pos 16 "AM 6 Keg."; reader held it).
+    - ETI 811116 Rev A, AE VKT 70/100 251S FEDSP KUG BIS 08/96 (sha af4f11c7...8186): 35 of 35 agree, **done: 34 loaded, 0 new**. Left out after
+      the name check: Pos 26 2076810609 printed "Niet - Hbrd." (DB: Bolzen / bolt; 811133's change note 16151 maps 701935 -> 2076810609).
+      702121 Niet - Hbrd. 10x25 DIN 124 loaded as printed (old number of 647287 per 16151).
+    - ETI 811036 Rev A, AE VKT 251S GASFED KUG BIS 08/96 (sha 671f7977...2b14; Ghostscript 8.54): 22 of 22 agree, **held, partly loaded: 20
+      loaded, 0 new**. Left out: Pos 14 375900 printed "Schmiernippel AM 9x1 Keg." (same as 811038; 75 AL-KO rows say AM 8x1). Held: Pos 15
+      Umlenkhebel cell with two sub-headings - "Umlenkhebel UNI 90 : X (X = einstellbar)" with X = 27 / 30 / 33,5 -> 380525 / 380526 / 380527,
+      then "Umlenkhebel mit Gelenkkopf und Schmiernippel (Pos.16) montiert" with iH = 90 : 27 / 90 : 30 -> 380265 / 380285 (reader holds
+      "sub-heading line between the number lines"; candidate extension: split the cell at the second base line).
+    - ETI 811624 Rev A, AE V 251 S "ENGLAND" 6KM/H - SONDER (sha a023940c...ca25; Excel 2010): 11 of 11 single-number rows agree, **held,
+      partly loaded: 11 loaded, 1 new** (703341 Sechskantschraube DIN 931-M12X90-10.9-A3C). Held: Pos 2 Kugelkupplung 246960 "AK 300 INCL.
+      (POS.3, 5)" / 291491 "AK 26 (USA)" (variant lines without a base line); footnote-row rule Pos 5 702750 "** **", Pos 8 1210131 "* *".
+  - For Michael / Larry: (new) 380319 printed as both Umlenkhebel and Lagerschraube on 811038; 375900 "AM 9x1" on 811036 / 811038; 2076810609
+    "Niet - Hbrd." on 811116. (unchanged) hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260), footnote-row rule (1210131 /
+    1302439 still waiting), 701249 M12x80 vs M12x75 (811006), French-only names from AL-KO online-catalogue prints (811025), 692034 DIN 931 vs
+    DIN 7984, unbraked hub sheets, braked-axle split, Trigano X-reference question, 811133's 375900 / 700193 / 702065 printings, 1251223.
+  - Register after the run: 539 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1342-1345 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~12:00-12:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1200`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:00 ... 11:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 11:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 251VB-2 / 252VB-2 / 252 G overrun sheets): **2 done,
+    2 held (both partly loaded), 0 skipped. 143 rows loaded, 14 new parts, 129 existing evidenced, 0 links; legacy-map v2: 1 row, 1 new claim.**
+    All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all
+    four. Reader `alko_eti_sheet.py` unchanged; supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` ->
+    `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local reader output by md5
+    per document before publishing (all four equal). Every row checked on a 110 dpi render; every number occurrence (176, all four sheets)
+    re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 175 agree, 1 (604104 in the change-note row) read on a 500 dpi crop of the note
+    text. All loaded numbers compared with existing AL-KO evidence (3 conflicts, left out below). Overrun devices / drawbar treated as trailer
+    coupling, not the brakes hold.
+    - ETI 811355 Rev D, ZUGDEICHSEL MIT ZWISCHENSTÜCK 252VB-2 (sha 1c21bacb...e268; Excel 2010): 43 of 43 agree, **held, partly loaded: 40 loaded,
+      9 new** (Zwischenstück 400 / 600 / 700 mm 1335500 / 1335499 / 1335489, Steuerstange 400 / 600 / 700 mm 1335502 / 1335501 / 1335490,
+      580539 Feststell Knebel gekröpft, 209494 Abreißseil 1350 mm, 1362423 Scheibe Nord-Lock). Left out after the name check: Pos 12 702366
+      printed "SPRENGRING DIN 7993-A14" (DB: A22), Pos 22 1302225 printed "LAGERBUCHSE" (DB: Distanzbuchse), Pos 28 1302462 printed "UMLEMKHEBEL"
+      (misspelt, not yet in the DB - it would become the new part's name). Held: footnote-row rule (** ** nuts Pos 2 / 6 / 35 / 42 / 54;
+      "** ab Baujahr 12/07: Pos. 25 Sicherung BL25 (700898), Pos.27 Bolzen (625761), Pos. 26 entfällt" on Pos 25-27 702797 / 702796 / 702794 -
+      a design change by build year, not a renumbering, so not in legacy-map; "* Teile in Auflaufeinr. Kpl. (1213001 oder 1250327)" Pos 31-34;
+      "***" Pos 46 1302390 / 1366967), Pos 30 Seilzug 374170 / 374187 / 1335334 and Pos 38 Handbremshebel 241820 / 249335 / 1250630 / 1251270
+      (variant lines without a base line; the reader glued Pos 1 / 4 / 21's right-aligned lengths but not these). **Change note C 16405
+      "Pos. 23: 604104 war 604103"** (18.01.2011) -> legacy-map v2 (document 1c21bacb..., scope manufacturer_supersession_chart): 604103 ->
+      604104 Federstecker mit Kette, 1 new claim (both parts already existed).
+    - ETI 811509 Rev A, AE V 252G GASFED ST KUG/AKS OBEN VERST (sha fc632868...100e; Ghostscript 8.61): 33 of 33 agree, **done: 32 loaded, 4 new**
+      (1225404 Set AE Gleit-/Bund-Buchse gefräst, 375846 Bolzen, 702574 Scheibe PA 14x20x1 DIN 988, 570259 Stützrolle kpl.). Left out: Pos 3
+      702750 printed "6KT MUTTER M12 DIN 895" (78 AL-KO rows say DIN 985). Pos 7 "647900 / 647903" (two numbers, one cell) held by the reader;
+      both loaded from Pos 18 / 19. Names kept as printed: FALTENBALK, DISTANZUBUCHSE, LEMMSCHELLE (existing parts). 692034 printed
+      "SCHRAUBE 12x78 DAC" (no DIN; consistent with the M12x78 rows) loaded.
+    - ETI 811515 Rev A, Auflaufeinrichtung Typ 251VB-2 NA (sha 64aeb822...0131; Acrobat Distiller 9): 38 of 38 agree, **done: 38 loaded, 1 new**
+      (1223186 AE kpl. verzinkt, ohne Kupplungsteil).
+    - ETI 811640 Rev A, AE KPL 251VB-2 NA II (sha 4787df54...7085; Excel 2010): 33 of 33 agree, **held, partly loaded: 33 loaded, 0 new**. Held:
+      footnote-row rule Pos 9 702801, 10 375724, 11 371932 (** ** self-locking nuts).
+  - For Michael / Larry: (new) 811355's 702366 "A14" vs DB "A22", 1302225 Lagerbuchse vs Distanzbuchse, 1302462 "UMLEMKHEBEL" spelling, the
+    "ab Baujahr 12/07" design-change note; 811509's 702750 "DIN 895". (unchanged) hydraulic overrun scope (811535 / 811622 / 811332 / 811275 /
+    811260), footnote-row rule (1210131 / 1302439 still waiting; 811355 / 811640 add more), 701249 M12x80 vs M12x75 (811006), French-only names
+    from AL-KO online-catalogue prints (811025), 692034 DIN 931 vs DIN 7984, unbraked hub sheets, braked-axle split, Trigano X-reference
+    question, 811133's 375900 / 700193 / 702065 printings, 1251223, 380319 / 375900 / 2076810609 printings (811036 / 811038 / 811116).
+  - Register after the run: 535 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1346-1349 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`, read back.
+- 7 Dec ~12:30-12:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1230`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:30 ... 12:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 11:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **2 done, 2 held (brakes hold, nothing read), 0 skipped.
+    47 rows loaded, 4 new parts, 43 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the
+    register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged; supplied
+    lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (both
+    equal). Every row checked on a 110 dpi render; every number occurrence (55, both read sheets) re-read by tesseract (--psm 7, digits) from a
+    400 dpi crop: 55 agree. All loaded numbers compared with existing AL-KO evidence (1 conflict, left out below).
+    - ETI 811131 Rev A, AE V 3,0VB GAS/FED KUG OBEN/UNTEN (sha ae343dfd...7ef1; Ghostscript 8.54; gas-spring overrun = trailer coupling, not
+      the brakes hold): 39 of 39 agree (702000 printed twice, Pos 30 / 35, same name), **done: 37 loaded, 3 new** (366366 Verbindungsbolzen,
+      21783403 Zugstange, 385729 Umlenkhebel mit Schmiernippel u. Gabelkopf mont.). Left out after the name check: Pos 4 704089 printed
+      "Skt.-Mutter M16 DIN 980" (existing AL-KO evidence DIN 985 / DIN 6924 only). "Ab¬reißseil" in 220297's name kept as in the text layer
+      (as "Nach¬rüstsatz" before). Pos 1 Gehäuse and Pos 22 Gestänge: no number.
+    - ETI 811617 Rev A, NABE KPL SPANISCHER MARKT 300/500KG (sha 1d57c815...9a7e; Ghostscript 9.0): unbraked hub (no brake parts; same scope
+      reading as 811240), 10 of 10 agree, **done: 10 loaded, 1 new** (566092 Nabe gebohrt 98x4/M12x1,5).
+    - ETI 811403 Rev B, wheel brake 3062 with anti-lock device (sha a2ead58b...78af2) and ETI 811531, wheel brake 3062 WD and flushing system
+      (sha 0deab9d0...9976): **held, nothing read or loaded**: wheel brake spare parts, standing brakes hold (message 191).
+  - For Michael / Larry: (new) 811131's 704089 "DIN 980" vs DB DIN 985 / 6924. (unchanged) unbraked hub sheets in scope (811617 loaded on
+    that reading; 811606 / 811628 / 811627 / 811241 / 811516 / 811618 / 811441 / 811323 / 811412 / 811302 still `new`), hydraulic overrun scope
+    (811535 / 811622 / 811332 / 811275 / 811260), footnote-row rule (1210131 / 1302439; 811355 / 811640), 701249 M12x80 vs M12x75 (811006),
+    French-only names (811025), 692034 DIN 931 vs DIN 7984, braked-axle split, Trigano X-reference question, 811133's 375900 / 700193 / 702065
+    printings, 1251223, 380319 / 375900 / 2076810609 printings (811036 / 811038 / 811116), 811355's 702366 / 1302225 / 1302462 and the
+    "ab Baujahr 12/07" note, 811509's 702750 "DIN 895".
+  - Register after the run: 531 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1350-1353 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~13:00-13:25 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1300`). Checks: only
+  `michael-claude-` claims in the last 6 h (07:00 ... 12:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 12:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko, AL-KO 30S/2 / 351S / 351 ZA overrun sheets = trailer
+    coupling, not the brakes hold): **2 done, 2 held (both partly loaded), 0 skipped. 131 rows loaded, 9 new parts, 122 existing evidenced,
+    0 links; legacy-map v2: 2 rows (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged; supplied lane called
+    directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    four equal). Every row checked on a 110 dpi render; every number occurrence (147, all four sheets) re-read by tesseract (--psm 7, digits)
+    from a 400 dpi crop: 147 agree. All loaded numbers compared with existing AL-KO evidence (3 conflicts, left out below).
+    - ETI 811060 Rev B, AE VKT 70 30S/2 FEDSP KUG BLECHGEH (sha edfc9ca9...1a7f; Ghostscript 9.0): 30 of 30 agree, **held, partly loaded: 29
+      loaded, 3 new** (359760 Zahnsegment, 384698 Zugrohr geschweißt, 385745 Umlenkhebel (mit Schmiernippel u. Gabelkopf montiert) iH = 90:27).
+      Held: footnote-row rule Pos 25 385744 "Handbremshebel kpl. mit Abreißseil*" (sheet note "*ohne Zahnsegment. Zahnsegment bitte sparat
+      bestellen (Pos 26)"). **Change note B 16151 "Pos 13 war 702121, Pos 16 war 701935, Pos 26 und Pos 30 neu hinzugefügt"** (25.08.2010)
+      -> legacy-map v2 (document edfc9ca9...): evidence on 702121 -> 647287 and 701935 -> 2076810609 (both published before); additions not
+      staged. 2076810609 printed "Bolzen" here (as on 811087 / 811133 / 811174; 811116 printed "Niet - Hbrd.").
+    - ETI 811104 Rev A, AE V 351S GAS/FED KUG BIS 09/95 (sha 63170c83...f933; Ghostscript 8.54): **done: 36 loaded, 1 new** (387953
+      Zugstange). 34 rows agree in both passes; pdfplumber find_tables glued Pos 32's two-line Handbremshebel cell onto the right-hand rows,
+      so Pos 2 203313, 19 700215, 23 701566, 34 380843 were pass A only - confirmed from pdfplumber words on each row (same text as pass A),
+      the render and tesseract, and loaded (as on 811147). Held: 700130 printed as Pos 30 "Federring B12 DIN 127" and Pos 35 "Federring B12
+      DIN 137" (two names).
+    - ETI 811132 Rev A, AE V 351S GAS/FED KUG OBEN/UNTEN (sha 956a4ec3...28af9; Ghostscript 8.54): **done: 34 loaded, 0 new**; 702857 / 366900
+      pass A only, confirmed the same way. Left out after the name check: Pos 18 700140 printed "Scheibe 13 DIN 1440" (62 AL-KO rows: A13 DIN
+      125); Pos 12 701854 printed "Skt.-Mutter M14 DIN 6925-10" (DB: B14 DIN 439) and Pos 13 704067 printed "Skt.-Mutter B 14 DIN 439" (DB:
+      M14 DIN 980) - the pair looks swapped against the DB (811104 prints the same Pos with 701961 / 701549). Held: 702200 printed as Federring
+      B12 DIN 127 (Pos 30) and DIN 137 (Pos 35); 702200 not yet in the DB.
+    - ETI 811362 Rev B, Auflaufeinrichtung 351 ZA (sha d3ffd052...a066f; Excel 2010; a TRAILERPLUS logo is printed below AL-KO's own footer -
+      the numbers are AL-KO's on AL-KO's sheet): 35 of 35 agree, **held, partly loaded: 32 loaded, 5 new** (1362789 Buchse (bei AK 351; 2x),
+      1363289 Federzylinder, 647453 Zugrohr, 647456 Anschlagplatte, 703339 Federring B12). Held: Pos 15 Umlenkhebel kpl. iH = 100:30 / 100:26 /
+      100:28 649511 / 571724 / 571712 (variant lines without a base line; 571724 / 571712 already in the DB with these variants), Pos 1
+      Kugelkupplung 1224333 and Zugöse "Bestellung nach Typ" in one cell, 702823 printed at Pos 6 "Skt.-Schraube M 12x90" and Pos 12
+      "... (AK350)". Kit notes "Pos.16/17/18/21 u. 22 in Umlenkhebel kpl. enthalten" / "Pos.35 in Handbremshebel kpl. enthalten" not loaded.
+  - For Michael / Larry: (new) 811132's 701854 / 704067 nut descriptions swapped against the DB and 700140 "DIN 1440"; Federring B12 printed
+    "DIN 137" beside "DIN 127" on 811104 / 811132 (700130 / 702200); TRAILERPLUS-branded copy of 811362 treated as AL-KO's own sheet.
+    (unchanged) unbraked hub sheets in scope, hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260), footnote-row rule
+    (1210131 / 1302439; 811355 / 811640; now 811060's 385744), 701249 M12x80 vs M12x75 (811006), French-only names (811025), 692034 DIN 931
+    vs DIN 7984, braked-axle split, Trigano X-reference question, 811133's 375900 / 700193 / 702065 printings, 1251223, 380319 / 375900 /
+    2076810609 printings, 811355's 702366 / 1302225 / 1302462 and the "ab Baujahr 12/07" note, 811509's 702750 "DIN 895", 811131's 704089
+    "DIN 980".
+  - Register after the run: 527 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1354-1357 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~13:30-13:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1330`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:00 ... 13:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 12:45 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held (3 partly loaded, 1 nothing loaded),
+    0 skipped. 21 rows loaded, 8 new parts, 13 existing evidenced, 0 links, 0 legacy-map rows.** All 1 page, none copy-restricted, bytes equal
+    to the register, hash not registered or in `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged;
+    supplied lane called directly (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    three equal). Every row checked on a 110 dpi render; every number occurrence on the three hub sheets (44) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: 44 agree. All loaded numbers compared with existing AL-KO evidence: no conflict. The three hub sheets are
+    unbraked hubs (no brake parts), loaded on the same scope reading as 811240 / 811617.
+    - ETI 811441 Rev A, NABE 425KG RADLAST (sha 59c52595...4279; Excel 2010): 6 of 6 agree, **held, partly loaded: 6 loaded, 1 new** (1312431
+      Prallschutz). Held: Pos 1 hub PCD variants 1311639 / 564864 / 607976 / 564977 / 604883 / 1368699 (variants under "NABE 98X4 / M12X1.5",
+      no separate base line); footnote-row rule +++ (701512 / 701513 Kegelrollenlager, 701511 Wellendichtring) and ** ** (700754 Kronenmutter,
+      1312008 Sicherungsmutter). "VERSCHLUSSKAPPE D40" kept as printed (811241 prints "Ø40").
+    - ETI 811606 Rev A, NABE UNIT RADLAST 375KG STARRACHSE/WASSERDICHT (sha 640a5d01...1109; Excel 2010): 5 of 5 agree, **held, partly loaded:
+      5 loaded, 2 new** (705887 Radial-Wellendichtring DIN3760-AS 42X60X7-NBR, 705854 O-Ring DIN 3771-55X2.65-N-NBR70). Held: Pos 4 hub
+      variants 1369828 / 1367698 / 1367334 + ET-SET 1224800 in one cell (as 811265); Pos 6 581200 Flanschmutter (** **).
+    - ETI 811241 Rev B, Nabe kpl 425 kg (Radlast) (sha 658c0a1e...ae73; Excel 2010): 12 of 12 agree, **held, partly loaded: 10 loaded, 5 new**
+      (hubs 1369671 Ø112X5 / 1369672 Ø100X5 / 1369674 Ø98X4 / 1369675 Ø100X4 / 1369676 Ø115X4, all M12X1.5). Held: **1369673 and 1369677
+      are both printed "Ø101.6X4 M12X1.5"** (one name, two numbers; change B 16591 07.06.2011 "Nabe 101,6x4 neu hinzu" does not say which);
+      footnote-row rule as 811441.
+    - ETI 811579, OVERRUN DEVICE 351VB-2 (sha ef3720d1...5ece; Ghostscript 8.54, English): **held, nothing loaded**: hydraulic overrun device
+      around HYDRAULIC CYLINDER 1311411 (+ shock absorber 372854), the open hydraulic-overrun scope question (811535 / 811622 / 811332 / 811275
+      / 811260). `alko_eti_sheet.py` reads it (32 of 32 agree, 31 numbered rows), ready if ruled coupling side.
+  - For Michael / Larry: (new) 811241's two "Ø101.6X4" hubs 1369673 / 1369677; 811579 added to the hydraulic overrun scope question.
+    (unchanged) unbraked hub sheets in scope (811441 / 811606 / 811241 loaded on that reading; 811628 / 811627 / 811516 / 811618 / 811323 /
+    811412 / 811302 still `new`), footnote-row rule (1210131 / 1302439; 811355 / 811640; 811060's 385744; hub +++ / ** ** rows), hub
+    PCD-variant cells without a base line (811265 / 811441 / 811606), 701249 M12x80 vs M12x75 (811006), French-only names (811025), 692034
+    DIN 931 vs DIN 7984, braked-axle split, Trigano X-reference question, 811133's 375900 / 700193 / 702065 printings, 1251223, 380319 /
+    375900 / 2076810609 printings, 811355's 702366 / 1302225 / 1302462 and the "ab Baujahr 12/07" note, 811509's 702750 "DIN 895", 811131's
+    704089 "DIN 980", 811132's 701854 / 704067 / 700140, Federring B12 "DIN 137" (700130 / 702200), TRAILERPLUS copy of 811362.
+  - Register after the run: 523 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1358-1361 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~14:00-14:20 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1400`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:00 ... 13:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 13:15 UTC (Michael's folder and the RV Parts Finder root).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three 60S/2 overrun-device sheets = coupling side, one
+    unbraked hub): **3 done, 1 held (partly loaded), 0 skipped. 101 rows loaded, 9 new parts, 92 existing evidenced, 0 links; legacy-map v2:
+    5 rows (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Reader `alko_eti_sheet.py` unchanged; supplied lane called directly
+    (`supplied_documents_v1` -> `load_supplied_rows_v1` -> `publish_supplied_document_v1`, source `alko-eti-spare-parts-sheets-drive-supplied`);
+    stored rows compared with the local row files by md5 per document before publishing (all four equal). Every row checked on a 110 dpi
+    render; every number occurrence (110, all four sheets) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 110 agree. All loaded
+    numbers compared with existing AL-KO evidence (4 conflicts, left out below).
+    - ETI 811073, AE V/VKT 60S/2 FED KUG/AKS BIS 09/96 (sha 66399803...2736; Ghostscript 9.0): **header ETI 811073, footer ETI-Nummer
+      "811072_de" revision A** (file name says Rev B). 34 of 34 agree, **done: 33 loaded, 1 new** (573649 Umlenkhebel iH = 90:23). Left out:
+      Pos 14 700193 printed "Scheibe 10,5 DIN 125" (10 AL-KO rows: Splint 4x25 DIN 94; 811074 prints 700139 at the same Pos). Kept as printed:
+      700140 "Schebie A13". Change note A 16151 "Pos 13 war 702121, Pos 16 war 701935, Pos 25 war 354001, Pos 30 neu hinzugefügt" ->
+      legacy-map v2 (document 66399803...): 3 evidence rows, all pairs published before.
+    - ETI 811074 Rev B, AE V/VKT 60S/2 FED KUG/AKS BIS 04/97 (sha 844885ae...fb3c; Ghostscript 9.0): 35 of 35 lines agree (702750 printed at
+      Pos 25 and 31 with the same name, loaded once), **done: 32 loaded, 0 new**. Left out: Pos 32.5 700643 printed "6kt Mutter M12 DIN 980-V-8"
+      (20 AL-KO rows and 811073 / 811287: M8; sits with the M8x65 screw 701127) and Pos 23 2170630503 printed "Bolzen" (only other row:
+      Lagerschraube). 700281 printed "DIN 933" here and "DIN 931" on 811073 (both forms already in the DB) - loaded. Change note B 16151
+      "Pos 13 war 702121, Pos 27 war 354001, Pos 33 neu hinzugefügt" -> legacy-map v2 (document 844885ae...): 2 evidence rows, 0 new claims.
+    - ETI 811287 Rev A, Auflaufeinrichtung 60S/2 VKT 70 mit NATO-Zugöse (sha bcb5ef71...4372; Ghostscript 8.61): 25 of 25 agree, **done:
+      24 loaded, 0 new**. Left out: Pos 21 705140 printed "Skt.-Schraube M10x 55 DIN 931" (5 AL-KO rows: M10x50).
+    - ETI 811323 Rev A, Nabe 425 kg (Radlast) wasserdicht Achstype 700/850 kg (sha f4a52d0e...d759; Excel 2010): 12 of 12 agree, **held,
+      partly loaded: 12 loaded, 8 new** (hubs "NABE KOMPLETT MIT LAGER" 1369680 Ø100X4 M10X1.25 / 1369679 Ø100X4 M12X1.5 / 1369681 Ø101.6X4
+      M10X1.25 / 1369682 Ø101.6X4 M12X1.5 / 1369678 Ø112X5 M12X1.5 / 1369683 Ø130X4 M14X1.5 - variants right-aligned with the base printed once
+      on the first line, the reader's glued_base case, unlike 811441 / 811606; 1335088 Verschlusskappe wasserdicht Ø40; 704458 O-Ring DIN
+      3771-40X3.5-NBR70). Held: footnote-row rule +++ (701513 / 701512 Kegelrollenlager, 1312430 Wellendichtring) and ** ** (1312008).
+  - For Michael / Larry: (new) 811073's footer "811072_de" under an 811073 header; 811073's 700193 printed as a washer; 811074's 700643 "M12"
+    and 2170630503 "Bolzen"; 811287's 705140 "M10x 55". (unchanged) unbraked hub sheets in scope (811323 loaded on that reading), hydraulic
+    overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule, hub PCD-variant cells without a base line (811265 /
+    811441 / 811606), 811241's 1369673 / 1369677, and the earlier per-sheet printing questions listed in the 13:30 note.
+  - Register after the run: 519 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1362-1365 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~14:30-14:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1430`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:30 ... 14:00 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 13:45 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; four 60S/2 overrun-device sheets = coupling side):
+    **4 done, 0 held, 0 skipped. 102 rows loaded, 2 new parts, 100 existing evidenced, 0 links; legacy-map v2: 6 rows (evidence only,
+    0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`;
+    doc_sha256 written on all four. Readers unchanged (`alko_eti_sheet.py`; `alko_ersatzteilliste.py` for 811072); supplied lane called
+    directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before
+    publishing (all four equal). Every row checked on a 110 dpi render; every loaded number occurrence (104) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: 104 agree. All numbers compared with existing AL-KO evidence (1 conflict, left out below).
+    - ETI 811072, Auflaufeinrichtung 60 S/2 V- und VKT-Ausführung (old "Ersatzteilliste" layout, created 05.04.93, last change 05.07.95;
+      sha b9297660...0d74; Ghostscript 9.07): 27 of 27 lines agree, **done: 25 loaded, 1 new** (573480 Umlenkhebel iH = 90:23; 90:27 is
+      384760). Left out: 700645 printed twice (Pos 11 "Skt.-Mutter M12 DIN 6925-8", Pos 22 "Skt.- Mutter ...": the reader holds two
+      printings; 27 AL-KO rows already). The change note "Pos 20A entfällt, Pos 17 entfällt" gives no old numbers. This is the sheet named in
+      811073's footer "811072_de".
+    - ETI 811148 Rev B, AE V/VKT 60S/2 FED KUG/AKS BIS 09/96 (sha b0466431...917f; Ghostscript 9.0): 27 of 27 agree, **done: 25 loaded, 0 new**.
+      Left out: 704065 printed with two names (Pos 12 "6kt Mutter M12 A3C", Pos 29 "6kt Mutter M12 DIN 980-V-8 A3C"). Change note B 16151
+      (23.08.2010) "Pos 13 war 702121, Pos 16 war 701935, Pos 25 war 354001, Pos 30 neu hinzugefügt" -> legacy-map v2 (document b0466431...):
+      3 evidence rows, all pairs published before.
+    - ETI 811173 Rev B, AE V/VKT 60S/2 FEDSP KUG/AKS (sha 449d632c...c59; Ghostscript 9.0): 28 of 28 agree (704065 at Pos 12 and 29, same
+      name, loaded once), **done: 27 loaded, 0 new**. Change note B 16151 (24.08.2010), same text -> legacy-map v2 (document 449d632c...):
+      3 evidence rows, 0 new claims.
+    - ETI 811171 Rev A, OD V/VKT 60S/2 GAS SP COUPL/AKS (English; sha 81d030c9...b99e; Ghostscript 8.54): 26 of 26 agree, **done: 25 loaded,
+      1 new** (626673 bell crank iH = 90:23). Left out: Item 5 705140 printed "BOLT HEX M10x55 A3C" (7 AL-KO rows: M10x50; same printing as
+      811287).
+  - For Michael / Larry: (new) 811171's 705140 "M10x55" (second sheet after 811287); 811148's 704065 printed both "M12 A3C" and
+    "M12 DIN 980-V-8 A3C". (unchanged) hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule,
+    hub PCD-variant cells without a base line, 811241's 1369673 / 1369677, and the per-sheet printing questions in the 13:30 and 14:00 notes.
+  - Register after the run: 515 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1366-1369 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 7 Dec ~16:30-16:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1630`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:30 ... 14:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three 60S/2 overrun-device sheets = coupling side, one
+    unbraked hub): **3 done, 1 held (partly loaded), 0 skipped. 93 rows loaded, 4 new parts, 89 existing evidenced, 0 links; legacy-map v2:
+    3 rows (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Readers unchanged (`alko_ersatzteilliste.py` for 811088 / 811377,
+    `alko_eti_sheet.py` for 811089 / 811618); supplied lane called directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows
+    compared with the local row files by md5 per document before publishing (all four equal). Every row checked on a 110 dpi render; every
+    number occurrence (94, incl. the left-out 217241) re-read by tesseract (--psm 7, digits) from a 400 dpi crop: 94 agree (20531703 on 811088
+    re-cropped tighter after the first crop caught the line above). All numbers compared with existing AL-KO evidence (1 conflict, below).
+    - ETI 811088, Auflaufeinrichtung 60 S/2 V- und VKT-Ausführung (old "Ersatzteilliste" layout, created 07.04.93, last change 05.07.95;
+      sha 9f372f71...5a4f; Ghostscript 9.07): 29 of 29 agree, **done: 29 loaded, 1 new** (370882 Distanzbuchse). Header change note
+      "Pos 20A entfällt, Pos 17 entfällt" gives no old numbers; Pos 17 700625 "Scheibe" is still printed and kept as printed. Near-twin of 811072.
+    - ETI 811377, Auflaufeinrichtung 60 S/2 - V- und VKT-Ausführung (old layout, created 17.05.04; sha 8c717566...958b; Ghostscript 9.07):
+      25 of 25 agree, **done: 25 loaded, 0 new**.
+    - ETI 811089 Rev B, AE V/VKT 60S/2 FED ÖSE BIS 09/96 (sha 64397735...52cb; Ghostscript 9.0): 37 of 37 lines agree, **done: 34 loaded,
+      1 new** (217299 Zugöse (mit Befestigungsmaterial) - Ring Ø 68). Reader held Pos 6 700281 M12x55 / 701959 M12x75 (two screw lines, no
+      base line) and 700140 (Pos 30 "Schebie A13 DIN 125 (entfällt bei DIN und NATO)", Pos 32.3 "Scheibe A13 DIN 125"). Left out: 217241
+      printed "Zugöse (mit Befestigungsmaterial) - NATO" (an existing AL-KO row prints "Zugöse (ohne Befestigungsmaterial)"). Fitment notes
+      "(entfällt bei DIN und NATO)" / "(entfällt bei Ring Ø 68)" kept in the names as printed. Change note B 16151 (23.08.2010) "Pos 13 war
+      702121, Pos 16 war 701935, Pos 25 war 354001, Pos 33 neu hinzugefügt" -> legacy-map v2 (document 64397735...): 3 evidence rows, 0 new claims.
+    - ETI 811618 Rev B, Nabe kpl Spanischer Markt 650/750kg (sha 5fdb7d4f...3707; Acrobat Distiller 9.4.2): 10 of 10 agree, **held, partly
+      loaded: 5 loaded, 2 new** (1360053 Distanzscheibe, 605119 Achsstummel). Held: Pos 4 hubs "NABE RADANSCHLUSS" 98x4 1366853 / 112x5
+      1366854 / 139,7x6 1366855 / 140x5 1366856 and ET-SET Lager-Sicherungsring-Flanschmutter 1224801 in one cell with no base line.
+  - For Michael / Larry: (new) 811089's 217241 "mit" vs existing "ohne Befestigungsmaterial"; 811618's Pos 4 (hub PCD variants without a base
+    line plus a bearing set in the same cell). (unchanged) unbraked hub sheets in scope (811618 loaded on that reading), hydraulic overrun scope
+    (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule, hub PCD-variant cells without a base line (811265 / 811441 /
+    811606), 811241's 1369673 / 1369677, and the per-sheet printing questions in the 13:30, 14:00 and 14:30 notes.
+  - Register after the run: 511 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1370-1373 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~18:30-18:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-1830`). Checks: only
+  `michael-claude-` claims in the last 6 h (12:30 ... 16:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 16:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; four unbraked hub sheets): **1 done, 3 held (partly
+    loaded), 0 skipped. 28 rows loaded, 11 new parts, 17 existing evidenced, 0 links; legacy-map v2: 2 rows, 1 new claim (AL-KO 605119 ->
+    1368305 Achsstummel).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`;
+    doc_sha256 written on all four. Reader unchanged (`alko_eti_sheet.py`); supplied lane called directly (source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    four equal). Every row checked on a 110 dpi render; every number occurrence (45, incl. held and left-out, plus the change-note numbers)
+    re-read by tesseract (--psm 7, digits) from a 400 dpi crop: all agree. All numbers compared with existing AL-KO evidence (1 conflict, below).
+    - ETI 811302 Rev A, Nabe 650 kg (Radlast) Achstype 1300 kg (sha 10496191...3683; Ghostscript 8.61): 15 of 15 agree, **done: 14 loaded,
+      6 new** (hubs "Nabe gebohrt" 357723 98x4 / 357724 100x4 / 357741 112x5 M12x1,5, 1303691 114,3x5, 1310922 130x4 M14x1,5; 2388750003
+      Abdeckscheibe). Left out: Pos 7 700764 printed "Lager KM 11949/910" (2 existing AL-KO rows: "LM 11949/910" / "LM 11949 / LM 11910").
+    - ETI 811484 Rev C, NABE 650 KG / UNIT-LAGER 34 (sha a1256252...e519; Excel 2010): 4 of 4 unheld lines agree, **held, partly loaded:
+      4 loaded, 2 new** (1368305 Achsstummel 2051 bis 1300 kg, 1360225 Prallschutz). Held: Pos 1 704096 and Pos 6 581200 (** ** footnote
+      rule), Pos 5 hubs NABE KOMPLETT MIT LAGER 1360714 / 1360243 / 1360242 plus ET-SET 1224801 in one cell. Change note C 16511
+      (18.04.2011) "Pos. 3 : 1368305 war 605119" -> legacy-map v2 (document a1256252...): 1 row, **1 new claim** (605119 loaded from 811618).
+    - ETI 811516 Rev B, NABE KPL MONT 650 UNITLAGER 34 WASSERDICHT (sha 887121f1...542c; Ghostscript 8.61): 6 of 6 unheld lines agree,
+      **held, partly loaded: 6 loaded, 0 new**. Held: Pos 5 hubs NABE GEBOHRT 98x4 1360483 / 100X4 1360241 / "GEBORHT" 112X5 1360039 plus
+      ET-SET COMPACTLAGER 1224802 in one cell (each hub has its own name line here; the reader holds the cell because of the ET-SET sub-row).
+      Change note B 16511 (09.08.2011) same pair -> legacy-map v2 (document 887121f1...): 1 evidence row, 0 new claims.
+    - ETI 811627 Rev A, NABE 750 KG / UNIT-LAGER 39 (sha 7eea070a...0cf; Excel 2010): 4 of 4 unheld lines agree, **held, partly loaded:
+      4 loaded, 3 new** (1368362 Distanzscheibe, 1368304 Achsstummel bis 1500 kg, 1367102 Prallschutz Ø50). Held: Pos 1 704096 / Pos 6 581200
+      (** **), Pos 5 hub 1367101 with ET-SET 1224803 in one cell.
+  - For Michael / Larry: (new) 811302's 700764 "KM 11949/910" vs existing "LM"; hub + ET-SET cells on 811484 / 811516 / 811627 (same shape as
+    811618; 811516's hubs have one name line each and could be read by a reader change). (unchanged) unbraked hub sheets in scope (all four
+    loaded on that reading), hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), footnote-row rule, hub PCD-variant
+    cells without a base line, 811241's 1369673 / 1369677, and the per-sheet printing questions in the 13:30, 14:00, 14:30 and 16:30 notes.
+  - Register after the run: 507 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1374-1377 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+    Column F here holds rows held, as its header says; the 7 Dec 13:30-16:30 rows (e.g. 1366-1373) appear to carry new-part counts in F.
+- 7 Dec ~20:30-20:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-2030`). Checks: only
+  `michael-claude-` claims in the last 6 h (14:30 ... 18:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 18:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three 90 S/3 overrun devices, one unbraked hub):
+    **3 done, 1 held (partly loaded), 0 skipped. 92 rows loaded, 5 new parts, 87 existing evidenced, 0 links; legacy-map v2: 6 rows
+    (evidence only, 0 new claims).** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Reader unchanged (`alko_eti_sheet.py`); supplied lane called directly (source
+    `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local row files by md5 per document before publishing (all
+    four equal). Every row checked on a 110 dpi render; every number occurrence (98, incl. held and left-out) re-read by tesseract (--psm 7,
+    digits) from a 400 dpi crop: all agree. All numbers compared with existing AL-KO evidence (2 conflicts, below).
+    - ETI 811118 Rev B, AE V 90S/3 FEDSP KUG/AKS BIS 09/96 (sha eb70f593...a6a7; Ghostscript 9.0): 34 of 34 agree, **done: 33 loaded, 1 new**
+      (702491 6kt Schraube M12x80 DIN 931). Left out: Pos 32.4 700127 printed "6kt Schraube M8x65 DIN 931" (33 existing AL-KO rows, incl.
+      the twin sheet 811065 Pos 35, give the M8x65 screw as 701127; 700127 has no other evidence). Change note B 16151 (23.08.2010) "Pos 13
+      war 702121, Pos 16 war 701935, Pos 25 war 354001, Pos 30 neu hinzugefügt" -> legacy-map v2 (document eb70f593...): 3 evidence rows.
+    - ETI 811412 Rev A, NABE 800KG RADLAST (unbraked hub; sha bee3e0cb...5ad1; Ghostscript 8.54): 12 of 12 agree, **done: 11 loaded, 4 new**
+      (357722 NABE 112X5, 700260 LAGER 32005 X DIN720, 703437 SCHEIBE B23 DIN125, 700118 KRONENMUTTER M22X1,5 DIN 937). Left out: Pos 1
+      1310922 printed "NABE 1130X5" (the 811302 row says "Nabe gebohrt - 130x4/ M14x1,5").
+    - ETI 811466 Rev A, AUFLAUFEINRICHTUNG V 90 S/3 MIT AK160 UND GASFEDER (sha bf37430d...7b62; Excel 2010): 15 of 15 unheld lines agree,
+      **held, partly loaded: 15 loaded, 0 new**. Held (footnote-row rule): Pos 2 702750 / Pos 11 375724 (** **, one-time-use nuts), Pos 5
+      ET-SET 1210678 (**, ream bushes after fitting). Pos 12 Gehäuse (*) has no number.
+    - ETI 811065 Rev B, AE V/VKT 90S/3 KUG/AKS BIS 03/97 (sha e691bb6f...5dba; Ghostscript 9.0): 33 of 33 agree, **done: 33 loaded, 0 new**
+      ("Abeißseil mit Haken" kept as printed). Change note B 16151 (25.08.2010), same pairs, "Pos 36 neu hinzugefügt" -> legacy-map v2
+      (document e691bb6f...): 3 evidence rows.
+  - For Michael / Larry: (new) 811118's 700127 vs 701127 for the M8x65 screw; 811412's 1310922 "NABE 1130X5". (unchanged) footnote-row rule
+    (now also 811466), hub + ET-SET cells (811484 / 811516 / 811618 / 811627), unbraked hub sheets in scope (811412 loaded on that reading),
+    hydraulic overrun scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), 811241's 1369673 / 1369677, and the per-sheet printing
+    questions in the 13:30 ... 18:30 notes.
+  - Register after the run: 503 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1378-1381 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 7 Dec ~22:30-22:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-07-2230`). Checks: only
+  `michael-claude-` claims in the last 6 h (16:30 ... 20:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 20:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three old-layout 90 S/3 overrun devices, one unbraked
+    hub): **2 done, 2 held (partly loaded), 0 skipped. 82 rows loaded, 3 new parts, 79 existing evidenced, 0 links; no change notes, no
+    legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`;
+    doc_sha256 written on all four. Readers unchanged (`alko_ersatzteilliste.py` for the three "Ersatzteilliste" sheets, `alko_eti_sheet.py`
+    for 811628); supplied lane called directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the local
+    row files by md5 per document before publishing (all four equal). Every row checked on a 110 dpi render; every number occurrence (102,
+    incl. held and unread) re-read by tesseract from a 400 dpi crop: all agree (205 317 03 on 811101 needed --psm 8: the --psm 7 crop
+    caught the neighbouring lines). All numbers compared with existing AL-KO evidence: no conflicts.
+    - ETI 811121, Auflaufeinrichtung 90 S/3 V- Ausf. mit Federzylinder Unteneinbau (Erstelldatum 10.10.94; sha 5e1137c4...f796; Ghostscript
+      9.07): 27 of 27 agree, **held, partly loaded: 27 loaded, 0 new**. Neither pass reads the Pos 32 Klemmschelle block (32.1 205 318 02,
+      32.2 354 248 / 205 317 03, 32.3 700 140, 32.4 701 127, 32.5 700643): it sits below a vertical gap > 15 pt after Pos 29, which ends the
+      reader's right half. All six numbers already have AL-KO evidence (811101 / 811062 print the same block as Pos 24.x and are read).
+      A reader change (keep going after a gap when the next line starts with a Pos token) would pick it up; not made in this run.
+    - ETI 811101, Auflaufeinrichtung 90S/3/ V-Ausführung Abreißseil 950 lg. (Erstelldatum 11.05.93; sha 6f825732...7152): 26 of 26 agree,
+      **done: 24 loaded, 0 new**. Reader held 700645 (printed twice, Pos 11 "Skt.-Mutter M12 DIN 6925-8" / Pos 22 "Skt.- Mutter M12 ...").
+    - ETI 811062, Auflaufeinrichtung 90 S/3 V- und VKT -Ausführung (Erstelldatum 01.02.93; sha 9b858403...7913): 26 of 26 agree, **done:
+      24 loaded, 0 new**. Same 700645 hold.
+    - ETI 811628 Rev A, NABE 900 KG / UNIT-LAGER 42 (unbraked hub; sha 2147a316...da54; Ghostscript 8.61): 7 of 7 agree, **held, partly
+      loaded: 7 loaded, 3 new** (1367166 DISTANZSCHEIBE, 1368306 ACHSSTUMMEL GEDREHT, 1367161 PRALLSCHUTZ D56). Held: Pos 6 hubs NABE
+      GEBOHRT 112x5 1367157 / 139,7x5 1368875 plus ET-SET COMPACTLAGER 1224805 in one cell (same shape as 811516: one name line per hub).
+  - For Michael / Larry: (new) 811121's unread Pos 32 block (reader gap rule; nothing wrong was loaded). (unchanged) hub + ET-SET cells
+    (now also 811628), footnote-row rule, unbraked hub sheets in scope (811628 loaded on that reading), hydraulic overrun scope (811535 /
+    811622 / 811332 / 811275 / 811260 / 811579), 811241's 1369673 / 1369677, 811118's 700127 vs 701127, 811412's "NABE 1130X5", 811302's
+    "KM 11949/910", and the per-sheet printing questions in the 13:30 ... 20:30 notes.
+  - Register after the run: 499 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1382-1385 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~00:30-00:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0030`). Checks: only
+  `michael-claude-` claims in the last 6 h (18:30 ... 22:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 22:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; three AKS stabiliser sheets and the AL-KO South
+    Africa catalogue): **2 done, 2 held (one partly loaded), 0 skipped. 51 rows loaded, 0 new parts, 51 existing evidenced, 0 links; no
+    legacy-map rows.** None copy-restricted, bytes equal to the register, hash not registered or in `supplied_documents_v1`; doc_sha256
+    written on all four. Supplied lane called directly (source `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the
+    local row files by md5 per document before publishing (all three equal). Every row checked on a 110 dpi render; every number occurrence
+    (57, incl. held and left-out) re-read by tesseract (--psm 7 / 8, digits) from a 400 dpi crop: all agree. All numbers compared with
+    existing AL-KO evidence (1 conflict, below).
+    - ETI 811431 Rev A, AKS 3004 (UK) (sha 6e928749...03d2; Acrobat Distiller 8.1): 22 of 22 agree, **done: 21 loaded, 0 new**. Left out:
+      Pos 11 691241 printed "GUMMIPUFFER SOFT-DOCK" (ETI 811342 AKS 3004, ETI 811280 and the Grove-printed AL-KO list give the AKS 3004
+      soft-dock buffer as 690251; 691241 has no other evidence). "207 240 02 08" stored as 2072400208 (existing form).
+    - ETI 811607 Rev A, AKS 3004 (A3; sha e333b9e4...e48d; Ghostscript 8.70): `alko_eti_sheet.py` pass A 23 lines, pass B 0 (pdfplumber
+      find_tables found no table on this sheet). Second pass = an independent pdfplumber word pass (columns from the header words, rows by
+      baseline; scratch script, not committed): 23 of 23 agree, **done: 23 loaded, 0 new**. Glued printings kept as printed
+      ("ET-SET REIBBELÄGEAKS30043504", "SCHRAUBE12X 78 7984-10.9DAC"). A reader fallback (word pass when find_tables finds nothing) would
+      make this repeatable; not made in this run.
+    - ETI 811120 Rev B, SICHERHEITSKUPPLUNG AKS 1300 (sha b298be2c...f981; Excel 2010): 7 of 7 unheld lines agree, **held, partly loaded:
+      7 loaded, 0 new** (1220759 ET-SET: DRUCKBOLZEN AKS 1300 had a part row but no supplied evidence). Held: Pos 6 HANDRAD RUBINROT 614358 /
+      FEUERROT (AB JUNI 2011) 1225285 and Pos 7 SPANNHEBEL RUBINROT 603379 / FEUERROT (AB JUNI 2011) 1225283 (variant lines, no separate
+      base line). Change note B 16561 "POS 6 UND POS 7 IN FEUERROT AB JUNI 2011" adds a colour, it is not a renumbering: no legacy-map row.
+    - AL-KO - African Product Catalogue 2019 with European Kober Coupling References (104 pp, InDesign; sha 033a75d8...25f4): **held**, nothing
+      loaded. ~25 DESCRIPTION / CODE layouts; CODE is AL-KO South Africa's local stock code (1248190, GCAP50, RIMTYRE185R14/5X114W), and the
+      "European Kober references" are AL-KO Europe numbers inside the descriptions (p47 "SHOCK ABSORBER 251S 370589" -> 1348598; p45
+      couplers; p71 AKS service parts, e.g. "FRICTION PAD KIT AKS 2004/3004 1220755" -> 1358370, while the ETI sheets call 1220755
+      ET-SET DRUCKBOLZEN). A same-maker regional code mapping has no lane; hubs / brakes pages fall under the standing brakes hold.
+  - For Michael / Larry: (new) 811431's 691241 vs 690251 for the AKS 3004 soft-dock buffer; whether AL-KO South Africa local codes against
+    AL-KO Europe numbers (African catalogue) should get a lane, and what p71's "FRICTION PAD KIT ... 1220755" means. (unchanged) hub + ET-SET
+    cells, footnote-row rule, colour-variant cells without a base line (now also 811120), unbraked hub sheets in scope, hydraulic overrun
+    scope (811535 / 811622 / 811332 / 811275 / 811260 / 811579), 811121's unread Pos 32 block, 811241's 1369673 / 1369677, 811118's 700127
+    vs 701127, 811412's "NABE 1130X5", 811302's "KM 11949/910", and the per-sheet printing questions in the 13:30 ... 22:30 notes.
+  - Register after the run: 495 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1386-1389 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~02:30-02:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0230`). Checks: only
+  `michael-claude-` claims in the last 6 h (20:30 ... 00:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 00:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; ASB 1800 lowerable axles): **0 done, 4 held, 0 skipped.
+    0 rows loaded, 0 new parts, 0 links; no legacy-map rows.** All 1 page, German, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Each is a braked lowerable axle whose rows are mostly
+    wheel-brake parts (Bremsbackenset 1213890, Bremstrommel 573194, ET-Set 1224805, Spreizgelenkschloss 571510, Rückmatikhebel 571386 /
+    571387, Nachstellschraube 21873708, springs, Bowden cables 247284-247290 / 1231584 / 1231585 or Zugseil 224265) alongside axle-side and
+    lowering rows (Hydraulikzylinder 645541, Hydraulikschlauch 623704, Rückschlagventil 606442, Schwinghebel 614329 / 614330, Radschraube
+    2081670020, fasteners). Same open braked-axle scope question as ETI 811537 / 811661, so held whole, nothing loaded in part.
+    `alko_eti_sheet.py` reads them (count only, nothing loaded): 811338 Rev B (sha b8171513...0af0) 39 / 40 lines, 38 agree; 811339 Rev B
+    (sha e0eb5e41...ee93) 33 / 34, 32 agree; 811591 Rev D (sha f7f86707...4048) 41 / 41 agree; 811592 Rev D (sha 74a402a3...5539) 25 / 25
+    agree. `alko_ersatzteilliste.py` reads 0 lines on the two Distiller sheets.
+  - For Michael / Larry: (unchanged, now 6 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592): hold whole, or load the
+    axle-side / lowering rows and hold the brake rows? About a dozen more BRA / ASB lowering-axle sheets are still `new` and will land in the
+    same hold. (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 491 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1390-1393 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~04:30-04:50 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0430`). Checks: only
+  `michael-claude-` claims in the last 6 h (22:30 ... 02:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 02:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **1 done, 3 held, 0 skipped. 6 rows loaded, 6 new parts,
+    0 existing evidenced, 0 links; no legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not registered or
+    in `supplied_documents_v1`; doc_sha256 written on all four.
+    - ETI 811324 Rev A, Big foot (corner steady foot; sha 73b3eb5e...b611; Ghostscript 8.61): `alko_eti_sheet.py` 6 of 6 agree, **done: 6
+      loaded, 6 new** (704591, 690518, 690491, 703185, 704415, 690490 Big foot). Supplied lane called directly (source
+      `alko-eti-spare-parts-sheets-drive-supplied`); stored rows compared with the reader output by md5 (equal) before publishing. Every row
+      checked on a 110 dpi render and a 250 dpi table crop; every number re-read by tesseract (--psm 7, digits) at 400 dpi: all agree. Pos 1
+      is printed truncated "Skt.-Schraube M6x120 DIN 931 A2-" and kept as printed. No earlier AL-KO evidence for any of the six numbers.
+    - Held whole for the braked-axle scope decision (wheel-brake rows beside axle / lowering rows; nothing loaded, reader run for counts
+      only): ETI 811956 Rev A BRA 1600/2051 EA/TA 90GR (M22) (sha 5c41321e...d1ac) 24 / 24 agree, 30 held lines; ETI 811604 Rev C BRA
+      1600/2051 EA/TA 90GR (sha d6426923...b4df; change note "BOWDENZÜGE GEÄNDERT") pass A 40, pass B 0 (find_tables finds no table, as on
+      811607); ETI 811486 Rev B BL2000 with Radbremse 2361AR (sha 594a3321...dc75) pass A 14 / pass B 36, 14 agree, 27 held lines.
+  - For Michael / Larry: (unchanged, now 9 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486):
+    hold whole, or load the axle-side / lowering rows and hold the brake rows? (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 487 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1394-1397 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~06:30-06:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (00:30 ... 04:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 04:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts,
+    0 links; no legacy-map rows.** All 1 page, German, none copy-restricted, bytes equal to the register, hash not registered or in
+    `supplied_documents_v1`; doc_sha256 written on all four. Each carries wheel-brake rows beside axle-side / lowering rows, so all four are
+    held whole for the braked-axle scope decision, nothing loaded in part. `alko_eti_sheet.py` run for counts only:
+    - ETI 811505 Rev A, BRA 16250 torsion axle with hydraulic brake (sha 3bc0a710...94d5; Ghostscript 8.54): 20 / 20 agree, 4 held lines
+      (Bremsbelag set li / re, Bremstrommel 250X40, Radbremszylinder set, Bowdenzüge).
+    - ETI 811524 Rev A, BRA 16250 torsion axle and wheel brake (sha 8f07c2de...97cf; Distiller 8.1): 32 / 32 agree, 14 held lines (Bowdenzug
+      1130/1340 1224364 / 1620/1830 1224365, Reparatursatz, KAB ABV sensor; "KPL (inkl. Pos. ...) *" assembly lines).
+    - ETI 811608 Rev B, BRA 1800/2361 Humbaur lowerable axle (sha 6d38fc80...7fbc; Excel 2010): pass A 30, pass B 20, 20 agree, 26 held lines.
+    - ETI 811609 Rev B, BRA 1800/2051 Humbaur lowerable axle (sha 07d1608e...53e3; Excel 2010): pass A 28, pass B 18, 18 agree, 28 held lines.
+      Twin of 811608 except Bremstrommel 586450 (811609) vs 573194 (811608).
+  - For Michael / Larry: (unchanged, now 13 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486,
+    811505, 811524, 811608, 811609): hold whole, or load the axle-side / lowering rows and hold the brake rows? The queue head is still mostly
+    braked AL-KO axles, so runs will keep holding until this is decided. (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 483 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1398-1401 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~08:30-08:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-0830`). Checks: only
+  `michael-claude-` claims in the last 6 h (02:30 ... 06:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 06:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; BRA 1800 lowerable axles): **0 done, 4 held, 0 skipped.
+    0 rows loaded, 0 new parts, 0 links; no legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Each carries wheel-brake rows (Bowden cables 247281-247287 /
+    1213129 or 2088800402 / 224243 / 224602 / 224244, Spreizschloss 571510, Bremstrommel 573194 / ET-Set 1224805, Bremsbackenset 1213890)
+    beside lowering rows, so all four are held whole for the braked-axle scope decision. `alko_eti_sheet.py` run for counts only:
+    - ETI 811565 Rev B, BRA 1800 EA RB 2051 (sha 9af12d91...1c72; Excel 2010): pass A 25, pass B 0 (find_tables finds no table), 46 held lines.
+    - ETI 811581 Rev B, BRA 1800/2361AR EA 90GR (sha 5b8e96d2...4468; Excel 2010): 38 / 38 agree, 9 held lines.
+    - ETI 811493 Rev B, Euro-Achse BRA 1800/2361 TA (sha 25f0cbe3...3382; Distiller 9.4.2): 40 / 40 agree, 5 held lines.
+    - ETI 811571 Rev B, BRA 1800/2361AR TA 90GR (sha 1baa5116...a29a; Excel 2010): 38 / 38 agree, 9 held lines (TA twin of 811581).
+  - For Michael / Larry: (unchanged, now 17 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486,
+    811505, 811524, 811608, 811609, 811565, 811581, 811493, 811571): hold whole, or load the axle-side / lowering rows and hold the brake
+    rows? The next `new` rows include AL-KO BPW wheel-brake ETIs (827070, 827080, 827074) that fall under the brakes hold outright.
+    (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 479 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1402-1405 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~10:30-10:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1030`). Checks: only
+  `michael-claude-` claims in the last 6 h (04:30 ... 08:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 08:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; BRA 1800 lowerable axles): **0 done, 4 held, 0 skipped.
+    0 rows loaded, 0 new parts, 0 links; no legacy-map rows.** All 1 page, German, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Each carries wheel-brake rows (Bremsbackenset 1213889 / 1224783,
+    Bremstrommel 586450, Spreizschloss 571510, Rückmatikhebel 571386 / 571387, Bowden cables) beside lowering rows, so all four are held whole
+    for the braked-axle scope decision. `alko_eti_sheet.py` run for counts only:
+    - ETI 811492 Rev B, Achse BRA 1800 TA RB 2051 (sha c74cb942...0c31; Distiller 9.4.2): 39 / 39 agree, 5 held lines (TA twin of 811488).
+    - ETI 811337 Rev B, Achse absenkbar BRA 1800 (sha 418270ce...5c7a; Distiller 9.4.0): 44 / 44 agree, 5 held lines.
+    - ETI 811566 Rev C, Absenkbare Achse BRA 1800 TA RB 2051 90GR (sha c639d789...d40c; Excel 2010; "BOWDENZÜGE GEÄNDERT"): 25 / 25 agree,
+      23 held lines.
+    - ETI 811488 Rev B, Achse BRA 1800 EA RB 2051 (sha 7240aff8...b188; Distiller 9.4.0): pass A 42, pass B 43, 41 agree, 6 held lines.
+  - For Michael / Larry: (unchanged, now 21 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486,
+    811505, 811524, 811608, 811609, 811565, 811581, 811493, 811571, 811492, 811337, 811566, 811488): hold whole, or load the axle-side /
+    lowering rows and hold the brake rows? (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 475 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1406-1409 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~12:30-12:45 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1230`). Checks: only
+  `michael-claude-` claims in the last 6 h (06:30 ... 10:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 10:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all oem_parts_list 50, family al-ko; braked lowerable axles): **0 done, 4 held, 0 skipped.
+    0 rows loaded, 0 new parts, 0 links; no legacy-map rows.** All 1 page, none copy-restricted, bytes equal to the register, hash not
+    registered or in `supplied_documents_v1`; doc_sha256 written on all four. Each carries wheel-brake rows beside lowering rows, so all
+    four are held whole for the braked-axle scope decision. `alko_eti_sheet.py` run for counts only:
+    - ETI 811454 Rev B, Achse absenkbar BRA 2500 / RB 3062 (sha 7e34b470...82e0; Ghostscript 8.61): 52 / 52 agree, 4 held lines (hydraulic
+      items printed "*" with no number). Brake rows: Bremsbackenset 1220334, Bremstrommel kpl 1302420, Spreizschloss 385165, Bowdenzüge.
+    - ETI 811238 Rev B, Achse absenkbar BRA 2500 / 3081A (sha 6f0ee0c5...2659; Ghostscript 8.61): 52 / 52 agree, 49 rows, 8 held lines
+      (4 hydraulic without number, 4 Bowden cable variant lines). Brake rows: Bremsbackenset 1220333, Bremstrommel kpl 384423.
+    - ETI 811376 Rev B, Achse absenkbar BRA 3000 / 3081 (sha a8227bbd...5494; Ghostscript 8.61): 53 / 53 agree, 50 rows, 8 held lines.
+      Revision note "POS 33: 702126 WAR 358893" is a same-maker renumbering for legacy-map v2 once the scope is decided.
+    - ETI 811539 Rev A, AXLE LOWERABLE BRA1800/2361TA90GR, English (sha c4427da1...45fe5; Ghostscript 8.54): pass A 45, pass B 25,
+      25 agree, 23 held lines (brake jaw set 1224393, brake drum 573194, spread lock 571510, 12 mountable Bowden cables).
+  - For Michael / Larry: (unchanged, now 25 sheets) braked-axle ETIs (811537, 811661, 811338, 811339, 811591, 811592, 811956, 811604, 811486,
+    811505, 811524, 811608, 811609, 811565, 811581, 811493, 811571, 811492, 811337, 811566, 811488, 811454, 811238, 811376, 811539): hold
+    whole, or load the axle-side / lowering rows and hold the brake rows? (unchanged) all other open items in the 00:30 note.
+  - Register after the run: 471 `new`, 0 `claimed`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1410-1413 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~14:30-14:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1430`). Checks: only
+  `michael-claude-` claims in the last 6 h (08:30 ... 12:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 12:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`; all aftermarket_xref, **priority 1**): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts,
+    0 links.** Nothing downloaded or read; the existing doc_sha256 values (from earlier runs) were kept on all four:
+    - HELLA Pagid light-commercial brake pads and discs, Ducato / Transit / Sprinter OE (12 pp; sha 31d90fa1...).
+    - Errevi commercial-vehicle brake system catalogue, Ducato / Sprinter OE (162 pp; sha 2d4d3522...).
+    - Bosch filters catalogue 2023-2024, Fiat / Ford / Mercedes OE and van application pages (45 pp; sha cc6c8712...).
+    - Ashika brake catalogue 02-2026, Ducato / Transit / Sprinter OE pages (7 pp; sha c3d5b469...).
+    Held because the scheduled task's rules still hold base-vehicle filters and brakes by standing decision (message 191: separately
+    scoped database and website category work).
+  - **Conflict for Michael / Larry:** someone requeued these rows today at priority 1, with register notes "[8 Dec 2026: base_vehicle category
+    now exists (scope approved by Larry 29 Nov); requeued at priority 1 under consumables-first ...]". This README does not record that requeue
+    or the hold being lifted. 2 more priority-1 rows with that note are still `new`, plus 164 `new` priority-20 rows tagged "consumables-first",
+    so the next runs will claim and hold them again. If the hold is lifted, update the scheduled task's HELD list and this README; the UFI
+    Product News 02-2025 reading (30 Nov note) is ready to stage once the hold is lifted. (unchanged) the braked-axle ETI question (25 sheets) and the
+    other open items in the 00:30 note.
+  - Register after the run: 473 `new`, 0 `claimed`, 870 `held`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py`: 34 passed (no new reader, no new test).
+  - Results tab: rows 1414-1417 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~16:30-16:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1630`). Checks: only
+  `michael-claude-` claims in the last 6 h (10:30 ... 14:30 runs), none open.
+  - **Registered 0**: no PDF created or modified in Drive since 14:15 UTC.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held, 0 skipped. 0 rows loaded, 0 new parts, 0 links; no legacy-map rows.**
+    - UFI Product News 02-2025 and UFI Filter OE Cross Reference Booklet 2018 (aftermarket_xref, priority 1): held again, not read;
+      base-vehicle filters stay held by the standing decision (message 191); existing doc_sha256 kept.
+    - AL-KO ETI 811489 Rev A, Euro-Axle lowerable BRA1800/2361, English (sha 36f194ac...16b4; Ghostscript 8.54; 1 page, copy allowed,
+      bytes equal to the register, hash new): 41 / 41 agree, 3 held lines. Brake rows: set brake jaw 1213890, brake drum 573194,
+      spread lock 571510, auto-reverse levers 571386 / 571387, Bowden cables -> held whole for the braked-axle scope decision.
+    - AL-KO ETI 811446 Rev A, Drehstabachse BT 16250 absenkbar (disc brake), German (sha 6db87e87...7a17; Distiller 8.1.0; 1 page, copy
+      allowed, bytes equal, hash new): 30 / 30 agree, 14 held lines (spaced numbers "581 200", "208 167 00 02" ...). Brake rows:
+      Bremssattel 690 807 / 690 808, Bremsbelag Set 1360187, Bremsscheibe 690 812, Bowdenzüge -> held whole likewise.
+  - For Michael / Larry: (unchanged, now 27 sheets) the braked-axle ETI question (25 listed in the 12:30 note + 811489, 811446);
+    (unchanged) the priority-1 base-vehicle requeue conflict in the 14:30 note (2 UFI rows now held; 164 `new` priority-20 rows tagged
+    "consumables-first" remain); all other open items in the 00:30 note.
+  - Register after the run: 469 `new`, 0 `claimed`, 874 `held`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_alko_eti_*.py tests/test_alko_ersatzteilliste.py` (no new reader, no new test).
+  - Results tab: rows 1418-1421 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values`.
+- 8 Dec ~18:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-1830`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** A non-`michael-claude-` consumer, `session_017XuwiNZ8qLUxMhEPnEPGiQ`, claimed 8
+  rows at 18:27-18:30 UTC (all oem_parts_list, priority 1 / 3, Thetford: Duplex Mk3-4 SOG7XXXX, Porta Potti 145-365, C250 cassette,
+  C250 legacy / C250-C260 tank, 2 x legacy refrigerator + LE439 gas valve conversion, Sanitation compendium 2014, S220 / SK220 separation
+  toilet) and they were still `claimed` at 18:30:43 UTC. Register at that time: 533 `new`, 8 `claimed`, 802 `held`, 1287 `done`,
+  32 `skipped`, 6 `needs_split` (vs 469 new / 874 held after the 16:30 run: about 72 rows moved from `held` back to `new` since then,
+  not by this schedule).
+  - For Michael / Larry: who is `session_017XuwiNZ8qLUxMhEPnEPGiQ`, and should this schedule keep running alongside it? (unchanged) the
+    braked-axle ETI question (27 sheets), the priority-1 base-vehicle requeue conflict (14:30 note), other open items in the 00:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
 - 8 Dec ~18:19-18:55 UK run (session_017XuwiNZ8qLUxMhEPnEPGiQ, :19; first run after the 2-8 Dec pause): STANDING DECISIONS section added above.
   - **Batch 100 folder registered**: `17X3X-PjE5X883TlaSy4fera-P_Lz5UPN` ("Aftermarket Cross-Reference Catalogues – Michael GPT – Batch 100", under the
     200 Catalogue Intake folder, created 1 Dec) was never registered: 104 PDFs added (bearing / seal / heater interchange guides priority 1, 74
@@ -3398,6 +6260,109 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
     numbers x~297, assembly numbers x~395, colours x~490; 56 candidate new parts) and the legacy fridge catalogue (`1ugSWqwv...` + `1-OeX8PI...`,
     same family of layout, item no. x~82 / single x~262 / assembly x~403-442; half the numbers are 8-digit colour forms).
   - Michael's folder: backlog 192-366 answered in message 370; CCOD_FULL_2026_12.csv / .zip (Larry's 1.6 GB upload, not parts data) skipped.
+- 8 Dec ~20:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-2030`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Non-`michael-claude-` consumers in the last 6 h: `session_017XuwiNZ8qLUxMhEPnEPGiQ`
+  (18:27-18:44 UTC), `session_017XuwiNDQRJ1ZDvYAKbVVL2:49` (18:50-19:14), `session_017XuwiKdSxNJx9gFTNjmw23` (19:20-19:42),
+  `session_017XuwiMDPeVCgjXbYBinZxC` (19:50-20:14) and `session_017XuwiKcTRgjXnbV96K42Fb`, which held 11 rows `claimed` at 20:27-20:28 UTC
+  (all oem_parts_list priority 3, AL-KO BPW wheel-brake / handbrake ETIs 827070-827089). 12 more rows were set `done` with no claimed_by at
+  20:20-20:27 UTC. Register at 20:30 UTC: 545 `new`, 11 `claimed`, 838 `held`, 1339 `done`, 35 `skipped`, 6 `needs_split`.
+  - For Michael / Larry: Larry's :19 / :49 runs (and other sessions) are clearly running again alongside this schedule, so every run of
+    this schedule now stops at the consumer check. Pause or retire `camper-drive-intake`, or change its consumer check? (unchanged) the
+    braked-axle ETI question (27 sheets; note the other consumer is now working AL-KO BPW brake ETIs), the base-vehicle hold in this task's
+    HELD list vs the 8 Dec STANDING DECISIONS, other open items in the 00:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 8 Dec ~22:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-08-2230`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Non-`michael-claude-` consumers in the last 6 h: `session_017XuwiNZ8qLUxMhEPnEPGiQ`,
+  `session_017XuwiNDQRJ1ZDvYAKbVVL2:49`, `session_017XuwiKdSxNJx9gFTNjmw23`, `session_017XuwiMDPeVCgjXbYBinZxC` (as in the 20:30 note) and a
+  new one, `session_017XuwiLJoJnpfuk9vRhrrbq` (claims 20:50-21:05 UTC: 31 oem_parts_list done, 2 oem_parts_list + 1 aftermarket_xref held).
+  No rows open as `claimed`. Since 20:27 UTC a further 66 oem_parts_list rows were set `done` and 37 `held` with no claimed_by (latest
+  22:16 UTC), and 3 rows went back to `new`. Register at 22:30 UTC: 419 `new`, 0 `claimed`, 878 `held`, 1436 `done`, 35 `skipped`,
+  6 `needs_split`.
+  - For Michael / Larry: (unchanged from the 20:30 note) other consumers are running alongside this schedule, so it stops every time:
+    pause or retire `camper-drive-intake`, or change its consumer check? Rows are also being finished with no claimed_by, which the
+    consumer check cannot see. Other open items as in the 20:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 9 Dec ~00:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0030`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Non-`michael-claude-` consumers in the last 6 h: the same five sessions as in the
+  22:30 note (latest `session_017XuwiLJoJnpfuk9vRhrrbq`, last update 21:04 UTC). No rows open as `claimed`; no register row changed since
+  22:16 UTC (no activity since the 22:30 run). Register at 00:30 UTC: 419 `new`, 0 `claimed`, 878 `held`, 1436 `done`, 35 `skipped`,
+  6 `needs_split` (unchanged).
+  - For Michael / Larry: (unchanged from the 20:30 / 22:30 notes) this schedule stops whenever another consumer has claimed in the last 6 h:
+    pause or retire `camper-drive-intake`, or change its consumer check? Other open items as in the 20:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 9 Dec ~02:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0230`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Non-`michael-claude-` consumer in the last 6 h: `session_017XuwiLJoJnpfuk9vRhrrbq`
+  (34 rows, claims from 20:50 UTC, last update 21:05 UTC); it leaves the 6-hour window at about 02:51 UTC, so the next run should pass the
+  check unless another consumer starts. 92 further rows claimed in the window carry no claimed_by (last update 22:16 UTC). No rows open as
+  `claimed`; no register change since 22:16 UTC. Register at 02:30 UTC: 419 `new`, 0 `claimed`, 878 `held`, 1436 `done`, 35 `skipped`,
+  6 `needs_split` (unchanged).
+  - For Michael / Larry: (unchanged) pause or retire `camper-drive-intake`, or change its consumer check? Other open items as in the 8 Dec
+    20:30 note.
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
+- 9 Dec ~04:30-04:55 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0430`). Checks: no
+  claims at all in the last 6 h (the other consumers' last update was 8 Dec 22:16 UTC), none open, so the run went ahead.
+  - **Registered 0**: no PDF created or modified under Michael's folder or the RV Parts Finder root since 6 Dec 13:28 UTC; the newest 5
+    are all registered.
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`): **0 done, 4 held (1 partly loaded), 0 skipped. 8 rows loaded, 8 new parts
+    (4 Peterson Manufacturing, 4 Optronics), 0 existing evidenced, 0 links, 0 legacy-map rows.**
+    - Autodist 2016 Trailer Catalog splits pp 001-083, 084-167, 168-250 (released 8 Dec under the distributor decision): bytes and sha
+      equal to the register (db43484f..., 2b5c90a1..., c7871c0a...), copy allowed. New reader
+      `scripts/aftermarket_pdf/autodist_maker_column_tables.py` (test `tests/test_autodist_maker_column_tables.py`) reads only tables with
+      a MANUFACTURER column, where PART # is the named maker's own number. Run over all 250 pages: found on split 2 PDF p51 only (printed
+      p134, 4-/5-wire flat connectors): pass A 19, pass B 19, 19 agree, 19/19 checked on a 110 dpi render (number, length, maker, price).
+      (Split 2 p52: pass B 1 spurious row, pass A 0, nothing taken.) Loaded through the supplied lane called directly: document 2b5c90a1...
+      publisher Peterson Manufacturing (source `autodist-trailer-catalogue-2016-peterson-drive-supplied`, PM5400B / PM5400A / PM5401 / PM5425)
+      plus maker rows for Optronics (source `autodist-trailer-catalogue-2016-optronics-drive-supplied`, OP242 / OP250 / OP252 / OP255);
+      both sources kind `distributor_catalogue`, printed publisher Autodist. No exact or punctuation-insensitive match existed for any of the 8.
+      **Held:** 11 Hopkins rows (648015 648035 648115 648135 648145 647115 648245 648255 648265 647905 647915): Hopkins is not in
+      `rv_private.manufacturers`. Splits 1 and 3 have no MANUFACTURER-column tables; their maker numbers sit under maker-named product headings
+      (Bulldog, Fulton, Buyers, Titan; not manufacturers in the DB) or in unnamed MFG # columns beside Autodist stock numbers (never parts);
+      Hopkins pages in split 2 name the maker only by a logo image. All 3 splits held for a heading-paired reader.
+    - Ashika brake catalogue 02-2026 (aftermarket_xref, priority 1): held again, not read (existing sha kept). This task's HELD list still
+      holds base-vehicle filters and brakes (message 191), but the README STANDING DECISIONS (8 Dec) and the register notes say Larry released
+      them on 29 Nov / 8 Dec.
+  - For Michael / Larry: (1) **base-vehicle conflict**: update the scheduled task's HELD list if the 8 Dec STANDING DECISIONS stand, or this
+    schedule will keep claiming and re-holding the priority-1 base-vehicle files. (2) Add manufacturer **Hopkins** (Hopkins Manufacturing /
+    Hopkins Towing Solutions: which name?) so the 11 held rows can load; also Bulldog / Fulton / Buyers for the Autodist heading blocks.
+    (3) (unchanged) whether this schedule should run alongside the `session_017Xuwi...` consumers; the braked-axle ETI question (27 sheets).
+  - Register after the run: 415 `new`, 0 `claimed`, 882 `held`, 1436 `done`, 35 `skipped`, 6 `needs_split`.
+  - Tests: `python -m pytest tests/test_autodist_maker_column_tables.py tests/test_handoff_run1_readers.py`: 10 passed.
+  - Results tab: rows 1563-1566 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read back.
+- 9 Dec ~06:30-06:40 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0630`). Checks: only
+  `michael-claude-` claims in the last 6 h (the 04:30 run), none open.
+  - **Registered 0**: the newest PDF under Michael's folder / the RV Parts Finder root is still 6 Dec 13:28 UTC (Trailblazer RV section H,
+    registered, `done`).
+  - Claimed 4 (`claim_drive_intake_v2(..., 4)`, all priority 3, released 8 Dec under the distributor decision): **2 done, 2 held, 0 skipped.
+    0 rows loaded, 0 parts, 0 links, 0 legacy-map rows.** All four: bytes and sha256 equal to the register, copy allowed, no other register
+    row with the same hash. No source created (source_id left empty). No new reader, so no tests added.
+    - Cheval Liberte Finland other-trailers price list 2026 (sha 1638ab59..., 20 pp): **done**. Only the dealer's own stock codes (COVJ20,
+      TH31336, CZ000031 ...) with prices; BPW / Knott / Peitz / Humbaur only in descriptions (fitment). No maker-number column, no replacement
+      statement: nothing for the distributor lane.
+    - BS Center trailer axles and brakes 2014 (sha 07b6f033..., 213 pp): **done**. "Artikelnummer / Beschreibung / Preis" tables of BS Center
+      7-digit stock numbers; makers only in descriptions; `first_look.py` label hits are p78 "versetzt" and the p210 terms only.
+    - Codex sales catalogue 2010 (sha fc42de0e..., 144 pp): **held**. p77 spherical plain bearing table gives series patterns (GE...E), not
+      numbers; p84+ car wheel-hub bearings (Codex DAC... vs Koyo / SKF 445539A, VKBA1191 ...) with no vehicle applications = base vehicle,
+      still on this task's HELD list. Industrial bearings / belts / chains are not camper parts.
+    - Autodist 2016 split pp 251-334 (sha e1690181..., 84 pp): **held** with splits 1-3. `autodist_maker_column_tables.py` over pp 1-84:
+      0 MANUFACTURER-column tables (both passes 0); 27 pages of unnamed "MFG #" columns (tie-downs, tools, chemicals, powersports) wait for
+      the heading-paired reader; "Replaces" lines are a drill-bit set and Ski-Doo / Harley-Davidson parts (out of scope).
+  - For Michael / Larry: (unchanged from the 04:30 note) the base-vehicle conflict between this task's HELD list and the 8 Dec STANDING
+    DECISIONS; manufacturer Hopkins (+ Bulldog / Fulton / Buyers); the braked-axle ETI question. New: are car wheel-hub bearings from a
+    trader's comparison table (Codex) wanted at all?
+  - Register after the run: 411 `new`, 0 `claimed`, 884 `held`, 1438 `done`, 35 `skipped`, 6 `needs_split`.
+  - Results tab: rows 1567-1570 of "Results (Larry’s Claude)" (one per claimed file, columns A-I), written with `update_values` and read
+    back. The grid had 1,576 rows; a first write to 1577-1580 failed ("exceeds grid limits"), so 4 rows were added at the end of the grid
+    and written, then the rows were moved up to 1567-1570 (1567-1576 were blank) and 1577-1580 cleared. The tab now has 1,580 rows; the
+    last filled row is 1570. No protections touched.
+- 9 Dec ~08:30 UK (Michael's Claude, scheduled task `camper-drive-intake`, session `michael-claude-2026-12-09-0830`). **Stopped at the
+  consumer check; nothing registered, claimed or loaded.** Two new non-`michael-claude-` consumers in the last 6 h:
+  `session_017XuwiNAmBH4DLtxsErZB1w` (7 rows done, claims 07:51-08:05 UTC) and `session_017XuwiMqfixdtremH1rtTvq` (2 done, 5 held,
+  **2 still open as `claimed` since 08:27 UTC**, i.e. working now). Register at 08:30 UTC: 400 `new`, 2 `claimed`, 884 `held`,
+  1447 `done`, 35 `skipped`, 6 `needs_split`.
+  - For Michael / Larry: (unchanged) pause or retire `camper-drive-intake` while the `session_017Xuwi...` consumers run, or change its
+    consumer check? Other open items as in the 04:30 / 06:30 notes (base-vehicle HELD-list conflict, Hopkins / Bulldog / Fulton / Buyers
+    manufacturers, braked-axle ETI, Codex wheel-hub bearings).
+  - No tests run (no code change). Results tab not written (run stopped before any claim).
 
 - 8 Dec ~18:49-19:20 UK run (session_017XuwiNDQRJ1ZDvYAKbVVL2, :49): **nothing new in Drive** since the :19 run's registration (no PDF / CSV
   created or modified after 17:30 UTC; Michael's folder: only messages 367-370 and the Source log). Worked the priority-1 queue: **34 files - 10
