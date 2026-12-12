@@ -5628,3 +5628,22 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   CSV, no `claimed` rows. Held xref backlog 105 (last touched 11 Dec 15:21 UTC; re-checked by the 08:19 run, no decision since),
   needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged.
   0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~10:19-10:28 UK run (session_017XuwiLKL4Z4iAzCzhuuhpe, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **5 new PDFs in Michael's folder** (uploaded 10:11-10:12 UTC under laurencechayes@gmail.com; no Source log rows), registered with full
+  hash and LEFT NEW (lane oem_parts_list). A multilingual label scan (sustituye / reemplaza / equivalente / compatible / remplace /
+  sostituisce / replaces / retrofit / ref. origine ...) found nothing a cross-reference lane can load:
+  - Termosa (Turkish distributor) "Caravan and Motorhome Components Catalogue" January 2024, 3 splits pp 001-087 / 088-174 / 175-260
+    (family `termosa`, priority 50): Thule Omnistor awnings, doors, vents, fridges, cookers, Thetford / Porta Potti toilets, Truma / Alde
+    heating, Renogy power, lights. Termosa "Code" per product (TU52410-01 style prefixes look like stock codes); no maker-number column;
+    the only replacement wording is same-maker (Thule Omnistor 5200 retrofit motor kit, Alde AquaClear, Truma gas-filter predecessor).
+  - Trigano Service "Portes" 2015, printed pp 081-102 (family `trigano service`; the insert got priority 3 from the family, not set by
+    us): X + 6-digit stock codes only (never parts, 8 Dec 22:45); "Série 43 (équivalent ZADI)" / "Europa 93 (équivalent RONIS)" are key
+    series, no maker numbers; no labelled maker column.
+  - FAP (Italy) general catalogue July 2021, 116 pp (family `fap`, priority 50): FAP "Art." numbers; "compatible" lines are FAP-to-FAP or
+    barrel systems ("F/F System; HSC; Zadi"), fitment only. No FAP, Termosa or Zadi manufacturer in the DB.
+  Under (e): no held or staged aftermarket assertion names FAP, Zadi, Ronis, sTs, Termosa or Trigano. Results tab rows A2191:A2195 (append
+  with a range inside the bottom block, e.g. `A2150`). No new message from Michael (latest still 366; latest ours 386, 06:23 UTC); none
+  written (386 already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref
+  backlog 105 (last touched 11 Dec 15:21 UTC; no decision since), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
+  published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
