@@ -5483,3 +5483,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   latest ours 385); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched
   11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC)
   unchanged. 0 files processed for loading, 0 new parts, 0 new links.
+
+- 12 Dec ~04:49-04:55 UK run (session_017XuwiPRNHoSE2CKMUkJWPP, :49, CROSS-REFERENCES ONLY):
+  **nothing new in Drive** since the 04:19 run (the only files created after 04:15 UTC are the Truma E 4000, Thetford service-door and
+  Reimo 2017 windows files the :19 run already registered; the only other changes are our Results rows in the Source log at 04:24 UTC
+  and Michael's Live Activity Log at 04:34 UTC; no new folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed`
+  rows; last register change 04:23 UTC. Under (e) checked that no held or staged aftermarket assertion waits for a part in the two new
+  OEM lists (no Truma rows at all; the Thetford held rows are fridge model / SKU questions, none name the service-door numbers), so both
+  stay new. Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged,
+  7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
