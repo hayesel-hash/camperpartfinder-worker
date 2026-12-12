@@ -5664,3 +5664,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   366; latest ours 386); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 10:22 UTC.
   Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
   published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~11:49-11:55 UK run (session_017XuwiNdvotacmvyBRawXcu, :49, CROSS-REFERENCES ONLY):
+  **2 new PDFs in Michael's folder** (uploaded 11:27 UTC under laurencechayes@gmail.com, just after the 11:19 run listed Drive; no
+  Source log rows), registered with full hash and LEFT NEW (lane oem_parts_list, priority 3):
+  - Hahn B 25.5 torsion axle parts sheets 02-003 (2 pp = book pages 2/62 and 2/63, 2008, sha 985e4044...; family `hahn`): 25 German
+    positions per axle variant (ohne / mit Einpresstiefe), 6-digit numbers (Nutring 243870, Kegelrollenlager 005570 / 005630,
+    Bremstrommel 017880, Radnabe 023670 / 023700, Fettdose 700251 ...); brakes and other drums live on book pp 2/81 and 2/99 (not in this
+    file). The text layer names no maker (brand from the Drive title and a pictorial rooster logo, plus a "Nico" logo); no Hahn
+    manufacturer in the DB. Priority 3 = bearings / seal / brake drum (fast-movers).
+  - MPK model 29 / 291 and VisionVent S eco 2701 / 2711 fitting instructions Jan 2011 (6 pp, sha 48de122b...; family `mpk`): p5 model
+    options, p6 24 spare-part numbers by frame colour (290.52x, 2701.52Vx, 280.22x, 291.21x, 290.21x, 290.5x / 290.5Rx, 290.7x, 270.99S,
+    8000.4); 8 already MPK parts. Colour note: old white RAL 9010 = code AW instead of W. Priority 3 = rooflights promoted.
+  first_look.py: no labels; no other brand in either file. Under (e): no held or staged aftermarket, distributor or manufacturer
+  replacement assertion names Hahn or MPK. Results tab rows A2196:A2197 (append with a range inside the bottom block, e.g. `A2150`). No
+  message written (this run never writes messages). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog
+  105 (last touched 11 Dec 15:21 UTC; no decision since), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
+  published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
