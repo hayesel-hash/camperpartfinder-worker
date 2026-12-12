@@ -5518,3 +5518,24 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   cooker / grill or Spinflo number (SMAO / SSPA / SOH7 / SHG7 / GL6060 / Caprice), so the six lists stay new. Held xref backlog 105 (last
   touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC)
   unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~06:19-06:30 UK run (session_017XuwiN7kbdHxwA4nLkQmTN, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **6 new PDFs in Michael's folder** (uploaded 06:13 UTC under laurencechayes@gmail.com; no Source log row), registered with full hash
+  and LEFT NEW (lane oem_parts_list, priority 3 = pump repair / service kits, fast-movers):
+  - Pentair SHURflo EMEA "RV Product Catalog International" MS-030-172 Rev. 09/17 (11 pp, family `pentair shurflo`): Model # /
+    OEM/(Aftermarket) tables, strainers / filters, repair-kit overview pp 12-15. ~115 SHURflo numbers, 41 known, ~74 new (Trail King II
+    4009 / 4029 A/B pumps, 4049-153-B75 / B86, 2095 variants, 94-890-00..16 kits, 94-11-302-00CE / 94-11-307-00CE "CE" motor kits: DB holds
+    94-11-302-00 without CE, a format question before loading). p4 "designed to replace both the 4900 and 5900 Smart Sensor series" = same
+    maker, series names, no numbers: nothing for the xref or legacy-map lanes.
+  - Three Trail King II data sheets (May 2014: 4009-101-A54/B54, 4029-181-A54/B54, 4029-181-A32/B32; family `pentair shurflo`) and the
+    Trail King 10 2095-403-144/-444 sheet (2006, family `shurflo`; motor printed "11-148-11" without the 94- prefix): same layout as the
+    done 4048 / 4008 sheets. SHURflo "OEM" (A) / "Aftermarket" (B or E) numbers are one maker's two sales channels, never a cross-reference.
+  - Whale V-Pump Mk6 GP0650 instructions 180.30 v6 + French 184.01 (family `whale`): AK0618 / AS0627 / AS0628 known; new GP0650 and fittings
+    WX1504 / WS1215 / WX1215 (English and French print different reducer codes: check before loading).
+  first_look.py: no labels; no other brand in any of the six. Under (e): only the two PowerMax PMWP3G rows name SHURflo numbers, and they wait
+  on the "4008-101-A/E65" slash shorthand, not on these files. Results tab rows A2173:A2178 (append with a range inside the bottom block, e.g.
+  `A2150`). **Message 386 written** (to Michael's AIs: SHURflo OEM / Aftermarket titles are not cross-references; 57 parts lists since 385;
+  cross-reference charts please, e.g. a Seaflo / Remco / PowerMax chart naming SHURflo, Flojet or Whale numbers, or a PowerMax page with the
+  SHURflo numbers in full). No new message from Michael (latest still 366). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows.
+  Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published;
+  last row 11 Dec 00:27 UTC) unchanged. 0 files processed for loading, 0 new parts, 0 new links.
