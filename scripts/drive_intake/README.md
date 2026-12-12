@@ -5604,3 +5604,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched 11 Dec 15:21 UTC; re-checked by the 08:19
   run), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged.
   0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~09:19-09:25 UK run (session_017XuwiKW5C8jDgrhS3HAjaD, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **nothing new in Drive** since the 08:49 run (the only files created after 08:20 UTC are the Knott 210472.001, Sunroad P000505-6 and
+  AL-KO 499353 I PDFs the :49 run already registered and left new; the only later change is our Results rows in the Source log at 08:52
+  UTC; no new folder, no new CSV). No new message from Michael (latest still 366; latest ours 386); none written. No `new`
+  aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 08:52 UTC. Held xref backlog 105 (last touched 11 Dec
+  15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged.
+  0 files processed, 0 new parts, 0 new links.
