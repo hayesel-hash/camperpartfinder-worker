@@ -5509,3 +5509,12 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   latest ours 385); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched
   11 Dec 15:21 UTC; all waiting on Larry's decisions, copies or maker documents), needs_split (6) and aftermarket assertions (320 staged = the
   26-27 Nov Dinosaur / Advent rows) unchanged. 0 files processed for loading, 0 new parts, 0 new links.
+
+- 12 Dec ~05:49-05:55 UK run (session_017XuwiMS9rPkU17HeTm8teE, :49, CROSS-REFERENCES ONLY):
+  **nothing new in Drive** since the 05:19 run (the only files created after 05:10 UTC are the six Thetford / Spinflo cooker and grill
+  lists the :19 run already registered and left new; the only other changes are our Results rows in the Source log at 05:23 UTC and
+  Michael's Live Activity Log at 05:32 UTC; no new folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed`
+  rows; last register change 05:22 UTC. Under (e) checked that none of the 883 held / staged aftermarket assertions names a Thetford
+  cooker / grill or Spinflo number (SMAO / SSPA / SOH7 / SHG7 / GL6060 / Caprice), so the six lists stay new. Held xref backlog 105 (last
+  touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC)
+  unchanged. 0 files processed, 0 new parts, 0 new links.
