@@ -5389,3 +5389,16 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   Activity Log at 23:32 UTC; no new folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register
   change 23:22 UTC. Held xref backlog 105 (last touched 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
   published; last row 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~00:19-00:30 UK run (session_017XuwiLnRyWFkFrUENJoUjZ, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **4 new PDFs in Michael's folder** (uploaded 00:15 UTC under laurencechayes@gmail.com; no Source log row), registered with full hash and
+  LEFT NEW (lane oem_parts_list, priority 50 = awning hardware, not a fast-mover; generated family `dometic`): "Dometic - RevoZip 240 / 270 /
+  310 / 450 Bag Awning Numbered Parts 9103104299 / ...300 / ...301 / ...304 September 2021". Each is a 2-page Dometic Parts Web export
+  (Stimulsoft 2018.3.5, 21/09/2021, text layer, copying allowed) with one "Pos | PartNo | Description | Qty | Specification" table of 15
+  Dometic 10-digit numbers (4456xxxxxx poles, caps, clips, foot, fixation, clamp, screws, zip runner, rafter clip); `dometic_parts_web.py`
+  fits the layout. None of the numbers is in the database. **The 310 and 450 sheets print the same four pole numbers (4456000614-617)**:
+  check pole lengths against another Dometic source before loading. Same-maker numbers only, no replaces / other-brand wording. Results
+  tab rows A2156:A2159 (append with a range inside the bottom block, e.g. `A2100`). No new message from Michael (latest still 366; latest
+  ours 385); none written (384 already asks for cross-reference charts). No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows.
+  Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
+  published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
