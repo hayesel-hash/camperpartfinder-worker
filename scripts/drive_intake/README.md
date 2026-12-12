@@ -5492,3 +5492,20 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   OEM lists (no Truma rows at all; the Thetford held rows are fridge model / SKU questions, none name the service-door numbers), so both
   stay new. Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged,
   7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~05:19-05:30 UK run (session_017XuwiMvPjUhVX1x4QpTGtJ, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it):
+  **6 new PDFs in Michael's folder** (uploaded 05:14-05:15 UTC under laurencechayes@gmail.com; no Source log row), registered with full hash
+  and LEFT NEW (lane oem_parts_list, priority 20 as for the 11 Dec Thetford cooker / oven lists):
+  - Thetford July 2025 (0725) cooker / grill sheets, family `thetford`, `thetford_cooker_lines.py` should fit: Caprice SOH74XXX (41 numbers,
+    33 known, 8 new), Caprice SOH73XXX (48 / 38 / 10), Caprice SOH72XXZ Australian (11 / 3 / 8), Mini Grill SHG73XXX (33 / 23 / 10), Mini Grill
+    SHG72XXXZ Australian (30 / 20 / 10). New numbers recur across sheets (SMAO3425 / 3445 / 3460 with .BK / .BKX / .SSX colour options,
+    SSPA0321, SSPA1050 / 1053 / 1056 / 1057, SSPA1791 ...).
+  - "Thetford Spinflo - Legacy Caprice 2020 Numbered Cooker Parts 3.1.1 to 3.1.2" (generated family `thetford spinflo`): 2 pages of a 2006
+    Spinflo service manual ("DRAWING REF | PART NUMBER | DESCRIPTION | QTY"); the maker is named only in the page-1 logo image ("SPINFLO by
+    THETFORD"); 49 Spinflo-era numbers (GL6060, MCC / MCO / MAC / MAO / PCC / PCO / PCX ...), none in the database, no Spinflo manufacturer:
+    loading needs an attribution decision (Thetford vs a Spinflo identity), same question as the held Abyss Spinflo compilation.
+  No replaces / other-brand wording in any of them (first_look.py: no labels); no held or staged aftermarket assertion names their numbers.
+  Results tab rows A2167:A2172 (append with a range inside the bottom block, e.g. `A2150`). No new message from Michael (latest still 366;
+  latest ours 385); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched
+  11 Dec 15:21 UTC; all waiting on Larry's decisions, copies or maker documents), needs_split (6) and aftermarket assertions (320 staged = the
+  26-27 Nov Dinosaur / Advent rows) unchanged. 0 files processed for loading, 0 new parts, 0 new links.
