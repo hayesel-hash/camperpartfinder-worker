@@ -5567,3 +5567,11 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   aftermarket_xref file, no Michael CSV, no `claimed` rows. Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and
   aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed for loading,
   0 new parts, 0 new links.
+
+- 12 Dec ~07:49-07:53 UK run (session_017XuwiLJuWR1j437rzxfArV, :49, CROSS-REFERENCES ONLY):
+  **nothing new in Drive** since the 07:19 run (the only files created after 07:10 UTC are the five AL-KO ETI sheets and the CBE
+  catalogue the :19 run already registered and left new; the only other changes are our Results rows in the Source log at 07:23 UTC and
+  Michael's Live Activity Log at 07:38 UTC; no new folder; no new CSV). No `new` aftermarket_xref file, no Michael CSV, no `claimed`
+  rows; last register change 07:23 UTC. Under (e) nothing new to check (the :19 run found no held or staged assertion naming CBE or these
+  AL-KO numbers). Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged,
+  7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
