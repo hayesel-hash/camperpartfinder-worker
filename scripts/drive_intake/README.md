@@ -5612,3 +5612,19 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change 08:52 UTC. Held xref backlog 105 (last touched 11 Dec
   15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged.
   0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~09:49-09:58 UK run (session_017XuwiKABNfB5C1AdJtEGJz, :49, CROSS-REFERENCES ONLY):
+  **3 new Thetford PDFs in Michael's folder** (uploaded 09:33 UTC under laurencechayes@gmail.com, just after the 09:19 run listed Drive;
+  no Source log rows), registered with full hash and LEFT NEW (lane oem_parts_list, family `thetford`, priority 1 = toilet/sanitation):
+  - C400 troubleshooting v03 (2011, 16 pp, sha fc6490d4...): C402C / C402X / C403L "Replace the ... (part N)" flowcharts, 18 numbers.
+  - C250 troubleshooting + variant tables (2024, 17 pp, sha 79418b6e...): C250CS / CWE / S, 18 numbers; control panels 50709-50711 and
+    reed switches 50713-50715 by version; PCB codes 3733AE / 3732AE / 3731AF beside the panels are board markings, not part numbers;
+    2007 field fixes 50727-06 / 50726 are design changes, not number changes.
+  - C500 troubleshooting 06/22 (6 pp, sha 0b164dc0...): C502C / C502X / C503L, 14 numbers (11 still "Manufacturer part N" placeholders in
+    the DB; these guides could name them once intake reopens to parts lists).
+  first_look.py: no labels; no other brand anywhere; every number (dash removed) is already an exact Thetford part. Under (e): no held or
+  staged aftermarket assertion names any of them (127 held Thetford-OEM rows checked). Results tab rows A2188:A2190 (append with a range
+  inside the bottom block, e.g. `A2150`). No message written (this run never writes messages). No `new` aftermarket_xref file, no Michael
+  CSV, no `claimed` rows. Held xref backlog 105 (last touched 11 Dec 15:21 UTC; re-checked by the 08:19 run, no decision since),
+  needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045 published; last row 11 Dec 00:27 UTC) unchanged.
+  0 files processed, 0 new parts, 0 new links.
