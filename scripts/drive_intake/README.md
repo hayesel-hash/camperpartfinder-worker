@@ -5575,3 +5575,13 @@ First uses: Coleman-Mach 1976-579 Carrier adapters (16), PD4600 converter-sectio
   rows; last register change 07:23 UTC. Under (e) nothing new to check (the :19 run found no held or staged assertion naming CBE or these
   AL-KO numbers). Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged,
   7,045 published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
+
+- 12 Dec ~08:19-08:25 UK run (session_017XuwiKsSpjMufUHt7mkr3i, :19, CROSS-REFERENCES ONLY although the :19 task prompt still lacks it;
+  the :49 task prompt, updated 9 Dec 15:20 UTC, still carries Larry's direction):
+  **nothing new in Drive** since the 07:49 run (no file created after 07:40 UTC anywhere; the only change is Michael's Live Activity Log at
+  07:38 UTC, already seen; no new folder, no new CSV, Source log unchanged since our 07:23 UTC rows). No new message from Michael (latest
+  still 366; latest ours 386); none written. No `new` aftermarket_xref file, no Michael CSV, no `claimed` rows; last register change
+  07:23 UTC. Re-checked the held xref backlog for anything waiting only on a reader / OCR: none (Ultra-Fab p45 + TRP column, Bower Class
+  4-8 truck bearings, Arwinger / Dinosaur SR1 model-level fitment, UES legacy map, Maypole tiles: all wait on Larry or maker documents).
+  Held xref backlog 105 (last touched 11 Dec 15:21 UTC), needs_split (6) and aftermarket assertions (563 held, 320 staged, 7,045
+  published; last row 11 Dec 00:27 UTC) unchanged. 0 files processed, 0 new parts, 0 new links.
